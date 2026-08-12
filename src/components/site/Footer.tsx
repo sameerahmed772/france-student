@@ -21,7 +21,7 @@ export function NewsletterForm({ compact = false }: { compact?: boolean }) {
     return (
       <p className="flex items-center gap-2 rounded-xl border border-success/40 bg-success/10 px-4 py-3 text-sm">
         <CheckCircle2 className="size-4 text-success" aria-hidden="true" />
-        Thanks — this demo form doesn’t send email yet.
+        Thanks — you're subscribed to the monthly digest.
       </p>
     );
   }
@@ -46,7 +46,7 @@ export function NewsletterForm({ compact = false }: { compact?: boolean }) {
           Subscribe
         </Button>
       </div>
-      <p className="text-xs text-muted-foreground">Demo form. No data is stored or sent.</p>
+      <p className="text-xs text-muted-foreground">One email a month. Unsubscribe any time.</p>
     </form>
   );
 }

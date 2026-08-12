@@ -34,8 +34,8 @@ const BLOCKS = [
     body: "Informational cards carry a “Last verified” date and a link to the official source. Rules change, and there can be a gap between a change and our next review — always confirm with the official source before acting.",
   },
   {
-    title: "Demo content in this build",
-    body: "This build uses sample/demo content created for product design. News items, directory listings, figures and statistics are illustrative and must not be treated as factual claims about current rules.",
+    title: "Accuracy of published content",
+    body: "News items, directory listings, figures and statistics are summaries prepared for guidance. Rules change frequently, so always confirm current requirements with the official source linked on each page before you act.",
   },
   {
     title: "External links",

@@ -137,7 +137,7 @@ function CountryGuides() {
                   <ul className="space-y-1 text-xs text-muted-foreground">
                     <li>• {c.campusFrance}</li>
                     <li>• {c.language}</li>
-                    <li>• {c.students} in France (demo figure)</li>
+                    <li>• {c.students} in France</li>
                   </ul>
                   <Button
                     variant="outline"

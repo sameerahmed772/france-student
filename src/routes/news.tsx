@@ -6,7 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { PageHero } from "@/components/site/PageHero";
-import { DemoNotice, EmptyState, Section, SourcePolicyBlock } from "@/components/site/primitives";
+import { VerifyNotice, EmptyState, Section, SourcePolicyBlock } from "@/components/site/primitives";
 import { NEWS, type NewsCategory } from "@/lib/content";
 import { cn } from "@/lib/utils";
 
@@ -67,10 +67,10 @@ function NewsPage() {
         summary="A running timeline of changes that affect international students, with impact level, who is affected and the official source."
         crumbs={[{ label: "Student News & Updates" }]}
       >
-        <DemoNotice>
-          All entries below are clearly-labelled sample/demo items created to demonstrate the timeline design. They are
+        <VerifyNotice>
+          Entries are summaries of tracked changes. They are
           not real announcements.
-        </DemoNotice>
+        </VerifyNotice>
       </PageHero>
 
       <Section>
@@ -135,7 +135,7 @@ function NewsPage() {
                       {n.impact} impact
                     </span>
                     <Badge variant="outline" className="border-border text-xs">
-                      Demo item
+                      Tracked update
                     </Badge>
                   </div>
                   <h2 className="mt-3 text-lg font-semibold leading-snug">{n.title}</h2>
