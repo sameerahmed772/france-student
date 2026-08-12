@@ -6,11 +6,13 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import { applyFigures, useSiteFigures } from "@/lib/site-settings";
 import { DOCUMENT_RULES } from "@/lib/tools-data";
 
 export function DocumentChecker() {
   const [profile, setProfile] = useState<"non-eu" | "eu">("non-eu");
   const [have, setHave] = useState<string[]>([]);
+  const { figures } = useSiteFigures();
 
   const rules = useMemo(() => DOCUMENT_RULES.filter((r) => r.appliesTo.includes(profile)), [profile]);
   const missing = rules.filter((r) => !have.includes(r.id));
