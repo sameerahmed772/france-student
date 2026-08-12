@@ -333,15 +333,19 @@ function AuthPage() {
               <MailCheck className="size-5" /> Verify your email
             </CardTitle>
             <CardDescription>
-              We sent a 6-digit code to {email}. Enter it below to activate your account. The email also contains a
-              confirmation link that works the same way.
+              We emailed {email}. The fastest way to activate the account is to click the
+              <strong> confirmation link</strong> in that email — you&rsquo;ll be signed in automatically.
             </CardDescription>
           </CardHeader>
           <CardContent>
             <SignupChecklist step={1} />
+            <p className="mb-4 rounded-md bg-muted p-3 text-xs text-muted-foreground">
+              The default mail sender only includes the confirmation link. If your email also shows a 6-digit code, you
+              can type it here instead.
+            </p>
             <form className="space-y-4" onSubmit={verifyCode}>
               <div className="space-y-2">
-                <Label htmlFor="otp">Verification code</Label>
+                <Label htmlFor="otp">Verification code (if your email shows one)</Label>
                 <Input
                   id="otp"
                   inputMode="numeric"
@@ -352,6 +356,7 @@ function AuthPage() {
                   onChange={(e) => setCode(e.target.value)}
                 />
               </div>
+
               <Button type="submit" className="w-full bg-brand-gradient text-brand-foreground" disabled={busy}>
                 {busy ? <Loader2 className="size-4 animate-spin" /> : <ShieldCheck className="size-4" />}
                 Verify and create account
