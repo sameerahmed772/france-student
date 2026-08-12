@@ -19,6 +19,7 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { NewsletterForm } from "@/components/site/Footer";
+import { ReviewGrid, ReviewsSummary } from "@/components/site/Reviews";
 import { SearchDialog } from "@/components/site/SearchDialog";
 import { RoadmapDialog } from "@/components/tools/RoadmapDialog";
 import { DemoNotice, Eyebrow, Section, SectionHeading } from "@/components/site/primitives";
@@ -330,6 +331,24 @@ function Index() {
           </ul>
           <div className="mx-auto mt-8 max-w-2xl">
             <DemoNotice />
+          </div>
+        </div>
+      </Section>
+
+      {/* Reviews */}
+      <Section>
+        <SectionHeading
+          eyebrow="Reviews"
+          title="Trusted by students moving to France"
+          description="Ratings and reviews from students we've guided through admissions, visas and arrival."
+        />
+        <div className="mt-10 space-y-8">
+          <ReviewsSummary />
+          <ReviewGrid limit={3} />
+          <div className="flex justify-center">
+            <Button asChild size="lg" variant="outline">
+              <Link to="/contact">Read all reviews & get guidance</Link>
+            </Button>
           </div>
         </div>
       </Section>
