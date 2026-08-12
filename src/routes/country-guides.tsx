@@ -14,7 +14,8 @@ import {
   SectionHeading,
   SourcePolicyBlock,
 } from "@/components/site/primitives";
-import { COUNTRIES, COUNTRY_TEMPLATE_SECTIONS } from "@/lib/content";
+import { COUNTRIES } from "@/lib/content";
+import { getCountryGuide } from "@/lib/country-guides";
 import { cn } from "@/lib/utils";
 
 const DESC =
