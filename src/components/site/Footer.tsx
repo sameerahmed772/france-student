@@ -6,14 +6,26 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { NAV_GROUPS, SITE, TRUSTED_SOURCES } from "@/lib/content";
+import { supabase } from "@/integrations/supabase/client";
+import { toast } from "sonner";
 
 export function NewsletterForm({ compact = false }: { compact?: boolean }) {
   const [email, setEmail] = useState("");
   const [sent, setSent] = useState(false);
 
-  const submit = (e: FormEvent) => {
+  const submit = async (e: FormEvent) => {
     e.preventDefault();
-    if (!email) return;
+    if (!/^\S+@\S+\.\S+$/.test(email.trim())) {
+      toast.error("Enter a valid email address");
+      return;
+    }
+    const { error } = await supabase
+      .from("newsletter_subscribers")
+      .insert({ email: email.trim().toLowerCase().slice(0, 255), source: compact ? "footer" : "cta" });
+    if (error && !error.message.toLowerCase().includes("duplicate")) {
+      toast.error(error.message);
+      return;
+    }
     setSent(true);
   };
 
