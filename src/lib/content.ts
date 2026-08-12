@@ -38,7 +38,7 @@ export const NAV_GROUPS: NavGroup[] = [
       {
         label: "Country Guides",
         to: "/country-guides",
-        description: "Step-by-step routes from 16 countries",
+        description: "Step-by-step routes from 21 countries",
       },
       {
         label: "Visa & Immigration",
