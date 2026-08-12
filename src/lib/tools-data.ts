@@ -204,6 +204,8 @@ export type GuidancePlan = {
   features: string[];
   cta: string;
   featured?: boolean;
+  priceId?: string;
+  priceCents?: number;
 };
 
 export const GUIDANCE_PLANS: GuidancePlan[] = [
@@ -216,13 +218,25 @@ export const GUIDANCE_PLANS: GuidancePlan[] = [
     cta: "Ask a free question",
   },
   {
+    id: "document_check",
+    name: "Express document check",
+    price: "€19",
+    tagline: "A 48-hour check of one document set before you submit it.",
+    features: ["One document set reviewed", "48-hour turnaround", "Written fix list", "Links to the official requirement"],
+    cta: "Add document check",
+    priceId: "document_check_onetime",
+    priceCents: 1900,
+  },
+  {
     id: "call",
     name: "1:1 guidance call",
     price: "€39",
     tagline: "A 45-minute video call on your specific situation, with written notes afterwards.",
     features: ["45-minute video call", "Screen-share on your file", "Written summary and action list", "Follow-up question by email"],
-    cta: "Book a guidance call",
+    cta: "Add guidance call",
     featured: true,
+    priceId: "guidance_call_onetime",
+    priceCents: 3900,
   },
   {
     id: "review",
@@ -230,6 +244,8 @@ export const GUIDANCE_PLANS: GuidancePlan[] = [
     price: "€89",
     tagline: "We go through your application, visa or housing file document by document.",
     features: ["Document-by-document review", "Gap list with priorities", "Two revision rounds", "30-minute wrap-up call"],
-    cta: "Request a file review",
+    cta: "Add file review",
+    priceId: "file_review_onetime",
+    priceCents: 8900,
   },
 ];
