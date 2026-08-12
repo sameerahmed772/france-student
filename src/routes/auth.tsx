@@ -11,7 +11,13 @@ import { Label } from "@/components/ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
-import { cooldownRemaining, logAuthActivity, startCooldown } from "@/lib/auth-activity";
+import {
+  cooldownRemaining,
+  lastEmailSent,
+  logAuthActivity,
+  recordEmailSent,
+  startCooldown,
+} from "@/lib/auth-activity";
 
 const DESC =
   "Create a free France Student Hub account to save your roadmap, budget, checklist and document progress across devices.";
@@ -50,6 +56,58 @@ function friendlySignInError(message: string) {
   return message;
 }
 
+function relativeTime(ts: number) {
+  const seconds = Math.max(0, Math.round((Date.now() - ts) / 1000));
+  if (seconds < 60) return `${seconds}s ago`;
+  if (seconds < 3600) return `${Math.round(seconds / 60)} min ago`;
+  return new Date(ts).toLocaleString();
+}
+
+function EmailStatusPanel({
+  codeSentAt,
+  resetSentAt,
+  codeCooldown,
+  resetCooldown,
+}: {
+  codeSentAt: number | null;
+  resetSentAt: number | null;
+  codeCooldown: number;
+  resetCooldown: number;
+}) {
+  if (!codeSentAt && !resetSentAt) return null;
+  const rows = [
+    { label: "Verification code", sentAt: codeSentAt, cooldown: codeCooldown },
+    { label: "Password reset link", sentAt: resetSentAt, cooldown: resetCooldown },
+  ].filter((r) => r.sentAt);
+
+  return (
+    <div className="mt-6 rounded-lg border border-border bg-muted/40 p-4">
+      <p className="flex items-center gap-2 text-sm font-medium">
+        <MailCheck className="size-4" /> Email status for this browser
+      </p>
+      <ul className="mt-3 space-y-2 text-sm">
+        {rows.map((r) => (
+          <li key={r.label} className="flex flex-wrap items-center justify-between gap-2">
+            <span className="text-muted-foreground">
+              {r.label} &middot; last sent {relativeTime(r.sentAt as number)}
+            </span>
+            <span className={r.cooldown > 0 ? "text-muted-foreground" : "font-medium text-primary"}>
+              {r.cooldown > 0 ? `Resend available in ${r.cooldown}s` : "Resend available now"}
+            </span>
+          </li>
+        ))}
+      </ul>
+      <p className="mt-3 text-xs text-muted-foreground">
+        Not arriving? See the{" "}
+        <Link to="/login-help" className="underline underline-offset-4">
+          email troubleshooting checklist
+        </Link>
+        .
+      </p>
+    </div>
+  );
+}
+
 function SignupChecklist({ step }: { step: 1 | 2 | 3 }) {
   const steps = [
     { label: "Verification code sent to your email", done: step >= 1 },
@@ -86,12 +144,16 @@ function AuthPage() {
   const [signInHint, setSignInHint] = useState<string | null>(null);
   const [codeCooldown, setCodeCooldown] = useState(0);
   const [resetCooldown, setResetCooldown] = useState(0);
+  const [codeSentAt, setCodeSentAt] = useState<number | null>(null);
+  const [resetSentAt, setResetSentAt] = useState<number | null>(null);
 
   useEffect(() => {
     const tick = () => {
       const key = email.trim().toLowerCase();
       setCodeCooldown(cooldownRemaining(`code:${key}`));
       setResetCooldown(cooldownRemaining(`reset:${key}`));
+      setCodeSentAt(lastEmailSent("code", key));
+      setResetSentAt(lastEmailSent("reset", key));
     };
     tick();
     const id = window.setInterval(tick, 1000);
@@ -152,6 +214,7 @@ function AuthPage() {
     }
     if (!data.session) {
       startCooldown(`code:${email.trim().toLowerCase()}`);
+      recordEmailSent("code", email);
       void logAuthActivity("verification_code_sent", email, "Sent at signup");
       setStage("verify");
       toast.success("We sent a verification code to your email");
@@ -198,6 +261,7 @@ function AuthPage() {
       return;
     }
     startCooldown(key);
+    recordEmailSent("code", parsed.data);
     void logAuthActivity("verification_code_sent", parsed.data, "Resent on request");
     toast.success("New code sent");
   }
@@ -224,6 +288,7 @@ function AuthPage() {
       return;
     }
     startCooldown(key);
+    recordEmailSent("reset", parsed.data);
     void logAuthActivity("password_reset_requested", parsed.data);
     setStage("reset-sent");
     toast.success("Password reset email sent");
@@ -235,6 +300,13 @@ function AuthPage() {
       <p className="mt-2 text-sm text-muted-foreground">
         Save your roadmap, budget, checklists and guidance requests in one place.
       </p>
+
+      <EmailStatusPanel
+        codeSentAt={codeSentAt}
+        resetSentAt={resetSentAt}
+        codeCooldown={codeCooldown}
+        resetCooldown={resetCooldown}
+      />
 
       {stage === "reset-sent" ? (
         <Card className="mt-8 border-border bg-card shadow-card">
@@ -261,15 +333,19 @@ function AuthPage() {
               <MailCheck className="size-5" /> Verify your email
             </CardTitle>
             <CardDescription>
-              We sent a 6-digit code to {email}. Enter it below to activate your account. The email also contains a
-              confirmation link that works the same way.
+              We emailed {email}. The fastest way to activate the account is to click the
+              <strong> confirmation link</strong> in that email — you&rsquo;ll be signed in automatically.
             </CardDescription>
           </CardHeader>
           <CardContent>
             <SignupChecklist step={1} />
+            <p className="mb-4 rounded-md bg-muted p-3 text-xs text-muted-foreground">
+              The default mail sender only includes the confirmation link. If your email also shows a 6-digit code, you
+              can type it here instead.
+            </p>
             <form className="space-y-4" onSubmit={verifyCode}>
               <div className="space-y-2">
-                <Label htmlFor="otp">Verification code</Label>
+                <Label htmlFor="otp">Verification code (if your email shows one)</Label>
                 <Input
                   id="otp"
                   inputMode="numeric"
@@ -280,6 +356,7 @@ function AuthPage() {
                   onChange={(e) => setCode(e.target.value)}
                 />
               </div>
+
               <Button type="submit" className="w-full bg-brand-gradient text-brand-foreground" disabled={busy}>
                 {busy ? <Loader2 className="size-4 animate-spin" /> : <ShieldCheck className="size-4" />}
                 Verify and create account
