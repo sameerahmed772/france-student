@@ -119,7 +119,10 @@ export type Country = {
   name: string;
   flag: string;
   region: "Asia" | "Africa" | "Americas" | "Europe";
-  campusFrance: "Études en France procedure" | "Direct application";
+  campusFrance:
+    | "Études en France procedure"
+    | "Direct application"
+    | "EU / EEA / Swiss — no visa";
   language: "French required for some programmes" | "English-taught options common";
   students: string;
   summary: string;
