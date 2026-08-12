@@ -32,19 +32,45 @@ export function cooldownRemaining(key: string) {
   return remaining > 0 ? remaining : 0;
 }
 
-export function recordEmailSent(kind: "code" | "reset", email: string) {
-  if (typeof window === "undefined") return;
-  window.localStorage.setItem(
-    `fsh-last-email:${kind}:${email.trim().toLowerCase()}`,
-    String(Date.now()),
-  );
+export type EmailKind = "code" | "reset";
+
+export type EmailDelivery = {
+  /** Timestamp of the send attempt. */
+  at: number;
+  /** True when the mail service accepted the message for delivery. */
+  accepted: boolean;
+  /** Failure reason when the service refused the send. */
+  detail?: string;
+};
+
+function deliveryKey(kind: EmailKind, email: string) {
+  return `fsh-last-email:${kind}:${email.trim().toLowerCase()}`;
 }
 
-export function lastEmailSent(kind: "code" | "reset", email: string): number | null {
-  if (typeof window === "undefined") return null;
-  const raw = window.localStorage.getItem(`fsh-last-email:${kind}:${email.trim().toLowerCase()}`);
-  return raw ? Number(raw) : null;
+export function recordEmailSent(kind: EmailKind, email: string, accepted = true, detail?: string) {
+  if (typeof window === "undefined") return;
+  const record: EmailDelivery = { at: Date.now(), accepted, ...(detail ? { detail } : {}) };
+  window.localStorage.setItem(deliveryKey(kind, email), JSON.stringify(record));
 }
+
+export function lastEmailDelivery(kind: EmailKind, email: string): EmailDelivery | null {
+  if (typeof window === "undefined") return null;
+  const raw = window.localStorage.getItem(deliveryKey(kind, email));
+  if (!raw) return null;
+  // Older entries stored a bare timestamp string.
+  if (/^\d+$/.test(raw)) return { at: Number(raw), accepted: true };
+  try {
+    const parsed = JSON.parse(raw) as EmailDelivery;
+    return typeof parsed?.at === "number" ? parsed : null;
+  } catch {
+    return null;
+  }
+}
+
+export function lastEmailSent(kind: EmailKind, email: string): number | null {
+  return lastEmailDelivery(kind, email)?.at ?? null;
+}
+
 
 export function startCooldown(key: string, seconds = COOLDOWN_SECONDS) {
   if (typeof window === "undefined") return;

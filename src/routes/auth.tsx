@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
-import { CheckCircle2, Circle, KeyRound, Loader2, LogIn, MailCheck, ShieldCheck, UserPlus } from "lucide-react";
+import { CheckCircle2, Circle, KeyRound, Loader2, LogIn, MailCheck, ShieldCheck, UserPlus, XCircle } from "lucide-react";
 import { toast } from "sonner";
 import { z } from "zod";
 
@@ -13,10 +13,11 @@ import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import {
   cooldownRemaining,
-  lastEmailSent,
+  lastEmailDelivery,
   logAuthActivity,
   recordEmailSent,
   startCooldown,
+  type EmailDelivery,
 } from "@/lib/auth-activity";
 
 const DESC =
@@ -64,41 +65,65 @@ function relativeTime(ts: number) {
 }
 
 function EmailStatusPanel({
-  codeSentAt,
-  resetSentAt,
+  codeStatus,
+  resetStatus,
   codeCooldown,
   resetCooldown,
 }: {
-  codeSentAt: number | null;
-  resetSentAt: number | null;
+  codeStatus: EmailDelivery | null;
+  resetStatus: EmailDelivery | null;
   codeCooldown: number;
   resetCooldown: number;
 }) {
-  if (!codeSentAt && !resetSentAt) return null;
+  if (!codeStatus && !resetStatus) return null;
   const rows = [
-    { label: "Verification code", sentAt: codeSentAt, cooldown: codeCooldown },
-    { label: "Password reset link", sentAt: resetSentAt, cooldown: resetCooldown },
-  ].filter((r) => r.sentAt);
+    { label: "Verification code", status: codeStatus, cooldown: codeCooldown },
+    { label: "Password reset link", status: resetStatus, cooldown: resetCooldown },
+  ].filter((r): r is { label: string; status: EmailDelivery; cooldown: number } => Boolean(r.status));
 
   return (
     <div className="mt-6 rounded-lg border border-border bg-muted/40 p-4">
       <p className="flex items-center gap-2 text-sm font-medium">
         <MailCheck className="size-4" /> Email status for this browser
       </p>
-      <ul className="mt-3 space-y-2 text-sm">
+      <ul className="mt-3 space-y-3 text-sm">
         {rows.map((r) => (
-          <li key={r.label} className="flex flex-wrap items-center justify-between gap-2">
-            <span className="text-muted-foreground">
-              {r.label} &middot; last sent {relativeTime(r.sentAt as number)}
-            </span>
-            <span className={r.cooldown > 0 ? "text-muted-foreground" : "font-medium text-primary"}>
-              {r.cooldown > 0 ? `Resend available in ${r.cooldown}s` : "Resend available now"}
-            </span>
+          <li key={r.label} className="space-y-1">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="text-muted-foreground">
+                {r.label} &middot; last sent {relativeTime(r.status.at)}
+              </span>
+              <span className={r.cooldown > 0 ? "text-muted-foreground" : "font-medium text-primary"}>
+                {r.cooldown > 0 ? `Resend available in ${r.cooldown}s` : "Resend available now"}
+              </span>
+            </div>
+            <p className="flex items-start gap-2 text-xs">
+              {r.status.accepted ? (
+                <>
+                  <CheckCircle2 className="mt-0.5 size-3.5 shrink-0 text-primary" />
+                  <span className="text-muted-foreground">
+                    Accepted for delivery by the mail service. Delivery to your inbox can take a minute; check spam if it
+                    is missing.
+                  </span>
+                </>
+              ) : (
+                <>
+                  <XCircle className="mt-0.5 size-3.5 shrink-0 text-destructive" />
+                  <span className="text-destructive">
+                    Not accepted: {r.status.detail ?? "the mail service refused the request"}
+                  </span>
+                </>
+              )}
+            </p>
           </li>
         ))}
       </ul>
       <p className="mt-3 text-xs text-muted-foreground">
-        Not arriving? See the{" "}
+        Have a code already?{" "}
+        <Link to="/verify" className="underline underline-offset-4">
+          Enter it on the verification page
+        </Link>
+        . Nothing arriving? See the{" "}
         <Link to="/login-help" className="underline underline-offset-4">
           email troubleshooting checklist
         </Link>
@@ -107,6 +132,7 @@ function EmailStatusPanel({
     </div>
   );
 }
+
 
 function SignupChecklist({ step }: { step: 1 | 2 | 3 }) {
   const steps = [
@@ -144,16 +170,16 @@ function AuthPage() {
   const [signInHint, setSignInHint] = useState<string | null>(null);
   const [codeCooldown, setCodeCooldown] = useState(0);
   const [resetCooldown, setResetCooldown] = useState(0);
-  const [codeSentAt, setCodeSentAt] = useState<number | null>(null);
-  const [resetSentAt, setResetSentAt] = useState<number | null>(null);
+  const [codeStatus, setCodeStatus] = useState<EmailDelivery | null>(null);
+  const [resetStatus, setResetStatus] = useState<EmailDelivery | null>(null);
 
   useEffect(() => {
     const tick = () => {
       const key = email.trim().toLowerCase();
       setCodeCooldown(cooldownRemaining(`code:${key}`));
       setResetCooldown(cooldownRemaining(`reset:${key}`));
-      setCodeSentAt(lastEmailSent("code", key));
-      setResetSentAt(lastEmailSent("reset", key));
+      setCodeStatus(lastEmailDelivery("code", key));
+      setResetStatus(lastEmailDelivery("reset", key));
     };
     tick();
     const id = window.setInterval(tick, 1000);
@@ -257,6 +283,7 @@ function AuthPage() {
     const { error } = await supabase.auth.resend({ type: "signup", email: parsed.data });
     setBusy(false);
     if (error) {
+      recordEmailSent("code", parsed.data, false, error.message);
       toast.error(error.message);
       return;
     }
@@ -284,6 +311,7 @@ function AuthPage() {
     });
     setBusy(false);
     if (error) {
+      recordEmailSent("reset", parsed.data, false, error.message);
       toast.error(error.message);
       return;
     }
@@ -302,8 +330,8 @@ function AuthPage() {
       </p>
 
       <EmailStatusPanel
-        codeSentAt={codeSentAt}
-        resetSentAt={resetSentAt}
+        codeStatus={codeStatus}
+        resetStatus={resetStatus}
         codeCooldown={codeCooldown}
         resetCooldown={resetCooldown}
       />
@@ -365,6 +393,9 @@ function AuthPage() {
             <div className="mt-4 flex gap-2">
               <Button variant="ghost" size="sm" onClick={() => void resendCode()} disabled={busy || codeCooldown > 0}>
                 {codeCooldown > 0 ? `New code in ${codeCooldown}s` : "Send a new code"}
+              </Button>
+              <Button variant="ghost" size="sm" asChild>
+                <Link to="/verify">Open the verification page</Link>
               </Button>
               <Button variant="ghost" size="sm" onClick={() => setStage("form")}>
                 Back

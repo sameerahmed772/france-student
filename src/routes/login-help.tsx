@@ -4,7 +4,6 @@ import {
   HelpCircle,
   KeyRound,
   Loader2,
-  Mail,
   MailQuestion,
   Search,
   ShieldCheck,
@@ -21,6 +20,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { checkAccountStatus, OWNER_EMAIL, type AccountStatus } from "@/lib/account-status.functions";
+import { EmailPreviewPanel } from "@/components/site/EmailPreviewPanel";
 
 const DESC =
   "Fix sign-in problems: invalid login errors, accounts that were never created, unverified emails and missing admin access.";
@@ -212,62 +212,8 @@ function AccountChecker() {
   );
 }
 
-function EmailPreview() {
-  return (
-    <Card className="mt-8 border-border bg-card shadow-card">
-      <CardHeader className="flex-row items-start gap-3 space-y-0">
-        <Mail className="mt-0.5 size-5 text-muted-foreground" />
-        <div>
-          <CardTitle className="text-base">What the emails look like</CardTitle>
-          <CardDescription className="mt-1 text-sm">
-            Our messages are currently sent by the default no-reply mail service, so they are plain and unbranded — they
-            will not carry the France Student Hub logo. Here is what to look for.
-          </CardDescription>
-        </div>
-      </CardHeader>
-      <CardContent className="space-y-4">
-        <div className="rounded-md border border-border bg-muted/40 p-4 text-sm">
-          <p className="font-medium">Search your mailbox for</p>
-          <ul className="mt-2 space-y-1 text-muted-foreground">
-            <li>
-              Sender: an automated <span className="font-mono text-xs">no-reply@</span> address (shown as a mail
-              service name, not &ldquo;France Student Hub&rdquo;)
-            </li>
-            <li>Subject: &ldquo;Confirm your signup&rdquo; or &ldquo;Confirm your email&rdquo;</li>
-            <li>Subject: &ldquo;Reset your password&rdquo;</li>
-            <li>Body keyword: &ldquo;verification code&rdquo; or &ldquo;Reset password&rdquo;</li>
-          </ul>
-        </div>
 
-        <div className="grid gap-4 sm:grid-cols-2">
-          <div className="rounded-md border border-border p-4">
-            <p className="text-xs uppercase tracking-wide text-muted-foreground">Verification email</p>
-            <p className="mt-2 text-sm font-medium">Confirm your signup</p>
-            <p className="mt-2 text-sm text-muted-foreground">
-              With the default mail sender this email contains only a &ldquo;Confirm your mail&rdquo; link — click it and
-              you are signed in. A 6-digit code appears here only once a branded sender domain is connected.
-            </p>
-            <p className="mt-3 rounded bg-secondary px-3 py-2 text-center text-sm font-medium">
-              Confirm your mail &rarr;
-            </p>
-          </div>
-          <div className="rounded-md border border-border p-4">
-            <p className="text-xs uppercase tracking-wide text-muted-foreground">Password reset email</p>
-            <p className="mt-2 text-sm font-medium">Reset your password</p>
-            <p className="mt-2 text-sm text-muted-foreground">
-              Contains a single &ldquo;Reset password&rdquo; link. Click it — it opens this site&rsquo;s reset page.
-              It works once and expires after about an hour.
-            </p>
-            <p className="mt-3 rounded bg-secondary px-3 py-2 text-center text-sm font-medium">Reset password &rarr;</p>
-          </div>
-        </div>
-        <p className="text-xs text-muted-foreground">
-          Illustration only — never share a real code with anyone, and ignore any message asking you to forward one.
-        </p>
-      </CardContent>
-    </Card>
-  );
-}
+
 
 function LoginHelpPage() {
   return (
@@ -320,7 +266,7 @@ function LoginHelpPage() {
         </CardContent>
       </Card>
 
-      <EmailPreview />
+      <EmailPreviewPanel className="mt-8" />
 
       <Card className="mt-8 border-border bg-card shadow-card">
         <CardContent className="space-y-2 pt-6 text-sm">

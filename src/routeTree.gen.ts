@@ -33,6 +33,7 @@ import { Route as ScholarshipsRouteImport } from './routes/scholarships'
 import { Route as StudyInFranceRouteImport } from './routes/study-in-france'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as ToolsRouteImport } from './routes/tools'
+import { Route as VerifyRouteImport } from './routes/verify'
 import { Route as VisaImmigrationRouteImport } from './routes/visa-immigration'
 import { Route as AuthenticatedAccountRouteImport } from './routes/_authenticated/account'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
@@ -158,6 +159,11 @@ const ToolsRoute = ToolsRouteImport.update({
   path: '/tools',
   getParentRoute: () => rootRouteImport,
 } as any)
+const VerifyRoute = VerifyRouteImport.update({
+  id: '/verify',
+  path: '/verify',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const VisaImmigrationRoute = VisaImmigrationRouteImport.update({
   id: '/visa-immigration',
   path: '/visa-immigration',
@@ -209,6 +215,7 @@ export interface FileRoutesByFullPath {
   '/study-in-france': typeof StudyInFranceRoute
   '/terms': typeof TermsRoute
   '/tools': typeof ToolsRoute
+  '/verify': typeof VerifyRoute
   '/visa-immigration': typeof VisaImmigrationRoute
   '/account': typeof AuthenticatedAccountRoute
   '/admin': typeof AuthenticatedAdminRoute
@@ -239,6 +246,7 @@ export interface FileRoutesByTo {
   '/study-in-france': typeof StudyInFranceRoute
   '/terms': typeof TermsRoute
   '/tools': typeof ToolsRoute
+  '/verify': typeof VerifyRoute
   '/visa-immigration': typeof VisaImmigrationRoute
   '/account': typeof AuthenticatedAccountRoute
   '/admin': typeof AuthenticatedAdminRoute
@@ -271,6 +279,7 @@ export interface FileRoutesById {
   '/study-in-france': typeof StudyInFranceRoute
   '/terms': typeof TermsRoute
   '/tools': typeof ToolsRoute
+  '/verify': typeof VerifyRoute
   '/visa-immigration': typeof VisaImmigrationRoute
   '/_authenticated/account': typeof AuthenticatedAccountRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
@@ -303,6 +312,7 @@ export interface FileRouteTypes {
     | '/study-in-france'
     | '/terms'
     | '/tools'
+    | '/verify'
     | '/visa-immigration'
     | '/account'
     | '/admin'
@@ -333,6 +343,7 @@ export interface FileRouteTypes {
     | '/study-in-france'
     | '/terms'
     | '/tools'
+    | '/verify'
     | '/visa-immigration'
     | '/account'
     | '/admin'
@@ -364,6 +375,7 @@ export interface FileRouteTypes {
     | '/study-in-france'
     | '/terms'
     | '/tools'
+    | '/verify'
     | '/visa-immigration'
     | '/_authenticated/account'
     | '/_authenticated/admin'
@@ -396,6 +408,7 @@ export interface RootRouteChildren {
   StudyInFranceRoute: typeof StudyInFranceRoute
   TermsRoute: typeof TermsRoute
   ToolsRoute: typeof ToolsRoute
+  VerifyRoute: typeof VerifyRoute
   VisaImmigrationRoute: typeof VisaImmigrationRoute
   ApiPublicPaymentsWebhookRoute: typeof ApiPublicPaymentsWebhookRoute
 }
@@ -570,6 +583,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ToolsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/verify': {
+      id: '/verify'
+      path: '/verify'
+      fullPath: '/verify'
+      preLoaderRoute: typeof VerifyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/visa-immigration': {
       id: '/visa-immigration'
       path: '/visa-immigration'
@@ -658,6 +678,7 @@ const rootRouteChildren: RootRouteChildren = {
   StudyInFranceRoute: StudyInFranceRoute,
   TermsRoute: TermsRoute,
   ToolsRoute: ToolsRoute,
+  VerifyRoute: VerifyRoute,
   VisaImmigrationRoute: VisaImmigrationRoute,
   ApiPublicPaymentsWebhookRoute: ApiPublicPaymentsWebhookRoute,
 }
