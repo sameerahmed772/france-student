@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as CountryGuidesRouteImport } from './routes/country-guides'
 import { Route as CrousStudentLifeRouteImport } from './routes/crous-student-life'
 import { Route as DocumentsRouteImport } from './routes/documents'
 import { Route as FrenchLanguageRouteImport } from './routes/french-language'
@@ -19,10 +20,16 @@ import { Route as JobsRouteImport } from './routes/jobs'
 import { Route as MoneyRouteImport } from './routes/money'
 import { Route as ScholarshipsRouteImport } from './routes/scholarships'
 import { Route as StudyInFranceRouteImport } from './routes/study-in-france'
+import { Route as VisaImmigrationRouteImport } from './routes/visa-immigration'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CountryGuidesRoute = CountryGuidesRouteImport.update({
+  id: '/country-guides',
+  path: '/country-guides',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CrousStudentLifeRoute = CrousStudentLifeRouteImport.update({
@@ -70,9 +77,15 @@ const StudyInFranceRoute = StudyInFranceRouteImport.update({
   path: '/study-in-france',
   getParentRoute: () => rootRouteImport,
 } as any)
+const VisaImmigrationRoute = VisaImmigrationRouteImport.update({
+  id: '/visa-immigration',
+  path: '/visa-immigration',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/country-guides': typeof CountryGuidesRoute
   '/crous-student-life': typeof CrousStudentLifeRoute
   '/documents': typeof DocumentsRoute
   '/french-language': typeof FrenchLanguageRoute
@@ -82,9 +95,11 @@ export interface FileRoutesByFullPath {
   '/money': typeof MoneyRoute
   '/scholarships': typeof ScholarshipsRoute
   '/study-in-france': typeof StudyInFranceRoute
+  '/visa-immigration': typeof VisaImmigrationRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/country-guides': typeof CountryGuidesRoute
   '/crous-student-life': typeof CrousStudentLifeRoute
   '/documents': typeof DocumentsRoute
   '/french-language': typeof FrenchLanguageRoute
@@ -94,10 +109,12 @@ export interface FileRoutesByTo {
   '/money': typeof MoneyRoute
   '/scholarships': typeof ScholarshipsRoute
   '/study-in-france': typeof StudyInFranceRoute
+  '/visa-immigration': typeof VisaImmigrationRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/country-guides': typeof CountryGuidesRoute
   '/crous-student-life': typeof CrousStudentLifeRoute
   '/documents': typeof DocumentsRoute
   '/french-language': typeof FrenchLanguageRoute
@@ -107,11 +124,13 @@ export interface FileRoutesById {
   '/money': typeof MoneyRoute
   '/scholarships': typeof ScholarshipsRoute
   '/study-in-france': typeof StudyInFranceRoute
+  '/visa-immigration': typeof VisaImmigrationRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/country-guides'
     | '/crous-student-life'
     | '/documents'
     | '/french-language'
@@ -121,9 +140,11 @@ export interface FileRouteTypes {
     | '/money'
     | '/scholarships'
     | '/study-in-france'
+    | '/visa-immigration'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/country-guides'
     | '/crous-student-life'
     | '/documents'
     | '/french-language'
@@ -133,9 +154,11 @@ export interface FileRouteTypes {
     | '/money'
     | '/scholarships'
     | '/study-in-france'
+    | '/visa-immigration'
   id:
     | '__root__'
     | '/'
+    | '/country-guides'
     | '/crous-student-life'
     | '/documents'
     | '/french-language'
@@ -145,10 +168,12 @@ export interface FileRouteTypes {
     | '/money'
     | '/scholarships'
     | '/study-in-france'
+    | '/visa-immigration'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  CountryGuidesRoute: typeof CountryGuidesRoute
   CrousStudentLifeRoute: typeof CrousStudentLifeRoute
   DocumentsRoute: typeof DocumentsRoute
   FrenchLanguageRoute: typeof FrenchLanguageRoute
@@ -158,6 +183,7 @@ export interface RootRouteChildren {
   MoneyRoute: typeof MoneyRoute
   ScholarshipsRoute: typeof ScholarshipsRoute
   StudyInFranceRoute: typeof StudyInFranceRoute
+  VisaImmigrationRoute: typeof VisaImmigrationRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -167,6 +193,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/country-guides': {
+      id: '/country-guides'
+      path: '/country-guides'
+      fullPath: '/country-guides'
+      preLoaderRoute: typeof CountryGuidesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/crous-student-life': {
@@ -232,11 +265,19 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof StudyInFranceRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/visa-immigration': {
+      id: '/visa-immigration'
+      path: '/visa-immigration'
+      fullPath: '/visa-immigration'
+      preLoaderRoute: typeof VisaImmigrationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  CountryGuidesRoute: CountryGuidesRoute,
   CrousStudentLifeRoute: CrousStudentLifeRoute,
   DocumentsRoute: DocumentsRoute,
   FrenchLanguageRoute: FrenchLanguageRoute,
@@ -246,6 +287,7 @@ const rootRouteChildren: RootRouteChildren = {
   MoneyRoute: MoneyRoute,
   ScholarshipsRoute: ScholarshipsRoute,
   StudyInFranceRoute: StudyInFranceRoute,
+  VisaImmigrationRoute: VisaImmigrationRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
