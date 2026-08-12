@@ -83,6 +83,39 @@ export type Database = {
         }
         Relationships: []
       }
+      content_feedback: {
+        Row: {
+          comment: string | null
+          content_key: string
+          content_label: string | null
+          created_at: string
+          helpful: boolean
+          id: string
+          page_path: string | null
+          user_id: string | null
+        }
+        Insert: {
+          comment?: string | null
+          content_key: string
+          content_label?: string | null
+          created_at?: string
+          helpful: boolean
+          id?: string
+          page_path?: string | null
+          user_id?: string | null
+        }
+        Update: {
+          comment?: string | null
+          content_key?: string
+          content_label?: string | null
+          created_at?: string
+          helpful?: boolean
+          id?: string
+          page_path?: string | null
+          user_id?: string | null
+        }
+        Relationships: []
+      }
       newsletter_subscribers: {
         Row: {
           created_at: string
