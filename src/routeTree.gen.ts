@@ -18,8 +18,10 @@ import { Route as HealthcareRouteImport } from './routes/healthcare'
 import { Route as HousingRouteImport } from './routes/housing'
 import { Route as JobsRouteImport } from './routes/jobs'
 import { Route as MoneyRouteImport } from './routes/money'
+import { Route as NewsRouteImport } from './routes/news'
 import { Route as ScholarshipsRouteImport } from './routes/scholarships'
 import { Route as StudyInFranceRouteImport } from './routes/study-in-france'
+import { Route as ToolsRouteImport } from './routes/tools'
 import { Route as VisaImmigrationRouteImport } from './routes/visa-immigration'
 
 const IndexRoute = IndexRouteImport.update({
@@ -67,6 +69,11 @@ const MoneyRoute = MoneyRouteImport.update({
   path: '/money',
   getParentRoute: () => rootRouteImport,
 } as any)
+const NewsRoute = NewsRouteImport.update({
+  id: '/news',
+  path: '/news',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ScholarshipsRoute = ScholarshipsRouteImport.update({
   id: '/scholarships',
   path: '/scholarships',
@@ -75,6 +82,11 @@ const ScholarshipsRoute = ScholarshipsRouteImport.update({
 const StudyInFranceRoute = StudyInFranceRouteImport.update({
   id: '/study-in-france',
   path: '/study-in-france',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ToolsRoute = ToolsRouteImport.update({
+  id: '/tools',
+  path: '/tools',
   getParentRoute: () => rootRouteImport,
 } as any)
 const VisaImmigrationRoute = VisaImmigrationRouteImport.update({
@@ -93,8 +105,10 @@ export interface FileRoutesByFullPath {
   '/housing': typeof HousingRoute
   '/jobs': typeof JobsRoute
   '/money': typeof MoneyRoute
+  '/news': typeof NewsRoute
   '/scholarships': typeof ScholarshipsRoute
   '/study-in-france': typeof StudyInFranceRoute
+  '/tools': typeof ToolsRoute
   '/visa-immigration': typeof VisaImmigrationRoute
 }
 export interface FileRoutesByTo {
@@ -107,8 +121,10 @@ export interface FileRoutesByTo {
   '/housing': typeof HousingRoute
   '/jobs': typeof JobsRoute
   '/money': typeof MoneyRoute
+  '/news': typeof NewsRoute
   '/scholarships': typeof ScholarshipsRoute
   '/study-in-france': typeof StudyInFranceRoute
+  '/tools': typeof ToolsRoute
   '/visa-immigration': typeof VisaImmigrationRoute
 }
 export interface FileRoutesById {
@@ -122,8 +138,10 @@ export interface FileRoutesById {
   '/housing': typeof HousingRoute
   '/jobs': typeof JobsRoute
   '/money': typeof MoneyRoute
+  '/news': typeof NewsRoute
   '/scholarships': typeof ScholarshipsRoute
   '/study-in-france': typeof StudyInFranceRoute
+  '/tools': typeof ToolsRoute
   '/visa-immigration': typeof VisaImmigrationRoute
 }
 export interface FileRouteTypes {
@@ -138,8 +156,10 @@ export interface FileRouteTypes {
     | '/housing'
     | '/jobs'
     | '/money'
+    | '/news'
     | '/scholarships'
     | '/study-in-france'
+    | '/tools'
     | '/visa-immigration'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -152,8 +172,10 @@ export interface FileRouteTypes {
     | '/housing'
     | '/jobs'
     | '/money'
+    | '/news'
     | '/scholarships'
     | '/study-in-france'
+    | '/tools'
     | '/visa-immigration'
   id:
     | '__root__'
@@ -166,8 +188,10 @@ export interface FileRouteTypes {
     | '/housing'
     | '/jobs'
     | '/money'
+    | '/news'
     | '/scholarships'
     | '/study-in-france'
+    | '/tools'
     | '/visa-immigration'
   fileRoutesById: FileRoutesById
 }
@@ -181,8 +205,10 @@ export interface RootRouteChildren {
   HousingRoute: typeof HousingRoute
   JobsRoute: typeof JobsRoute
   MoneyRoute: typeof MoneyRoute
+  NewsRoute: typeof NewsRoute
   ScholarshipsRoute: typeof ScholarshipsRoute
   StudyInFranceRoute: typeof StudyInFranceRoute
+  ToolsRoute: typeof ToolsRoute
   VisaImmigrationRoute: typeof VisaImmigrationRoute
 }
 
@@ -251,6 +277,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MoneyRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/news': {
+      id: '/news'
+      path: '/news'
+      fullPath: '/news'
+      preLoaderRoute: typeof NewsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/scholarships': {
       id: '/scholarships'
       path: '/scholarships'
@@ -263,6 +296,13 @@ declare module '@tanstack/react-router' {
       path: '/study-in-france'
       fullPath: '/study-in-france'
       preLoaderRoute: typeof StudyInFranceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tools': {
+      id: '/tools'
+      path: '/tools'
+      fullPath: '/tools'
+      preLoaderRoute: typeof ToolsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/visa-immigration': {
@@ -285,8 +325,10 @@ const rootRouteChildren: RootRouteChildren = {
   HousingRoute: HousingRoute,
   JobsRoute: JobsRoute,
   MoneyRoute: MoneyRoute,
+  NewsRoute: NewsRoute,
   ScholarshipsRoute: ScholarshipsRoute,
   StudyInFranceRoute: StudyInFranceRoute,
+  ToolsRoute: ToolsRoute,
   VisaImmigrationRoute: VisaImmigrationRoute,
 }
 export const routeTree = rootRouteImport
