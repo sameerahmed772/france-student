@@ -27,6 +27,7 @@ import { Route as LegalRouteImport } from './routes/legal'
 import { Route as MoneyRouteImport } from './routes/money'
 import { Route as NewsRouteImport } from './routes/news'
 import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as ScholarshipsRouteImport } from './routes/scholarships'
 import { Route as StudyInFranceRouteImport } from './routes/study-in-france'
 import { Route as TermsRouteImport } from './routes/terms'
@@ -126,6 +127,11 @@ const PrivacyRoute = PrivacyRouteImport.update({
   path: '/privacy',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ScholarshipsRoute = ScholarshipsRouteImport.update({
   id: '/scholarships',
   path: '/scholarships',
@@ -191,6 +197,7 @@ export interface FileRoutesByFullPath {
   '/money': typeof MoneyRoute
   '/news': typeof NewsRoute
   '/privacy': typeof PrivacyRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/scholarships': typeof ScholarshipsRoute
   '/study-in-france': typeof StudyInFranceRoute
   '/terms': typeof TermsRoute
@@ -219,6 +226,7 @@ export interface FileRoutesByTo {
   '/money': typeof MoneyRoute
   '/news': typeof NewsRoute
   '/privacy': typeof PrivacyRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/scholarships': typeof ScholarshipsRoute
   '/study-in-france': typeof StudyInFranceRoute
   '/terms': typeof TermsRoute
@@ -249,6 +257,7 @@ export interface FileRoutesById {
   '/money': typeof MoneyRoute
   '/news': typeof NewsRoute
   '/privacy': typeof PrivacyRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/scholarships': typeof ScholarshipsRoute
   '/study-in-france': typeof StudyInFranceRoute
   '/terms': typeof TermsRoute
@@ -279,6 +288,7 @@ export interface FileRouteTypes {
     | '/money'
     | '/news'
     | '/privacy'
+    | '/reset-password'
     | '/scholarships'
     | '/study-in-france'
     | '/terms'
@@ -307,6 +317,7 @@ export interface FileRouteTypes {
     | '/money'
     | '/news'
     | '/privacy'
+    | '/reset-password'
     | '/scholarships'
     | '/study-in-france'
     | '/terms'
@@ -336,6 +347,7 @@ export interface FileRouteTypes {
     | '/money'
     | '/news'
     | '/privacy'
+    | '/reset-password'
     | '/scholarships'
     | '/study-in-france'
     | '/terms'
@@ -366,6 +378,7 @@ export interface RootRouteChildren {
   MoneyRoute: typeof MoneyRoute
   NewsRoute: typeof NewsRoute
   PrivacyRoute: typeof PrivacyRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
   ScholarshipsRoute: typeof ScholarshipsRoute
   StudyInFranceRoute: typeof StudyInFranceRoute
   TermsRoute: typeof TermsRoute
@@ -502,6 +515,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PrivacyRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/scholarships': {
       id: '/scholarships'
       path: '/scholarships'
@@ -612,6 +632,7 @@ const rootRouteChildren: RootRouteChildren = {
   MoneyRoute: MoneyRoute,
   NewsRoute: NewsRoute,
   PrivacyRoute: PrivacyRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
   ScholarshipsRoute: ScholarshipsRoute,
   StudyInFranceRoute: StudyInFranceRoute,
   TermsRoute: TermsRoute,
