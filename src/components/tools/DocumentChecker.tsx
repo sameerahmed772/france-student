@@ -47,7 +47,7 @@ export function DocumentChecker() {
                 <Checkbox id={`doc-${r.id}`} checked={have.includes(r.id)} onCheckedChange={() => toggle(r.id)} className="mt-0.5" />
                 <div className="space-y-1">
                   <Label htmlFor={`doc-${r.id}`} className="cursor-pointer text-sm font-medium">
-                    {r.label}
+                    {applyFigures(r.label, figures)}
                     {r.critical ? (
                       <Badge variant="secondary" className="ml-2 bg-warning/15 text-warning-foreground">
                         Required
@@ -87,7 +87,7 @@ export function DocumentChecker() {
               ) : null}
               <ul className="space-y-1.5 text-sm text-muted-foreground">
                 {missing.map((m) => (
-                  <li key={m.id}>• {m.label}</li>
+                  <li key={m.id}>• {applyFigures(m.label, figures)}</li>
                 ))}
               </ul>
             </>
