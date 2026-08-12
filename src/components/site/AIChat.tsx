@@ -126,6 +126,37 @@ export function AIChat() {
                       {m.role === "assistant" ? (
                         <div className="space-y-2 [&_a]:underline [&_li]:ml-4 [&_li]:list-disc [&_ol_li]:list-decimal [&_strong]:font-semibold">
                           <ReactMarkdown>{m.content}</ReactMarkdown>
+
+                          {m.sources && m.sources.length > 0 ? (
+                            <div className="space-y-1 pt-1">
+                              <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
+                                Sources on this site
+                              </p>
+                              <div className="flex flex-wrap gap-1.5">
+                                {m.sources.map((s) => (
+                                  <Link
+                                    key={s}
+                                    to={s}
+                                    onClick={() => setOpen(false)}
+                                    className="rounded-full border border-border bg-card px-2 py-0.5 text-[11px] font-medium text-brand no-underline hover:bg-secondary"
+                                  >
+                                    {s}
+                                  </Link>
+                                ))}
+                              </div>
+                            </div>
+                          ) : null}
+
+                          {m.uncertain ? (
+                            <p className="flex items-start gap-1.5 rounded-lg border border-warning/40 bg-warning/10 px-2.5 py-2 text-[11px] leading-relaxed text-foreground/80">
+                              <AlertTriangle className="mt-0.5 size-3 shrink-0 text-warning" aria-hidden="true" />
+                              <span>
+                                General information only — not legal, immigration or medical advice, and details can
+                                change. Confirm with the official source, or{" "}
+                                <a href={`mailto:${CONTACT_EMAIL}`}>email us</a> for personal guidance.
+                              </span>
+                            </p>
+                          ) : null}
                         </div>
                       ) : (
                         m.content
