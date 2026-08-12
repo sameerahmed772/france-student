@@ -283,6 +283,7 @@ function AuthPage() {
     const { error } = await supabase.auth.resend({ type: "signup", email: parsed.data });
     setBusy(false);
     if (error) {
+      recordEmailSent("code", parsed.data, false, error.message);
       toast.error(error.message);
       return;
     }
@@ -310,6 +311,7 @@ function AuthPage() {
     });
     setBusy(false);
     if (error) {
+      recordEmailSent("reset", parsed.data, false, error.message);
       toast.error(error.message);
       return;
     }
@@ -391,6 +393,9 @@ function AuthPage() {
             <div className="mt-4 flex gap-2">
               <Button variant="ghost" size="sm" onClick={() => void resendCode()} disabled={busy || codeCooldown > 0}>
                 {codeCooldown > 0 ? `New code in ${codeCooldown}s` : "Send a new code"}
+              </Button>
+              <Button variant="ghost" size="sm" asChild>
+                <Link to="/verify">Open the verification page</Link>
               </Button>
               <Button variant="ghost" size="sm" onClick={() => setStage("form")}>
                 Back
