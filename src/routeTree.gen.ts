@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as CityGuidesRouteImport } from './routes/city-guides'
+import { Route as ContactRouteImport } from './routes/contact'
 import { Route as CountryGuidesRouteImport } from './routes/country-guides'
 import { Route as CrousStudentLifeRouteImport } from './routes/crous-student-life'
 import { Route as DocumentsRouteImport } from './routes/documents'
@@ -35,6 +36,11 @@ const IndexRoute = IndexRouteImport.update({
 const CityGuidesRoute = CityGuidesRouteImport.update({
   id: '/city-guides',
   path: '/city-guides',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CountryGuidesRoute = CountryGuidesRouteImport.update({
@@ -116,6 +122,7 @@ const VisaImmigrationRoute = VisaImmigrationRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/city-guides': typeof CityGuidesRoute
+  '/contact': typeof ContactRoute
   '/country-guides': typeof CountryGuidesRoute
   '/crous-student-life': typeof CrousStudentLifeRoute
   '/documents': typeof DocumentsRoute
@@ -135,6 +142,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/city-guides': typeof CityGuidesRoute
+  '/contact': typeof ContactRoute
   '/country-guides': typeof CountryGuidesRoute
   '/crous-student-life': typeof CrousStudentLifeRoute
   '/documents': typeof DocumentsRoute
@@ -155,6 +163,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/city-guides': typeof CityGuidesRoute
+  '/contact': typeof ContactRoute
   '/country-guides': typeof CountryGuidesRoute
   '/crous-student-life': typeof CrousStudentLifeRoute
   '/documents': typeof DocumentsRoute
@@ -176,6 +185,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/city-guides'
+    | '/contact'
     | '/country-guides'
     | '/crous-student-life'
     | '/documents'
@@ -195,6 +205,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/city-guides'
+    | '/contact'
     | '/country-guides'
     | '/crous-student-life'
     | '/documents'
@@ -214,6 +225,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/city-guides'
+    | '/contact'
     | '/country-guides'
     | '/crous-student-life'
     | '/documents'
@@ -234,6 +246,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   CityGuidesRoute: typeof CityGuidesRoute
+  ContactRoute: typeof ContactRoute
   CountryGuidesRoute: typeof CountryGuidesRoute
   CrousStudentLifeRoute: typeof CrousStudentLifeRoute
   DocumentsRoute: typeof DocumentsRoute
@@ -265,6 +278,13 @@ declare module '@tanstack/react-router' {
       path: '/city-guides'
       fullPath: '/city-guides'
       preLoaderRoute: typeof CityGuidesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/country-guides': {
@@ -378,6 +398,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   CityGuidesRoute: CityGuidesRoute,
+  ContactRoute: ContactRoute,
   CountryGuidesRoute: CountryGuidesRoute,
   CrousStudentLifeRoute: CrousStudentLifeRoute,
   DocumentsRoute: DocumentsRoute,
