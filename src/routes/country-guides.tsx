@@ -103,7 +103,7 @@ function CountryGuides() {
           <div className="mt-10">
             <EmptyState
               title="No country matches that search"
-              description="Try another spelling, or clear the filters to see all 16 country guides."
+              description="Try another spelling, or clear the filters to see all 21 country guides."
               action={
                 <Button
                   variant="outline"
