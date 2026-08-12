@@ -10,6 +10,7 @@ import { cn } from "@/lib/utils";
 import { RoadmapDialog } from "@/components/tools/RoadmapDialog";
 import logoMark from "@/assets/logo-mark.png";
 import { SearchDialog } from "./SearchDialog";
+import { ThemeToggle } from "./ThemeToggle";
 import { CartSheet } from "./CartSheet";
 import { useAuth, useIsAdmin } from "@/hooks/useAuth";
 import {
@@ -143,6 +144,7 @@ export function Header() {
               <Search className="size-5" aria-hidden="true" />
             </Button>
 
+            <ThemeToggle />
             <CartSheet />
             <AccountMenu />
 

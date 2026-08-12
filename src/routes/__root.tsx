@@ -16,6 +16,7 @@ import { Footer } from "@/components/site/Footer";
 import { AIChat } from "@/components/site/AIChat";
 import { CartProvider } from "@/lib/cart";
 import { Toaster } from "@/components/ui/sonner";
+import { themeInitScript } from "@/components/site/ThemeToggle";
 
 function NotFoundComponent() {
   return (
