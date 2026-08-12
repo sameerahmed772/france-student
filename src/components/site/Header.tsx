@@ -8,14 +8,13 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { NAV_GROUPS, SITE } from "@/lib/content";
 import { cn } from "@/lib/utils";
 import { RoadmapDialog } from "@/components/tools/RoadmapDialog";
+import logoMark from "@/assets/logo-mark.png";
 import { SearchDialog } from "./SearchDialog";
 
 function Logo() {
   return (
     <Link to="/" className="flex items-center gap-2.5" aria-label={`${SITE.name} home`}>
-      <span className="flex size-9 items-center justify-center rounded-xl bg-brand-gradient text-sm font-bold text-brand-foreground shadow-card">
-        FS
-      </span>
+      <img src={logoMark} alt="" width={36} height={36} className="size-9 shrink-0 object-contain" aria-hidden="true" />
       <span className="leading-tight">
         <span className="block text-sm font-semibold tracking-tight">France Student</span>
         <span className="block text-sm font-semibold tracking-tight text-brand">Hub</span>
