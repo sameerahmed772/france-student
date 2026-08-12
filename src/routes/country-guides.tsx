@@ -51,7 +51,8 @@ function CountryGuides() {
     [query, region],
   );
 
-  const active = COUNTRIES.find((c) => c.slug === selected)!;
+  const active = COUNTRIES.find((c) => c.slug === selected) ?? COUNTRIES[0]!;
+  const guide = useMemo(() => getCountryGuide(active), [active]);
 
   return (
     <>
