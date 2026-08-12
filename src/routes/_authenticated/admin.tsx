@@ -70,30 +70,42 @@ function AdminPage() {
     { id: string; email: string | null; plan_name: string; amount_cents: number; currency: string; status: string; provider: string; created_at: string }[]
   >([]);
   const [loading, setLoading] = useState(true);
+  const [query, setQuery] = useState("");
+  const [statusFilter, setStatusFilter] = useState("all");
+  const { user } = useAuth();
+
+  const load = useCallback(async () => {
+    setLoading(true);
+    const [r, s, f, q, o] = await Promise.all([
+      supabase.from("contact_requests").select("*").order("created_at", { ascending: false }),
+      supabase.from("newsletter_subscribers").select("*").order("created_at", { ascending: false }),
+      supabase.from("content_feedback").select("*").order("created_at", { ascending: false }),
+      supabase.from("ai_questions").select("*").order("created_at", { ascending: false }).limit(200),
+      supabase.from("orders").select("*").order("created_at", { ascending: false }),
+    ]);
+    setRequests((r.data as Request[]) ?? []);
+    setSubscribers(s.data ?? []);
+    setFeedback(f.data ?? []);
+    setQuestions(q.data ?? []);
+    setOrders(o.data ?? []);
+    setLoading(false);
+  }, []);
 
   useEffect(() => {
     if (!isAdmin) return;
-    let active = true;
-    (async () => {
-      const [r, s, f, q, o] = await Promise.all([
-        supabase.from("contact_requests").select("*").order("created_at", { ascending: false }),
-        supabase.from("newsletter_subscribers").select("*").order("created_at", { ascending: false }),
-        supabase.from("content_feedback").select("*").order("created_at", { ascending: false }),
-        supabase.from("ai_questions").select("*").order("created_at", { ascending: false }).limit(200),
-        supabase.from("orders").select("*").order("created_at", { ascending: false }),
-      ]);
-      if (!active) return;
-      setRequests((r.data as Request[]) ?? []);
-      setSubscribers(s.data ?? []);
-      setFeedback(f.data ?? []);
-      setQuestions(q.data ?? []);
-      setOrders(o.data ?? []);
-      setLoading(false);
-    })();
-    return () => {
-      active = false;
-    };
-  }, [isAdmin]);
+    void load();
+  }, [isAdmin, load]);
+
+  const filteredRequests = useMemo(() => {
+    const term = query.trim().toLowerCase();
+    return requests.filter((r) => {
+      if (statusFilter !== "all" && r.status !== statusFilter) return false;
+      if (!term) return true;
+      return [r.full_name, r.email, r.topic, r.plan, r.nationality, r.message]
+        .filter(Boolean)
+        .some((v) => String(v).toLowerCase().includes(term));
+    });
+  }, [requests, query, statusFilter]);
 
   async function setStatus(id: string, status: string) {
     const { error } = await supabase.from("contact_requests").update({ status }).eq("id", id);
