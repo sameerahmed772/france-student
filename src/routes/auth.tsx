@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
-import { Loader2, LogIn, UserPlus } from "lucide-react";
+import { KeyRound, Loader2, LogIn, MailCheck, ShieldCheck, UserPlus } from "lucide-react";
 import { toast } from "sonner";
 import { z } from "zod";
 
@@ -14,6 +14,9 @@ import { useAuth } from "@/hooks/useAuth";
 
 const DESC =
   "Create a free France Student Hub account to save your roadmap, budget, checklist and document progress across devices.";
+
+/** Accounts created with this address receive the admin role automatically. */
+const ADMIN_EMAIL = "yafemedo@gmail.com";
 
 export const Route = createFileRoute("/auth")({
   head: () => ({
@@ -34,18 +37,34 @@ const credentials = z.object({
   password: z.string().min(8, { message: "Password must be at least 8 characters" }).max(72),
 });
 
+const emailOnly = z.string().trim().email({ message: "Enter a valid email address" }).max(255);
+
+function friendlySignInError(message: string) {
+  if (/invalid login credentials/i.test(message)) {
+    return "No account matches that email and password. If you have never signed up here, create an account first.";
+  }
+  if (/email not confirmed/i.test(message)) {
+    return "This email is not verified yet. Enter the code we sent you, or request a new one from the Create account tab.";
+  }
+  return message;
+}
+
 function AuthPage() {
   const navigate = useNavigate();
   const { user, loading } = useAuth();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [fullName, setFullName] = useState("");
+  const [code, setCode] = useState("");
   const [busy, setBusy] = useState(false);
-  const [sent, setSent] = useState(false);
+  const [stage, setStage] = useState<"form" | "verify" | "granted" | "reset-sent">("form");
+  const [signInHint, setSignInHint] = useState<string | null>(null);
+
+  const isAdminEmail = email.trim().toLowerCase() === ADMIN_EMAIL;
 
   useEffect(() => {
-    if (!loading && user) void navigate({ to: "/account" });
-  }, [user, loading, navigate]);
+    if (!loading && user && stage === "form") void navigate({ to: "/account" });
+  }, [user, loading, navigate, stage]);
 
   async function signIn(e: React.FormEvent) {
     e.preventDefault();
@@ -58,9 +77,12 @@ function AuthPage() {
     const { error } = await supabase.auth.signInWithPassword(parsed.data);
     setBusy(false);
     if (error) {
-      toast.error(error.message);
+      const msg = friendlySignInError(error.message);
+      setSignInHint(msg);
+      toast.error(msg);
       return;
     }
+    setSignInHint(null);
     toast.success("Welcome back");
     void navigate({ to: "/account" });
   }
@@ -82,15 +104,72 @@ function AuthPage() {
     });
     setBusy(false);
     if (error) {
-      toast.error(error.message);
+      toast.error(
+        /already registered/i.test(error.message)
+          ? "An account already exists for this email — sign in instead, or reset your password."
+          : error.message,
+      );
       return;
     }
     if (!data.session) {
-      setSent(true);
-      toast.success("Check your inbox to confirm your email");
+      setStage("verify");
+      toast.success("We sent a verification code to your email");
       return;
     }
-    void navigate({ to: "/account" });
+    setStage("granted");
+  }
+
+  async function verifyCode(e: React.FormEvent) {
+    e.preventDefault();
+    const digits = code.replace(/\D/g, "");
+    if (digits.length !== 6) {
+      toast.error("Enter the 6-digit code from your email");
+      return;
+    }
+    setBusy(true);
+    const { error } = await supabase.auth.verifyOtp({ email: email.trim(), token: digits, type: "signup" });
+    setBusy(false);
+    if (error) {
+      toast.error(/expired|invalid/i.test(error.message) ? "That code is invalid or expired — request a new one." : error.message);
+      return;
+    }
+    toast.success("Email verified");
+    setStage("granted");
+  }
+
+  async function resendCode() {
+    const parsed = emailOnly.safeParse(email);
+    if (!parsed.success) {
+      toast.error(parsed.error.issues[0]?.message ?? "Enter a valid email");
+      return;
+    }
+    setBusy(true);
+    const { error } = await supabase.auth.resend({ type: "signup", email: parsed.data });
+    setBusy(false);
+    if (error) {
+      toast.error(error.message);
+      return;
+    }
+    toast.success("New code sent");
+  }
+
+  async function sendReset() {
+    const parsed = emailOnly.safeParse(email);
+    if (!parsed.success) {
+      toast.error("Enter your email address first, then tap Forgot password");
+      return;
+    }
+    setBusy(true);
+    const { error } = await supabase.auth.resetPasswordForEmail(parsed.data, {
+      redirectTo: `${window.location.origin}/reset-password`,
+    });
+    setBusy(false);
+    if (error) {
+      toast.error(error.message);
+      return;
+    }
+    setStage("reset-sent");
+    toast.success("Password reset email sent");
   }
 
   return (
@@ -100,17 +179,84 @@ function AuthPage() {
         Save your roadmap, budget, checklists and guidance requests in one place.
       </p>
 
-      {sent ? (
+      {stage === "reset-sent" ? (
         <Card className="mt-8 border-border bg-card shadow-card">
           <CardHeader>
-            <CardTitle className="text-lg">Confirm your email</CardTitle>
+            <CardTitle className="text-lg">Check your inbox</CardTitle>
             <CardDescription>
-              We sent a confirmation link to {email}. Open it to activate your account, then sign in.
+              We sent a password reset link to {email}. Open it and you&rsquo;ll land on a page where you can choose a new
+              password. The link expires after about an hour.
+            </CardDescription>
+          </CardHeader>
+          <CardContent className="flex gap-2">
+            <Button variant="outline" onClick={() => setStage("form")}>
+              Back to sign in
+            </Button>
+            <Button variant="ghost" onClick={() => void sendReset()} disabled={busy}>
+              Resend
+            </Button>
+          </CardContent>
+        </Card>
+      ) : stage === "verify" ? (
+        <Card className="mt-8 border-border bg-card shadow-card">
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2 text-lg">
+              <MailCheck className="size-5" /> Verify your email
+            </CardTitle>
+            <CardDescription>
+              We sent a 6-digit code to {email}. Enter it below to activate your account. The email also contains a
+              confirmation link that works the same way.
             </CardDescription>
           </CardHeader>
           <CardContent>
-            <Button variant="outline" onClick={() => setSent(false)}>
-              Back to sign in
+            <form className="space-y-4" onSubmit={verifyCode}>
+              <div className="space-y-2">
+                <Label htmlFor="otp">Verification code</Label>
+                <Input
+                  id="otp"
+                  inputMode="numeric"
+                  autoComplete="one-time-code"
+                  maxLength={6}
+                  placeholder="123456"
+                  value={code}
+                  onChange={(e) => setCode(e.target.value)}
+                />
+              </div>
+              <Button type="submit" className="w-full bg-brand-gradient text-brand-foreground" disabled={busy}>
+                {busy ? <Loader2 className="size-4 animate-spin" /> : <ShieldCheck className="size-4" />}
+                Verify and create account
+              </Button>
+            </form>
+            <div className="mt-4 flex gap-2">
+              <Button variant="ghost" size="sm" onClick={() => void resendCode()} disabled={busy}>
+                Send a new code
+              </Button>
+              <Button variant="ghost" size="sm" onClick={() => setStage("form")}>
+                Back
+              </Button>
+            </div>
+          </CardContent>
+        </Card>
+      ) : stage === "granted" ? (
+        <Card className="mt-8 border-border bg-card shadow-card">
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2 text-lg">
+              <ShieldCheck className="size-5" /> Account ready
+            </CardTitle>
+            <CardDescription>
+              {isAdminEmail
+                ? "Admin access granted — this email is the site owner address, so your account has the admin role and can open the dashboard."
+                : "Your account is verified. This is a standard student account: the admin dashboard stays restricted to the site owner email."}
+            </CardDescription>
+          </CardHeader>
+          <CardContent className="flex flex-wrap gap-2">
+            {isAdminEmail ? (
+              <Button className="bg-brand-gradient text-brand-foreground" onClick={() => void navigate({ to: "/admin" })}>
+                Open admin dashboard
+              </Button>
+            ) : null}
+            <Button variant="outline" onClick={() => void navigate({ to: "/account" })}>
+              Go to my account
             </Button>
           </CardContent>
         </Card>
@@ -133,10 +279,27 @@ function AuthPage() {
                     <Label htmlFor="in-pass">Password</Label>
                     <Input id="in-pass" type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} />
                   </div>
+                  {signInHint ? (
+                    <p className="rounded-md bg-muted p-3 text-xs text-muted-foreground">
+                      {signInHint}{" "}
+                      <Link to="/login-help" className="underline underline-offset-4">
+                        Login troubleshooting
+                      </Link>
+                      .
+                    </p>
+                  ) : null}
                   <Button type="submit" className="w-full bg-brand-gradient text-brand-foreground" disabled={busy}>
                     {busy ? <Loader2 className="size-4 animate-spin" /> : <LogIn className="size-4" />}
                     Sign in
                   </Button>
+                  <div className="flex items-center justify-between">
+                    <Button type="button" variant="ghost" size="sm" onClick={() => void sendReset()} disabled={busy}>
+                      <KeyRound className="size-4" /> Forgot password
+                    </Button>
+                    <Link to="/login-help" className="text-xs text-muted-foreground underline underline-offset-4">
+                      Can&rsquo;t sign in?
+                    </Link>
+                  </div>
                 </form>
               </CardContent>
             </Card>
@@ -153,6 +316,11 @@ function AuthPage() {
                   <div className="space-y-2">
                     <Label htmlFor="up-email">Email</Label>
                     <Input id="up-email" type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} />
+                    {isAdminEmail ? (
+                      <p className="text-xs text-muted-foreground">
+                        This is the site owner email — the account will get admin access automatically.
+                      </p>
+                    ) : null}
                   </div>
                   <div className="space-y-2">
                     <Label htmlFor="up-pass">Password</Label>

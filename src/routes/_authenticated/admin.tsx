@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { Download, Loader2, RefreshCw, Search, ShieldAlert } from "lucide-react";
 import { toast } from "sonner";
 
@@ -131,7 +131,23 @@ function AdminPage() {
       <div className="mx-auto max-w-lg px-4 py-24 text-center">
         <ShieldAlert className="mx-auto size-8 text-muted-foreground" />
         <h1 className="mt-4 text-2xl font-semibold">Admins only</h1>
-        <p className="mt-2 text-sm text-muted-foreground">This dashboard is restricted to the site team.</p>
+        <p className="mt-2 text-sm text-muted-foreground">
+          Role check failed: the account{user?.email ? ` ${user.email}` : ""} is signed in but does not hold the admin
+          role, so this dashboard stays locked.
+        </p>
+        <p className="mt-3 text-sm text-muted-foreground">
+          Admin rights are granted automatically only to the site owner address{" "}
+          <span className="font-medium text-foreground">yafemedo@gmail.com</span>. Sign out and sign in with that exact
+          email — other inboxes and aliases will not work.
+        </p>
+        <div className="mt-6 flex justify-center gap-2">
+          <Button asChild variant="outline">
+            <Link to="/login-help">Login troubleshooting</Link>
+          </Button>
+          <Button asChild className="bg-brand-gradient text-brand-foreground">
+            <Link to="/auth">Go to sign in</Link>
+          </Button>
+        </div>
       </div>
     );
   }
