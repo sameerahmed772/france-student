@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
-import { KeyRound, Loader2, LogIn, MailCheck, ShieldCheck, UserPlus } from "lucide-react";
+import { CheckCircle2, Circle, KeyRound, Loader2, LogIn, MailCheck, ShieldCheck, UserPlus } from "lucide-react";
 import { toast } from "sonner";
 import { z } from "zod";
 
@@ -48,6 +48,30 @@ function friendlySignInError(message: string) {
     return "This email is not verified yet. Enter the code we sent you, or request a new one from the Create account tab.";
   }
   return message;
+}
+
+function SignupChecklist({ step }: { step: 1 | 2 | 3 }) {
+  const steps = [
+    { label: "Verification code sent to your email", done: step >= 1 },
+    { label: "Code entered and email verified", done: step >= 2 },
+    { label: "Account ready — you can sign in and open /admin", done: step >= 3 },
+  ];
+  return (
+    <ol className="mb-4 space-y-2 rounded-md border border-border p-3">
+      {steps.map((s, i) => (
+        <li key={s.label} className="flex items-start gap-2 text-sm">
+          {s.done ? (
+            <CheckCircle2 className="mt-0.5 size-4 text-primary" />
+          ) : (
+            <Circle className="mt-0.5 size-4 text-muted-foreground" />
+          )}
+          <span className={s.done ? "font-medium" : "text-muted-foreground"}>
+            Step {i + 1}: {s.label}
+          </span>
+        </li>
+      ))}
+    </ol>
+  );
 }
 
 function AuthPage() {
@@ -242,6 +266,7 @@ function AuthPage() {
             </CardDescription>
           </CardHeader>
           <CardContent>
+            <SignupChecklist step={1} />
             <form className="space-y-4" onSubmit={verifyCode}>
               <div className="space-y-2">
                 <Label htmlFor="otp">Verification code</Label>
@@ -282,7 +307,9 @@ function AuthPage() {
                 : "Your account is verified. This is a standard student account: the admin dashboard stays restricted to the site owner email."}
             </CardDescription>
           </CardHeader>
-          <CardContent className="flex flex-wrap gap-2">
+          <CardContent className="flex flex-col gap-2">
+            <SignupChecklist step={3} />
+            <div className="flex flex-wrap gap-2">
             {isAdminEmail ? (
               <Button className="bg-brand-gradient text-brand-foreground" onClick={() => void navigate({ to: "/admin" })}>
                 Open admin dashboard
@@ -291,6 +318,7 @@ function AuthPage() {
             <Button variant="outline" onClick={() => void navigate({ to: "/account" })}>
               Go to my account
             </Button>
+            </div>
           </CardContent>
         </Card>
       ) : (
