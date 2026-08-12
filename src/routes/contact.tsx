@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { Check, Mail, MessageSquare, Star } from "lucide-react";
+import { Check, Mail, MessageSquare, ShoppingCart, Star } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -51,9 +51,18 @@ function ContactForm() {
   )}&body=${encodeURIComponent(`Name: ${name}\nEmail: ${email}\nTopic: ${topic}\n\n${message}`)}`;
 
   async function submit() {
-    if (name.trim().length < 2) return toast.error("Enter your name");
-    if (!/^\S+@\S+\.\S+$/.test(email.trim())) return toast.error("Enter a valid email");
-    if (message.trim().length < 15) return toast.error("Please describe your situation (at least 15 characters)");
+    if (name.trim().length < 2) {
+      toast.error("Enter your name");
+      return;
+    }
+    if (!/^\S+@\S+\.\S+$/.test(email.trim())) {
+      toast.error("Enter a valid email");
+      return;
+    }
+    if (message.trim().length < 15) {
+      toast.error("Please describe your situation (at least 15 characters)");
+      return;
+    }
     setSaving(true);
     const { error } = await supabase.from("contact_requests").insert({
       user_id: user?.id ?? null,
@@ -63,7 +72,10 @@ function ContactForm() {
       message: message.trim().slice(0, 4000),
     });
     setSaving(false);
-    if (error) return toast.error(error.message);
+    if (error) {
+      toast.error(error.message);
+      return;
+    }
     toast.success("Request received — we'll reply by email.");
     window.location.href = mailto;
   }
@@ -106,14 +118,12 @@ function ContactForm() {
             placeholder="Describe your situation: nationality, level of study, city, and what you're stuck on."
           />
         </div>
-        <Button asChild size="lg" className="w-full bg-brand-gradient text-brand-foreground">
-          <a href={mailto}>
-            <Mail className="size-4" aria-hidden="true" />
-            Send via email
-          </a>
+        <Button size="lg" className="w-full bg-brand-gradient text-brand-foreground" onClick={submit} disabled={saving}>
+          <Mail className="size-4" aria-hidden="true" />
+          {saving ? "Sending…" : "Send request"}
         </Button>
         <p className="text-xs leading-relaxed text-muted-foreground">
-          This opens your email app with the message pre-filled and sends it to{" "}
+          Your request is saved to our inbox and your email app opens with a copy pre-filled for{" "}
           <a href={`mailto:${CONTACT_EMAIL}`} className="underline">
             {CONTACT_EMAIL}
           </a>
@@ -125,6 +135,7 @@ function ContactForm() {
 }
 
 function ContactPage() {
+  const { add } = useCart();
   return (
     <>
       <PageHero
@@ -177,7 +188,7 @@ function ContactPage() {
           title="Get guidance"
           description="Free answers stay free. When you need someone to look at your actual file, these are the options."
         />
-        <div className="mt-10 grid gap-6 md:grid-cols-3">
+        <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
           {GUIDANCE_PLANS.map((p) => (
             <Card
               key={p.id}
@@ -206,15 +217,25 @@ function ContactPage() {
                     </li>
                   ))}
                 </ul>
-                <Button
-                  asChild
-                  className={cn("w-full", p.featured ? "bg-brand-gradient text-brand-foreground" : "")}
-                  variant={p.featured ? "default" : "outline"}
-                >
-                  <a href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(`[France Student Hub] ${p.name}`)}`}>
+                {p.priceId && p.priceCents ? (
+                  <Button
+                    className={cn("w-full", p.featured ? "bg-brand-gradient text-brand-foreground" : "")}
+                    variant={p.featured ? "default" : "outline"}
+                    onClick={() => {
+                      add({ priceId: p.priceId!, name: p.name, priceCents: p.priceCents! });
+                      toast.success(`${p.name} added to your cart`);
+                    }}
+                  >
+                    <ShoppingCart className="size-4" aria-hidden="true" />
                     {p.cta}
-                  </a>
-                </Button>
+                  </Button>
+                ) : (
+                  <Button asChild className="w-full" variant="outline">
+                    <a href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(`[France Student Hub] ${p.name}`)}`}>
+                      {p.cta}
+                    </a>
+                  </Button>
+                )}
               </CardContent>
             </Card>
           ))}
