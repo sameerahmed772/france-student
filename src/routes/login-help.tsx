@@ -244,11 +244,11 @@ function EmailPreview() {
             <p className="text-xs uppercase tracking-wide text-muted-foreground">Verification email</p>
             <p className="mt-2 text-sm font-medium">Confirm your signup</p>
             <p className="mt-2 text-sm text-muted-foreground">
-              Contains a 6-digit code and a &ldquo;Confirm your mail&rdquo; link. Either works — type the code on the
-              verification screen, or click the link.
+              With the default mail sender this email contains only a &ldquo;Confirm your mail&rdquo; link — click it and
+              you are signed in. A 6-digit code appears here only once a branded sender domain is connected.
             </p>
-            <p className="mt-3 rounded bg-secondary px-3 py-2 text-center font-mono text-base tracking-[0.3em]">
-              123456
+            <p className="mt-3 rounded bg-secondary px-3 py-2 text-center text-sm font-medium">
+              Confirm your mail &rarr;
             </p>
           </div>
           <div className="rounded-md border border-border p-4">
