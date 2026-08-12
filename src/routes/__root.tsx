@@ -131,6 +131,7 @@ function RootComponent() {
         </main>
         <Footer />
       </div>
+      <AIChat />
       <Toaster />
     </QueryClientProvider>
   );
