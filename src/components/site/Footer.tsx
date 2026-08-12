@@ -6,6 +6,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { NAV_GROUPS, SITE, TRUSTED_SOURCES } from "@/lib/content";
+import { supabase } from "@/integrations/supabase/client";
+import { toast } from "sonner";
 
 export function NewsletterForm({ compact = false }: { compact?: boolean }) {
   const [email, setEmail] = useState("");
