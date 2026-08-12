@@ -1,24 +1,353 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { useState } from "react";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import {
+  ArrowRight,
+  Calculator,
+  CalendarClock,
+  Compass,
+  FileCheck,
+  GraduationCap,
+  Home,
+  Route as RouteIcon,
+  Search,
+  Sparkles,
+  Stamp,
+} from "lucide-react";
 
-// No head() here: the home route inherits title/description/og/twitter from
-// __root.tsx, and ships no og:image so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { NewsletterForm } from "@/components/site/Footer";
+import { SearchDialog } from "@/components/site/SearchDialog";
+import { RoadmapDialog } from "@/components/tools/RoadmapDialog";
+import { DemoNotice, Eyebrow, Section, SectionHeading } from "@/components/site/primitives";
+import { COUNTRIES, JOURNEYS, NEWS, POPULAR_GUIDES, ROADMAP_PHASES, TRUSTED_SOURCES } from "@/lib/content";
+
+const DESC =
+  "Study, visa, housing, money, health and admin guidance for international students in France — dated, sourced and built around your journey.";
+
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "France Student Hub — Study, live and stay in France" },
+      { name: "description", content: DESC },
+      { property: "og:title", content: "France Student Hub — Study, live and stay in France" },
+      { property: "og:description", content: DESC },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
+const JOURNEY_ICONS = { "graduation-cap": GraduationCap, stamp: Stamp, home: Home, compass: Compass } as const;
+
 function Index() {
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [query, setQuery] = useState("");
+  const [country, setCountry] = useState("");
+  const navigate = useNavigate();
+
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <>
+      {/* Hero */}
+      <section className="relative overflow-hidden border-b border-border bg-hero-gradient">
+        <div className="container-page py-16 md:py-24">
+          <div className="max-w-3xl space-y-6">
+            <Eyebrow>France for international students</Eyebrow>
+            <h1 className="text-balance text-4xl font-semibold leading-[1.05] md:text-6xl">
+              Everything you need to <span className="text-gradient-brand">study, live, work and stay</span> in France.
+            </h1>
+            <p className="text-pretty text-lg leading-relaxed text-muted-foreground md:text-xl">
+              Clear, dated and sourced guidance across visas, housing, money, health and administration — plus tools
+              that turn it into a personal plan.
+            </p>
+
+            <form
+              className="flex flex-col gap-3 sm:flex-row"
+              onSubmit={(e) => {
+                e.preventDefault();
+                setSearchOpen(true);
+              }}
+            >
+              <div className="relative flex-1">
+                <Search
+                  className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-muted-foreground"
+                  aria-hidden="true"
+                />
+                <Input
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  placeholder="What do you need help with?"
+                  aria-label="What do you need help with?"
+                  className="h-14 rounded-full border-border bg-card pl-12 text-base shadow-card"
+                />
+              </div>
+              <Button type="submit" size="lg" className="h-14 rounded-full bg-brand-gradient px-8 text-brand-foreground">
+                Search
+              </Button>
+            </form>
+
+            <div className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
+              <span>Popular:</span>
+              {["VLS-TS validation", "Visale guarantor", "Social security", "CAF housing aid"].map((t) => (
+                <button
+                  key={t}
+                  type="button"
+                  onClick={() => setSearchOpen(true)}
+                  className="rounded-full border border-border bg-card px-3 py-1 text-xs font-medium transition-colors hover:border-brand/40 hover:text-foreground"
+                >
+                  {t}
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Journeys */}
+      <Section>
+        <SectionHeading
+          eyebrow="Start here"
+          title="Where are you in your France journey?"
+          description="Four entry points, each leading to a curated path of guides, checklists and tools."
+        />
+        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {JOURNEYS.map((j) => {
+            const Icon = JOURNEY_ICONS[j.icon];
+            return (
+              <Link key={j.to} to={j.to} className="group">
+                <Card className="card-hover h-full border-border bg-card shadow-card">
+                  <CardHeader className="space-y-3">
+                    <span className="flex size-11 items-center justify-center rounded-xl bg-brand-soft text-brand">
+                      <Icon className="size-5" aria-hidden="true" />
+                    </span>
+                    <CardTitle className="text-lg leading-snug">{j.title}</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <p className="text-sm leading-relaxed text-muted-foreground">{j.description}</p>
+                    <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-brand">
+                      Explore
+                      <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                    </span>
+                  </CardContent>
+                </Card>
+              </Link>
+            );
+          })}
+        </div>
+      </Section>
+
+      {/* Country selector */}
+      <Section muted>
+        <SectionHeading
+          eyebrow="Country guides"
+          title="Coming to France from…"
+          description="Each country guide follows the same structure: admissions, Campus France, visa, documents, financial proof, arrival, first 30 days and common mistakes."
+          action={
+            <Button asChild variant="outline">
+              <Link to="/country-guides">
+                All country guides
+                <ArrowRight className="size-4" aria-hidden="true" />
+              </Link>
+            </Button>
+          }
+        />
+        <div className="mt-8 flex flex-wrap gap-2">
+          {COUNTRIES.map((c) => (
+            <button
+              key={c.slug}
+              type="button"
+              onClick={() => {
+                setCountry(c.name);
+                void navigate({ to: "/country-guides" });
+              }}
+              aria-pressed={country === c.name}
+              className="card-hover inline-flex items-center gap-2 rounded-full border border-border bg-card px-4 py-2 text-sm font-medium shadow-card"
+            >
+              <span aria-hidden="true">{c.flag}</span>
+              {c.name}
+            </button>
+          ))}
+        </div>
+      </Section>
+
+      {/* Popular guides */}
+      <Section>
+        <SectionHeading eyebrow="Most read" title="Popular guides" />
+        <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {POPULAR_GUIDES.map((g) => (
+            <Link key={g.title} to={g.to}>
+              <Card className="card-hover h-full border-border bg-card shadow-card">
+                <CardHeader className="space-y-2">
+                  <div className="flex items-center gap-2">
+                    <Badge variant="secondary" className="bg-brand-soft text-brand">
+                      {g.category}
+                    </Badge>
+                    <span className="text-xs text-muted-foreground">{g.read} read</span>
+                  </div>
+                  <CardTitle className="text-lg leading-snug">{g.title}</CardTitle>
+                </CardHeader>
+              </Card>
+            </Link>
+          ))}
+        </div>
+      </Section>
+
+      {/* Latest changes */}
+      <Section muted>
+        <SectionHeading
+          eyebrow="What changed"
+          title="Latest rule changes & updates"
+          description="Sample/demo timeline showing how updates are tracked, with impact level, who is affected and an official source."
+          action={
+            <Button asChild variant="outline">
+              <Link to="/news">
+                All updates
+                <ArrowRight className="size-4" aria-hidden="true" />
+              </Link>
+            </Button>
+          }
+        />
+        <ul className="mt-10 space-y-4">
+          {NEWS.slice(0, 4).map((n) => (
+            <li key={n.id} className="rounded-2xl border border-border bg-card p-5 shadow-card">
+              <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+                <time dateTime={n.isoDate} className="font-medium text-foreground">
+                  {n.date}
+                </time>
+                <Badge variant="secondary" className="bg-brand-soft text-brand">
+                  {n.category}
+                </Badge>
+                <Badge
+                  variant="outline"
+                  className={
+                    n.impact === "High"
+                      ? "border-destructive/40 text-destructive"
+                      : n.impact === "Medium"
+                        ? "border-warning/50 text-warning-foreground"
+                        : "border-border"
+                  }
+                >
+                  {n.impact} impact
+                </Badge>
+              </div>
+              <h3 className="mt-2 text-base font-semibold">{n.title}</h3>
+              <p className="mt-1 text-sm text-muted-foreground">{n.summary}</p>
+            </li>
+          ))}
+        </ul>
+      </Section>
+
+      {/* Roadmap */}
+      <Section>
+        <div className="grid gap-10 lg:grid-cols-[1fr_1.25fr] lg:items-start">
+          <div className="space-y-5">
+            <Eyebrow>The plan</Eyebrow>
+            <h2 className="text-3xl font-semibold leading-tight md:text-4xl">Your France Student Roadmap</h2>
+            <p className="text-base leading-relaxed text-muted-foreground">
+              Six phases from first application to renewal. Answer six questions and we turn this into a personalised
+              action plan, saved on your device.
+            </p>
+            <RoadmapDialog>
+              <Button size="lg" className="bg-brand-gradient text-brand-foreground">
+                <Sparkles className="size-4" aria-hidden="true" />
+                Build my roadmap
+              </Button>
+            </RoadmapDialog>
+          </div>
+          <ol className="relative space-y-4 border-l border-border pl-6">
+            {ROADMAP_PHASES.map((p) => (
+              <li key={p.phase} className="relative rounded-2xl border border-border bg-card p-5 shadow-card">
+                <span className="absolute -left-[2.15rem] top-6 flex size-7 items-center justify-center rounded-full bg-brand-gradient text-xs font-bold text-brand-foreground">
+                  {p.phase}
+                </span>
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h3 className="text-base font-semibold">{p.title}</h3>
+                  <span className="text-xs font-medium text-muted-foreground">{p.months}</span>
+                </div>
+                <p className="mt-1 text-sm text-muted-foreground">{p.description}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </Section>
+
+      {/* Tools */}
+      <Section muted>
+        <SectionHeading
+          eyebrow="Tools"
+          title="Featured tools & calculators"
+          action={
+            <Button asChild variant="outline">
+              <Link to="/tools">
+                All tools
+                <ArrowRight className="size-4" aria-hidden="true" />
+              </Link>
+            </Button>
+          }
+        />
+        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {[
+            { icon: Calculator, title: "Budget calculator", desc: "Estimate monthly costs by city and housing type." },
+            { icon: RouteIcon, title: "Roadmap builder", desc: "A personalised action plan in six questions." },
+            { icon: CalendarClock, title: "Application timeline", desc: "Map deadlines from application to arrival." },
+            { icon: FileCheck, title: "Document checker", desc: "Check your file against what's usually requested." },
+          ].map((t) => (
+            <Link key={t.title} to="/tools">
+              <Card className="card-hover h-full border-border bg-card shadow-card">
+                <CardHeader className="space-y-3">
+                  <span className="flex size-11 items-center justify-center rounded-xl bg-brand-soft text-brand">
+                    <t.icon className="size-5" aria-hidden="true" />
+                  </span>
+                  <CardTitle className="text-base">{t.title}</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <p className="text-sm text-muted-foreground">{t.desc}</p>
+                </CardContent>
+              </Card>
+            </Link>
+          ))}
+        </div>
+      </Section>
+
+      {/* Trust strip */}
+      <Section>
+        <div className="rounded-3xl border border-border bg-card p-8 shadow-card">
+          <p className="text-center text-sm font-semibold uppercase tracking-[0.16em] text-muted-foreground">
+            We always point back to official sources
+          </p>
+          <ul className="mt-6 flex flex-wrap items-center justify-center gap-3">
+            {TRUSTED_SOURCES.map((s) => (
+              <li
+                key={s}
+                className="rounded-full border border-border bg-secondary px-4 py-2 text-sm font-medium text-muted-foreground"
+              >
+                {s}
+              </li>
+            ))}
+          </ul>
+          <div className="mx-auto mt-8 max-w-2xl">
+            <DemoNotice />
+          </div>
+        </div>
+      </Section>
+
+      {/* Newsletter */}
+      <Section muted>
+        <div className="mx-auto max-w-2xl rounded-3xl border border-border bg-panel-gradient p-8 text-center shadow-card">
+          <h2 className="text-2xl font-semibold md:text-3xl">Never miss a rule change</h2>
+          <p className="mt-2 text-sm text-muted-foreground">
+            One email a month: what changed, who it affects and what to do about it.
+          </p>
+          <div className="mx-auto mt-6 max-w-md text-left">
+            <NewsletterForm />
+          </div>
+        </div>
+      </Section>
+
+      <SearchDialog open={searchOpen} onOpenChange={setSearchOpen} />
+    </>
   );
 }
