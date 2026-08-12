@@ -11,7 +11,13 @@ import { Label } from "@/components/ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
-import { cooldownRemaining, logAuthActivity, startCooldown } from "@/lib/auth-activity";
+import {
+  cooldownRemaining,
+  lastEmailSent,
+  logAuthActivity,
+  recordEmailSent,
+  startCooldown,
+} from "@/lib/auth-activity";
 
 const DESC =
   "Create a free France Student Hub account to save your roadmap, budget, checklist and document progress across devices.";
@@ -86,12 +92,16 @@ function AuthPage() {
   const [signInHint, setSignInHint] = useState<string | null>(null);
   const [codeCooldown, setCodeCooldown] = useState(0);
   const [resetCooldown, setResetCooldown] = useState(0);
+  const [codeSentAt, setCodeSentAt] = useState<number | null>(null);
+  const [resetSentAt, setResetSentAt] = useState<number | null>(null);
 
   useEffect(() => {
     const tick = () => {
       const key = email.trim().toLowerCase();
       setCodeCooldown(cooldownRemaining(`code:${key}`));
       setResetCooldown(cooldownRemaining(`reset:${key}`));
+      setCodeSentAt(lastEmailSent("code", key));
+      setResetSentAt(lastEmailSent("reset", key));
     };
     tick();
     const id = window.setInterval(tick, 1000);
@@ -152,6 +162,7 @@ function AuthPage() {
     }
     if (!data.session) {
       startCooldown(`code:${email.trim().toLowerCase()}`);
+      recordEmailSent("code", email);
       void logAuthActivity("verification_code_sent", email, "Sent at signup");
       setStage("verify");
       toast.success("We sent a verification code to your email");
@@ -198,6 +209,7 @@ function AuthPage() {
       return;
     }
     startCooldown(key);
+    recordEmailSent("code", parsed.data);
     void logAuthActivity("verification_code_sent", parsed.data, "Resent on request");
     toast.success("New code sent");
   }
@@ -224,6 +236,7 @@ function AuthPage() {
       return;
     }
     startCooldown(key);
+    recordEmailSent("reset", parsed.data);
     void logAuthActivity("password_reset_requested", parsed.data);
     setStage("reset-sent");
     toast.success("Password reset email sent");

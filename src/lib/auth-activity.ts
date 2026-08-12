@@ -32,6 +32,20 @@ export function cooldownRemaining(key: string) {
   return remaining > 0 ? remaining : 0;
 }
 
+export function recordEmailSent(kind: "code" | "reset", email: string) {
+  if (typeof window === "undefined") return;
+  window.localStorage.setItem(
+    `fsh-last-email:${kind}:${email.trim().toLowerCase()}`,
+    String(Date.now()),
+  );
+}
+
+export function lastEmailSent(kind: "code" | "reset", email: string): number | null {
+  if (typeof window === "undefined") return null;
+  const raw = window.localStorage.getItem(`fsh-last-email:${kind}:${email.trim().toLowerCase()}`);
+  return raw ? Number(raw) : null;
+}
+
 export function startCooldown(key: string, seconds = COOLDOWN_SECONDS) {
   if (typeof window === "undefined") return;
   window.localStorage.setItem(`fsh-cooldown:${key}`, String(Date.now() + seconds * 1000));
