@@ -15,7 +15,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { PageHero } from "@/components/site/PageHero";
-import { DemoNotice, Section, SectionHeading, SourcePolicyBlock } from "@/components/site/primitives";
+import { VerifyNotice, Section, SectionHeading, SourcePolicyBlock } from "@/components/site/primitives";
 import { BudgetCalculator } from "@/components/tools/BudgetCalculator";
 import { RoadmapDialog } from "@/components/tools/RoadmapDialog";
 import { ChecklistTool } from "@/components/tools/ChecklistTool";
@@ -61,7 +61,7 @@ function ToolsPage() {
         summary="Practical tools that turn guidance into decisions. Everything runs in your browser and saves locally — no account needed."
         crumbs={[{ label: "Tools & Calculators" }]}
       >
-        <DemoNotice />
+        <VerifyNotice />
       </PageHero>
 
       <Section>

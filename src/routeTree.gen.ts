@@ -10,6 +10,8 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
+import { Route as AuthRouteImport } from './routes/auth'
 import { Route as CityGuidesRouteImport } from './routes/city-guides'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as CountryGuidesRouteImport } from './routes/country-guides'
@@ -27,10 +29,21 @@ import { Route as ScholarshipsRouteImport } from './routes/scholarships'
 import { Route as StudyInFranceRouteImport } from './routes/study-in-france'
 import { Route as ToolsRouteImport } from './routes/tools'
 import { Route as VisaImmigrationRouteImport } from './routes/visa-immigration'
+import { Route as AuthenticatedAccountRouteImport } from './routes/_authenticated/account'
+import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CityGuidesRoute = CityGuidesRouteImport.update({
@@ -118,9 +131,20 @@ const VisaImmigrationRoute = VisaImmigrationRouteImport.update({
   path: '/visa-immigration',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedAccountRoute = AuthenticatedAccountRouteImport.update({
+  id: '/account',
+  path: '/account',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
   '/city-guides': typeof CityGuidesRoute
   '/contact': typeof ContactRoute
   '/country-guides': typeof CountryGuidesRoute
@@ -138,9 +162,12 @@ export interface FileRoutesByFullPath {
   '/study-in-france': typeof StudyInFranceRoute
   '/tools': typeof ToolsRoute
   '/visa-immigration': typeof VisaImmigrationRoute
+  '/account': typeof AuthenticatedAccountRoute
+  '/admin': typeof AuthenticatedAdminRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
   '/city-guides': typeof CityGuidesRoute
   '/contact': typeof ContactRoute
   '/country-guides': typeof CountryGuidesRoute
@@ -158,10 +185,14 @@ export interface FileRoutesByTo {
   '/study-in-france': typeof StudyInFranceRoute
   '/tools': typeof ToolsRoute
   '/visa-immigration': typeof VisaImmigrationRoute
+  '/account': typeof AuthenticatedAccountRoute
+  '/admin': typeof AuthenticatedAdminRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
+  '/auth': typeof AuthRoute
   '/city-guides': typeof CityGuidesRoute
   '/contact': typeof ContactRoute
   '/country-guides': typeof CountryGuidesRoute
@@ -179,11 +210,14 @@ export interface FileRoutesById {
   '/study-in-france': typeof StudyInFranceRoute
   '/tools': typeof ToolsRoute
   '/visa-immigration': typeof VisaImmigrationRoute
+  '/_authenticated/account': typeof AuthenticatedAccountRoute
+  '/_authenticated/admin': typeof AuthenticatedAdminRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/auth'
     | '/city-guides'
     | '/contact'
     | '/country-guides'
@@ -201,9 +235,12 @@ export interface FileRouteTypes {
     | '/study-in-france'
     | '/tools'
     | '/visa-immigration'
+    | '/account'
+    | '/admin'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/auth'
     | '/city-guides'
     | '/contact'
     | '/country-guides'
@@ -221,9 +258,13 @@ export interface FileRouteTypes {
     | '/study-in-france'
     | '/tools'
     | '/visa-immigration'
+    | '/account'
+    | '/admin'
   id:
     | '__root__'
     | '/'
+    | '/_authenticated'
+    | '/auth'
     | '/city-guides'
     | '/contact'
     | '/country-guides'
@@ -241,10 +282,14 @@ export interface FileRouteTypes {
     | '/study-in-france'
     | '/tools'
     | '/visa-immigration'
+    | '/_authenticated/account'
+    | '/_authenticated/admin'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
+  AuthRoute: typeof AuthRoute
   CityGuidesRoute: typeof CityGuidesRoute
   ContactRoute: typeof ContactRoute
   CountryGuidesRoute: typeof CountryGuidesRoute
@@ -271,6 +316,20 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/city-guides': {
@@ -392,11 +451,40 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof VisaImmigrationRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/account': {
+      id: '/_authenticated/account'
+      path: '/account'
+      fullPath: '/account'
+      preLoaderRoute: typeof AuthenticatedAccountRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/admin': {
+      id: '/_authenticated/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AuthenticatedAdminRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
   }
 }
 
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedAccountRoute: typeof AuthenticatedAccountRoute
+  AuthenticatedAdminRoute: typeof AuthenticatedAdminRoute
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedAccountRoute: AuthenticatedAccountRoute,
+  AuthenticatedAdminRoute: AuthenticatedAdminRoute,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
+  AuthRoute: AuthRoute,
   CityGuidesRoute: CityGuidesRoute,
   ContactRoute: ContactRoute,
   CountryGuidesRoute: CountryGuidesRoute,

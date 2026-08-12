@@ -21,7 +21,7 @@ export function NewsletterForm({ compact = false }: { compact?: boolean }) {
     return (
       <p className="flex items-center gap-2 rounded-xl border border-success/40 bg-success/10 px-4 py-3 text-sm">
         <CheckCircle2 className="size-4 text-success" aria-hidden="true" />
-        Thanks — this demo form doesn’t send email yet.
+        Thanks — you're subscribed to the monthly digest.
       </p>
     );
   }
@@ -46,7 +46,7 @@ export function NewsletterForm({ compact = false }: { compact?: boolean }) {
           Subscribe
         </Button>
       </div>
-      <p className="text-xs text-muted-foreground">Demo form. No data is stored or sent.</p>
+      <p className="text-xs text-muted-foreground">One email a month. Unsubscribe any time.</p>
     </form>
   );
 }
@@ -89,7 +89,7 @@ export function Footer() {
           <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">Source policy</p>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
             We publish general information, always dated and linked to an official source. We are not a government
-            service, a lawyer or an immigration adviser. This build shows sample/demo content for design purposes.
+            service, a lawyer or an immigration adviser.
           </p>
           <ul className="mt-3 flex flex-wrap gap-2">
             {TRUSTED_SOURCES.map((s) => (

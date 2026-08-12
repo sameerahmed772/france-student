@@ -7,7 +7,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { PageHero } from "@/components/site/PageHero";
 import {
   ChecklistCard,
-  DemoNotice,
+  VerifyNotice,
   RelatedGuides,
   Section,
   SectionHeading,
@@ -53,7 +53,7 @@ function VisaPage() {
         summary="The procedures students meet most often, each with the steps involved, a verification date and a link to the official source."
         crumbs={[{ label: "Visa & Immigration" }]}
       >
-        <DemoNotice />
+        <VerifyNotice />
       </PageHero>
 
       <Section>

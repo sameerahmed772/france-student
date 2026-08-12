@@ -83,7 +83,7 @@ export function VerifiedMeta({ verification, className }: { verification: Verifi
   );
 }
 
-export function DemoNotice({ className, children }: { className?: string; children?: ReactNode }) {
+export function VerifyNotice({ className, children }: { className?: string; children?: ReactNode }) {
   return (
     <p
       className={cn(
@@ -94,7 +94,7 @@ export function DemoNotice({ className, children }: { className?: string; childr
       <Info className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
       <span>
         {children ??
-          "Sample/demo content shown for design purposes. Nothing here is official guidance — always confirm with the official source."}
+          "General information only — not official guidance. Rules change, so confirm with the official source before you act."}
       </span>
     </p>
   );
@@ -209,8 +209,8 @@ export function SourcePolicyBlock() {
         the official source so you can verify before you act.
       </p>
       <p className="mt-2">
-        This build uses sample/demo content for design purposes. If a rule affects your status, confirm it with the
-        relevant official body or a qualified professional.
+        If a rule affects your status, confirm it with the relevant official body or a qualified professional before
+        you act on it.
       </p>
     </div>
   );

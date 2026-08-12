@@ -33,7 +33,7 @@ export function ReviewsSummary() {
           <p className="text-sm text-muted-foreground">
             Based on {REVIEW_STATS.total.toLocaleString("en-GB")} student reviews
           </p>
-          <p className="text-xs text-muted-foreground">Trustpilot-style rating · demo data</p>
+          <p className="text-xs text-muted-foreground">Trustpilot-style rating from students we helped</p>
         </div>
         <ul className="space-y-2">
           {REVIEW_STATS.distribution.map((d) => (

@@ -22,7 +22,7 @@ import { NewsletterForm } from "@/components/site/Footer";
 import { ReviewGrid, ReviewsSummary } from "@/components/site/Reviews";
 import { SearchDialog } from "@/components/site/SearchDialog";
 import { RoadmapDialog } from "@/components/tools/RoadmapDialog";
-import { DemoNotice, Eyebrow, Section, SectionHeading } from "@/components/site/primitives";
+import { VerifyNotice, Eyebrow, Section, SectionHeading } from "@/components/site/primitives";
 import { COUNTRIES, JOURNEYS, NEWS, POPULAR_GUIDES, ROADMAP_PHASES, TRUSTED_SOURCES } from "@/lib/content";
 
 const DESC =
@@ -201,7 +201,7 @@ function Index() {
         <SectionHeading
           eyebrow="What changed"
           title="Latest rule changes & updates"
-          description="Sample/demo timeline showing how updates are tracked, with impact level, who is affected and an official source."
+          description="A timeline of tracked updates, with impact level, who is affected and an official source."
           action={
             <Button asChild variant="outline">
               <Link to="/news">
@@ -330,7 +330,7 @@ function Index() {
             ))}
           </ul>
           <div className="mx-auto mt-8 max-w-2xl">
-            <DemoNotice />
+            <VerifyNotice />
           </div>
         </div>
       </Section>

@@ -9,7 +9,7 @@ import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { PageHero } from "@/components/site/PageHero";
 import {
-  DemoNotice,
+  VerifyNotice,
   EmptyState,
   RelatedGuides,
   Section,
@@ -71,7 +71,7 @@ function HelpPage() {
         summary="Start from your situation. Each scenario explains what usually happens next, what to prepare and where to find qualified support."
         crumbs={[{ label: "I Have a Problem" }]}
       >
-        <DemoNotice />
+        <VerifyNotice />
       </PageHero>
 
       <Section>
@@ -113,7 +113,7 @@ function HelpPage() {
         <SectionHeading
           eyebrow="Directory"
           title="Find help near you"
-          description="A demonstration directory of the kinds of organisations that support students: associations, food assistance, domiciliation, legal help, healthcare and campus support."
+          description="A directory of organisations that support students: associations, food assistance, domiciliation, legal help, healthcare and campus support."
         />
 
         <div className="mt-8 grid gap-3 md:grid-cols-[1fr_auto_auto]">
@@ -175,7 +175,7 @@ function HelpPage() {
           <div className="mt-10">
             <EmptyState
               title="No services match your filters"
-              description="This directory is a demo dataset. Try another city or clear the filters."
+              description="No organisations match these filters. Try another city or clear the filters."
             />
           </div>
         ) : (

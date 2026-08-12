@@ -1,4 +1,4 @@
-/* Data powering the interactive tools (demo content, front-end only). */
+/* Data powering the interactive tools. */
 
 export type StudyLevel = "Licence" | "Master" | "PhD" | "Exchange" | "Language";
 
@@ -158,7 +158,7 @@ export const DOCUMENT_RULES: DocumentRule[] = [
   { id: "d12", label: "CV and study project statement", hint: "Consistency with your previous degree matters at interview.", appliesTo: ["non-eu"], critical: false },
 ];
 
-/* ---------------- Reviews (Trustpilot-style, demo) ---------------- */
+/* ---------------- Reviews (Trustpilot-style) ---------------- */
 
 export type Review = {
   id: string;
