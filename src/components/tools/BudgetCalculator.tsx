@@ -7,6 +7,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Slider } from "@/components/ui/slider";
 import { Switch } from "@/components/ui/switch";
 import { Separator } from "@/components/ui/separator";
+import { figureNumber, useSiteFigures } from "@/lib/site-settings";
 
 const CITY_FACTOR: Record<string, number> = {
   Paris: 1.45,
@@ -51,6 +52,7 @@ type State = {
   housing: string;
   lifestyle: number;
   transport: boolean;
+  under26: boolean;
   campusMeals: boolean;
   housingAid: boolean;
 };
@@ -60,6 +62,7 @@ const DEFAULTS: State = {
   housing: "Shared flat (colocation)",
   lifestyle: 2,
   transport: true,
+  under26: true,
   campusMeals: true,
   housingAid: true,
 };
@@ -68,6 +71,7 @@ const euro = (n: number) => `€${Math.round(n).toLocaleString("en-GB")}`;
 
 export function BudgetCalculator() {
   const [state, setState] = useState<State>(DEFAULTS);
+  const { figures } = useSiteFigures();
 
   useEffect(() => {
     try {
@@ -90,7 +94,19 @@ export function BudgetCalculator() {
     const factor = CITY_FACTOR[state.city] ?? 1;
     const rent = (HOUSING_BASE[state.housing] ?? 420) * factor;
     const food = (state.campusMeals ? 190 : 260) * (0.9 + factor * 0.12);
-    const transport = state.transport ? 32 * factor : 0;
+    const pass = TRANSPORT_BY_CITY[state.city] ?? { under26: 25, over26: 45, network: "Local network" };
+    const isIdf = state.city === "Paris";
+    const idfUnder26 = figureNumber(figures, "transport.idf_imagine_r_monthly", 33);
+    const idfOver26 = figureNumber(figures, "transport.idf_navigo_monthly", 90);
+    const transport = state.transport
+      ? isIdf
+        ? state.under26
+          ? idfUnder26
+          : idfOver26
+        : state.under26
+          ? pass.under26
+          : pass.over26
+      : 0;
     const phoneInternet = 22;
     const insurance = 18;
     const supplies = 30;
@@ -100,14 +116,14 @@ export function BudgetCalculator() {
     return [
       { label: "Rent", value: rent },
       { label: "Food & groceries", value: food },
-      { label: "Transport pass", value: transport },
+      { label: `Transport pass (${pass.network})`, value: transport },
       { label: "Phone & internet", value: phoneInternet },
       { label: "Insurance & health top-up", value: insurance },
       { label: "Study supplies", value: supplies },
       { label: "Leisure & personal", value: leisure },
       { label: "Estimated housing aid", value: aid },
     ];
-  }, [state]);
+  }, [state, figures]);
 
   const total = rows.reduce((sum, r) => sum + r.value, 0);
 
@@ -179,6 +195,12 @@ export function BudgetCalculator() {
               onChange={(v) => setState((s) => ({ ...s, transport: v }))}
             />
             <ToggleRow
+              id="budget-under26"
+              label="I am under 26 (student/young rate)"
+              checked={state.under26}
+              onChange={(v) => setState((s) => ({ ...s, under26: v }))}
+            />
+            <ToggleRow
               id="budget-meals"
               label="Eat regularly at campus restaurants"
               checked={state.campusMeals}
@@ -215,6 +237,7 @@ export function BudgetCalculator() {
 
           <p className="mt-5 text-xs text-muted-foreground">
             Saved automatically on this device. Housing aid is an illustrative estimate, not an entitlement calculation.
+            Transport uses the current student pass for the selected network — always confirm on the operator&rsquo;s own site.
           </p>
         </div>
       </CardContent>
