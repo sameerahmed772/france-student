@@ -104,6 +104,11 @@ export function Footer() {
           <p>© {new Date().getFullYear()} {SITE.name}. Independent student information project.</p>
           <ul className="flex flex-wrap gap-4">
             <li>
+              <Link to="/contact" className="hover:text-foreground">
+                Contact & guidance
+              </Link>
+            </li>
+            <li>
               <Link to="/help" className="hover:text-foreground">
                 Get help
               </Link>
