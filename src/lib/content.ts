@@ -289,12 +289,63 @@ export const COUNTRIES: Country[] = [
     students: "~3,000 students",
     summary: "Post-Brexit route requires a long-stay visa for programmes over 90 days.",
   },
+  {
+    slug: "ireland",
+    name: "Ireland",
+    flag: "🇮🇪",
+    region: "Europe",
+    campusFrance: "EU / EEA / Swiss — no visa",
+    language: "English-taught options common",
+    students: "~1,000 students",
+    summary: "Free movement: no visa, no EEF file — apply on Parcoursup, Mon Master or directly.",
+  },
+  {
+    slug: "switzerland",
+    name: "Switzerland",
+    flag: "🇨🇭",
+    region: "Europe",
+    campusFrance: "EU / EEA / Swiss — no visa",
+    language: "French required for some programmes",
+    students: "~4,000 students",
+    summary: "Swiss nationals study visa-free; watch health cover and cross-border tax rules.",
+  },
+  {
+    slug: "germany",
+    name: "Germany",
+    flag: "🇩🇪",
+    region: "Europe",
+    campusFrance: "EU / EEA / Swiss — no visa",
+    language: "French required for some programmes",
+    students: "~9,000 students",
+    summary: "Strong Franco-German double-degree network via the UFA/DFH.",
+  },
+  {
+    slug: "spain",
+    name: "Spain",
+    flag: "🇪🇸",
+    region: "Europe",
+    campusFrance: "EU / EEA / Swiss — no visa",
+    language: "French required for some programmes",
+    students: "~9,500 students",
+    summary: "Largest Erasmus+ flow into France; no visa formalities at all.",
+  },
+  {
+    slug: "italy",
+    name: "Italy",
+    flag: "🇮🇹",
+    region: "Europe",
+    campusFrance: "EU / EEA / Swiss — no visa",
+    language: "French required for some programmes",
+    students: "~14,000 students",
+    summary: "Visa-free route with Vinci-funded Franco-Italian double degrees.",
+  },
 ];
 
 export const COUNTRY_TEMPLATE_SECTIONS = [
   {
     key: "admissions",
     title: "Admissions",
+
     body: "How institutions in France assess your academic file, which diploma equivalences matter, and the realistic application calendar for your country.",
   },
   {
