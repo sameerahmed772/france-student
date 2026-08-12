@@ -1,0 +1,229 @@
+import { useEffect, useMemo, useState } from "react";
+import { Wallet } from "lucide-react";
+
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Label } from "@/components/ui/label";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Slider } from "@/components/ui/slider";
+import { Switch } from "@/components/ui/switch";
+import { Separator } from "@/components/ui/separator";
+
+const CITY_FACTOR: Record<string, number> = {
+  Paris: 1.45,
+  Lyon: 1.1,
+  Bordeaux: 1.08,
+  Toulouse: 1,
+  Lille: 0.98,
+  Montpellier: 0.98,
+  Nantes: 1.02,
+  Strasbourg: 0.97,
+  Rennes: 0.95,
+  Grenoble: 0.95,
+  "Smaller city": 0.88,
+};
+
+const HOUSING_BASE: Record<string, number> = {
+  "CROUS room": 300,
+  "Shared flat (colocation)": 420,
+  Studio: 560,
+  "Private residence": 640,
+};
+
+const STORAGE_KEY = "fsh.budget.v1";
+
+type State = {
+  city: string;
+  housing: string;
+  lifestyle: number;
+  transport: boolean;
+  campusMeals: boolean;
+  housingAid: boolean;
+};
+
+const DEFAULTS: State = {
+  city: "Toulouse",
+  housing: "Shared flat (colocation)",
+  lifestyle: 2,
+  transport: true,
+  campusMeals: true,
+  housingAid: true,
+};
+
+const euro = (n: number) => `€${Math.round(n).toLocaleString("en-GB")}`;
+
+export function BudgetCalculator() {
+  const [state, setState] = useState<State>(DEFAULTS);
+
+  useEffect(() => {
+    try {
+      const raw = window.localStorage.getItem(STORAGE_KEY);
+      if (raw) setState({ ...DEFAULTS, ...(JSON.parse(raw) as State) });
+    } catch {
+      /* ignore */
+    }
+  }, []);
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch {
+      /* ignore */
+    }
+  }, [state]);
+
+  const rows = useMemo(() => {
+    const factor = CITY_FACTOR[state.city] ?? 1;
+    const rent = (HOUSING_BASE[state.housing] ?? 420) * factor;
+    const food = (state.campusMeals ? 190 : 260) * (0.9 + factor * 0.12);
+    const transport = state.transport ? 32 * factor : 0;
+    const phoneInternet = 22;
+    const insurance = 18;
+    const supplies = 30;
+    const leisure = ([45, 80, 130, 200][state.lifestyle] ?? 130) * (0.9 + factor * 0.1);
+    const aid = state.housingAid ? -Math.min(180, rent * 0.28) : 0;
+
+    return [
+      { label: "Rent", value: rent },
+      { label: "Food & groceries", value: food },
+      { label: "Transport pass", value: transport },
+      { label: "Phone & internet", value: phoneInternet },
+      { label: "Insurance & health top-up", value: insurance },
+      { label: "Study supplies", value: supplies },
+      { label: "Leisure & personal", value: leisure },
+      { label: "Estimated housing aid", value: aid },
+    ];
+  }, [state]);
+
+  const total = rows.reduce((sum, r) => sum + r.value, 0);
+
+  return (
+    <Card className="border-border bg-card shadow-card">
+      <CardHeader>
+        <CardTitle className="flex items-center gap-2 text-xl">
+          <Wallet className="size-5 text-brand" aria-hidden="true" />
+          Monthly budget calculator
+        </CardTitle>
+        <CardDescription>
+          Front-end estimate based on typical student ranges. Indicative only — your real costs will vary.
+        </CardDescription>
+      </CardHeader>
+      <CardContent className="grid gap-8 lg:grid-cols-2">
+        <div className="space-y-6">
+          <div className="space-y-2">
+            <Label htmlFor="budget-city">City</Label>
+            <Select value={state.city} onValueChange={(v) => setState((s) => ({ ...s, city: v }))}>
+              <SelectTrigger id="budget-city">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                {Object.keys(CITY_FACTOR).map((c) => (
+                  <SelectItem key={c} value={c}>
+                    {c}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+
+          <div className="space-y-2">
+            <Label htmlFor="budget-housing">Housing type</Label>
+            <Select value={state.housing} onValueChange={(v) => setState((s) => ({ ...s, housing: v }))}>
+              <SelectTrigger id="budget-housing">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                {Object.keys(HOUSING_BASE).map((h) => (
+                  <SelectItem key={h} value={h}>
+                    {h}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+
+          <div className="space-y-3">
+            <Label htmlFor="budget-lifestyle">
+              Lifestyle: {["Very frugal", "Frugal", "Balanced", "Comfortable"][state.lifestyle] ?? "Balanced"}
+            </Label>
+            <Slider
+              id="budget-lifestyle"
+              min={0}
+              max={3}
+              step={1}
+              value={[state.lifestyle]}
+              onValueChange={([v]) => setState((s) => ({ ...s, lifestyle: v ?? s.lifestyle }))}
+              aria-label="Lifestyle level"
+            />
+          </div>
+
+          <div className="space-y-3 rounded-xl border border-border bg-secondary/60 p-4">
+            <ToggleRow
+              id="budget-transport"
+              label="Monthly transport pass"
+              checked={state.transport}
+              onChange={(v) => setState((s) => ({ ...s, transport: v }))}
+            />
+            <ToggleRow
+              id="budget-meals"
+              label="Eat regularly at campus restaurants"
+              checked={state.campusMeals}
+              onChange={(v) => setState((s) => ({ ...s, campusMeals: v }))}
+            />
+            <ToggleRow
+              id="budget-aid"
+              label="Include estimated housing aid"
+              checked={state.housingAid}
+              onChange={(v) => setState((s) => ({ ...s, housingAid: v }))}
+            />
+          </div>
+        </div>
+
+        <div className="rounded-2xl border border-border bg-panel-gradient p-6">
+          <p className="text-sm font-medium text-muted-foreground">Estimated monthly cost</p>
+          <p className="mt-1 text-4xl font-semibold tracking-tight">{euro(total)}</p>
+          <p className="mt-1 text-sm text-muted-foreground">≈ {euro(total * 12)} per year</p>
+
+          <Separator className="my-5" />
+
+          <ul className="space-y-2.5">
+            {rows
+              .filter((r) => r.value !== 0)
+              .map((r) => (
+                <li key={r.label} className="flex items-center justify-between gap-4 text-sm">
+                  <span className="text-muted-foreground">{r.label}</span>
+                  <span className="font-medium tabular-nums">
+                    {r.value < 0 ? `− ${euro(Math.abs(r.value))}` : euro(r.value)}
+                  </span>
+                </li>
+              ))}
+          </ul>
+
+          <p className="mt-5 text-xs text-muted-foreground">
+            Saved automatically on this device. Housing aid is an illustrative estimate, not an entitlement calculation.
+          </p>
+        </div>
+      </CardContent>
+    </Card>
+  );
+}
+
+function ToggleRow({
+  id,
+  label,
+  checked,
+  onChange,
+}: {
+  id: string;
+  label: string;
+  checked: boolean;
+  onChange: (v: boolean) => void;
+}) {
+  return (
+    <div className="flex items-center justify-between gap-4">
+      <Label htmlFor={id} className="text-sm font-normal">
+        {label}
+      </Label>
+      <Switch id={id} checked={checked} onCheckedChange={onChange} />
+    </div>
+  );
+}

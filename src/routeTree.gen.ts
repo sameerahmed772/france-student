@@ -10,33 +10,245 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as CityGuidesRouteImport } from './routes/city-guides'
+import { Route as CountryGuidesRouteImport } from './routes/country-guides'
+import { Route as CrousStudentLifeRouteImport } from './routes/crous-student-life'
+import { Route as DocumentsRouteImport } from './routes/documents'
+import { Route as FrenchLanguageRouteImport } from './routes/french-language'
+import { Route as HealthcareRouteImport } from './routes/healthcare'
+import { Route as HelpRouteImport } from './routes/help'
+import { Route as HousingRouteImport } from './routes/housing'
+import { Route as JobsRouteImport } from './routes/jobs'
+import { Route as LegalRouteImport } from './routes/legal'
+import { Route as MoneyRouteImport } from './routes/money'
+import { Route as NewsRouteImport } from './routes/news'
+import { Route as ScholarshipsRouteImport } from './routes/scholarships'
+import { Route as StudyInFranceRouteImport } from './routes/study-in-france'
+import { Route as ToolsRouteImport } from './routes/tools'
+import { Route as VisaImmigrationRouteImport } from './routes/visa-immigration'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CityGuidesRoute = CityGuidesRouteImport.update({
+  id: '/city-guides',
+  path: '/city-guides',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CountryGuidesRoute = CountryGuidesRouteImport.update({
+  id: '/country-guides',
+  path: '/country-guides',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CrousStudentLifeRoute = CrousStudentLifeRouteImport.update({
+  id: '/crous-student-life',
+  path: '/crous-student-life',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DocumentsRoute = DocumentsRouteImport.update({
+  id: '/documents',
+  path: '/documents',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FrenchLanguageRoute = FrenchLanguageRouteImport.update({
+  id: '/french-language',
+  path: '/french-language',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HealthcareRoute = HealthcareRouteImport.update({
+  id: '/healthcare',
+  path: '/healthcare',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HelpRoute = HelpRouteImport.update({
+  id: '/help',
+  path: '/help',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HousingRoute = HousingRouteImport.update({
+  id: '/housing',
+  path: '/housing',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const JobsRoute = JobsRouteImport.update({
+  id: '/jobs',
+  path: '/jobs',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LegalRoute = LegalRouteImport.update({
+  id: '/legal',
+  path: '/legal',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MoneyRoute = MoneyRouteImport.update({
+  id: '/money',
+  path: '/money',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NewsRoute = NewsRouteImport.update({
+  id: '/news',
+  path: '/news',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ScholarshipsRoute = ScholarshipsRouteImport.update({
+  id: '/scholarships',
+  path: '/scholarships',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StudyInFranceRoute = StudyInFranceRouteImport.update({
+  id: '/study-in-france',
+  path: '/study-in-france',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ToolsRoute = ToolsRouteImport.update({
+  id: '/tools',
+  path: '/tools',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VisaImmigrationRoute = VisaImmigrationRouteImport.update({
+  id: '/visa-immigration',
+  path: '/visa-immigration',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/city-guides': typeof CityGuidesRoute
+  '/country-guides': typeof CountryGuidesRoute
+  '/crous-student-life': typeof CrousStudentLifeRoute
+  '/documents': typeof DocumentsRoute
+  '/french-language': typeof FrenchLanguageRoute
+  '/healthcare': typeof HealthcareRoute
+  '/help': typeof HelpRoute
+  '/housing': typeof HousingRoute
+  '/jobs': typeof JobsRoute
+  '/legal': typeof LegalRoute
+  '/money': typeof MoneyRoute
+  '/news': typeof NewsRoute
+  '/scholarships': typeof ScholarshipsRoute
+  '/study-in-france': typeof StudyInFranceRoute
+  '/tools': typeof ToolsRoute
+  '/visa-immigration': typeof VisaImmigrationRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/city-guides': typeof CityGuidesRoute
+  '/country-guides': typeof CountryGuidesRoute
+  '/crous-student-life': typeof CrousStudentLifeRoute
+  '/documents': typeof DocumentsRoute
+  '/french-language': typeof FrenchLanguageRoute
+  '/healthcare': typeof HealthcareRoute
+  '/help': typeof HelpRoute
+  '/housing': typeof HousingRoute
+  '/jobs': typeof JobsRoute
+  '/legal': typeof LegalRoute
+  '/money': typeof MoneyRoute
+  '/news': typeof NewsRoute
+  '/scholarships': typeof ScholarshipsRoute
+  '/study-in-france': typeof StudyInFranceRoute
+  '/tools': typeof ToolsRoute
+  '/visa-immigration': typeof VisaImmigrationRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/city-guides': typeof CityGuidesRoute
+  '/country-guides': typeof CountryGuidesRoute
+  '/crous-student-life': typeof CrousStudentLifeRoute
+  '/documents': typeof DocumentsRoute
+  '/french-language': typeof FrenchLanguageRoute
+  '/healthcare': typeof HealthcareRoute
+  '/help': typeof HelpRoute
+  '/housing': typeof HousingRoute
+  '/jobs': typeof JobsRoute
+  '/legal': typeof LegalRoute
+  '/money': typeof MoneyRoute
+  '/news': typeof NewsRoute
+  '/scholarships': typeof ScholarshipsRoute
+  '/study-in-france': typeof StudyInFranceRoute
+  '/tools': typeof ToolsRoute
+  '/visa-immigration': typeof VisaImmigrationRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/city-guides'
+    | '/country-guides'
+    | '/crous-student-life'
+    | '/documents'
+    | '/french-language'
+    | '/healthcare'
+    | '/help'
+    | '/housing'
+    | '/jobs'
+    | '/legal'
+    | '/money'
+    | '/news'
+    | '/scholarships'
+    | '/study-in-france'
+    | '/tools'
+    | '/visa-immigration'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/city-guides'
+    | '/country-guides'
+    | '/crous-student-life'
+    | '/documents'
+    | '/french-language'
+    | '/healthcare'
+    | '/help'
+    | '/housing'
+    | '/jobs'
+    | '/legal'
+    | '/money'
+    | '/news'
+    | '/scholarships'
+    | '/study-in-france'
+    | '/tools'
+    | '/visa-immigration'
+  id:
+    | '__root__'
+    | '/'
+    | '/city-guides'
+    | '/country-guides'
+    | '/crous-student-life'
+    | '/documents'
+    | '/french-language'
+    | '/healthcare'
+    | '/help'
+    | '/housing'
+    | '/jobs'
+    | '/legal'
+    | '/money'
+    | '/news'
+    | '/scholarships'
+    | '/study-in-france'
+    | '/tools'
+    | '/visa-immigration'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  CityGuidesRoute: typeof CityGuidesRoute
+  CountryGuidesRoute: typeof CountryGuidesRoute
+  CrousStudentLifeRoute: typeof CrousStudentLifeRoute
+  DocumentsRoute: typeof DocumentsRoute
+  FrenchLanguageRoute: typeof FrenchLanguageRoute
+  HealthcareRoute: typeof HealthcareRoute
+  HelpRoute: typeof HelpRoute
+  HousingRoute: typeof HousingRoute
+  JobsRoute: typeof JobsRoute
+  LegalRoute: typeof LegalRoute
+  MoneyRoute: typeof MoneyRoute
+  NewsRoute: typeof NewsRoute
+  ScholarshipsRoute: typeof ScholarshipsRoute
+  StudyInFranceRoute: typeof StudyInFranceRoute
+  ToolsRoute: typeof ToolsRoute
+  VisaImmigrationRoute: typeof VisaImmigrationRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +260,139 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/city-guides': {
+      id: '/city-guides'
+      path: '/city-guides'
+      fullPath: '/city-guides'
+      preLoaderRoute: typeof CityGuidesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/country-guides': {
+      id: '/country-guides'
+      path: '/country-guides'
+      fullPath: '/country-guides'
+      preLoaderRoute: typeof CountryGuidesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/crous-student-life': {
+      id: '/crous-student-life'
+      path: '/crous-student-life'
+      fullPath: '/crous-student-life'
+      preLoaderRoute: typeof CrousStudentLifeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/documents': {
+      id: '/documents'
+      path: '/documents'
+      fullPath: '/documents'
+      preLoaderRoute: typeof DocumentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/french-language': {
+      id: '/french-language'
+      path: '/french-language'
+      fullPath: '/french-language'
+      preLoaderRoute: typeof FrenchLanguageRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/healthcare': {
+      id: '/healthcare'
+      path: '/healthcare'
+      fullPath: '/healthcare'
+      preLoaderRoute: typeof HealthcareRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/help': {
+      id: '/help'
+      path: '/help'
+      fullPath: '/help'
+      preLoaderRoute: typeof HelpRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/housing': {
+      id: '/housing'
+      path: '/housing'
+      fullPath: '/housing'
+      preLoaderRoute: typeof HousingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/jobs': {
+      id: '/jobs'
+      path: '/jobs'
+      fullPath: '/jobs'
+      preLoaderRoute: typeof JobsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/legal': {
+      id: '/legal'
+      path: '/legal'
+      fullPath: '/legal'
+      preLoaderRoute: typeof LegalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/money': {
+      id: '/money'
+      path: '/money'
+      fullPath: '/money'
+      preLoaderRoute: typeof MoneyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/news': {
+      id: '/news'
+      path: '/news'
+      fullPath: '/news'
+      preLoaderRoute: typeof NewsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/scholarships': {
+      id: '/scholarships'
+      path: '/scholarships'
+      fullPath: '/scholarships'
+      preLoaderRoute: typeof ScholarshipsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/study-in-france': {
+      id: '/study-in-france'
+      path: '/study-in-france'
+      fullPath: '/study-in-france'
+      preLoaderRoute: typeof StudyInFranceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tools': {
+      id: '/tools'
+      path: '/tools'
+      fullPath: '/tools'
+      preLoaderRoute: typeof ToolsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/visa-immigration': {
+      id: '/visa-immigration'
+      path: '/visa-immigration'
+      fullPath: '/visa-immigration'
+      preLoaderRoute: typeof VisaImmigrationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  CityGuidesRoute: CityGuidesRoute,
+  CountryGuidesRoute: CountryGuidesRoute,
+  CrousStudentLifeRoute: CrousStudentLifeRoute,
+  DocumentsRoute: DocumentsRoute,
+  FrenchLanguageRoute: FrenchLanguageRoute,
+  HealthcareRoute: HealthcareRoute,
+  HelpRoute: HelpRoute,
+  HousingRoute: HousingRoute,
+  JobsRoute: JobsRoute,
+  LegalRoute: LegalRoute,
+  MoneyRoute: MoneyRoute,
+  NewsRoute: NewsRoute,
+  ScholarshipsRoute: ScholarshipsRoute,
+  StudyInFranceRoute: StudyInFranceRoute,
+  ToolsRoute: ToolsRoute,
+  VisaImmigrationRoute: VisaImmigrationRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

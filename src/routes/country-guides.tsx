@@ -1,0 +1,185 @@
+import { useMemo, useState } from "react";
+import { createFileRoute } from "@tanstack/react-router";
+import { ArrowRight, Search } from "lucide-react";
+
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { PageHero } from "@/components/site/PageHero";
+import {
+  DemoNotice,
+  EmptyState,
+  Section,
+  SectionHeading,
+  SourcePolicyBlock,
+} from "@/components/site/primitives";
+import { COUNTRIES, COUNTRY_TEMPLATE_SECTIONS } from "@/lib/content";
+import { cn } from "@/lib/utils";
+
+const DESC =
+  "Country-by-country routes to France: admissions, Campus France, visa, documents, financial proof, arrival and the first 30 days.";
+
+export const Route = createFileRoute("/country-guides")({
+  head: () => ({
+    meta: [
+      { title: "Country Guides | France Student Hub" },
+      { name: "description", content: DESC },
+      { property: "og:title", content: "Country Guides | France Student Hub" },
+      { property: "og:description", content: DESC },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
+  component: CountryGuides,
+});
+
+const REGIONS = ["All", "Africa", "Asia", "Americas", "Europe"] as const;
+
+function CountryGuides() {
+  const [query, setQuery] = useState("");
+  const [region, setRegion] = useState<(typeof REGIONS)[number]>("All");
+  const [selected, setSelected] = useState(COUNTRIES[0]!.slug);
+
+  const results = useMemo(
+    () =>
+      COUNTRIES.filter(
+        (c) =>
+          (region === "All" || c.region === region) &&
+          c.name.toLowerCase().includes(query.trim().toLowerCase()),
+      ),
+    [query, region],
+  );
+
+  const active = COUNTRIES.find((c) => c.slug === selected)!;
+
+  return (
+    <>
+      <PageHero
+        eyebrow="Country guides"
+        title="Your route to France, from your country"
+        summary="Requirements differ by nationality. Each guide uses the same reusable template so you always know what comes next."
+        crumbs={[{ label: "Country Guides" }]}
+      >
+        <DemoNotice />
+      </PageHero>
+
+      <Section>
+        <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+          <div className="relative w-full md:max-w-sm">
+            <Search
+              className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
+              aria-hidden="true"
+            />
+            <Input
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Search a country"
+              aria-label="Search a country"
+              className="pl-10"
+            />
+          </div>
+          <div className="flex flex-wrap gap-2" role="group" aria-label="Filter by region">
+            {REGIONS.map((r) => (
+              <button
+                key={r}
+                type="button"
+                onClick={() => setRegion(r)}
+                aria-pressed={region === r}
+                className={cn(
+                  "rounded-full border border-border px-4 py-1.5 text-sm font-medium transition-colors",
+                  region === r ? "bg-brand-gradient text-brand-foreground" : "bg-card hover:bg-secondary",
+                )}
+              >
+                {r}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {results.length === 0 ? (
+          <div className="mt-10">
+            <EmptyState
+              title="No country matches that search"
+              description="Try another spelling, or clear the filters to see all 16 country guides."
+              action={
+                <Button
+                  variant="outline"
+                  onClick={() => {
+                    setQuery("");
+                    setRegion("All");
+                  }}
+                >
+                  Clear filters
+                </Button>
+              }
+            />
+          </div>
+        ) : (
+          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {results.map((c) => (
+              <Card key={c.slug} className="card-hover h-full border-border bg-card shadow-card">
+                <CardHeader className="space-y-2">
+                  <div className="flex items-center justify-between">
+                    <span className="text-3xl" aria-hidden="true">
+                      {c.flag}
+                    </span>
+                    <Badge variant="secondary" className="bg-secondary">
+                      {c.region}
+                    </Badge>
+                  </div>
+                  <CardTitle className="text-lg">{c.name}</CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <p className="text-sm leading-relaxed text-muted-foreground">{c.summary}</p>
+                  <ul className="space-y-1 text-xs text-muted-foreground">
+                    <li>• {c.campusFrance}</li>
+                    <li>• {c.language}</li>
+                    <li>• {c.students} in France (demo figure)</li>
+                  </ul>
+                  <Button
+                    variant="outline"
+                    className="w-full"
+                    onClick={() => {
+                      setSelected(c.slug);
+                      document.getElementById("template")?.scrollIntoView({ behavior: "smooth" });
+                    }}
+                  >
+                    Preview guide template
+                    <ArrowRight className="size-4" aria-hidden="true" />
+                  </Button>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        )}
+      </Section>
+
+      <Section muted id="template">
+        <SectionHeading
+          eyebrow="Reusable template"
+          title={`${active.flag} ${active.name} → France`}
+          description="Every country guide is generated from the same nine-part structure, so the content model stays consistent as new countries are added."
+        />
+        <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {COUNTRY_TEMPLATE_SECTIONS.map((s, i) => (
+            <Card key={s.key} className="h-full border-border bg-card shadow-card">
+              <CardHeader className="space-y-2">
+                <span className="flex size-8 items-center justify-center rounded-full bg-brand-soft text-xs font-bold text-brand">
+                  {i + 1}
+                </span>
+                <CardTitle className="text-base">{s.title}</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-sm leading-relaxed text-muted-foreground">{s.body}</p>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+        <div className="mt-10">
+          <SourcePolicyBlock />
+        </div>
+      </Section>
+    </>
+  );
+}

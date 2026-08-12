@@ -1,0 +1,152 @@
+import { useEffect, useState } from "react";
+import { Link, useRouterState } from "@tanstack/react-router";
+import { ChevronDown, Menu, Search, Sparkles } from "lucide-react";
+
+import { Button } from "@/components/ui/button";
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { NAV_GROUPS, SITE } from "@/lib/content";
+import { cn } from "@/lib/utils";
+import { RoadmapDialog } from "@/components/tools/RoadmapDialog";
+import { SearchDialog } from "./SearchDialog";
+
+function Logo() {
+  return (
+    <Link to="/" className="flex items-center gap-2.5" aria-label={`${SITE.name} home`}>
+      <span className="flex size-9 items-center justify-center rounded-xl bg-brand-gradient text-sm font-bold text-brand-foreground shadow-card">
+        FS
+      </span>
+      <span className="leading-tight">
+        <span className="block text-sm font-semibold tracking-tight">France Student</span>
+        <span className="block text-sm font-semibold tracking-tight text-brand">Hub</span>
+      </span>
+    </Link>
+  );
+}
+
+export function Header() {
+  const [openGroup, setOpenGroup] = useState<string | null>(null);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+
+  useEffect(() => {
+    setOpenGroup(null);
+    setMobileOpen(false);
+  }, [pathname]);
+
+  return (
+    <>
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground"
+      >
+        Skip to content
+      </a>
+      <header className="sticky top-0 z-40 border-b border-border/70 bg-background/85 backdrop-blur-xl">
+        <div className="container-page flex h-16 items-center justify-between gap-4">
+          <Logo />
+
+          <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
+            {NAV_GROUPS.map((group) => (
+              <div key={group.label} className="relative">
+                <button
+                  type="button"
+                  aria-expanded={openGroup === group.label}
+                  onClick={() => setOpenGroup((g) => (g === group.label ? null : group.label))}
+                  className={cn(
+                    "inline-flex items-center gap-1 rounded-full px-3.5 py-2 text-sm font-medium text-foreground/80 transition-colors hover:bg-secondary hover:text-foreground",
+                    openGroup === group.label && "bg-secondary text-foreground",
+                  )}
+                >
+                  {group.label}
+                  <ChevronDown
+                    className={cn("size-3.5 transition-transform", openGroup === group.label && "rotate-180")}
+                    aria-hidden="true"
+                  />
+                </button>
+                {openGroup === group.label ? (
+                  <div className="absolute left-0 top-full z-50 mt-2 w-[26rem] rounded-2xl border border-border bg-popover p-2 shadow-lift">
+                    {group.items.map((item) => (
+                      <Link
+                        key={item.to}
+                        to={item.to}
+                        className="block rounded-xl px-3 py-2.5 transition-colors hover:bg-secondary"
+                      >
+                        <span className="block text-sm font-semibold">{item.label}</span>
+                        <span className="block text-xs text-muted-foreground">{item.description}</span>
+                      </Link>
+                    ))}
+                  </div>
+                ) : null}
+              </div>
+            ))}
+          </nav>
+
+          <div className="flex items-center gap-2">
+            <Button
+              variant="ghost"
+              size="icon"
+              aria-label="Search the hub"
+              onClick={() => setSearchOpen(true)}
+              className="min-h-11 min-w-11"
+            >
+              <Search className="size-5" aria-hidden="true" />
+            </Button>
+
+            <RoadmapDialog>
+              <Button className="hidden bg-brand-gradient text-brand-foreground shadow-card hover:opacity-95 sm:inline-flex">
+                <Sparkles className="size-4" aria-hidden="true" />
+                Build my roadmap
+              </Button>
+            </RoadmapDialog>
+
+            <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
+              <SheetTrigger asChild>
+                <Button variant="outline" size="icon" aria-label="Open menu" className="min-h-11 min-w-11 lg:hidden">
+                  <Menu className="size-5" aria-hidden="true" />
+                </Button>
+              </SheetTrigger>
+              <SheetContent side="right" className="w-[min(22rem,90vw)] overflow-y-auto">
+                <SheetHeader>
+                  <SheetTitle>Browse</SheetTitle>
+                </SheetHeader>
+                <div className="px-4 pb-8">
+                  <Accordion type="multiple" className="w-full">
+                    {NAV_GROUPS.map((group) => (
+                      <AccordionItem key={group.label} value={group.label}>
+                        <AccordionTrigger className="text-sm font-semibold">{group.label}</AccordionTrigger>
+                        <AccordionContent>
+                          <ul className="space-y-1">
+                            {group.items.map((item) => (
+                              <li key={item.to}>
+                                <Link
+                                  to={item.to}
+                                  className="block rounded-lg px-3 py-2.5 text-sm hover:bg-secondary"
+                                >
+                                  {item.label}
+                                </Link>
+                              </li>
+                            ))}
+                          </ul>
+                        </AccordionContent>
+                      </AccordionItem>
+                    ))}
+                  </Accordion>
+                  <RoadmapDialog>
+                    <Button className="mt-6 w-full bg-brand-gradient text-brand-foreground">
+                      <Sparkles className="size-4" aria-hidden="true" />
+                      Build my roadmap
+                    </Button>
+                  </RoadmapDialog>
+                </div>
+              </SheetContent>
+            </Sheet>
+          </div>
+        </div>
+      </header>
+
+      <SearchDialog open={searchOpen} onOpenChange={setSearchOpen} />
+    </>
+  );
+}
