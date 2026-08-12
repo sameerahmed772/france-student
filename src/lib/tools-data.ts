@@ -149,7 +149,7 @@ export const DOCUMENT_RULES: DocumentRule[] = [
   { id: "d3", label: "Campus France / Études en France attestation", hint: "Required by the consulate for EEF countries.", appliesTo: ["non-eu"], critical: true },
   { id: "d4", label: "Diplomas and transcripts (+ translations)", hint: "Sworn translation into French where requested.", appliesTo: ["non-eu", "eu"], critical: true },
   { id: "d5", label: "Apostille or consular legalisation", hint: "Not needed for EU/EEA/Swiss documents.", appliesTo: ["non-eu"], critical: false },
-  { id: "d6", label: "Proof of financial resources (~€615/month)", hint: "Bank statements, loan letter or sponsor attestation.", appliesTo: ["non-eu"], critical: true },
+  { id: "d6", label: "Proof of financial resources (~€{{visa.proof_of_resources_monthly}}/month)", hint: "Bank statements, loan letter or sponsor attestation.", appliesTo: ["non-eu"], critical: true },
   { id: "d7", label: "Proof of accommodation in France", hint: "Lease, CROUS confirmation or attestation d'hébergement.", appliesTo: ["non-eu", "eu"], critical: true },
   { id: "d8", label: "Language certificate (DELF/TCF or IELTS/TOEFL)", hint: "Required by the programme, not always by the consulate.", appliesTo: ["non-eu", "eu"], critical: false },
   { id: "d9", label: "Birth certificate (recent copy)", hint: "Needed for CAF and social security later.", appliesTo: ["non-eu", "eu"], critical: false },
