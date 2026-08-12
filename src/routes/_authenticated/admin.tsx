@@ -9,6 +9,8 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { SettingsEditor } from "@/components/admin/SettingsEditor";
+import { AdminAccess } from "@/components/admin/AdminAccess";
+import { AuthActivityLog } from "@/components/admin/AuthActivityLog";
 import { Input } from "@/components/ui/input";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth, useIsAdmin } from "@/hooks/useAuth";
@@ -201,6 +203,8 @@ function AdminPage() {
           <TabsTrigger value="feedback">Feedback ({feedback.length})</TabsTrigger>
           <TabsTrigger value="questions">AI questions ({questions.length})</TabsTrigger>
           <TabsTrigger value="subscribers">Subscribers ({subscribers.length})</TabsTrigger>
+          <TabsTrigger value="activity">Auth activity</TabsTrigger>
+          <TabsTrigger value="access">Admin access</TabsTrigger>
           <TabsTrigger value="settings">Key figures</TabsTrigger>
         </TabsList>
 
@@ -381,6 +385,14 @@ function AdminPage() {
               )}
             </CardContent>
           </Card>
+        </TabsContent>
+
+        <TabsContent value="activity">
+          <AuthActivityLog />
+        </TabsContent>
+
+        <TabsContent value="access">
+          <AdminAccess />
         </TabsContent>
 
         <TabsContent value="settings">

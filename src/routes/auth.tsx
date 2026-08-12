@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
-import { KeyRound, Loader2, LogIn, MailCheck, ShieldCheck, UserPlus } from "lucide-react";
+import { CheckCircle2, Circle, KeyRound, Loader2, LogIn, MailCheck, ShieldCheck, UserPlus } from "lucide-react";
 import { toast } from "sonner";
 import { z } from "zod";
 
@@ -11,6 +11,7 @@ import { Label } from "@/components/ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
+import { cooldownRemaining, logAuthActivity, startCooldown } from "@/lib/auth-activity";
 
 const DESC =
   "Create a free France Student Hub account to save your roadmap, budget, checklist and document progress across devices.";
@@ -49,6 +50,30 @@ function friendlySignInError(message: string) {
   return message;
 }
 
+function SignupChecklist({ step }: { step: 1 | 2 | 3 }) {
+  const steps = [
+    { label: "Verification code sent to your email", done: step >= 1 },
+    { label: "Code entered and email verified", done: step >= 2 },
+    { label: "Account ready — you can sign in and open /admin", done: step >= 3 },
+  ];
+  return (
+    <ol className="mb-4 space-y-2 rounded-md border border-border p-3">
+      {steps.map((s, i) => (
+        <li key={s.label} className="flex items-start gap-2 text-sm">
+          {s.done ? (
+            <CheckCircle2 className="mt-0.5 size-4 text-primary" />
+          ) : (
+            <Circle className="mt-0.5 size-4 text-muted-foreground" />
+          )}
+          <span className={s.done ? "font-medium" : "text-muted-foreground"}>
+            Step {i + 1}: {s.label}
+          </span>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
 function AuthPage() {
   const navigate = useNavigate();
   const { user, loading } = useAuth();
@@ -59,6 +84,19 @@ function AuthPage() {
   const [busy, setBusy] = useState(false);
   const [stage, setStage] = useState<"form" | "verify" | "granted" | "reset-sent">("form");
   const [signInHint, setSignInHint] = useState<string | null>(null);
+  const [codeCooldown, setCodeCooldown] = useState(0);
+  const [resetCooldown, setResetCooldown] = useState(0);
+
+  useEffect(() => {
+    const tick = () => {
+      const key = email.trim().toLowerCase();
+      setCodeCooldown(cooldownRemaining(`code:${key}`));
+      setResetCooldown(cooldownRemaining(`reset:${key}`));
+    };
+    tick();
+    const id = window.setInterval(tick, 1000);
+    return () => window.clearInterval(id);
+  }, [email]);
 
   const isAdminEmail = email.trim().toLowerCase() === ADMIN_EMAIL;
 
@@ -80,6 +118,7 @@ function AuthPage() {
       const msg = friendlySignInError(error.message);
       setSignInHint(msg);
       toast.error(msg);
+      void logAuthActivity("sign_in_failed", email, error.message);
       return;
     }
     setSignInHint(null);
@@ -112,6 +151,8 @@ function AuthPage() {
       return;
     }
     if (!data.session) {
+      startCooldown(`code:${email.trim().toLowerCase()}`);
+      void logAuthActivity("verification_code_sent", email, "Sent at signup");
       setStage("verify");
       toast.success("We sent a verification code to your email");
       return;
@@ -143,6 +184,12 @@ function AuthPage() {
       toast.error(parsed.error.issues[0]?.message ?? "Enter a valid email");
       return;
     }
+    const key = `code:${parsed.data.toLowerCase()}`;
+    const wait = cooldownRemaining(key);
+    if (wait > 0) {
+      toast.error(`Please wait ${wait}s before requesting another code.`);
+      return;
+    }
     setBusy(true);
     const { error } = await supabase.auth.resend({ type: "signup", email: parsed.data });
     setBusy(false);
@@ -150,6 +197,8 @@ function AuthPage() {
       toast.error(error.message);
       return;
     }
+    startCooldown(key);
+    void logAuthActivity("verification_code_sent", parsed.data, "Resent on request");
     toast.success("New code sent");
   }
 
@@ -157,6 +206,12 @@ function AuthPage() {
     const parsed = emailOnly.safeParse(email);
     if (!parsed.success) {
       toast.error("Enter your email address first, then tap Forgot password");
+      return;
+    }
+    const key = `reset:${parsed.data.toLowerCase()}`;
+    const wait = cooldownRemaining(key);
+    if (wait > 0) {
+      toast.error(`Please wait ${wait}s before requesting another reset link.`);
       return;
     }
     setBusy(true);
@@ -168,6 +223,8 @@ function AuthPage() {
       toast.error(error.message);
       return;
     }
+    startCooldown(key);
+    void logAuthActivity("password_reset_requested", parsed.data);
     setStage("reset-sent");
     toast.success("Password reset email sent");
   }
@@ -192,8 +249,8 @@ function AuthPage() {
             <Button variant="outline" onClick={() => setStage("form")}>
               Back to sign in
             </Button>
-            <Button variant="ghost" onClick={() => void sendReset()} disabled={busy}>
-              Resend
+            <Button variant="ghost" onClick={() => void sendReset()} disabled={busy || resetCooldown > 0}>
+              {resetCooldown > 0 ? `Resend in ${resetCooldown}s` : "Resend"}
             </Button>
           </CardContent>
         </Card>
@@ -209,6 +266,7 @@ function AuthPage() {
             </CardDescription>
           </CardHeader>
           <CardContent>
+            <SignupChecklist step={1} />
             <form className="space-y-4" onSubmit={verifyCode}>
               <div className="space-y-2">
                 <Label htmlFor="otp">Verification code</Label>
@@ -228,8 +286,8 @@ function AuthPage() {
               </Button>
             </form>
             <div className="mt-4 flex gap-2">
-              <Button variant="ghost" size="sm" onClick={() => void resendCode()} disabled={busy}>
-                Send a new code
+              <Button variant="ghost" size="sm" onClick={() => void resendCode()} disabled={busy || codeCooldown > 0}>
+                {codeCooldown > 0 ? `New code in ${codeCooldown}s` : "Send a new code"}
               </Button>
               <Button variant="ghost" size="sm" onClick={() => setStage("form")}>
                 Back
@@ -249,7 +307,9 @@ function AuthPage() {
                 : "Your account is verified. This is a standard student account: the admin dashboard stays restricted to the site owner email."}
             </CardDescription>
           </CardHeader>
-          <CardContent className="flex flex-wrap gap-2">
+          <CardContent className="flex flex-col gap-2">
+            <SignupChecklist step={3} />
+            <div className="flex flex-wrap gap-2">
             {isAdminEmail ? (
               <Button className="bg-brand-gradient text-brand-foreground" onClick={() => void navigate({ to: "/admin" })}>
                 Open admin dashboard
@@ -258,6 +318,7 @@ function AuthPage() {
             <Button variant="outline" onClick={() => void navigate({ to: "/account" })}>
               Go to my account
             </Button>
+            </div>
           </CardContent>
         </Card>
       ) : (
@@ -293,8 +354,8 @@ function AuthPage() {
                     Sign in
                   </Button>
                   <div className="flex items-center justify-between">
-                    <Button type="button" variant="ghost" size="sm" onClick={() => void sendReset()} disabled={busy}>
-                      <KeyRound className="size-4" /> Forgot password
+                    <Button type="button" variant="ghost" size="sm" onClick={() => void sendReset()} disabled={busy || resetCooldown > 0}>
+                      <KeyRound className="size-4" /> {resetCooldown > 0 ? `Forgot password (${resetCooldown}s)` : "Forgot password"}
                     </Button>
                     <Link to="/login-help" className="text-xs text-muted-foreground underline underline-offset-4">
                       Can&rsquo;t sign in?
