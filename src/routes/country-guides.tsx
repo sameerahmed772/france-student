@@ -42,6 +42,7 @@ function CountryGuides() {
   const [query, setQuery] = useState("");
   const [region, setRegion] = useState<(typeof REGIONS)[number]>("All");
   const [selected, setSelected] = useState(COUNTRIES[0]!.slug);
+  const { figures } = useSiteFigures();
 
   const results = useMemo(
     () =>
