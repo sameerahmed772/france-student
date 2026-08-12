@@ -93,6 +93,10 @@ export function Header() {
               <Search className="size-5" aria-hidden="true" />
             </Button>
 
+            <Button asChild variant="outline" className="hidden md:inline-flex">
+              <Link to="/contact">Get guidance</Link>
+            </Button>
+
             <RoadmapDialog>
               <Button className="hidden bg-brand-gradient text-brand-foreground shadow-card hover:opacity-95 sm:inline-flex">
                 <Sparkles className="size-4" aria-hidden="true" />
@@ -132,8 +136,11 @@ export function Header() {
                       </AccordionItem>
                     ))}
                   </Accordion>
+                  <Button asChild variant="outline" className="mt-6 w-full">
+                    <Link to="/contact">Contact & get guidance</Link>
+                  </Button>
                   <RoadmapDialog>
-                    <Button className="mt-6 w-full bg-brand-gradient text-brand-foreground">
+                    <Button className="mt-3 w-full bg-brand-gradient text-brand-foreground">
                       <Sparkles className="size-4" aria-hidden="true" />
                       Build my roadmap
                     </Button>
