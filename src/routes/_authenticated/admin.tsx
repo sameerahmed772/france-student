@@ -150,8 +150,19 @@ function AdminPage() {
 
   return (
     <div className="mx-auto w-full max-w-6xl px-4 py-14">
-      <h1 className="text-3xl font-semibold tracking-tight">Admin dashboard</h1>
-      <p className="mt-1 text-sm text-muted-foreground">Everything students submit across the site, in one place.</p>
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h1 className="text-3xl font-semibold tracking-tight">Admin dashboard</h1>
+          <p className="mt-1 text-sm text-muted-foreground">
+            Everything students submit across the site, in one place.
+            {user?.email ? <span className="ml-1">Signed in as {user.email}.</span> : null}
+          </p>
+        </div>
+        <Button variant="outline" size="sm" onClick={() => void load()} disabled={loading}>
+          <RefreshCw className={`size-4 ${loading ? "animate-spin" : ""}`} /> Refresh
+        </Button>
+      </div>
+
 
       <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
         {stats.map((s) => (
