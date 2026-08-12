@@ -385,6 +385,14 @@ function AdminPage() {
           </Card>
         </TabsContent>
 
+        <TabsContent value="activity">
+          <AuthActivityLog />
+        </TabsContent>
+
+        <TabsContent value="access">
+          <AdminAccess />
+        </TabsContent>
+
         <TabsContent value="settings">
           <SettingsEditor />
         </TabsContent>
