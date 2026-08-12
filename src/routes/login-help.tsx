@@ -4,7 +4,6 @@ import {
   HelpCircle,
   KeyRound,
   Loader2,
-  Mail,
   MailQuestion,
   Search,
   ShieldCheck,
@@ -21,6 +20,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { checkAccountStatus, OWNER_EMAIL, type AccountStatus } from "@/lib/account-status.functions";
+import { EmailPreviewPanel } from "@/components/site/EmailPreviewPanel";
 
 const DESC =
   "Fix sign-in problems: invalid login errors, accounts that were never created, unverified emails and missing admin access.";
@@ -266,7 +266,7 @@ function LoginHelpPage() {
         </CardContent>
       </Card>
 
-      <EmailPreview />
+      <EmailPreviewPanel className="mt-8" />
 
       <Card className="mt-8 border-border bg-card shadow-card">
         <CardContent className="space-y-2 pt-6 text-sm">
