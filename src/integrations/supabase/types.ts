@@ -38,6 +38,33 @@ export type Database = {
         }
         Relationships: []
       }
+      auth_activity: {
+        Row: {
+          created_at: string
+          detail: string | null
+          email: string | null
+          event: string
+          id: string
+          user_id: string | null
+        }
+        Insert: {
+          created_at?: string
+          detail?: string | null
+          email?: string | null
+          event: string
+          id?: string
+          user_id?: string | null
+        }
+        Update: {
+          created_at?: string
+          detail?: string | null
+          email?: string | null
+          event?: string
+          id?: string
+          user_id?: string | null
+        }
+        Relationships: []
+      }
       contact_requests: {
         Row: {
           admin_notes: string | null
