@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { ArrowRight, Search } from "lucide-react";
+import { ArrowRight, ExternalLink, Search } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -14,7 +14,8 @@ import {
   SectionHeading,
   SourcePolicyBlock,
 } from "@/components/site/primitives";
-import { COUNTRIES, COUNTRY_TEMPLATE_SECTIONS } from "@/lib/content";
+import { COUNTRIES } from "@/lib/content";
+import { getCountryGuide } from "@/lib/country-guides";
 import { cn } from "@/lib/utils";
 
 const DESC =
@@ -51,7 +52,8 @@ function CountryGuides() {
     [query, region],
   );
 
-  const active = COUNTRIES.find((c) => c.slug === selected)!;
+  const active = COUNTRIES.find((c) => c.slug === selected) ?? COUNTRIES[0]!;
+  const guide = useMemo(() => getCountryGuide(active), [active]);
 
   return (
     <>
@@ -101,7 +103,7 @@ function CountryGuides() {
           <div className="mt-10">
             <EmptyState
               title="No country matches that search"
-              description="Try another spelling, or clear the filters to see all 16 country guides."
+              description="Try another spelling, or clear the filters to see all 21 country guides."
               action={
                 <Button
                   variant="outline"
@@ -159,10 +161,12 @@ function CountryGuides() {
         <SectionHeading
           eyebrow="Reusable template"
           title={`${active.flag} ${active.name} → France`}
-          description="Every country guide is generated from the same nine-part structure, so the content model stays consistent as new countries are added."
+          description={`Every country guide is generated from the same structure, then filled with content specific to ${active.name} — platforms, documents, funding and scholarships.`}
         />
-        <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {COUNTRY_TEMPLATE_SECTIONS.map((s, i) => (
+        <p className="mt-4 max-w-3xl text-sm text-muted-foreground">{active.summary}</p>
+
+        <div className="mt-10 grid gap-5 md:grid-cols-2">
+          {guide.map((s, i) => (
             <Card key={s.key} className="h-full border-border bg-card shadow-card">
               <CardHeader className="space-y-2">
                 <span className="flex size-8 items-center justify-center rounded-full bg-brand-soft text-xs font-bold text-brand">
@@ -170,8 +174,38 @@ function CountryGuides() {
                 </span>
                 <CardTitle className="text-base">{s.title}</CardTitle>
               </CardHeader>
-              <CardContent>
+              <CardContent className="space-y-4">
                 <p className="text-sm leading-relaxed text-muted-foreground">{s.body}</p>
+                {s.bullets.length > 0 && (
+                  <ul className="space-y-1.5 text-sm text-muted-foreground">
+                    {s.bullets.map((b) => (
+                      <li key={b} className="flex gap-2">
+                        <span aria-hidden="true" className="text-brand">
+                          •
+                        </span>
+                        <span>{b}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                {s.links.length > 0 && (
+                  <ul className="flex flex-wrap gap-2 pt-1">
+                    {s.links.map((l) => (
+                      <li key={l.url + l.label}>
+                        <a
+                          href={l.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          title={l.note}
+                          className="inline-flex items-center gap-1.5 rounded-full border border-border bg-secondary px-3 py-1 text-xs font-medium transition-colors hover:bg-brand-soft hover:text-brand"
+                        >
+                          {l.label}
+                          <ExternalLink className="size-3" aria-hidden="true" />
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </CardContent>
             </Card>
           ))}
@@ -183,3 +217,4 @@ function CountryGuides() {
     </>
   );
 }
+
