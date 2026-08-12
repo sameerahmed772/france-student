@@ -1160,11 +1160,11 @@ export type ToolCard = {
 export const TOOLS: ToolCard[] = [
   { slug: "budget", title: "Budget calculator", description: "Estimate your monthly cost of living by city, housing type and lifestyle.", status: "Available", icon: "calculator" },
   { slug: "roadmap", title: "Student roadmap builder", description: "Answer six questions and get a personalised, saved action plan.", status: "Available", icon: "route" },
-  { slug: "checklist", title: "Personalised checklist", description: "A living checklist of arrival and administrative tasks.", status: "Preview", icon: "list-checks" },
-  { slug: "timeline", title: "Application timeline", description: "Map your deadlines from application to arrival.", status: "Preview", icon: "calendar-clock" },
-  { slug: "documents", title: "Document checker", description: "Check your file against the documents usually requested.", status: "Preview", icon: "file-check" },
-  { slug: "universities", title: "University finder", description: "Filter institutions by level, language and city.", status: "Preview", icon: "graduation-cap" },
-  { slug: "scholarships", title: "Scholarship finder", description: "Match funding options to your profile and level.", status: "Preview", icon: "award" },
+  { slug: "checklist", title: "Personalised checklist", description: "A living checklist of arrival and administrative tasks.", status: "Available", icon: "list-checks" },
+  { slug: "timeline", title: "Application timeline", description: "Map your deadlines from application to arrival.", status: "Available", icon: "calendar-clock" },
+  { slug: "documents", title: "Document checker", description: "Check your file against the documents usually requested.", status: "Available", icon: "file-check" },
+  { slug: "universities", title: "University finder", description: "Filter institutions by level, language and city.", status: "Available", icon: "graduation-cap" },
+  { slug: "scholarships", title: "Scholarship finder", description: "Match funding options to your profile and level.", status: "Available", icon: "award" },
 ];
 
 /* ------------------------------------------------------------------ */

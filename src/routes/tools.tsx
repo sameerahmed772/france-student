@@ -18,6 +18,11 @@ import { PageHero } from "@/components/site/PageHero";
 import { DemoNotice, Section, SectionHeading, SourcePolicyBlock } from "@/components/site/primitives";
 import { BudgetCalculator } from "@/components/tools/BudgetCalculator";
 import { RoadmapDialog } from "@/components/tools/RoadmapDialog";
+import { ChecklistTool } from "@/components/tools/ChecklistTool";
+import { TimelineTool } from "@/components/tools/TimelineTool";
+import { DocumentChecker } from "@/components/tools/DocumentChecker";
+import { UniversityFinder } from "@/components/tools/UniversityFinder";
+import { ScholarshipFinder } from "@/components/tools/ScholarshipFinder";
 import { TOOLS } from "@/lib/content";
 
 const DESC =
@@ -82,11 +87,7 @@ function ToolsPage() {
                 </CardHeader>
                 <CardContent className="mt-auto space-y-4">
                   <p className="text-sm leading-relaxed text-muted-foreground">{t.description}</p>
-                  {t.slug === "budget" ? (
-                    <Button asChild variant="outline" className="w-full">
-                      <a href="#budget">Open calculator</a>
-                    </Button>
-                  ) : t.slug === "roadmap" ? (
+                  {t.slug === "roadmap" ? (
                     <RoadmapDialog>
                       <Button className="w-full bg-brand-gradient text-brand-foreground">
                         <Sparkles className="size-4" aria-hidden="true" />
@@ -94,8 +95,8 @@ function ToolsPage() {
                       </Button>
                     </RoadmapDialog>
                   ) : (
-                    <Button variant="outline" className="w-full" disabled>
-                      Coming soon
+                    <Button asChild variant="outline" className="w-full">
+                      <a href={`#${t.slug}`}>Open tool</a>
                     </Button>
                   )}
                 </CardContent>
@@ -116,7 +117,62 @@ function ToolsPage() {
         </div>
       </Section>
 
-      <Section>
+      <Section id="checklist">
+        <SectionHeading
+          eyebrow="Live tool"
+          title="Personalised checklist"
+          description="Every task from application to your first month in France, grouped by phase and saved on this device."
+        />
+        <div className="mt-10">
+          <ChecklistTool />
+        </div>
+      </Section>
+
+      <Section muted id="timeline">
+        <SectionHeading
+          eyebrow="Live tool"
+          title="Application timeline"
+          description="Pick your nationality and intake month to see dated milestones for your application route."
+        />
+        <div className="mt-10">
+          <TimelineTool />
+        </div>
+      </Section>
+
+      <Section id="documents">
+        <SectionHeading
+          eyebrow="Live tool"
+          title="Document checker"
+          description="Tick what you already have and see which required documents are still missing from your file."
+        />
+        <div className="mt-10">
+          <DocumentChecker />
+        </div>
+      </Section>
+
+      <Section muted id="universities">
+        <SectionHeading
+          eyebrow="Live tool"
+          title="University finder"
+          description="Filter French institutions by city, level and teaching language, with links to official websites."
+        />
+        <div className="mt-10">
+          <UniversityFinder />
+        </div>
+      </Section>
+
+      <Section id="scholarships">
+        <SectionHeading
+          eyebrow="Live tool"
+          title="Scholarship finder"
+          description="Match funding options to your study level and region of origin."
+        />
+        <div className="mt-10">
+          <ScholarshipFinder />
+        </div>
+      </Section>
+
+      <Section muted>
         <div className="rounded-3xl border border-border bg-panel-gradient p-8 shadow-card md:p-12">
           <div className="max-w-2xl space-y-4">
             <h2 className="text-3xl font-semibold">Turn everything into one plan</h2>
