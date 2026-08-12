@@ -10,6 +10,56 @@ import { cn } from "@/lib/utils";
 import { RoadmapDialog } from "@/components/tools/RoadmapDialog";
 import logoMark from "@/assets/logo-mark.png";
 import { SearchDialog } from "./SearchDialog";
+import { CartSheet } from "./CartSheet";
+import { useAuth, useIsAdmin } from "@/hooks/useAuth";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { supabase } from "@/integrations/supabase/client";
+import { LogOut, ShieldCheck, User as UserIcon } from "lucide-react";
+
+function AccountMenu() {
+  const { user, loading } = useAuth();
+  const { isAdmin } = useIsAdmin();
+
+  if (loading) return null;
+  if (!user) {
+    return (
+      <Button asChild variant="ghost" className="hidden min-h-11 sm:inline-flex">
+        <Link to="/auth">Sign in</Link>
+      </Button>
+    );
+  }
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <Button variant="ghost" size="icon" aria-label="Account menu" className="min-h-11 min-w-11">
+          <UserIcon className="size-5" aria-hidden="true" />
+        </Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end" className="w-56">
+        <DropdownMenuItem asChild>
+          <Link to="/account">My account</Link>
+        </DropdownMenuItem>
+        {isAdmin ? (
+          <DropdownMenuItem asChild>
+            <Link to="/admin">
+              <ShieldCheck className="size-4" aria-hidden="true" /> Admin panel
+            </Link>
+          </DropdownMenuItem>
+        ) : null}
+        <DropdownMenuSeparator />
+        <DropdownMenuItem onClick={() => void supabase.auth.signOut()}>
+          <LogOut className="size-4" aria-hidden="true" /> Sign out
+        </DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+}
 
 function Logo() {
   return (
@@ -93,6 +143,9 @@ export function Header() {
               <Search className="size-5" aria-hidden="true" />
             </Button>
 
+            <CartSheet />
+            <AccountMenu />
+
             <Button asChild variant="outline" className="hidden md:inline-flex">
               <Link to="/contact">Get guidance</Link>
             </Button>
@@ -138,6 +191,9 @@ export function Header() {
                   </Accordion>
                   <Button asChild variant="outline" className="mt-6 w-full">
                     <Link to="/contact">Contact & get guidance</Link>
+                  </Button>
+                  <Button asChild variant="outline" className="mt-3 w-full">
+                    <Link to="/account">My account</Link>
                   </Button>
                   <RoadmapDialog>
                     <Button className="mt-3 w-full bg-brand-gradient text-brand-foreground">
