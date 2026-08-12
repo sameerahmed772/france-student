@@ -1,6 +1,6 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { Download, Loader2, ShieldAlert } from "lucide-react";
+import { Download, Loader2, RefreshCw, Search, ShieldAlert } from "lucide-react";
 import { toast } from "sonner";
 
 import { Badge } from "@/components/ui/badge";
@@ -8,8 +8,9 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Input } from "@/components/ui/input";
 import { supabase } from "@/integrations/supabase/client";
-import { useIsAdmin } from "@/hooks/useAuth";
+import { useAuth, useIsAdmin } from "@/hooks/useAuth";
 
 export const Route = createFileRoute("/_authenticated/admin")({
   head: () => ({
@@ -69,30 +70,42 @@ function AdminPage() {
     { id: string; email: string | null; plan_name: string; amount_cents: number; currency: string; status: string; provider: string; created_at: string }[]
   >([]);
   const [loading, setLoading] = useState(true);
+  const [query, setQuery] = useState("");
+  const [statusFilter, setStatusFilter] = useState("all");
+  const { user } = useAuth();
+
+  const load = useCallback(async () => {
+    setLoading(true);
+    const [r, s, f, q, o] = await Promise.all([
+      supabase.from("contact_requests").select("*").order("created_at", { ascending: false }),
+      supabase.from("newsletter_subscribers").select("*").order("created_at", { ascending: false }),
+      supabase.from("content_feedback").select("*").order("created_at", { ascending: false }),
+      supabase.from("ai_questions").select("*").order("created_at", { ascending: false }).limit(200),
+      supabase.from("orders").select("*").order("created_at", { ascending: false }),
+    ]);
+    setRequests((r.data as Request[]) ?? []);
+    setSubscribers(s.data ?? []);
+    setFeedback(f.data ?? []);
+    setQuestions(q.data ?? []);
+    setOrders(o.data ?? []);
+    setLoading(false);
+  }, []);
 
   useEffect(() => {
     if (!isAdmin) return;
-    let active = true;
-    (async () => {
-      const [r, s, f, q, o] = await Promise.all([
-        supabase.from("contact_requests").select("*").order("created_at", { ascending: false }),
-        supabase.from("newsletter_subscribers").select("*").order("created_at", { ascending: false }),
-        supabase.from("content_feedback").select("*").order("created_at", { ascending: false }),
-        supabase.from("ai_questions").select("*").order("created_at", { ascending: false }).limit(200),
-        supabase.from("orders").select("*").order("created_at", { ascending: false }),
-      ]);
-      if (!active) return;
-      setRequests((r.data as Request[]) ?? []);
-      setSubscribers(s.data ?? []);
-      setFeedback(f.data ?? []);
-      setQuestions(q.data ?? []);
-      setOrders(o.data ?? []);
-      setLoading(false);
-    })();
-    return () => {
-      active = false;
-    };
-  }, [isAdmin]);
+    void load();
+  }, [isAdmin, load]);
+
+  const filteredRequests = useMemo(() => {
+    const term = query.trim().toLowerCase();
+    return requests.filter((r) => {
+      if (statusFilter !== "all" && r.status !== statusFilter) return false;
+      if (!term) return true;
+      return [r.full_name, r.email, r.topic, r.plan, r.nationality, r.message]
+        .filter(Boolean)
+        .some((v) => String(v).toLowerCase().includes(term));
+    });
+  }, [requests, query, statusFilter]);
 
   async function setStatus(id: string, status: string) {
     const { error } = await supabase.from("contact_requests").update({ status }).eq("id", id);
@@ -137,8 +150,19 @@ function AdminPage() {
 
   return (
     <div className="mx-auto w-full max-w-6xl px-4 py-14">
-      <h1 className="text-3xl font-semibold tracking-tight">Admin dashboard</h1>
-      <p className="mt-1 text-sm text-muted-foreground">Everything students submit across the site, in one place.</p>
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h1 className="text-3xl font-semibold tracking-tight">Admin dashboard</h1>
+          <p className="mt-1 text-sm text-muted-foreground">
+            Everything students submit across the site, in one place.
+            {user?.email ? <span className="ml-1">Signed in as {user.email}.</span> : null}
+          </p>
+        </div>
+        <Button variant="outline" size="sm" onClick={() => void load()} disabled={loading}>
+          <RefreshCw className={`size-4 ${loading ? "animate-spin" : ""}`} /> Refresh
+        </Button>
+      </div>
+
 
       <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
         {stats.map((s) => (
@@ -174,8 +198,36 @@ function AdminPage() {
               </Button>
             </CardHeader>
             <CardContent className="space-y-4">
-              {requests.length === 0 ? <p className="text-sm text-muted-foreground">No requests yet.</p> : null}
-              {requests.map((r) => (
+              <div className="flex flex-wrap items-center gap-3">
+                <div className="relative min-w-[220px] flex-1">
+                  <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+                  <Input
+                    value={query}
+                    onChange={(e) => setQuery(e.target.value)}
+                    placeholder="Search name, email, topic or message"
+                    className="pl-9"
+                  />
+                </div>
+                <Select value={statusFilter} onValueChange={setStatusFilter}>
+                  <SelectTrigger className="w-44">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="all">All statuses</SelectItem>
+                    {STATUSES.map((s) => (
+                      <SelectItem key={s} value={s}>
+                        {s.replace("_", " ")}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+              {filteredRequests.length === 0 ? (
+                <p className="text-sm text-muted-foreground">
+                  {requests.length === 0 ? "No requests yet." : "No requests match this filter."}
+                </p>
+              ) : null}
+              {filteredRequests.map((r) => (
                 <div key={r.id} className="rounded-xl border border-border p-4">
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <div>
