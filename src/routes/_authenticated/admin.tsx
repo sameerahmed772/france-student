@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { SettingsEditor } from "@/components/admin/SettingsEditor";
 import { Input } from "@/components/ui/input";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth, useIsAdmin } from "@/hooks/useAuth";
@@ -184,6 +185,7 @@ function AdminPage() {
           <TabsTrigger value="feedback">Feedback ({feedback.length})</TabsTrigger>
           <TabsTrigger value="questions">AI questions ({questions.length})</TabsTrigger>
           <TabsTrigger value="subscribers">Subscribers ({subscribers.length})</TabsTrigger>
+          <TabsTrigger value="settings">Key figures</TabsTrigger>
         </TabsList>
 
         <TabsContent value="requests">
@@ -363,6 +365,10 @@ function AdminPage() {
               )}
             </CardContent>
           </Card>
+        </TabsContent>
+
+        <TabsContent value="settings">
+          <SettingsEditor />
         </TabsContent>
       </Tabs>
     </div>
