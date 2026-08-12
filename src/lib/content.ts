@@ -8,7 +8,7 @@
 export const SITE = {
   name: "France Student Hub",
   tagline: "Everything you need to study, live, work and stay in France.",
-  demoNotice:
+  notice:
     "General information, not official guidance. Rules change — always confirm details with the official source before you act.",
 } as const;
 
