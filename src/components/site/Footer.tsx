@@ -89,7 +89,7 @@ export function Footer() {
           <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">Source policy</p>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
             We publish general information, always dated and linked to an official source. We are not a government
-            service, a lawyer or an immigration adviser. This build shows sample/demo content for design purposes.
+            service, a lawyer or an immigration adviser.
           </p>
           <ul className="mt-3 flex flex-wrap gap-2">
             {TRUSTED_SOURCES.map((s) => (

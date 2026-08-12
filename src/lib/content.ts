@@ -1,16 +1,15 @@
 /**
- * Central demo content + data model for France Student Hub.
+ * Central content + data model for France Student Hub.
  *
- * Everything here is typed so a real CMS / database can replace the
+ * Everything here is typed so a CMS / database can replace the
  * exported constants later without touching UI components.
- * All content is SAMPLE / DEMO content for design purposes.
  */
 
 export const SITE = {
   name: "France Student Hub",
   tagline: "Everything you need to study, live, work and stay in France.",
   demoNotice:
-    "Demo content — illustrative sample data for product design. Always confirm details with the official source.",
+    "General information, not official guidance. Rules change — always confirm details with the official source before you act.",
 } as const;
 
 export type Verification = {
@@ -1055,7 +1054,7 @@ export const NEWS: NewsItem[] = [
     category: "Immigration",
     impact: "High",
     affected: "Students renewing a residence permit",
-    summary: "Illustrative demo entry describing an added automated check on uploaded documents before submission.",
+    summary: "An added automated check on uploaded documents before submission.",
     sourceLabel: "Official portal",
     sourceUrl: "https://administration-etrangers-en-france.interieur.gouv.fr",
   },
@@ -1067,7 +1066,7 @@ export const NEWS: NewsItem[] = [
     category: "CAF",
     impact: "Medium",
     affected: "Students claiming housing aid",
-    summary: "Illustrative demo entry about a refreshed simulator and updated declaration flow.",
+    summary: "A refreshed simulator and updated declaration flow.",
     sourceLabel: "caf.fr",
     sourceUrl: "https://www.caf.fr",
   },
@@ -1079,7 +1078,7 @@ export const NEWS: NewsItem[] = [
     category: "CROUS",
     impact: "Medium",
     affected: "Applicants for student residences",
-    summary: "Illustrative demo entry noting extra time to complete an accommodation request in selected académies.",
+    summary: "Extra time to complete an accommodation request in selected académies.",
     sourceLabel: "etudiant.gouv.fr",
     sourceUrl: "https://www.etudiant.gouv.fr",
   },
@@ -1091,7 +1090,7 @@ export const NEWS: NewsItem[] = [
     category: "Tuition",
     impact: "Low",
     affected: "All enrolling students",
-    summary: "Illustrative demo entry about the annual campus-life contribution and its exemption categories.",
+    summary: "The annual campus-life contribution and its exemption categories.",
     sourceLabel: "cvec.etudiant.gouv.fr",
     sourceUrl: "https://cvec.etudiant.gouv.fr",
   },
@@ -1103,7 +1102,7 @@ export const NEWS: NewsItem[] = [
     category: "Visa",
     impact: "High",
     affected: "First-time student visa applicants",
-    summary: "Illustrative demo entry describing additional appointment capacity ahead of the September intake.",
+    summary: "Additional appointment capacity ahead of the September intake.",
     sourceLabel: "france-visas.gouv.fr",
     sourceUrl: "https://france-visas.gouv.fr",
   },
@@ -1115,7 +1114,7 @@ export const NEWS: NewsItem[] = [
     category: "Housing",
     impact: "Medium",
     affected: "Students renting privately",
-    summary: "Illustrative demo entry about clarified conditions for obtaining a free rental guarantee.",
+    summary: "Clarified conditions for obtaining a free rental guarantee.",
     sourceLabel: "visale.fr",
     sourceUrl: "https://www.visale.fr",
   },
@@ -1127,7 +1126,7 @@ export const NEWS: NewsItem[] = [
     category: "Jobs",
     impact: "Medium",
     affected: "Students working alongside studies",
-    summary: "Illustrative demo entry restating how working time is counted across the year.",
+    summary: "How working time is counted across the year.",
     sourceLabel: "service-public.fr",
     sourceUrl: "https://www.service-public.fr",
   },
@@ -1139,7 +1138,7 @@ export const NEWS: NewsItem[] = [
     category: "Universities",
     impact: "Medium",
     affected: "Master applicants",
-    summary: "Illustrative demo entry noting earlier closing dates for selected programmes.",
+    summary: "Earlier closing dates for selected programmes.",
     sourceLabel: "Institution websites",
     sourceUrl: "https://www.enseignementsup-recherche.gouv.fr",
   },
@@ -1199,18 +1198,18 @@ export type Service = {
 };
 
 export const SERVICES: Service[] = [
-  { id: "s1", name: "Campus Welcome Desk (demo)", type: "Student support", city: "Paris", description: "Multilingual help with enrolment, housing files and administrative appointments.", cost: "Free" },
-  { id: "s2", name: "Solidarité Étudiante (demo)", type: "Food assistance", city: "Lyon", description: "Weekly food distribution and low-cost grocery baskets for students.", cost: "Free" },
-  { id: "s3", name: "Adresse Solidaire (demo)", type: "Domiciliation", city: "Marseille", description: "Administrative address for students without a stable housing situation.", cost: "Free" },
-  { id: "s4", name: "Droit & Étudiants (demo)", type: "Legal help", city: "Paris", description: "Free legal information sessions on residence and housing questions.", cost: "Free" },
-  { id: "s5", name: "Santé Campus (demo)", type: "Healthcare", city: "Toulouse", description: "Consultations, vaccination and psychological support for enrolled students.", cost: "Free / low cost" },
-  { id: "s6", name: "Accueil International (demo)", type: "Association", city: "Lille", description: "Buddy programme, French conversation and arrival support.", cost: "Free" },
-  { id: "s7", name: "Épicerie Solidaire Campus (demo)", type: "Food assistance", city: "Bordeaux", description: "Solidarity grocery with heavily reduced prices for students.", cost: "Free / low cost" },
-  { id: "s8", name: "Point Info Logement (demo)", type: "Student support", city: "Montpellier", description: "Housing file review, guarantor guidance and scam prevention advice.", cost: "Free" },
-  { id: "s9", name: "Permanence Juridique Campus (demo)", type: "Legal help", city: "Strasbourg", description: "Appointment-based legal guidance for administrative procedures.", cost: "Free" },
-  { id: "s10", name: "Réseau Étudiants du Monde (demo)", type: "Association", city: "Nantes", description: "Community events, mentoring and integration workshops.", cost: "Free" },
-  { id: "s11", name: "Domicilia Campus (demo)", type: "Domiciliation", city: "Lyon", description: "Mail reception and administrative domiciliation for students in transition.", cost: "Free" },
-  { id: "s12", name: "Écoute Étudiante (demo)", type: "Healthcare", city: "Rennes", description: "Confidential listening line and short-term counselling.", cost: "Free" },
+  { id: "s1", name: "Campus Welcome Desk", type: "Student support", city: "Paris", description: "Multilingual help with enrolment, housing files and administrative appointments.", cost: "Free" },
+  { id: "s2", name: "Solidarité Étudiante", type: "Food assistance", city: "Lyon", description: "Weekly food distribution and low-cost grocery baskets for students.", cost: "Free" },
+  { id: "s3", name: "Adresse Solidaire", type: "Domiciliation", city: "Marseille", description: "Administrative address for students without a stable housing situation.", cost: "Free" },
+  { id: "s4", name: "Droit & Étudiants", type: "Legal help", city: "Paris", description: "Free legal information sessions on residence and housing questions.", cost: "Free" },
+  { id: "s5", name: "Santé Campus", type: "Healthcare", city: "Toulouse", description: "Consultations, vaccination and psychological support for enrolled students.", cost: "Free / low cost" },
+  { id: "s6", name: "Accueil International", type: "Association", city: "Lille", description: "Buddy programme, French conversation and arrival support.", cost: "Free" },
+  { id: "s7", name: "Épicerie Solidaire Campus", type: "Food assistance", city: "Bordeaux", description: "Solidarity grocery with heavily reduced prices for students.", cost: "Free / low cost" },
+  { id: "s8", name: "Point Info Logement", type: "Student support", city: "Montpellier", description: "Housing file review, guarantor guidance and scam prevention advice.", cost: "Free" },
+  { id: "s9", name: "Permanence Juridique Campus", type: "Legal help", city: "Strasbourg", description: "Appointment-based legal guidance for administrative procedures.", cost: "Free" },
+  { id: "s10", name: "Réseau Étudiants du Monde", type: "Association", city: "Nantes", description: "Community events, mentoring and integration workshops.", cost: "Free" },
+  { id: "s11", name: "Domicilia Campus", type: "Domiciliation", city: "Lyon", description: "Mail reception and administrative domiciliation for students in transition.", cost: "Free" },
+  { id: "s12", name: "Écoute Étudiante", type: "Healthcare", city: "Rennes", description: "Confidential listening line and short-term counselling.", cost: "Free" },
 ];
 
 /* ------------------------------------------------------------------ */

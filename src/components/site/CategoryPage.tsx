@@ -5,7 +5,7 @@ import { CATEGORY_PAGES, POPULAR_GUIDES } from "@/lib/content";
 import { PageHero } from "./PageHero";
 import {
   ChecklistCard,
-  DemoNotice,
+  VerifyNotice,
   RelatedGuides,
   Section,
   SectionHeading,
@@ -24,7 +24,7 @@ export function CategoryPage({ slug, children }: { slug: keyof typeof CATEGORY_P
         summary={data.summary}
         crumbs={[{ label: data.title }]}
       >
-        <DemoNotice />
+        <VerifyNotice />
       </PageHero>
 
       {children}

@@ -8,7 +8,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { PageHero } from "@/components/site/PageHero";
 import {
-  DemoNotice,
+  VerifyNotice,
   EmptyState,
   Section,
   SectionHeading,
@@ -63,7 +63,7 @@ function CountryGuides() {
         summary="Requirements differ by nationality. Each guide uses the same reusable template so you always know what comes next."
         crumbs={[{ label: "Country Guides" }]}
       >
-        <DemoNotice />
+        <VerifyNotice />
       </PageHero>
 
       <Section>

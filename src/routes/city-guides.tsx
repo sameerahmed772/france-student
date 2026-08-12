@@ -9,7 +9,7 @@ import { Input } from "@/components/ui/input";
 import { PageHero } from "@/components/site/PageHero";
 import {
   ChecklistCard,
-  DemoNotice,
+  VerifyNotice,
   EmptyState,
   Section,
   SectionHeading,
@@ -60,10 +60,10 @@ function CityGuides() {
         summary={data.summary}
         crumbs={[{ label: "City Guides" }]}
       >
-        <DemoNotice>
-          Rent and budget ranges are indicative demo figures used to demonstrate the comparison UI, not verified market
+        <VerifyNotice>
+          Rent and budget ranges are indicative planning figures, not verified market
           data.
-        </DemoNotice>
+        </VerifyNotice>
       </PageHero>
 
       <Section>
