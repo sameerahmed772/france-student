@@ -49,16 +49,27 @@ export function AIChat() {
     setBusy(true);
     try {
       const result = await ask({
-        data: { messages: next.filter((m) => m !== GREETING).slice(-12) },
+        data: {
+          messages: next
+            .filter((m) => m !== GREETING)
+            .slice(-12)
+            .map((m) => ({ role: m.role, content: m.content })),
+        },
       });
       setMessages((prev) => [
         ...prev,
-        {
-          role: "assistant",
-          content: result.ok
-            ? result.reply
-            : `I can't reach the assistant right now. Please email us at ${CONTACT_EMAIL} and we'll answer personally.`,
-        },
+        result.ok
+          ? {
+              role: "assistant" as const,
+              content: result.reply,
+              sources: result.sources,
+              uncertain: result.uncertain,
+            }
+          : {
+              role: "assistant" as const,
+              content: `I can't reach the assistant right now. Please email us at ${CONTACT_EMAIL} and we'll answer personally.`,
+              uncertain: true,
+            },
       ]);
     } catch {
       setMessages((prev) => [
