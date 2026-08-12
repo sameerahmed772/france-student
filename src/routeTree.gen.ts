@@ -26,8 +26,10 @@ import { Route as JobsRouteImport } from './routes/jobs'
 import { Route as LegalRouteImport } from './routes/legal'
 import { Route as MoneyRouteImport } from './routes/money'
 import { Route as NewsRouteImport } from './routes/news'
+import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ScholarshipsRouteImport } from './routes/scholarships'
 import { Route as StudyInFranceRouteImport } from './routes/study-in-france'
+import { Route as TermsRouteImport } from './routes/terms'
 import { Route as ToolsRouteImport } from './routes/tools'
 import { Route as VisaImmigrationRouteImport } from './routes/visa-immigration'
 import { Route as AuthenticatedAccountRouteImport } from './routes/_authenticated/account'
@@ -119,6 +121,11 @@ const NewsRoute = NewsRouteImport.update({
   path: '/news',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ScholarshipsRoute = ScholarshipsRouteImport.update({
   id: '/scholarships',
   path: '/scholarships',
@@ -127,6 +134,11 @@ const ScholarshipsRoute = ScholarshipsRouteImport.update({
 const StudyInFranceRoute = StudyInFranceRouteImport.update({
   id: '/study-in-france',
   path: '/study-in-france',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermsRoute = TermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ToolsRoute = ToolsRouteImport.update({
@@ -178,8 +190,10 @@ export interface FileRoutesByFullPath {
   '/legal': typeof LegalRoute
   '/money': typeof MoneyRoute
   '/news': typeof NewsRoute
+  '/privacy': typeof PrivacyRoute
   '/scholarships': typeof ScholarshipsRoute
   '/study-in-france': typeof StudyInFranceRoute
+  '/terms': typeof TermsRoute
   '/tools': typeof ToolsRoute
   '/visa-immigration': typeof VisaImmigrationRoute
   '/account': typeof AuthenticatedAccountRoute
@@ -204,8 +218,10 @@ export interface FileRoutesByTo {
   '/legal': typeof LegalRoute
   '/money': typeof MoneyRoute
   '/news': typeof NewsRoute
+  '/privacy': typeof PrivacyRoute
   '/scholarships': typeof ScholarshipsRoute
   '/study-in-france': typeof StudyInFranceRoute
+  '/terms': typeof TermsRoute
   '/tools': typeof ToolsRoute
   '/visa-immigration': typeof VisaImmigrationRoute
   '/account': typeof AuthenticatedAccountRoute
@@ -232,8 +248,10 @@ export interface FileRoutesById {
   '/legal': typeof LegalRoute
   '/money': typeof MoneyRoute
   '/news': typeof NewsRoute
+  '/privacy': typeof PrivacyRoute
   '/scholarships': typeof ScholarshipsRoute
   '/study-in-france': typeof StudyInFranceRoute
+  '/terms': typeof TermsRoute
   '/tools': typeof ToolsRoute
   '/visa-immigration': typeof VisaImmigrationRoute
   '/_authenticated/account': typeof AuthenticatedAccountRoute
@@ -260,8 +278,10 @@ export interface FileRouteTypes {
     | '/legal'
     | '/money'
     | '/news'
+    | '/privacy'
     | '/scholarships'
     | '/study-in-france'
+    | '/terms'
     | '/tools'
     | '/visa-immigration'
     | '/account'
@@ -286,8 +306,10 @@ export interface FileRouteTypes {
     | '/legal'
     | '/money'
     | '/news'
+    | '/privacy'
     | '/scholarships'
     | '/study-in-france'
+    | '/terms'
     | '/tools'
     | '/visa-immigration'
     | '/account'
@@ -313,8 +335,10 @@ export interface FileRouteTypes {
     | '/legal'
     | '/money'
     | '/news'
+    | '/privacy'
     | '/scholarships'
     | '/study-in-france'
+    | '/terms'
     | '/tools'
     | '/visa-immigration'
     | '/_authenticated/account'
@@ -341,8 +365,10 @@ export interface RootRouteChildren {
   LegalRoute: typeof LegalRoute
   MoneyRoute: typeof MoneyRoute
   NewsRoute: typeof NewsRoute
+  PrivacyRoute: typeof PrivacyRoute
   ScholarshipsRoute: typeof ScholarshipsRoute
   StudyInFranceRoute: typeof StudyInFranceRoute
+  TermsRoute: typeof TermsRoute
   ToolsRoute: typeof ToolsRoute
   VisaImmigrationRoute: typeof VisaImmigrationRoute
   ApiPublicPaymentsWebhookRoute: typeof ApiPublicPaymentsWebhookRoute
@@ -469,6 +495,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof NewsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/scholarships': {
       id: '/scholarships'
       path: '/scholarships'
@@ -481,6 +514,13 @@ declare module '@tanstack/react-router' {
       path: '/study-in-france'
       fullPath: '/study-in-france'
       preLoaderRoute: typeof StudyInFranceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terms': {
+      id: '/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof TermsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/tools': {
@@ -571,8 +611,10 @@ const rootRouteChildren: RootRouteChildren = {
   LegalRoute: LegalRoute,
   MoneyRoute: MoneyRoute,
   NewsRoute: NewsRoute,
+  PrivacyRoute: PrivacyRoute,
   ScholarshipsRoute: ScholarshipsRoute,
   StudyInFranceRoute: StudyInFranceRoute,
+  TermsRoute: TermsRoute,
   ToolsRoute: ToolsRoute,
   VisaImmigrationRoute: VisaImmigrationRoute,
   ApiPublicPaymentsWebhookRoute: ApiPublicPaymentsWebhookRoute,

@@ -140,6 +140,16 @@ export function Footer() {
                 Legal & disclaimer
               </Link>
             </li>
+            <li>
+              <Link to="/privacy" className="hover:text-foreground">
+                Privacy (GDPR)
+              </Link>
+            </li>
+            <li>
+              <Link to="/terms" className="hover:text-foreground">
+                Terms & conditions of sale
+              </Link>
+            </li>
           </ul>
         </div>
       </div>

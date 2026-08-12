@@ -6,11 +6,13 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import { applyFigures, useSiteFigures } from "@/lib/site-settings";
 import { DOCUMENT_RULES } from "@/lib/tools-data";
 
 export function DocumentChecker() {
   const [profile, setProfile] = useState<"non-eu" | "eu">("non-eu");
   const [have, setHave] = useState<string[]>([]);
+  const { figures } = useSiteFigures();
 
   const rules = useMemo(() => DOCUMENT_RULES.filter((r) => r.appliesTo.includes(profile)), [profile]);
   const missing = rules.filter((r) => !have.includes(r.id));
@@ -47,7 +49,7 @@ export function DocumentChecker() {
                 <Checkbox id={`doc-${r.id}`} checked={have.includes(r.id)} onCheckedChange={() => toggle(r.id)} className="mt-0.5" />
                 <div className="space-y-1">
                   <Label htmlFor={`doc-${r.id}`} className="cursor-pointer text-sm font-medium">
-                    {r.label}
+                    {applyFigures(r.label, figures)}
                     {r.critical ? (
                       <Badge variant="secondary" className="ml-2 bg-warning/15 text-warning-foreground">
                         Required
@@ -87,7 +89,7 @@ export function DocumentChecker() {
               ) : null}
               <ul className="space-y-1.5 text-sm text-muted-foreground">
                 {missing.map((m) => (
-                  <li key={m.id}>• {m.label}</li>
+                  <li key={m.id}>• {applyFigures(m.label, figures)}</li>
                 ))}
               </ul>
             </>

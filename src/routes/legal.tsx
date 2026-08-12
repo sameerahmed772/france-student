@@ -43,7 +43,23 @@ const BLOCKS = [
   },
   {
     title: "Data and privacy",
-    body: "Tools such as the budget calculator and roadmap builder store your answers in your browser's local storage only. Nothing is transmitted to a server, and the newsletter form in this build does not collect or send data.",
+    body: "Accounts, guidance requests, orders, feedback and AI questions are stored in our database and processed as described in our privacy policy, under the GDPR and the French Data Protection Act. Calculator and roadmap answers stay in your browser unless you are signed in and choose to save them. Full details, retention periods and your rights are on the Privacy page.",
+  },
+  {
+    title: "Publisher and hosting",
+    body: "France Student Hub is published as an independent information service. As required by the French LCEN (Article 6), the publisher's full legal identity, address and contact details, the publication director and the host's identity are provided on request at yafemedo@gmail.com and are added here as soon as the legal entity is registered.",
+  },
+  {
+    title: "Selling services online",
+    body: "Paid guidance is sold under our terms and conditions of sale, which set out prices, delivery, the 14-day right of withdrawal for consumers, legal guarantees and access to consumer mediation, in line with the French Consumer Code and Directive 2011/83/EU.",
+  },
+  {
+    title: "Accessibility",
+    body: "We aim to meet WCAG 2.1 AA and the European Accessibility Act: keyboard navigation, visible focus, sufficient contrast in both light and dark themes and descriptive labels. If something is unusable for you, tell us and we will fix it.",
+  },
+  {
+    title: "Reporting illegal or harmful content",
+    body: "Under the EU Digital Services Act you can report content you consider illegal or inaccurate by writing to yafemedo@gmail.com. We acknowledge reports, act without undue delay and explain our decision to the reporter.",
   },
   {
     title: "Corrections",

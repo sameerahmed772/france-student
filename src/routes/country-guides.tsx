@@ -16,6 +16,7 @@ import {
 } from "@/components/site/primitives";
 import { COUNTRIES } from "@/lib/content";
 import { getCountryGuide } from "@/lib/country-guides";
+import { applyFigures, useSiteFigures } from "@/lib/site-settings";
 import { cn } from "@/lib/utils";
 
 const DESC =
@@ -41,6 +42,7 @@ function CountryGuides() {
   const [query, setQuery] = useState("");
   const [region, setRegion] = useState<(typeof REGIONS)[number]>("All");
   const [selected, setSelected] = useState(COUNTRIES[0]!.slug);
+  const { figures } = useSiteFigures();
 
   const results = useMemo(
     () =>
@@ -175,7 +177,7 @@ function CountryGuides() {
                 <CardTitle className="text-base">{s.title}</CardTitle>
               </CardHeader>
               <CardContent className="space-y-4">
-                <p className="text-sm leading-relaxed text-muted-foreground">{s.body}</p>
+                <p className="text-sm leading-relaxed text-muted-foreground">{applyFigures(s.body, figures)}</p>
                 {s.bullets.length > 0 && (
                   <ul className="space-y-1.5 text-sm text-muted-foreground">
                     {s.bullets.map((b) => (
@@ -183,7 +185,7 @@ function CountryGuides() {
                         <span aria-hidden="true" className="text-brand">
                           •
                         </span>
-                        <span>{b}</span>
+                        <span>{applyFigures(b, figures)}</span>
                       </li>
                     ))}
                   </ul>
