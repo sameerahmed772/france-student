@@ -201,6 +201,8 @@ function AdminPage() {
           <TabsTrigger value="feedback">Feedback ({feedback.length})</TabsTrigger>
           <TabsTrigger value="questions">AI questions ({questions.length})</TabsTrigger>
           <TabsTrigger value="subscribers">Subscribers ({subscribers.length})</TabsTrigger>
+          <TabsTrigger value="activity">Auth activity</TabsTrigger>
+          <TabsTrigger value="access">Admin access</TabsTrigger>
           <TabsTrigger value="settings">Key figures</TabsTrigger>
         </TabsList>
 
