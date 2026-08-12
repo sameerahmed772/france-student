@@ -136,7 +136,7 @@ export function AIChat() {
                                 {m.sources.map((s) => (
                                   <Link
                                     key={s}
-                                    to={s}
+                                    to={s as "/"}
                                     onClick={() => setOpen(false)}
                                     className="rounded-full border border-border bg-card px-2 py-0.5 text-[11px] font-medium text-brand no-underline hover:bg-secondary"
                                   >
