@@ -22,6 +22,21 @@ const CITY_FACTOR: Record<string, number> = {
   "Smaller city": 0.88,
 };
 
+/** Monthly student transport pass by network, outside Île-de-France (Paris uses editable figures). */
+const TRANSPORT_BY_CITY: Record<string, { under26: number; over26: number; network: string }> = {
+  Paris: { under26: 33, over26: 90, network: "Île-de-France Mobilités (Imagine R / Navigo Mois)" },
+  Lyon: { under26: 35, over26: 71, network: "TCL" },
+  Bordeaux: { under26: 22, over26: 50, network: "TBM" },
+  Toulouse: { under26: 15, over26: 48, network: "Tisséo" },
+  Lille: { under26: 32, over26: 60, network: "ilévia" },
+  Montpellier: { under26: 0, over26: 0, network: "TAM (free for residents)" },
+  Nantes: { under26: 25, over26: 68, network: "TAN" },
+  Strasbourg: { under26: 28, over26: 54, network: "CTS" },
+  Rennes: { under26: 25, over26: 53, network: "STAR" },
+  Grenoble: { under26: 25, over26: 50, network: "M TAG" },
+  "Smaller city": { under26: 22, over26: 40, network: "Local network" },
+};
+
 const HOUSING_BASE: Record<string, number> = {
   "CROUS room": 300,
   "Shared flat (colocation)": 420,
