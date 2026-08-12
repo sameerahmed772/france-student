@@ -56,6 +56,58 @@ function friendlySignInError(message: string) {
   return message;
 }
 
+function relativeTime(ts: number) {
+  const seconds = Math.max(0, Math.round((Date.now() - ts) / 1000));
+  if (seconds < 60) return `${seconds}s ago`;
+  if (seconds < 3600) return `${Math.round(seconds / 60)} min ago`;
+  return new Date(ts).toLocaleString();
+}
+
+function EmailStatusPanel({
+  codeSentAt,
+  resetSentAt,
+  codeCooldown,
+  resetCooldown,
+}: {
+  codeSentAt: number | null;
+  resetSentAt: number | null;
+  codeCooldown: number;
+  resetCooldown: number;
+}) {
+  if (!codeSentAt && !resetSentAt) return null;
+  const rows = [
+    { label: "Verification code", sentAt: codeSentAt, cooldown: codeCooldown },
+    { label: "Password reset link", sentAt: resetSentAt, cooldown: resetCooldown },
+  ].filter((r) => r.sentAt);
+
+  return (
+    <div className="mt-6 rounded-lg border border-border bg-muted/40 p-4">
+      <p className="flex items-center gap-2 text-sm font-medium">
+        <MailCheck className="size-4" /> Email status for this browser
+      </p>
+      <ul className="mt-3 space-y-2 text-sm">
+        {rows.map((r) => (
+          <li key={r.label} className="flex flex-wrap items-center justify-between gap-2">
+            <span className="text-muted-foreground">
+              {r.label} &middot; last sent {relativeTime(r.sentAt as number)}
+            </span>
+            <span className={r.cooldown > 0 ? "text-muted-foreground" : "font-medium text-primary"}>
+              {r.cooldown > 0 ? `Resend available in ${r.cooldown}s` : "Resend available now"}
+            </span>
+          </li>
+        ))}
+      </ul>
+      <p className="mt-3 text-xs text-muted-foreground">
+        Not arriving? See the{" "}
+        <Link to="/login-help" className="underline underline-offset-4">
+          email troubleshooting checklist
+        </Link>
+        .
+      </p>
+    </div>
+  );
+}
+
 function SignupChecklist({ step }: { step: 1 | 2 | 3 }) {
   const steps = [
     { label: "Verification code sent to your email", done: step >= 1 },
@@ -248,6 +300,13 @@ function AuthPage() {
       <p className="mt-2 text-sm text-muted-foreground">
         Save your roadmap, budget, checklists and guidance requests in one place.
       </p>
+
+      <EmailStatusPanel
+        codeSentAt={codeSentAt}
+        resetSentAt={resetSentAt}
+        codeCooldown={codeCooldown}
+        resetCooldown={resetCooldown}
+      />
 
       {stage === "reset-sent" ? (
         <Card className="mt-8 border-border bg-card shadow-card">
