@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
-import { CheckCircle2, Circle, KeyRound, Loader2, LogIn, MailCheck, ShieldCheck, UserPlus } from "lucide-react";
+import { CheckCircle2, Circle, KeyRound, Loader2, LogIn, MailCheck, ShieldCheck, UserPlus, XCircle } from "lucide-react";
 import { toast } from "sonner";
 import { z } from "zod";
 
@@ -13,10 +13,11 @@ import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import {
   cooldownRemaining,
-  lastEmailSent,
+  lastEmailDelivery,
   logAuthActivity,
   recordEmailSent,
   startCooldown,
+  type EmailDelivery,
 } from "@/lib/auth-activity";
 
 const DESC =
@@ -169,16 +170,16 @@ function AuthPage() {
   const [signInHint, setSignInHint] = useState<string | null>(null);
   const [codeCooldown, setCodeCooldown] = useState(0);
   const [resetCooldown, setResetCooldown] = useState(0);
-  const [codeSentAt, setCodeSentAt] = useState<number | null>(null);
-  const [resetSentAt, setResetSentAt] = useState<number | null>(null);
+  const [codeStatus, setCodeStatus] = useState<EmailDelivery | null>(null);
+  const [resetStatus, setResetStatus] = useState<EmailDelivery | null>(null);
 
   useEffect(() => {
     const tick = () => {
       const key = email.trim().toLowerCase();
       setCodeCooldown(cooldownRemaining(`code:${key}`));
       setResetCooldown(cooldownRemaining(`reset:${key}`));
-      setCodeSentAt(lastEmailSent("code", key));
-      setResetSentAt(lastEmailSent("reset", key));
+      setCodeStatus(lastEmailDelivery("code", key));
+      setResetStatus(lastEmailDelivery("reset", key));
     };
     tick();
     const id = window.setInterval(tick, 1000);
@@ -327,8 +328,8 @@ function AuthPage() {
       </p>
 
       <EmailStatusPanel
-        codeSentAt={codeSentAt}
-        resetSentAt={resetSentAt}
+        codeStatus={codeStatus}
+        resetStatus={resetStatus}
         codeCooldown={codeCooldown}
         resetCooldown={resetCooldown}
       />
