@@ -24,6 +24,7 @@ import { Route as HelpRouteImport } from './routes/help'
 import { Route as HousingRouteImport } from './routes/housing'
 import { Route as JobsRouteImport } from './routes/jobs'
 import { Route as LegalRouteImport } from './routes/legal'
+import { Route as LoginHelpRouteImport } from './routes/login-help'
 import { Route as MoneyRouteImport } from './routes/money'
 import { Route as NewsRouteImport } from './routes/news'
 import { Route as PrivacyRouteImport } from './routes/privacy'
@@ -112,6 +113,11 @@ const LegalRoute = LegalRouteImport.update({
   path: '/legal',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LoginHelpRoute = LoginHelpRouteImport.update({
+  id: '/login-help',
+  path: '/login-help',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MoneyRoute = MoneyRouteImport.update({
   id: '/money',
   path: '/money',
@@ -194,6 +200,7 @@ export interface FileRoutesByFullPath {
   '/housing': typeof HousingRoute
   '/jobs': typeof JobsRoute
   '/legal': typeof LegalRoute
+  '/login-help': typeof LoginHelpRoute
   '/money': typeof MoneyRoute
   '/news': typeof NewsRoute
   '/privacy': typeof PrivacyRoute
@@ -223,6 +230,7 @@ export interface FileRoutesByTo {
   '/housing': typeof HousingRoute
   '/jobs': typeof JobsRoute
   '/legal': typeof LegalRoute
+  '/login-help': typeof LoginHelpRoute
   '/money': typeof MoneyRoute
   '/news': typeof NewsRoute
   '/privacy': typeof PrivacyRoute
@@ -254,6 +262,7 @@ export interface FileRoutesById {
   '/housing': typeof HousingRoute
   '/jobs': typeof JobsRoute
   '/legal': typeof LegalRoute
+  '/login-help': typeof LoginHelpRoute
   '/money': typeof MoneyRoute
   '/news': typeof NewsRoute
   '/privacy': typeof PrivacyRoute
@@ -285,6 +294,7 @@ export interface FileRouteTypes {
     | '/housing'
     | '/jobs'
     | '/legal'
+    | '/login-help'
     | '/money'
     | '/news'
     | '/privacy'
@@ -314,6 +324,7 @@ export interface FileRouteTypes {
     | '/housing'
     | '/jobs'
     | '/legal'
+    | '/login-help'
     | '/money'
     | '/news'
     | '/privacy'
@@ -344,6 +355,7 @@ export interface FileRouteTypes {
     | '/housing'
     | '/jobs'
     | '/legal'
+    | '/login-help'
     | '/money'
     | '/news'
     | '/privacy'
@@ -375,6 +387,7 @@ export interface RootRouteChildren {
   HousingRoute: typeof HousingRoute
   JobsRoute: typeof JobsRoute
   LegalRoute: typeof LegalRoute
+  LoginHelpRoute: typeof LoginHelpRoute
   MoneyRoute: typeof MoneyRoute
   NewsRoute: typeof NewsRoute
   PrivacyRoute: typeof PrivacyRoute
@@ -492,6 +505,13 @@ declare module '@tanstack/react-router' {
       path: '/legal'
       fullPath: '/legal'
       preLoaderRoute: typeof LegalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login-help': {
+      id: '/login-help'
+      path: '/login-help'
+      fullPath: '/login-help'
+      preLoaderRoute: typeof LoginHelpRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/money': {
@@ -629,6 +649,7 @@ const rootRouteChildren: RootRouteChildren = {
   HousingRoute: HousingRoute,
   JobsRoute: JobsRoute,
   LegalRoute: LegalRoute,
+  LoginHelpRoute: LoginHelpRoute,
   MoneyRoute: MoneyRoute,
   NewsRoute: NewsRoute,
   PrivacyRoute: PrivacyRoute,
