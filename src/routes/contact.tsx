@@ -14,6 +14,10 @@ import { Section, SectionHeading, SourcePolicyBlock } from "@/components/site/pr
 import { ReviewGrid, ReviewsSummary } from "@/components/site/Reviews";
 import { CONTACT_EMAIL, GUIDANCE_PLANS } from "@/lib/tools-data";
 import { cn } from "@/lib/utils";
+import { toast } from "sonner";
+import { supabase } from "@/integrations/supabase/client";
+import { useAuth } from "@/hooks/useAuth";
+import { useCart } from "@/lib/cart";
 
 const DESC =
   "Contact France Student Hub for free guidance, a 1:1 call or a full file review. Email us and get practical help with your French studies.";
