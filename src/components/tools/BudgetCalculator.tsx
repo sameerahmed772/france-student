@@ -73,13 +73,13 @@ export function BudgetCalculator() {
 
   const rows = useMemo(() => {
     const factor = CITY_FACTOR[state.city] ?? 1;
-    const rent = HOUSING_BASE[state.housing] * factor;
+    const rent = (HOUSING_BASE[state.housing] ?? 420) * factor;
     const food = (state.campusMeals ? 190 : 260) * (0.9 + factor * 0.12);
     const transport = state.transport ? 32 * factor : 0;
     const phoneInternet = 22;
     const insurance = 18;
     const supplies = 30;
-    const leisure = [45, 80, 130, 200][state.lifestyle] * (0.9 + factor * 0.1);
+    const leisure = ([45, 80, 130, 200][state.lifestyle] ?? 130) * (0.9 + factor * 0.1);
     const aid = state.housingAid ? -Math.min(180, rent * 0.28) : 0;
 
     return [
@@ -143,7 +143,7 @@ export function BudgetCalculator() {
 
           <div className="space-y-3">
             <Label htmlFor="budget-lifestyle">
-              Lifestyle: {["Very frugal", "Frugal", "Balanced", "Comfortable"][state.lifestyle]}
+              Lifestyle: {["Very frugal", "Frugal", "Balanced", "Comfortable"][state.lifestyle] ?? "Balanced"}
             </Label>
             <Slider
               id="budget-lifestyle"
@@ -151,7 +151,7 @@ export function BudgetCalculator() {
               max={3}
               step={1}
               value={[state.lifestyle]}
-              onValueChange={([v]) => setState((s) => ({ ...s, lifestyle: v }))}
+              onValueChange={([v]) => setState((s) => ({ ...s, lifestyle: v ?? s.lifestyle }))}
               aria-label="Lifestyle level"
             />
           </div>

@@ -173,7 +173,7 @@ export function RoadmapDialog({
   );
 
   const set = (key: keyof RoadmapAnswers, value: string) => setAnswers((p) => ({ ...p, [key]: value }));
-  const current = steps[step];
+  const current = steps[step] ?? steps[0]!;
   const currentValue = answers[current.key as keyof RoadmapAnswers];
 
   const finish = () => {
