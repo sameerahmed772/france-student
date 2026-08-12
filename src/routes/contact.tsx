@@ -35,14 +35,35 @@ export const Route = createFileRoute("/contact")({
 const TOPICS = ["Visa & residence permit", "Housing", "Admissions & Campus France", "Money & scholarships", "Work & jobs", "Something else"];
 
 function ContactForm() {
+  const { user } = useAuth();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [topic, setTopic] = useState(TOPICS[0]!);
   const [message, setMessage] = useState("");
+  const [saving, setSaving] = useState(false);
 
   const mailto = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
     `[France Student Hub] ${topic}`,
   )}&body=${encodeURIComponent(`Name: ${name}\nEmail: ${email}\nTopic: ${topic}\n\n${message}`)}`;
+
+  async function submit() {
+    if (name.trim().length < 2) return toast.error("Enter your name");
+    if (!/^\S+@\S+\.\S+$/.test(email.trim())) return toast.error("Enter a valid email");
+    if (message.trim().length < 15) return toast.error("Please describe your situation (at least 15 characters)");
+    setSaving(true);
+    const { error } = await supabase.from("contact_requests").insert({
+      user_id: user?.id ?? null,
+      full_name: name.trim().slice(0, 100),
+      email: email.trim().slice(0, 255),
+      topic,
+      message: message.trim().slice(0, 4000),
+    });
+    setSaving(false);
+    if (error) return toast.error(error.message);
+    toast.success("Request received — we'll reply by email.");
+    window.location.href = mailto;
+  }
+
 
   return (
     <Card className="border-border bg-card shadow-card">
