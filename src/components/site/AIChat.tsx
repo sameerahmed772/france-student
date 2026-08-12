@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
-import { Bot, MessageSquare, Send, Sparkles, User, X } from "lucide-react";
+import { Link } from "@tanstack/react-router";
+import { AlertTriangle, Bot, MessageSquare, Send, Sparkles, User, X } from "lucide-react";
 import ReactMarkdown from "react-markdown";
 
 import { Button } from "@/components/ui/button";
@@ -11,7 +12,8 @@ import { askAssistant } from "@/lib/chat.functions";
 import { CONTACT_EMAIL } from "@/lib/tools-data";
 import { cn } from "@/lib/utils";
 
-type Message = { role: "user" | "assistant"; content: string };
+type Message = { role: "user" | "assistant"; content: string; sources?: string[]; uncertain?: boolean };
+
 
 const GREETING: Message = {
   role: "assistant",
