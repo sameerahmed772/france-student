@@ -64,41 +64,65 @@ function relativeTime(ts: number) {
 }
 
 function EmailStatusPanel({
-  codeSentAt,
-  resetSentAt,
+  codeStatus,
+  resetStatus,
   codeCooldown,
   resetCooldown,
 }: {
-  codeSentAt: number | null;
-  resetSentAt: number | null;
+  codeStatus: EmailDelivery | null;
+  resetStatus: EmailDelivery | null;
   codeCooldown: number;
   resetCooldown: number;
 }) {
-  if (!codeSentAt && !resetSentAt) return null;
+  if (!codeStatus && !resetStatus) return null;
   const rows = [
-    { label: "Verification code", sentAt: codeSentAt, cooldown: codeCooldown },
-    { label: "Password reset link", sentAt: resetSentAt, cooldown: resetCooldown },
-  ].filter((r) => r.sentAt);
+    { label: "Verification code", status: codeStatus, cooldown: codeCooldown },
+    { label: "Password reset link", status: resetStatus, cooldown: resetCooldown },
+  ].filter((r): r is { label: string; status: EmailDelivery; cooldown: number } => Boolean(r.status));
 
   return (
     <div className="mt-6 rounded-lg border border-border bg-muted/40 p-4">
       <p className="flex items-center gap-2 text-sm font-medium">
         <MailCheck className="size-4" /> Email status for this browser
       </p>
-      <ul className="mt-3 space-y-2 text-sm">
+      <ul className="mt-3 space-y-3 text-sm">
         {rows.map((r) => (
-          <li key={r.label} className="flex flex-wrap items-center justify-between gap-2">
-            <span className="text-muted-foreground">
-              {r.label} &middot; last sent {relativeTime(r.sentAt as number)}
-            </span>
-            <span className={r.cooldown > 0 ? "text-muted-foreground" : "font-medium text-primary"}>
-              {r.cooldown > 0 ? `Resend available in ${r.cooldown}s` : "Resend available now"}
-            </span>
+          <li key={r.label} className="space-y-1">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="text-muted-foreground">
+                {r.label} &middot; last sent {relativeTime(r.status.at)}
+              </span>
+              <span className={r.cooldown > 0 ? "text-muted-foreground" : "font-medium text-primary"}>
+                {r.cooldown > 0 ? `Resend available in ${r.cooldown}s` : "Resend available now"}
+              </span>
+            </div>
+            <p className="flex items-start gap-2 text-xs">
+              {r.status.accepted ? (
+                <>
+                  <CheckCircle2 className="mt-0.5 size-3.5 shrink-0 text-primary" />
+                  <span className="text-muted-foreground">
+                    Accepted for delivery by the mail service. Delivery to your inbox can take a minute; check spam if it
+                    is missing.
+                  </span>
+                </>
+              ) : (
+                <>
+                  <XCircle className="mt-0.5 size-3.5 shrink-0 text-destructive" />
+                  <span className="text-destructive">
+                    Not accepted: {r.status.detail ?? "the mail service refused the request"}
+                  </span>
+                </>
+              )}
+            </p>
           </li>
         ))}
       </ul>
       <p className="mt-3 text-xs text-muted-foreground">
-        Not arriving? See the{" "}
+        Have a code already?{" "}
+        <Link to="/verify" className="underline underline-offset-4">
+          Enter it on the verification page
+        </Link>
+        . Nothing arriving? See the{" "}
         <Link to="/login-help" className="underline underline-offset-4">
           email troubleshooting checklist
         </Link>
@@ -107,6 +131,7 @@ function EmailStatusPanel({
     </div>
   );
 }
+
 
 function SignupChecklist({ step }: { step: 1 | 2 | 3 }) {
   const steps = [
