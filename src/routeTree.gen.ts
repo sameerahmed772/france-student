@@ -10,13 +10,16 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as CityGuidesRouteImport } from './routes/city-guides'
 import { Route as CountryGuidesRouteImport } from './routes/country-guides'
 import { Route as CrousStudentLifeRouteImport } from './routes/crous-student-life'
 import { Route as DocumentsRouteImport } from './routes/documents'
 import { Route as FrenchLanguageRouteImport } from './routes/french-language'
 import { Route as HealthcareRouteImport } from './routes/healthcare'
+import { Route as HelpRouteImport } from './routes/help'
 import { Route as HousingRouteImport } from './routes/housing'
 import { Route as JobsRouteImport } from './routes/jobs'
+import { Route as LegalRouteImport } from './routes/legal'
 import { Route as MoneyRouteImport } from './routes/money'
 import { Route as NewsRouteImport } from './routes/news'
 import { Route as ScholarshipsRouteImport } from './routes/scholarships'
@@ -27,6 +30,11 @@ import { Route as VisaImmigrationRouteImport } from './routes/visa-immigration'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CityGuidesRoute = CityGuidesRouteImport.update({
+  id: '/city-guides',
+  path: '/city-guides',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CountryGuidesRoute = CountryGuidesRouteImport.update({
@@ -54,6 +62,11 @@ const HealthcareRoute = HealthcareRouteImport.update({
   path: '/healthcare',
   getParentRoute: () => rootRouteImport,
 } as any)
+const HelpRoute = HelpRouteImport.update({
+  id: '/help',
+  path: '/help',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const HousingRoute = HousingRouteImport.update({
   id: '/housing',
   path: '/housing',
@@ -62,6 +75,11 @@ const HousingRoute = HousingRouteImport.update({
 const JobsRoute = JobsRouteImport.update({
   id: '/jobs',
   path: '/jobs',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LegalRoute = LegalRouteImport.update({
+  id: '/legal',
+  path: '/legal',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MoneyRoute = MoneyRouteImport.update({
@@ -97,13 +115,16 @@ const VisaImmigrationRoute = VisaImmigrationRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/city-guides': typeof CityGuidesRoute
   '/country-guides': typeof CountryGuidesRoute
   '/crous-student-life': typeof CrousStudentLifeRoute
   '/documents': typeof DocumentsRoute
   '/french-language': typeof FrenchLanguageRoute
   '/healthcare': typeof HealthcareRoute
+  '/help': typeof HelpRoute
   '/housing': typeof HousingRoute
   '/jobs': typeof JobsRoute
+  '/legal': typeof LegalRoute
   '/money': typeof MoneyRoute
   '/news': typeof NewsRoute
   '/scholarships': typeof ScholarshipsRoute
@@ -113,13 +134,16 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/city-guides': typeof CityGuidesRoute
   '/country-guides': typeof CountryGuidesRoute
   '/crous-student-life': typeof CrousStudentLifeRoute
   '/documents': typeof DocumentsRoute
   '/french-language': typeof FrenchLanguageRoute
   '/healthcare': typeof HealthcareRoute
+  '/help': typeof HelpRoute
   '/housing': typeof HousingRoute
   '/jobs': typeof JobsRoute
+  '/legal': typeof LegalRoute
   '/money': typeof MoneyRoute
   '/news': typeof NewsRoute
   '/scholarships': typeof ScholarshipsRoute
@@ -130,13 +154,16 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/city-guides': typeof CityGuidesRoute
   '/country-guides': typeof CountryGuidesRoute
   '/crous-student-life': typeof CrousStudentLifeRoute
   '/documents': typeof DocumentsRoute
   '/french-language': typeof FrenchLanguageRoute
   '/healthcare': typeof HealthcareRoute
+  '/help': typeof HelpRoute
   '/housing': typeof HousingRoute
   '/jobs': typeof JobsRoute
+  '/legal': typeof LegalRoute
   '/money': typeof MoneyRoute
   '/news': typeof NewsRoute
   '/scholarships': typeof ScholarshipsRoute
@@ -148,13 +175,16 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/city-guides'
     | '/country-guides'
     | '/crous-student-life'
     | '/documents'
     | '/french-language'
     | '/healthcare'
+    | '/help'
     | '/housing'
     | '/jobs'
+    | '/legal'
     | '/money'
     | '/news'
     | '/scholarships'
@@ -164,13 +194,16 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/city-guides'
     | '/country-guides'
     | '/crous-student-life'
     | '/documents'
     | '/french-language'
     | '/healthcare'
+    | '/help'
     | '/housing'
     | '/jobs'
+    | '/legal'
     | '/money'
     | '/news'
     | '/scholarships'
@@ -180,13 +213,16 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/city-guides'
     | '/country-guides'
     | '/crous-student-life'
     | '/documents'
     | '/french-language'
     | '/healthcare'
+    | '/help'
     | '/housing'
     | '/jobs'
+    | '/legal'
     | '/money'
     | '/news'
     | '/scholarships'
@@ -197,13 +233,16 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  CityGuidesRoute: typeof CityGuidesRoute
   CountryGuidesRoute: typeof CountryGuidesRoute
   CrousStudentLifeRoute: typeof CrousStudentLifeRoute
   DocumentsRoute: typeof DocumentsRoute
   FrenchLanguageRoute: typeof FrenchLanguageRoute
   HealthcareRoute: typeof HealthcareRoute
+  HelpRoute: typeof HelpRoute
   HousingRoute: typeof HousingRoute
   JobsRoute: typeof JobsRoute
+  LegalRoute: typeof LegalRoute
   MoneyRoute: typeof MoneyRoute
   NewsRoute: typeof NewsRoute
   ScholarshipsRoute: typeof ScholarshipsRoute
@@ -219,6 +258,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/city-guides': {
+      id: '/city-guides'
+      path: '/city-guides'
+      fullPath: '/city-guides'
+      preLoaderRoute: typeof CityGuidesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/country-guides': {
@@ -256,6 +302,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof HealthcareRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/help': {
+      id: '/help'
+      path: '/help'
+      fullPath: '/help'
+      preLoaderRoute: typeof HelpRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/housing': {
       id: '/housing'
       path: '/housing'
@@ -268,6 +321,13 @@ declare module '@tanstack/react-router' {
       path: '/jobs'
       fullPath: '/jobs'
       preLoaderRoute: typeof JobsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/legal': {
+      id: '/legal'
+      path: '/legal'
+      fullPath: '/legal'
+      preLoaderRoute: typeof LegalRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/money': {
@@ -317,13 +377,16 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  CityGuidesRoute: CityGuidesRoute,
   CountryGuidesRoute: CountryGuidesRoute,
   CrousStudentLifeRoute: CrousStudentLifeRoute,
   DocumentsRoute: DocumentsRoute,
   FrenchLanguageRoute: FrenchLanguageRoute,
   HealthcareRoute: HealthcareRoute,
+  HelpRoute: HelpRoute,
   HousingRoute: HousingRoute,
   JobsRoute: JobsRoute,
+  LegalRoute: LegalRoute,
   MoneyRoute: MoneyRoute,
   NewsRoute: NewsRoute,
   ScholarshipsRoute: ScholarshipsRoute,
