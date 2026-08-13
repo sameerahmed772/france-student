@@ -9,9 +9,9 @@ export const SITE_NAME = "France Student Hub";
 
 export const PAGE_SEO = {
   "/": {
-    title: "France for International Students | Study & Live Guide",
+    title: "Study in France: Visa, Housing & Tools | France Student Hub",
     description:
-      "Guides, tools and checklists for international students in France: visas, housing, budgets, scholarships, jobs and residence permits, country by country.",
+      "The complete guide to studying in France as an international student — visas, housing, budget tools, roadmaps, and advice to live, work and stay.",
   },
   "/study-in-france": {
     title: "Study in France: Universities, Tuition & Applications",
