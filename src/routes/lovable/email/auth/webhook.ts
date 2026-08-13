@@ -9,7 +9,7 @@ import { EmailChangeEmail } from '@/lib/email-templates/email-change'
 import { ReauthenticationEmail } from '@/lib/email-templates/reauthentication'
 
 // Configuration
-const SITE_NAME = "france-student"
+const SITE_NAME = "France Student Hub"
 const SENDER_DOMAIN = "notify.francestudentguide.com"
 const ROOT_DOMAIN = "francestudentguide.com"
 const FROM_DOMAIN = "francestudentguide.com"
@@ -24,17 +24,18 @@ const handler = createAuthEmailHandler({
   sendUrl: process.env['LOVABLE_SEND_URL'],
   emails: {
     signup: {
-      subject: 'Confirm your email',
+      subject: 'Your France Student Hub verification code',
       render: (data) =>
         React.createElement(SignupEmail, {
           siteName: SITE_NAME,
           siteUrl: SITE_URL,
           recipient: data.email,
           confirmationUrl: data.url,
+          token: data.token ?? undefined,
         }),
     },
     invite: {
-      subject: "You've been invited",
+      subject: "You've been invited to France Student Hub",
       render: (data) =>
         React.createElement(InviteEmail, {
           siteName: SITE_NAME,
@@ -43,19 +44,21 @@ const handler = createAuthEmailHandler({
         }),
     },
     magiclink: {
-      subject: 'Your login link',
+      subject: 'Your France Student Hub sign-in link',
       render: (data) =>
         React.createElement(MagicLinkEmail, {
           siteName: SITE_NAME,
           confirmationUrl: data.url,
+          token: data.token ?? undefined,
         }),
     },
     recovery: {
-      subject: 'Reset your password',
+      subject: 'Reset your France Student Hub password',
       render: (data) =>
         React.createElement(RecoveryEmail, {
           siteName: SITE_NAME,
           confirmationUrl: data.url,
+          token: data.token ?? undefined,
         }),
     },
     email_change: {
@@ -67,12 +70,13 @@ const handler = createAuthEmailHandler({
           email: data.email,
           newEmail: data.new_email ?? '',
           confirmationUrl: data.url,
+          token: data.token ?? undefined,
         }),
     },
     reauthentication: {
       subject: 'Your verification code',
       render: (data) =>
-        React.createElement(ReauthenticationEmail, { token: data.token ?? '' }),
+        React.createElement(ReauthenticationEmail, { token: data.token ?? '', siteName: SITE_NAME }),
     },
   },
 })
