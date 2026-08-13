@@ -30,6 +30,7 @@ import { Route as NewsRouteImport } from './routes/news'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as ScholarshipsRouteImport } from './routes/scholarships'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as StudyInFranceRouteImport } from './routes/study-in-france'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as ToolsRouteImport } from './routes/tools'
@@ -144,6 +145,11 @@ const ScholarshipsRoute = ScholarshipsRouteImport.update({
   path: '/scholarships',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const StudyInFranceRoute = StudyInFranceRouteImport.update({
   id: '/study-in-france',
   path: '/study-in-france',
@@ -212,6 +218,7 @@ export interface FileRoutesByFullPath {
   '/privacy': typeof PrivacyRoute
   '/reset-password': typeof ResetPasswordRoute
   '/scholarships': typeof ScholarshipsRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/study-in-france': typeof StudyInFranceRoute
   '/terms': typeof TermsRoute
   '/tools': typeof ToolsRoute
@@ -243,6 +250,7 @@ export interface FileRoutesByTo {
   '/privacy': typeof PrivacyRoute
   '/reset-password': typeof ResetPasswordRoute
   '/scholarships': typeof ScholarshipsRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/study-in-france': typeof StudyInFranceRoute
   '/terms': typeof TermsRoute
   '/tools': typeof ToolsRoute
@@ -276,6 +284,7 @@ export interface FileRoutesById {
   '/privacy': typeof PrivacyRoute
   '/reset-password': typeof ResetPasswordRoute
   '/scholarships': typeof ScholarshipsRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/study-in-france': typeof StudyInFranceRoute
   '/terms': typeof TermsRoute
   '/tools': typeof ToolsRoute
@@ -309,6 +318,7 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/reset-password'
     | '/scholarships'
+    | '/sitemap.xml'
     | '/study-in-france'
     | '/terms'
     | '/tools'
@@ -340,6 +350,7 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/reset-password'
     | '/scholarships'
+    | '/sitemap.xml'
     | '/study-in-france'
     | '/terms'
     | '/tools'
@@ -372,6 +383,7 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/reset-password'
     | '/scholarships'
+    | '/sitemap.xml'
     | '/study-in-france'
     | '/terms'
     | '/tools'
@@ -405,6 +417,7 @@ export interface RootRouteChildren {
   PrivacyRoute: typeof PrivacyRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   ScholarshipsRoute: typeof ScholarshipsRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   StudyInFranceRoute: typeof StudyInFranceRoute
   TermsRoute: typeof TermsRoute
   ToolsRoute: typeof ToolsRoute
@@ -562,6 +575,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ScholarshipsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/study-in-france': {
       id: '/study-in-france'
       path: '/study-in-france'
@@ -675,6 +695,7 @@ const rootRouteChildren: RootRouteChildren = {
   PrivacyRoute: PrivacyRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   ScholarshipsRoute: ScholarshipsRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
   StudyInFranceRoute: StudyInFranceRoute,
   TermsRoute: TermsRoute,
   ToolsRoute: ToolsRoute,
