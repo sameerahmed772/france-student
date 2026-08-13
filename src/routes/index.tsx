@@ -26,14 +26,14 @@ import { VerifyNotice, Eyebrow, Section, SectionHeading } from "@/components/sit
 import { COUNTRIES, JOURNEYS, NEWS, POPULAR_GUIDES, ROADMAP_PHASES, TRUSTED_SOURCES } from "@/lib/content";
 
 const DESC =
-  "Study, visa, housing, money, health and admin guidance for international students in France — dated, sourced and built around your journey.";
+  "The complete guide to studying in France as an international student — visas, housing, budget tools, roadmaps, and advice to live, work and stay.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "France Student Hub — Study, live and stay in France" },
+      { title: "Study in France: Visa, Housing & Tools | France Student Hub" },
       { name: "description", content: DESC },
-      { property: "og:title", content: "France Student Hub — Study, live and stay in France" },
+      { property: "og:title", content: "Study in France: Visa, Housing & Tools | France Student Hub" },
       { property: "og:description", content: DESC },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
