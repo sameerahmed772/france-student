@@ -1,68 +1,453 @@
-# France Student Navigator
+# 🇫🇷 France Student Guide
 
-Build a professional, production-quality web platform for international students in France. Product positioning: “France for International Students — everything you need to study, live, work and stay in France.” This is intended to become a scalable content + tools + directory platform, not a simple blog.
+> **Everything international students need to study, live, work and stay in France.**
 
-Design direction: premium modern editorial SaaS aesthetic, trustworthy and welcoming, strong accessibility, excellent mobile experience. Use a restrained navy/indigo + warm off-white palette with subtle gradients, rounded cards, crisp typography, plenty of whitespace, refined icons, tasteful micro-interactions, and no cheesy stock-photo look. Make it feel like a credible France-focused student product. Build responsive desktop/tablet/mobile layouts.
+[![Website](https://img.shields.io/badge/Website-francestudentguide.com-1f2937?style=flat-square)](https://francestudentguide.com)
+[![Built with React](https://img.shields.io/badge/React-TypeScript-3178C6?style=flat-square&logo=react)](https://react.dev)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind-CSS-06B6D4?style=flat-square&logo=tailwindcss)](https://tailwindcss.com)
+[![License](https://img.shields.io/badge/License-TBD-lightgrey?style=flat-square)](#license)
 
-Create the initial information architecture and polished UI for these routes/areas:
-- Home
-- Study in France
-- Country Guides
-- Visa & Immigration
-- Housing & Domiciliation
-- Money & Financial Aid
-- CROUS & Student Life
-- Healthcare & Social Security
-- Documents & Administration
-- Jobs & Apprenticeships
-- French Language
-- City Guides
+**France Student Guide** is a France-focused platform designed to help international students navigate every stage of their journey — from choosing a university and applying for a visa to finding housing, managing administration, working, and eventually building a life in France.
+
+🌐 **Live website:** https://francestudentguide.com
+
+---
+
+## 🎯 Mission
+
+Moving to France as an international student can involve dozens of separate processes, websites, documents and deadlines.
+
+France Student Guide brings these resources together into one structured platform.
+
+The goal is simple:
+
+> **Make studying and living in France easier, clearer and more accessible for international students.**
+
+The platform combines:
+
+- 📚 Step-by-step student guides
+- 🛂 Visa & immigration information
+- 🏠 Housing and domiciliation resources
+- 💶 Money, banking & financial aid
+- 🎓 University and admissions guidance
+- 🏥 Healthcare & social security information
+- 💼 Jobs & apprenticeships
+- 🇫🇷 French-language resources
+- 📰 Student news and policy updates
+- 🧰 Practical tools and calculators
+- 🗺️ Personalized student roadmaps
+- 🤝 Student support and assistance directories
+
+---
+
+# ✨ Features
+
+## 🎓 Study in France
+
+Guidance for students researching and applying to French higher education.
+
+Topics include:
+
+- Universities
+- Grandes écoles
+- Engineering schools
+- Business schools
+- Bachelor's programmes
+- Master's programmes
+- Doctoral studies
+- Admissions
+- Tuition fees
+- Application platforms
+- Campus France
+- Études en France
+- Parcoursup
+- Mon Master
+- Application timelines
+- Required documents
+
+---
+
+## 🌍 Country Guides
+
+Country-specific routes for students coming to France.
+
+Each guide follows a reusable structure:
+
+1. Admissions
+2. Campus France / Études en France
+3. Visa requirements
+4. Required documents
+5. Financial proof
+6. Application process
+7. Arrival in France
+8. First 30 days
+9. Common mistakes
+10. Official resources
+
+Current country coverage includes countries such as:
+
+- 🇧🇩 Bangladesh
+- 🇮🇳 India
+- 🇳🇬 Nigeria
+- 🇨🇲 Cameroon
+- 🇲🇦 Morocco
+- 🇩🇿 Algeria
+- 🇹🇳 Tunisia
+- 🇵🇰 Pakistan
+- 🇨🇳 China
+- 🇻🇳 Vietnam
+- 🇮🇩 Indonesia
+- 🇧🇷 Brazil
+- 🇲🇽 Mexico
+- 🇺🇸 United States
+- 🇨🇦 Canada
+- 🇬🇧 United Kingdom
+- 🇮🇪 Ireland
+- 🇩🇪 Germany
+- 🇪🇸 Spain
+- 🇮🇹 Italy
+- 🇨🇭 Switzerland
+
+More countries can be added through the same content structure.
+
+---
+
+## 🛂 Visa & Immigration
+
+Information covering the major immigration processes international students encounter in France.
+
+Topics include:
+
+- Student visas
+- VLS-TS
+- Visa validation
+- ANEF
+- Residence permits
+- Residence permit renewal
+- Change of address
+- Lost residence permits
+- Administrative problems
+- Refusals
+- Post-study immigration routes
+
+> ⚠️ France Student Guide provides general informational content and is **not a substitute for legal advice**. Always verify important immigration information with the relevant French administration or official source.
+
+---
+
+## 🏠 Housing & Domiciliation
+
+Resources for finding accommodation and establishing proof of residence.
+
+Topics include:
+
+- CROUS housing
+- Student residences
+- Private rentals
+- Visale
+- DossierFacile
+- Rental applications
+- Guarantors
+- Rental documents
+- Proof of address
+- Attestation d'hébergement
+- Domiciliation
+- Free domiciliation options
+- Associations
+- Rental scams
+- Housing assistance
+
+---
+
+## 💶 Money & Financial Aid
+
+Practical financial resources for international students.
+
+Topics include:
+
+- Student budgets
+- Cost of living
+- Bank accounts
+- CAF
+- Housing assistance
+- Financial proof
 - Scholarships
-- Student News & Updates
-- Tools & Calculators
-- Help / “I Have a Problem”
+- Tuition fees
+- Student discounts
+- Managing monthly expenses
 
-Homepage should include: strong hero with headline and search/input (“What do you need help with?”), four primary journey cards (I want to study in France / I have a visa question / I need housing & admin help / I already study in France), country selector, popular guides, latest rule changes/news, a “Your France Student Roadmap” explainer, featured tools, trusted-source strip, and newsletter CTA. Include a clear “Last verified” / “Official source” pattern on informational cards where relevant.
+---
 
-Include a polished global header/nav with search, mega-menu style category access, and clear CTA for “Build my roadmap”. Include footer with all major categories, legal/disclaimer links, source policy, and newsletter signup.
+## 🏥 Healthcare & Social Security
 
-Country Guides page: searchable/filterable cards for countries (start with Bangladesh, India, Nigeria, Cameroon, Morocco, Algeria, Tunisia, Pakistan, China, Vietnam, Indonesia, Brazil, Mexico, USA, Canada, UK) and show a reusable country-guide template concept with: admissions, Campus France/Études en France, visa, documents, financial proof, arrival, first 30 days, common mistakes, official links.
+Guidance for navigating the French healthcare system.
 
-Visa & Immigration page: interactive-style cards for student visa, VLS-TS, ANEF, residence permit renewal, change of address, lost permit, refusal/problem scenarios, post-study routes. Clearly distinguish general information from legal advice. Use date/verification metadata.
+Topics include:
 
-Housing page: CROUS, private residence, Visale, DossierFacile, rental process, scams, proof of address, attestation d’hébergement, domiciliation (including free/association concept). Add a “find help near you” directory teaser.
+- French social security
+- Ameli
+- Carte Vitale
+- Health insurance
+- Mutuelle
+- Doctors
+- Healthcare registration
+- Student healthcare
+- Administrative documents
 
-News page: polished timeline/list UI for “what changed?” with categories Immigration, Visa, CAF, CROUS, Universities, Tuition, Housing, Jobs; each item has date, impact badge, who is affected, and official-source link. Use realistic demo data and clearly mark it as sample/demo content rather than claiming live facts.
+---
 
-Tools page: cards for budget calculator, personalized checklist, application timeline, document checker, university finder, scholarship finder, and student roadmap. Build at least a functional front-end budget calculator and a “Build my roadmap” multi-step modal/form that asks nationality, degree, city, arrival date, accommodation status and visa status, then shows a personalized sample action plan. Persist state locally.
+## 💼 Jobs & Apprenticeships
 
-Directory/Help area: searchable service directory mockup for associations, food assistance, domiciliation, legal help, healthcare, student support. Add a “I have a problem” grid with scenarios like visa refused, no housing, no guarantor, CAF issue, social security issue, lost residence permit.
+Resources for students looking to work while studying or transition into employment.
 
-Create a reusable content-detail pattern with breadcrumbs, title, summary, “Last verified”, “Official source”, step-by-step sections, checklist cards, warnings, related guides, and source/disclaimer block. Use high-quality placeholder/demo content only; do not fabricate official claims. Mark demo data appropriately.
+Topics include:
 
-Technical expectations: TypeScript + Tailwind + shadcn-style components, reusable design tokens, semantic HTML, strong responsive behavior, accessible focus states and contrast, SEO-friendly routing/meta structure, clean component architecture. Avoid overengineering backend now; design the data model/interfaces so real content/database can be added later. Add tasteful animations but keep performance good. Use Lucide icons. Ensure there are no broken links/routes and every nav item lands on a polished page or section. Include an empty-state/search UI where helpful. Do not use external copyrighted imagery; prefer gradients/illustrations/cards/icons.
+- Student jobs
+- Part-time work
+- Employment contracts
+- Working-hour rules
+- Apprenticeships
+- Alternance
+- CV preparation
+- Job applications
+- Post-study employment
+- Career resources
 
-Name the product something professional and brandable, e.g. “France Student Hub” (use that unless a clearly better polished name emerges).
+---
 
-This project was built with [Lovable](https://lovable.dev).
+## 🇫🇷 French Language
 
-**Live app**: https://france-student.lovable.app
+Resources to help international students improve their French.
 
-## Build with Lovable
+Topics include:
 
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/b85eaab3-074b-40f1-a40a-43727e349f96).
+- A1 → C1 learning paths
+- French grammar
+- Vocabulary
+- Pronunciation
+- DELF
+- DALF
+- TCF
+- University French
+- Free learning resources
+- Practical French for administration
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
+---
 
-## Development
+## 📰 Student News & Updates
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+A dedicated section for tracking changes that may affect international students.
 
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
-```
+Categories include:
+
+- Immigration
+- Visa
+- CAF
+- CROUS
+- Universities
+- Tuition
+- Housing
+- Jobs
+- Student policies
+
+Each update is designed around:
+
+- 📅 Date
+- 🎯 Impact level
+- 👥 Who is affected
+- 📝 What changed
+- 🔗 Official source
+- ✅ Verification status
+
+The platform is designed to distinguish **verified information from demo/sample content**.
+
+---
+
+# 🧰 Student Tools
+
+France Student Guide is intended to become more than an information website.
+
+Planned and existing tools include:
+
+### 💰 Budget Calculator
+
+Estimate monthly student expenses based on:
+
+- City
+- Housing
+- Food
+- Transport
+- Utilities
+- Lifestyle
+
+### 🗺️ Student Roadmap
+
+A personalized journey based on information such as:
+
+- Nationality
+- Degree
+- Destination city
+- Arrival date
+- Visa status
+- Accommodation status
+
+The roadmap then organizes relevant actions into a practical sequence.
+
+### 📋 Checklists
+
+Personalized checklists for:
+
+- University applications
+- Visa applications
+- Arrival
+- Housing
+- Administration
+- Residence permits
+- Student life
+
+### 📅 Application Timeline
+
+Help students understand what needs to happen and approximately when.
+
+### 📄 Document Checker
+
+A structured way to review commonly required documents.
+
+### 🎓 University Finder
+
+Planned functionality for discovering programmes and institutions.
+
+### 💰 Scholarship Finder
+
+Planned functionality for finding relevant funding opportunities.
+
+---
+
+# 🤝 Help & Student Support
+
+The platform also aims to connect students with organizations and services that can help when things go wrong.
+
+Example situations:
+
+- ❌ Visa problem
+- 🏠 No housing
+- 🔑 No guarantor
+- 💶 CAF problem
+- 🏥 Social security problem
+- 🪪 Lost residence permit
+- 📄 Missing documents
+- 🍲 Food assistance needed
+- 🏛️ Administrative problem
+
+The directory can eventually include:
+
+- Student associations
+- Food assistance
+- Domiciliation services
+- Legal assistance
+- Healthcare resources
+- Emergency student support
+- University services
+- Local organizations
+
+---
+
+# 🧭 Main Sections
+
+| Section | Route |
+|---|---|
+| Home | `/` |
+| Study in France | `/study-in-france` |
+| Country Guides | `/country-guides` |
+| Visa & Immigration | `/visa-immigration` |
+| Housing | `/housing` |
+| Money | `/money` |
+| Scholarships | `/scholarships` |
+| Jobs | `/jobs` |
+| Healthcare | `/healthcare` |
+| Documents | `/documents` |
+| French Language | `/french-language` |
+| CROUS & Student Life | `/crous-student-life` |
+| City Guides | `/city-guides` |
+| Student News | `/news` |
+| Tools | `/tools` |
+| Help | `/help` |
+| Contact | `/contact` |
+| Legal | `/legal` |
+| Privacy | `/privacy` |
+| Terms | `/terms` |
+
+---
+
+# 🏗️ Technology
+
+The project is built using a modern TypeScript-based frontend stack.
+
+### Core
+
+- **React**
+- **TypeScript**
+- **TanStack Router**
+- **Vite / TanStack Start**
+
+### UI
+
+- **Tailwind CSS**
+- **shadcn-style components**
+- **Lucide Icons**
+- Responsive design
+- Accessible semantic HTML
+- Reusable design system
+
+### Architecture
+
+The project uses reusable components and typed content models so that the current frontend content can eventually be replaced or connected to:
+
+- CMS
+- Database
+- API
+- Admin dashboard
+- Automated content pipeline
+
+without requiring a complete rewrite of the UI.
+
+---
+
+# 📁 Project Structure
+
+```text
+src/
+├── components/
+│   ├── site/
+│   │   ├── PageHero
+│   │   ├── Footer
+│   │   ├── SearchDialog
+│   │   ├── Reviews
+│   │   └── primitives
+│   │
+│   ├── tools/
+│   │   └── RoadmapDialog
+│   │
+│   └── ui/
+│
+├── lib/
+│   ├── content.ts
+│   ├── country-guides.ts
+│   ├── site-settings.ts
+│   └── utils.ts
+│
+├── routes/
+│   ├── index.tsx
+│   ├── study-in-france.tsx
+│   ├── country-guides.tsx
+│   ├── visa-immigration.tsx
+│   ├── housing.tsx
+│   ├── money.tsx
+│   ├── healthcare.tsx
+│   ├── documents.tsx
+│   ├── jobs.tsx
+│   ├── scholarships.tsx
+│   ├── news.tsx
+│   ├── tools.tsx
+│   └── help.tsx
+│
+└── ...
