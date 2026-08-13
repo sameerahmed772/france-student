@@ -6,36 +6,49 @@ import {
   Container,
   Head,
   Heading,
+  Hr,
   Html,
   Preview,
   Text,
 } from '@react-email/components'
 
+import * as s from './theme'
+
 interface RecoveryEmailProps {
   siteName: string
   confirmationUrl: string
+  token?: string
 }
 
-export const RecoveryEmail = ({
-  siteName,
-  confirmationUrl,
-}: RecoveryEmailProps) => (
+export const RecoveryEmail = ({ siteName, confirmationUrl, token }: RecoveryEmailProps) => (
   <Html lang="en" dir="ltr">
     <Head />
     <Preview>Reset your password for {siteName}</Preview>
-    <Body style={main}>
-      <Container style={container}>
-        <Heading style={h1}>Reset your password</Heading>
-        <Text style={text}>
-          We received a request to reset your password for {siteName}. Click
-          the button below to choose a new password.
+    <Body style={s.main}>
+      <Container style={s.container}>
+        <Text style={s.brand}>{siteName}</Text>
+        <Heading style={s.h1}>Reset your password</Heading>
+        <Text style={s.text}>
+          We received a request to reset your password. Choose a new one using the button below.
         </Text>
-        <Button style={button} href={confirmationUrl}>
-          Reset Password
+        <Button style={s.button} href={confirmationUrl}>
+          Choose a new password
         </Button>
-        <Text style={footer}>
-          If you didn't request a password reset, you can safely ignore this
-          email. Your password will not be changed.
+        {token ? (
+          <>
+            <Text style={{ ...s.text, margin: '24px 0 12px' }}>
+              Prefer a code? Enter this on the reset page:
+            </Text>
+            <div style={s.codeBox}>
+              <Text style={s.codeLabel}>Password reset code</Text>
+              <Text style={s.codeDigits}>{token}</Text>
+            </div>
+          </>
+        ) : null}
+        <Hr style={s.hr} />
+        <Text style={s.footer}>
+          This link expires in 60 minutes. If you didn't request a password reset, ignore this email —
+          your password will not change.
         </Text>
       </Container>
     </Body>
@@ -43,27 +56,3 @@ export const RecoveryEmail = ({
 )
 
 export default RecoveryEmail
-
-const main = { backgroundColor: '#ffffff', fontFamily: 'Arial, sans-serif' }
-const container = { padding: '20px 25px' }
-const h1 = {
-  fontSize: '22px',
-  fontWeight: 'bold' as const,
-  color: '#000000',
-  margin: '0 0 20px',
-}
-const text = {
-  fontSize: '14px',
-  color: '#55575d',
-  lineHeight: '1.5',
-  margin: '0 0 25px',
-}
-const button = {
-  backgroundColor: '#000000',
-  color: '#ffffff',
-  fontSize: '14px',
-  borderRadius: '8px',
-  padding: '12px 20px',
-  textDecoration: 'none',
-}
-const footer = { fontSize: '12px', color: '#999999', margin: '30px 0 0' }
