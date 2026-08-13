@@ -31,7 +31,7 @@ const handler = createAuthEmailHandler({
           siteUrl: SITE_URL,
           recipient: data.email,
           confirmationUrl: data.url,
-          token: data.token ?? undefined,
+          token: data.token ?? '',
         }),
     },
     invite: {
@@ -49,7 +49,7 @@ const handler = createAuthEmailHandler({
         React.createElement(MagicLinkEmail, {
           siteName: SITE_NAME,
           confirmationUrl: data.url,
-          token: data.token ?? undefined,
+          token: data.token ?? '',
         }),
     },
     recovery: {
@@ -58,7 +58,7 @@ const handler = createAuthEmailHandler({
         React.createElement(RecoveryEmail, {
           siteName: SITE_NAME,
           confirmationUrl: data.url,
-          token: data.token ?? undefined,
+          token: data.token ?? '',
         }),
     },
     email_change: {
@@ -70,7 +70,7 @@ const handler = createAuthEmailHandler({
           email: data.email,
           newEmail: data.new_email ?? '',
           confirmationUrl: data.url,
-          token: data.token ?? undefined,
+          token: data.token ?? '',
         }),
     },
     reauthentication: {
