@@ -101,7 +101,34 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { rel: "icon", type: "image/png", href: "/favicon.png" },
     ],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "Organization",
+              "@id": "https://www.francestudentguide.com/#organization",
+              name: "France Student Hub",
+              url: "https://www.francestudentguide.com",
+              logo: "https://www.francestudentguide.com/favicon.png",
+              email: "yafemedo@gmail.com",
+            },
+            {
+              "@type": "WebSite",
+              "@id": "https://www.francestudentguide.com/#website",
+              name: "France Student Hub",
+              url: "https://www.francestudentguide.com",
+              publisher: { "@id": "https://www.francestudentguide.com/#organization" },
+              inLanguage: "en",
+            },
+          ],
+        }),
+      },
+    ],
   }),
+
   shellComponent: RootShell,
   component: RootComponent,
   notFoundComponent: NotFoundComponent,

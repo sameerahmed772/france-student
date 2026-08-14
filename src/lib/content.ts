@@ -117,7 +117,7 @@ export type Country = {
   slug: string;
   name: string;
   flag: string;
-  region: "Asia" | "Africa" | "Americas" | "Europe";
+  region: "Asia" | "Africa" | "Americas" | "Europe" | "Oceania";
   campusFrance:
     | "Études en France procedure"
     | "Direct application"
@@ -127,7 +127,9 @@ export type Country = {
   summary: string;
 };
 
-export const COUNTRIES: Country[] = [
+/** Hand-written entries; every other country is generated from WORLD_COUNTRIES below. */
+const CURATED_COUNTRIES: Country[] = [
+
   {
     slug: "bangladesh",
     name: "Bangladesh",

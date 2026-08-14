@@ -1,16 +1,19 @@
 import { createServerFn } from "@tanstack/react-start";
 
 import { type StripeEnv, createStripeClient, getStripeErrorMessage } from "@/lib/stripe.server";
+import { getVerifiedUserId } from "@/lib/session.server";
 
 type CheckoutSessionResult = { clientSecret: string } | { error: string };
 
 type CheckoutInput = {
   items: { priceId: string; quantity: number }[];
   customerEmail?: string;
+  /** Ignored on the server: the user id is derived from the verified session. */
   userId?: string;
   returnUrl: string;
   environment: StripeEnv;
 };
+
 
 async function resolveOrCreateCustomer(
   stripe: ReturnType<typeof createStripeClient>,
@@ -58,6 +61,8 @@ export const createCheckoutSession = createServerFn({ method: "POST" })
   })
   .handler(async ({ data }): Promise<CheckoutSessionResult> => {
     try {
+      // Never trust a client-supplied user id: derive it from the verified session.
+      const userId = await getVerifiedUserId();
       const stripe = createStripeClient(data.environment);
 
       const lineItems: { price: string; quantity: number }[] = [];
@@ -74,10 +79,10 @@ export const createCheckoutSession = createServerFn({ method: "POST" })
       }
 
       const customerId =
-        data.customerEmail || data.userId
+        data.customerEmail || userId
           ? await resolveOrCreateCustomer(stripe, {
               ...(data.customerEmail ? { email: data.customerEmail } : {}),
-              ...(data.userId ? { userId: data.userId } : {}),
+              ...(userId ? { userId } : {}),
             })
           : undefined;
 
@@ -90,7 +95,8 @@ export const createCheckoutSession = createServerFn({ method: "POST" })
         payment_intent_data: { description: names.join(" + ") },
         managed_payments: { enabled: true },
         metadata: {
-          ...(data.userId ? { userId: data.userId } : {}),
+          ...(userId ? { userId } : {}),
+
           managed_payments: "true",
           items: data.items.map((i) => `${i.priceId}x${i.quantity}`).join(","),
         },
