@@ -1,16 +1,19 @@
 import { createServerFn } from "@tanstack/react-start";
 
 import { type StripeEnv, createStripeClient, getStripeErrorMessage } from "@/lib/stripe.server";
+import { getVerifiedUserId } from "@/lib/session.server";
 
 type CheckoutSessionResult = { clientSecret: string } | { error: string };
 
 type CheckoutInput = {
   items: { priceId: string; quantity: number }[];
   customerEmail?: string;
+  /** Ignored on the server: the user id is derived from the verified session. */
   userId?: string;
   returnUrl: string;
   environment: StripeEnv;
 };
+
 
 async function resolveOrCreateCustomer(
   stripe: ReturnType<typeof createStripeClient>,
