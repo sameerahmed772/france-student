@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { LifeBuoy, MessageCircle, Send, ShieldCheck } from "lucide-react";
+import { LifeBuoy, MessageCircle, Send, UserRoundCheck } from "lucide-react";
 import { toast } from "sonner";
 
 import { Badge } from "@/components/ui/badge";
@@ -12,6 +12,7 @@ import { supabase } from "@/integrations/supabase/client";
 
 type Ticket = {
   id: string;
+  ticket_number: number;
   subject: string;
   category: string;
   status: string;
@@ -27,35 +28,25 @@ type Message = {
 };
 
 export function SupportTickets({ userId }: { userId: string }) {
-  const [verified, setVerified] = useState(false);
   const [tickets, setTickets] = useState<Ticket[]>([]);
   const [selected, setSelected] = useState<Ticket | null>(null);
   const [messages, setMessages] = useState<Message[]>([]);
   const [subject, setSubject] = useState("");
+  const [category, setCategory] = useState("general");
   const [body, setBody] = useState("");
   const [reply, setReply] = useState("");
   const [busy, setBusy] = useState(false);
 
   async function load() {
-    const [{ data: profile }, { data }] = await Promise.all([
-      supabase
-        .from("marketplace_profiles")
-        .select("verified, banned")
-        .eq("user_id", userId)
-        .maybeSingle(),
-      supabase
-        .from("support_tickets" as never)
-        .select("id, subject, category, status, priority, created_at")
-        .order("updated_at", { ascending: false }),
-    ]);
-    setVerified(Boolean(profile?.verified && !profile?.banned));
+    const { data } = await supabase
+      .from("support_tickets" as never)
+      .select("id, ticket_number, subject, category, status, priority, created_at")
+      .order("updated_at", { ascending: false });
     setTickets((data as Ticket[]) ?? []);
   }
 
   useEffect(() => {
     void load();
-    // load is scoped to the signed-in user and intentionally runs once per user.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [userId]);
 
   async function openTicket() {
@@ -64,7 +55,7 @@ export function SupportTickets({ userId }: { userId: string }) {
     setBusy(true);
     const { data: ticket, error } = await supabase
       .from("support_tickets" as never)
-      .insert({ user_id: userId, subject: subject.trim(), category: "general" })
+      .insert({ user_id: userId, subject: subject.trim(), category })
       .select()
       .single();
     if (error || !ticket) {
@@ -77,6 +68,7 @@ export function SupportTickets({ userId }: { userId: string }) {
     setBusy(false);
     if (messageError) return toast.error(messageError.message);
     setSubject("");
+    setCategory("general");
     setBody("");
     await load();
     toast.success("Support ticket opened");
@@ -116,50 +108,53 @@ export function SupportTickets({ userId }: { userId: string }) {
               A private space to get help from the France Student Hub team.
             </CardDescription>
           </div>
-          <Badge variant={verified ? "default" : "secondary"}>
-            {verified ? (
-              <>
-                <ShieldCheck className="mr-1 size-3" /> Verified
-              </>
-            ) : (
-              "Verification required"
-            )}
+          <Badge>
+            <UserRoundCheck className="mr-1 size-3" /> Account required
           </Badge>
         </div>
       </CardHeader>
       <CardContent className="grid gap-6 p-6 lg:grid-cols-[0.8fr_1.2fr]">
         <div className="space-y-4">
-          {!verified ? (
-            <div className="rounded-xl border border-dashed border-border bg-muted/30 p-4 text-sm text-muted-foreground">
-              Support tickets are available to verified marketplace users. Complete verification to
-              unlock direct support.
-            </div>
-          ) : (
-            <>
-              <div className="space-y-2">
-                <Label htmlFor="ticket-subject">What can we help with?</Label>
-                <Input
-                  id="ticket-subject"
-                  value={subject}
-                  onChange={(e) => setSubject(e.target.value)}
-                  placeholder="e.g. Help with my housing documents"
-                />
-              </div>
-              <Textarea
-                value={body}
-                onChange={(e) => setBody(e.target.value)}
-                placeholder="Give the team enough context to help quickly…"
-                className="min-h-28"
+          <>
+            <div className="space-y-2">
+              <Label htmlFor="ticket-subject">What can we help with?</Label>
+              <Input
+                id="ticket-subject"
+                value={subject}
+                onChange={(e) => setSubject(e.target.value)}
+                placeholder="e.g. Help with my housing documents"
               />
-              <Button
-                onClick={() => void openTicket()}
-                disabled={busy}
-                className="w-full bg-brand-gradient text-brand-foreground"
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="ticket-category">Category</Label>
+              <select
+                id="ticket-category"
+                value={category}
+                onChange={(e) => setCategory(e.target.value)}
+                className="h-10 w-full rounded-md border border-input bg-background px-3 text-sm"
               >
-                <Send className="size-4" /> Open ticket
-              </Button>
-            </>
-          )}
+                <option value="general">General support</option>
+                <option value="visa">Visa & immigration</option>
+                <option value="housing">Housing</option>
+                <option value="marketplace">Marketplace</option>
+                <option value="documents">Documents</option>
+                <option value="account">Account</option>
+              </select>
+            </div>
+            <Textarea
+              value={body}
+              onChange={(e) => setBody(e.target.value)}
+              placeholder="Give the team enough context to help quickly…"
+              className="min-h-28"
+            />
+            <Button
+              onClick={() => void openTicket()}
+              disabled={busy}
+              className="w-full bg-brand-gradient text-brand-foreground"
+            >
+              <Send className="size-4" /> Open ticket
+            </Button>
+          </>
           <div className="space-y-2">
             <p className="text-sm font-medium">Your tickets</p>
             {tickets.length === 0 ? (
@@ -172,7 +167,9 @@ export function SupportTickets({ userId }: { userId: string }) {
                   className={`w-full rounded-xl border p-3 text-left transition hover:border-brand/50 ${selected?.id === ticket.id ? "border-brand bg-brand/5" : "border-border"}`}
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="truncate text-sm font-medium">{ticket.subject}</span>
+                    <span className="truncate text-sm font-medium">
+                      #{ticket.ticket_number} · {ticket.subject}
+                    </span>
                     <Badge variant="secondary">{ticket.status.replaceAll("_", " ")}</Badge>
                   </div>
                   <p className="mt-1 text-xs text-muted-foreground">
@@ -187,8 +184,12 @@ export function SupportTickets({ userId }: { userId: string }) {
           {selected ? (
             <>
               <div className="border-b border-border pb-3">
-                <p className="font-medium">{selected.subject}</p>
-                <p className="text-xs text-muted-foreground">Conversation with the support team</p>
+                <p className="font-medium">
+                  #{selected.ticket_number} · {selected.subject}
+                </p>
+                <p className="text-xs text-muted-foreground">
+                  {selected.category} · Conversation with the support team
+                </p>
               </div>
               <div className="flex-1 space-y-3 overflow-y-auto py-4">
                 {messages.map((message) => (

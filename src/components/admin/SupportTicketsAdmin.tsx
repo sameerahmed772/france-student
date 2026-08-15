@@ -34,6 +34,7 @@ export function SupportTicketsAdmin() {
   const [messages, setMessages] = useState<Message[]>([]);
   const [reply, setReply] = useState("");
   const [status, setStatus] = useState("all");
+  const [category, setCategory] = useState("all");
   const [search, setSearch] = useState("");
 
   async function load() {
@@ -91,6 +92,7 @@ export function SupportTicketsAdmin() {
   const visible = tickets.filter(
     (t) =>
       (status === "all" || t.status === status) &&
+      (category === "all" || t.category === category) &&
       (!search.trim() || t.subject.toLowerCase().includes(search.trim().toLowerCase())),
   );
   const open = tickets.filter((t) => ["open", "in_progress"].includes(t.status)).length;
@@ -148,7 +150,7 @@ export function SupportTicketsAdmin() {
         </CardHeader>
         <CardContent className="grid gap-5 p-0 lg:grid-cols-[0.8fr_1.2fr]">
           <div className="border-b border-border p-4 lg:border-b-0 lg:border-r">
-            <div className="flex gap-2">
+            <div className="flex flex-wrap gap-2">
               <Input
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
@@ -167,6 +169,20 @@ export function SupportTicketsAdmin() {
                   <SelectItem value="closed">Closed</SelectItem>
                 </SelectContent>
               </Select>
+              <Select value={category} onValueChange={setCategory}>
+                <SelectTrigger className="w-40">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="all">All categories</SelectItem>
+                  <SelectItem value="general">General</SelectItem>
+                  <SelectItem value="visa">Visa & immigration</SelectItem>
+                  <SelectItem value="housing">Housing</SelectItem>
+                  <SelectItem value="marketplace">Marketplace</SelectItem>
+                  <SelectItem value="documents">Documents</SelectItem>
+                  <SelectItem value="account">Account</SelectItem>
+                </SelectContent>
+              </Select>
             </div>
             <div className="mt-4 space-y-2">
               {visible.length === 0 ? (
@@ -179,7 +195,9 @@ export function SupportTicketsAdmin() {
                     className={`w-full rounded-xl border p-3 text-left transition hover:border-brand/50 ${selected?.id === ticket.id ? "border-brand bg-brand/5" : "border-border"}`}
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <span className="truncate text-sm font-medium">{ticket.subject}</span>
+                      <span className="truncate text-sm font-medium">
+                        #{ticket.ticket_number} · {ticket.subject}
+                      </span>
                       <Badge variant={ticket.priority === "urgent" ? "destructive" : "secondary"}>
                         {ticket.priority}
                       </Badge>
@@ -200,7 +218,8 @@ export function SupportTicketsAdmin() {
                   <div>
                     <p className="font-semibold">{selected.subject}</p>
                     <p className="mt-1 text-xs text-muted-foreground">
-                      Ticket {selected.id.slice(0, 8)} · User ID {selected.user_id.slice(0, 8)}
+                      Ticket #{selected.ticket_number} · {selected.category} · User ID{" "}
+                      {selected.user_id.slice(0, 8)}
                     </p>
                   </div>
                   <div className="flex flex-wrap gap-2">
