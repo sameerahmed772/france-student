@@ -123,8 +123,11 @@ async function handleSupabaseEmailHook(request: Request): Promise<Response> {
   const data = payload.email_data;
   const action = data?.email_action_type;
   const apiKey = process.env["LOVABLE_API_KEY"];
-  if (!email || !action || !data || !apiKey) {
+  if (!email || !action || !data) {
     return Response.json({ error: "Invalid email hook payload" }, { status: 400 });
+  }
+  if (!apiKey) {
+    return Response.json({ error: "Email provider unavailable" }, { status: 503 });
   }
 
   const authAction = ACTION_TYPES[action];
@@ -182,7 +185,8 @@ async function handleSupabaseEmailHook(request: Request): Promise<Response> {
     },
     { apiKey, sendUrl: process.env["LOVABLE_SEND_URL"] },
   );
-  return new Response(null, { status: 204 });
+  // Supabase Auth expects a successful 200 response from Send Email Hooks.
+  return Response.json({}, { status: 200 });
 }
 
 // The SDK handler owns verification, dispatch, and retry semantics; this file
