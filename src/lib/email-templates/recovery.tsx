@@ -1,4 +1,4 @@
-import * as React from 'react'
+import * as React from "react";
 
 import {
   Body,
@@ -10,14 +10,14 @@ import {
   Html,
   Preview,
   Text,
-} from '@react-email/components'
+} from "@react-email/components";
 
-import * as s from './theme'
+import * as s from "./theme";
 
 interface RecoveryEmailProps {
-  siteName: string
-  confirmationUrl: string
-  token?: string
+  siteName: string;
+  confirmationUrl: string;
+  token?: string;
 }
 
 export const RecoveryEmail = ({ siteName, confirmationUrl, token }: RecoveryEmailProps) => (
@@ -36,7 +36,7 @@ export const RecoveryEmail = ({ siteName, confirmationUrl, token }: RecoveryEmai
         </Button>
         {token ? (
           <>
-            <Text style={{ ...s.text, margin: '24px 0 12px' }}>
+            <Text style={{ ...s.text, margin: "24px 0 12px" }}>
               Prefer a code? Enter this on the reset page:
             </Text>
             <div style={s.codeBox}>
@@ -47,12 +47,12 @@ export const RecoveryEmail = ({ siteName, confirmationUrl, token }: RecoveryEmai
         ) : null}
         <Hr style={s.hr} />
         <Text style={s.footer}>
-          This link expires in 60 minutes. If you didn't request a password reset, ignore this email —
-          your password will not change.
+          This link expires in 60 minutes. If you didn't request a password reset, ignore this email
+          — your password will not change.
         </Text>
       </Container>
     </Body>
   </Html>
-)
+);
 
-export default RecoveryEmail
+export default RecoveryEmail;

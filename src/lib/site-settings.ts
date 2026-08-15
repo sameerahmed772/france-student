@@ -34,7 +34,9 @@ function withDerived(figures: FigureMap): FigureMap {
   const monthly = Number(figures["visa.proof_of_resources_monthly"] ?? 0);
   return {
     ...figures,
-    "visa.proof_of_resources_annual": Number.isFinite(monthly) ? formatEur(Math.round(monthly * 12)) : "",
+    "visa.proof_of_resources_annual": Number.isFinite(monthly)
+      ? formatEur(Math.round(monthly * 12))
+      : "",
   };
 }
 
@@ -56,7 +58,10 @@ export function figureNumber(figures: FigureMap, key: string, fallback: number):
 let cache: SiteSetting[] | null = null;
 
 export async function fetchSiteSettings(): Promise<SiteSetting[]> {
-  const { data } = await supabase.from("site_settings").select("*").order("sort_order", { ascending: true });
+  const { data } = await supabase
+    .from("site_settings")
+    .select("*")
+    .order("sort_order", { ascending: true });
   cache = (data as SiteSetting[]) ?? [];
   return cache;
 }

@@ -12,7 +12,13 @@ import {
 } from "@/components/ui/command";
 import { ALL_NAV_LINKS, COUNTRIES, POPULAR_GUIDES, PROBLEMS, TOOLS } from "@/lib/content";
 
-export function SearchDialog({ open, onOpenChange }: { open: boolean; onOpenChange: (v: boolean) => void }) {
+export function SearchDialog({
+  open,
+  onOpenChange,
+}: {
+  open: boolean;
+  onOpenChange: (v: boolean) => void;
+}) {
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -42,7 +48,11 @@ export function SearchDialog({ open, onOpenChange }: { open: boolean; onOpenChan
         </CommandEmpty>
         <CommandGroup heading="Sections">
           {ALL_NAV_LINKS.map((l) => (
-            <CommandItem key={l.to} value={`${l.label} ${l.description ?? ""}`} onSelect={() => go(l.to)}>
+            <CommandItem
+              key={l.to}
+              value={`${l.label} ${l.description ?? ""}`}
+              onSelect={() => go(l.to)}
+            >
               {l.label}
             </CommandItem>
           ))}
@@ -56,7 +66,11 @@ export function SearchDialog({ open, onOpenChange }: { open: boolean; onOpenChan
         </CommandGroup>
         <CommandGroup heading="Country guides">
           {countryItems.map((c) => (
-            <CommandItem key={c.slug} value={`${c.name} country guide`} onSelect={() => go("/country-guides")}>
+            <CommandItem
+              key={c.slug}
+              value={`${c.name} country guide`}
+              onSelect={() => go("/country-guides")}
+            >
               {c.flag} {c.name}
             </CommandItem>
           ))}
@@ -89,7 +103,9 @@ export function SearchTriggerButton({ onClick }: { onClick: () => void }) {
     >
       <Search className="size-4" aria-hidden="true" />
       <span className="flex-1 text-left">Search the hub</span>
-      <kbd className="hidden rounded border border-border px-1.5 py-0.5 text-[10px] font-medium lg:inline">⌘K</kbd>
+      <kbd className="hidden rounded border border-border px-1.5 py-0.5 text-[10px] font-medium lg:inline">
+        ⌘K
+      </kbd>
     </button>
   );
 }

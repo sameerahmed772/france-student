@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
 
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -28,7 +29,7 @@ export const Route = createFileRoute("/marketplace/region/$region")({
     ],
     links: [{ rel: "canonical", href: absoluteUrl(`/marketplace/region/${params.region}`) }],
   }),
-  loader: async ({ params }) => {
+  loader: async ({ params }): Promise<{ region: string; listings: Listing[] }> => {
     const region = decodeURIComponent(params.region);
     const { data } = await supabase
       .from("marketplace_listings")
@@ -45,7 +46,23 @@ export const Route = createFileRoute("/marketplace/region/$region")({
 });
 
 function RegionPage() {
-  const { region, listings } = Route.useLoaderData();
+  const { region: encodedRegion } = Route.useParams();
+  const region = decodeURIComponent(encodedRegion);
+  const [listings, setListings] = useState<Listing[]>([]);
+  useEffect(() => {
+    void (async () => {
+      const { data } = await supabase
+        .from("marketplace_listings")
+        .select(
+          "id, created_at, updated_at, seller_id, listing_type, title, title_fr, description, description_fr, category, condition, city, region, price_eur, agency_fee_eur, is_housing, caf_eligible, visale_accepted, domicile_provided, minimum_stay_months, images, is_active, approved, availability_status, boost_level, boost_expires_at, boost_requested_at, boost_note, admin_notes, view_count",
+        )
+        .eq("approved", true)
+        .eq("is_active", true)
+        .eq("region", region)
+        .order("created_at", { ascending: false });
+      setListings(data ?? []);
+    })();
+  }, [region]);
   const cities = CITIES.filter((city) => city.region === region).slice(0, 6);
 
   return (

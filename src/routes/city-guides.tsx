@@ -42,7 +42,9 @@ function CityGuides() {
   const results = useMemo(
     () =>
       CITIES.filter((c) => {
-        const search = (c.name + c.region + c.note).toLowerCase().includes(query.trim().toLowerCase());
+        const search = (c.name + c.region + c.note)
+          .toLowerCase()
+          .includes(query.trim().toLowerCase());
         const regionMatch = region === "All regions" || c.region === region;
         return search && regionMatch;
       }),
@@ -58,8 +60,7 @@ function CityGuides() {
         crumbs={[{ label: "City Guides" }]}
       >
         <VerifyNotice>
-          Rent and budget ranges are indicative planning figures, not verified market
-          data.
+          Rent and budget ranges are indicative planning figures, not verified market data.
         </VerifyNotice>
       </PageHero>
 
@@ -127,7 +128,9 @@ function CityGuides() {
                       {c.housingPressure} demand
                     </Badge>
                   </div>
-                  <p className="text-xs uppercase tracking-wide text-muted-foreground">{c.region}</p>
+                  <p className="text-xs uppercase tracking-wide text-muted-foreground">
+                    {c.region}
+                  </p>
                 </CardHeader>
                 <CardContent className="space-y-4">
                   <p className="text-sm leading-relaxed text-muted-foreground">{c.note}</p>

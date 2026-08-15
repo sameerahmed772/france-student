@@ -21,8 +21,9 @@ function Page() {
             <div className="space-y-4">
               <h2 className="text-2xl font-semibold md:text-3xl">Find help near you</h2>
               <p className="text-base leading-relaxed text-muted-foreground">
-                Associations and public services can review your rental file, provide an administrative address, or help
-                in an emergency. Browse the directory by city and service type.
+                Associations and public services can review your rental file, provide an
+                administrative address, or help in an emergency. Browse the directory by city and
+                service type.
               </p>
               <Button asChild size="lg" className="bg-brand-gradient text-brand-foreground">
                 <Link to="/help">

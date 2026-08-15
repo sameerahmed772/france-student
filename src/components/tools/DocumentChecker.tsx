@@ -14,7 +14,10 @@ export function DocumentChecker() {
   const [have, setHave] = useState<string[]>([]);
   const { figures } = useSiteFigures();
 
-  const rules = useMemo(() => DOCUMENT_RULES.filter((r) => r.appliesTo.includes(profile)), [profile]);
+  const rules = useMemo(
+    () => DOCUMENT_RULES.filter((r) => r.appliesTo.includes(profile)),
+    [profile],
+  );
   const missing = rules.filter((r) => !have.includes(r.id));
   const blocking = missing.filter((r) => r.critical);
 
@@ -45,13 +48,24 @@ export function DocumentChecker() {
         <CardContent>
           <ul className="space-y-2.5">
             {rules.map((r) => (
-              <li key={r.id} className="flex items-start gap-3 rounded-xl border border-border/70 p-3">
-                <Checkbox id={`doc-${r.id}`} checked={have.includes(r.id)} onCheckedChange={() => toggle(r.id)} className="mt-0.5" />
+              <li
+                key={r.id}
+                className="flex items-start gap-3 rounded-xl border border-border/70 p-3"
+              >
+                <Checkbox
+                  id={`doc-${r.id}`}
+                  checked={have.includes(r.id)}
+                  onCheckedChange={() => toggle(r.id)}
+                  className="mt-0.5"
+                />
                 <div className="space-y-1">
                   <Label htmlFor={`doc-${r.id}`} className="cursor-pointer text-sm font-medium">
                     {applyFigures(r.label, figures)}
                     {r.critical ? (
-                      <Badge variant="secondary" className="ml-2 bg-warning/15 text-warning-foreground">
+                      <Badge
+                        variant="secondary"
+                        className="ml-2 bg-warning/15 text-warning-foreground"
+                      >
                         Required
                       </Badge>
                     ) : null}
@@ -75,7 +89,8 @@ export function DocumentChecker() {
           {missing.length === 0 ? (
             <p className="flex items-start gap-2 text-sm text-success">
               <CheckCircle2 className="mt-0.5 size-4" aria-hidden="true" />
-              Everything on this list is ticked. Re-check each document's validity date before submitting.
+              Everything on this list is ticked. Re-check each document's validity date before
+              submitting.
             </p>
           ) : (
             <>
@@ -83,7 +98,8 @@ export function DocumentChecker() {
                 <div className="rounded-xl border border-warning/40 bg-warning/10 p-3">
                   <p className="flex items-start gap-2 text-sm font-medium">
                     <AlertTriangle className="mt-0.5 size-4 text-warning" aria-hidden="true" />
-                    {blocking.length} required document{blocking.length > 1 ? "s" : ""} still missing
+                    {blocking.length} required document{blocking.length > 1 ? "s" : ""} still
+                    missing
                   </p>
                 </div>
               ) : null}
@@ -95,7 +111,8 @@ export function DocumentChecker() {
             </>
           )}
           <p className="text-xs text-muted-foreground">
-            Indicative list for planning. Always confirm the exact requirements with your consulate and institution.
+            Indicative list for planning. Always confirm the exact requirements with your consulate
+            and institution.
           </p>
         </CardContent>
       </Card>

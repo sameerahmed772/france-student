@@ -8,6 +8,18 @@ export type PageSeo = { title: string; description: string };
 export const SITE_NAME = "France Student Hub";
 
 export const PAGE_SEO = {
+  "/planner": {
+    title: "Student Planner | France Student Hub",
+    description: "Organise your France study plans, applications and preparation tasks.",
+  },
+  "/privacy": {
+    title: "Privacy Policy | France Student Hub",
+    description: "How France Student Hub handles personal data and privacy requests.",
+  },
+  "/terms": {
+    title: "Terms of Use | France Student Hub",
+    description: "Terms governing access to France Student Hub and its guidance content.",
+  },
   "/": {
     title: "Study in France: Visa, Housing & Tools | France Student Hub",
     description:

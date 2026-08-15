@@ -5,7 +5,15 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { PageHero } from "@/components/site/PageHero";
-import { ChecklistCard, RelatedGuides, Section, SectionHeading, TopicCard, VerifiedMeta, VerifyNotice } from "@/components/site/primitives";
+import {
+  ChecklistCard,
+  RelatedGuides,
+  Section,
+  SectionHeading,
+  TopicCard,
+  VerifiedMeta,
+  VerifyNotice,
+} from "@/components/site/primitives";
 import { CafCalculator } from "@/components/tools/CafCalculator";
 import { COUNTRIES } from "@/lib/content";
 import { getCountryGuide } from "@/lib/country-guides";
@@ -34,10 +42,7 @@ function CountryPage() {
         eyebrow="Country guide"
         title={`${country.flag} ${country.name} → France`}
         summary={`A complete, search-friendly guide for applicants from ${country.name}: admission route, documents, visa, funding and arrival steps.`}
-        crumbs={[
-          { label: "Country Guides", to: "/country-guides" },
-          { label: country.name },
-        ]}
+        crumbs={[{ label: "Country Guides", to: "/country-guides" }, { label: country.name }]}
       >
         <VerifyNotice />
       </PageHero>
@@ -48,10 +53,18 @@ function CountryPage() {
             <Card key={item} className="border-border bg-card shadow-card">
               <CardContent className="flex items-center gap-3 p-5">
                 <span className="flex size-10 items-center justify-center rounded-xl bg-brand-soft text-brand">
-                  {item === country.region ? <MapPin className="size-4" /> : item === country.campusFrance ? <Globe2 className="size-4" /> : <ShieldCheck className="size-4" />}
+                  {item === country.region ? (
+                    <MapPin className="size-4" />
+                  ) : item === country.campusFrance ? (
+                    <Globe2 className="size-4" />
+                  ) : (
+                    <ShieldCheck className="size-4" />
+                  )}
                 </span>
                 <div>
-                  <p className="text-xs uppercase tracking-wide text-muted-foreground">At a glance</p>
+                  <p className="text-xs uppercase tracking-wide text-muted-foreground">
+                    At a glance
+                  </p>
                   <p className="text-sm font-medium">{item}</p>
                 </div>
               </CardContent>
@@ -61,7 +74,11 @@ function CountryPage() {
       </Section>
 
       <Section muted>
-        <SectionHeading eyebrow="Guide" title="What to do for this route" description="These sections are generated from the same editorial framework, so each country page stays consistent while still being specific to your route." />
+        <SectionHeading
+          eyebrow="Guide"
+          title="What to do for this route"
+          description="These sections are generated from the same editorial framework, so each country page stays consistent while still being specific to your route."
+        />
         <div className="mt-10 grid gap-5 md:grid-cols-2">
           {guide.map((section) => (
             <Card key={section.key} className="h-full border-border bg-card shadow-card">
@@ -70,11 +87,19 @@ function CountryPage() {
               </CardHeader>
               <CardContent className="space-y-4">
                 <p className="text-sm leading-relaxed text-muted-foreground">{section.body}</p>
-                {section.bullets.length > 0 ? <ChecklistCard title="Key checks" items={section.bullets} /> : null}
+                {section.bullets.length > 0 ? (
+                  <ChecklistCard title="Key checks" items={section.bullets} />
+                ) : null}
                 {section.links.length > 0 ? (
                   <div className="flex flex-wrap gap-2">
                     {section.links.map((link) => (
-                      <a key={link.url} href={link.url} target="_blank" rel="noreferrer noopener" className="inline-flex items-center gap-1.5 rounded-full border border-border bg-secondary px-3 py-1 text-xs font-medium hover:bg-brand-soft hover:text-brand">
+                      <a
+                        key={link.url}
+                        href={link.url}
+                        target="_blank"
+                        rel="noreferrer noopener"
+                        className="inline-flex items-center gap-1.5 rounded-full border border-border bg-secondary px-3 py-1 text-xs font-medium hover:bg-brand-soft hover:text-brand"
+                      >
                         {link.label}
                         <ExternalLink className="size-3" />
                       </a>
@@ -95,14 +120,21 @@ function CountryPage() {
               <TopicCard title="Campus France space" description={profile.spaces} />
               <TopicCard title="Timing" description={profile.calendar} />
               <TopicCard title="Documents" description={profile.documents} />
-              <TopicCard title="Funding and visa" description={`${profile.funding} ${profile.visaNote}`} />
+              <TopicCard
+                title="Funding and visa"
+                description={`${profile.funding} ${profile.visaNote}`}
+              />
             </>
           ) : null}
         </div>
       </Section>
 
       <Section muted>
-        <SectionHeading eyebrow="Tools" title="Estimate housing aid and plan ahead" description="CAF is one of the biggest money questions after arrival, so we’re surfacing it directly on the country page." />
+        <SectionHeading
+          eyebrow="Tools"
+          title="Estimate housing aid and plan ahead"
+          description="CAF is one of the biggest money questions after arrival, so we’re surfacing it directly on the country page."
+        />
         <div className="mt-10">
           <CafCalculator />
         </div>
@@ -117,7 +149,12 @@ function CountryPage() {
                 <CardTitle className="text-base">{platform.label}</CardTitle>
               </CardHeader>
               <CardContent>
-                <a href={platform.url} target="_blank" rel="noreferrer noopener" className="inline-flex items-center gap-1.5 text-sm font-medium text-brand underline-offset-4 hover:underline">
+                <a
+                  href={platform.url}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  className="inline-flex items-center gap-1.5 text-sm font-medium text-brand underline-offset-4 hover:underline"
+                >
                   {platform.note}
                   <ExternalLink className="size-3" />
                 </a>

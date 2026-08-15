@@ -1,4 +1,4 @@
-import * as React from 'react'
+import * as React from "react";
 
 import {
   Body,
@@ -11,14 +11,14 @@ import {
   Link,
   Preview,
   Text,
-} from '@react-email/components'
+} from "@react-email/components";
 
-import * as s from './theme'
+import * as s from "./theme";
 
 interface InviteEmailProps {
-  siteName: string
-  siteUrl: string
-  confirmationUrl: string
+  siteName: string;
+  siteUrl: string;
+  confirmationUrl: string;
 }
 
 export const InviteEmail = ({ siteName, siteUrl, confirmationUrl }: InviteEmailProps) => (
@@ -30,12 +30,12 @@ export const InviteEmail = ({ siteName, siteUrl, confirmationUrl }: InviteEmailP
         <Text style={s.brand}>{siteName}</Text>
         <Heading style={s.h1}>You've been invited</Heading>
         <Text style={s.text}>
-          You've been invited to join{' '}
+          You've been invited to join{" "}
           <Link href={siteUrl} style={s.link}>
             {siteName}
-          </Link>{' '}
-          — your companion for studying, living and staying in France. Accept the invitation to set up
-          your account.
+          </Link>{" "}
+          — your companion for studying, living and staying in France. Accept the invitation to set
+          up your account.
         </Text>
         <Button style={s.button} href={confirmationUrl}>
           Accept invitation
@@ -47,6 +47,6 @@ export const InviteEmail = ({ siteName, siteUrl, confirmationUrl }: InviteEmailP
       </Container>
     </Body>
   </Html>
-)
+);
 
-export default InviteEmail
+export default InviteEmail;

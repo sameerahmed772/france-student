@@ -21,7 +21,10 @@ export function AdminAccess() {
   const load = useCallback(async () => {
     setLoading(true);
     const [{ data: profiles }, { data: roles }] = await Promise.all([
-      supabase.from("profiles").select("id, email, full_name").order("created_at", { ascending: false }),
+      supabase
+        .from("profiles")
+        .select("id, email, full_name")
+        .order("created_at", { ascending: false }),
       supabase.from("user_roles").select("user_id, role").eq("role", "admin"),
     ]);
     const adminIds = new Set((roles ?? []).map((r) => r.user_id));
@@ -57,7 +60,11 @@ export function AdminAccess() {
       return;
     }
     setPending(row.id);
-    const { error } = await supabase.from("user_roles").delete().eq("user_id", row.id).eq("role", "admin");
+    const { error } = await supabase
+      .from("user_roles")
+      .delete()
+      .eq("user_id", row.id)
+      .eq("role", "admin");
     setPending(null);
     if (error) {
       toast.error(error.message);
@@ -69,7 +76,9 @@ export function AdminAccess() {
 
   const term = query.trim().toLowerCase();
   const filtered = rows.filter(
-    (r) => !term || [r.email, r.full_name].filter(Boolean).some((v) => String(v).toLowerCase().includes(term)),
+    (r) =>
+      !term ||
+      [r.email, r.full_name].filter(Boolean).some((v) => String(v).toLowerCase().includes(term)),
   );
 
   return (
@@ -77,12 +86,16 @@ export function AdminAccess() {
       <CardHeader>
         <CardTitle className="text-lg">Admin access</CardTitle>
         <CardDescription>
-          Grant or remove dashboard access. Admin rights are only ever applied to verified accounts, and the last
-          remaining admin cannot be removed.
+          Grant or remove dashboard access. Admin rights are only ever applied to verified accounts,
+          and the last remaining admin cannot be removed.
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
-        <Input placeholder="Search by email or name" value={query} onChange={(e) => setQuery(e.target.value)} />
+        <Input
+          placeholder="Search by email or name"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+        />
         {loading ? (
           <p className="text-sm text-muted-foreground">Loading accounts…</p>
         ) : filtered.length === 0 ? (
@@ -107,11 +120,20 @@ export function AdminAccess() {
                       disabled={pending === row.id || row.id === user?.id || adminCount <= 1}
                       onClick={() => void revoke(row)}
                     >
-                      {pending === row.id ? <Loader2 className="size-4 animate-spin" /> : <ShieldX className="size-4" />}
+                      {pending === row.id ? (
+                        <Loader2 className="size-4 animate-spin" />
+                      ) : (
+                        <ShieldX className="size-4" />
+                      )}
                       Remove admin
                     </Button>
                   ) : (
-                    <Button variant="outline" size="sm" disabled={pending === row.id} onClick={() => void grant(row)}>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      disabled={pending === row.id}
+                      onClick={() => void grant(row)}
+                    >
                       {pending === row.id ? (
                         <Loader2 className="size-4 animate-spin" />
                       ) : (

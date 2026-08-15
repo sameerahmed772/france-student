@@ -3,7 +3,13 @@ import { Wallet } from "lucide-react";
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { Slider } from "@/components/ui/slider";
 import { Switch } from "@/components/ui/switch";
 import { Separator } from "@/components/ui/separator";
@@ -94,7 +100,11 @@ export function BudgetCalculator() {
     const factor = CITY_FACTOR[state.city] ?? 1;
     const rent = (HOUSING_BASE[state.housing] ?? 420) * factor;
     const food = (state.campusMeals ? 190 : 260) * (0.9 + factor * 0.12);
-    const pass = TRANSPORT_BY_CITY[state.city] ?? { under26: 25, over26: 45, network: "Local network" };
+    const pass = TRANSPORT_BY_CITY[state.city] ?? {
+      under26: 25,
+      over26: 45,
+      network: "Local network",
+    };
     const isIdf = state.city === "Paris";
     const idfUnder26 = figureNumber(figures, "transport.idf_imagine_r_monthly", 33);
     const idfOver26 = figureNumber(figures, "transport.idf_navigo_monthly", 90);
@@ -135,7 +145,8 @@ export function BudgetCalculator() {
           Monthly budget calculator
         </CardTitle>
         <CardDescription>
-          Front-end estimate based on typical student ranges. Indicative only — your real costs will vary.
+          Front-end estimate based on typical student ranges. Indicative only — your real costs will
+          vary.
         </CardDescription>
       </CardHeader>
       <CardContent className="grid gap-8 lg:grid-cols-2">
@@ -158,7 +169,10 @@ export function BudgetCalculator() {
 
           <div className="space-y-2">
             <Label htmlFor="budget-housing">Housing type</Label>
-            <Select value={state.housing} onValueChange={(v) => setState((s) => ({ ...s, housing: v }))}>
+            <Select
+              value={state.housing}
+              onValueChange={(v) => setState((s) => ({ ...s, housing: v }))}
+            >
               <SelectTrigger id="budget-housing">
                 <SelectValue />
               </SelectTrigger>
@@ -174,7 +188,8 @@ export function BudgetCalculator() {
 
           <div className="space-y-3">
             <Label htmlFor="budget-lifestyle">
-              Lifestyle: {["Very frugal", "Frugal", "Balanced", "Comfortable"][state.lifestyle] ?? "Balanced"}
+              Lifestyle:{" "}
+              {["Very frugal", "Frugal", "Balanced", "Comfortable"][state.lifestyle] ?? "Balanced"}
             </Label>
             <Slider
               id="budget-lifestyle"
@@ -236,8 +251,9 @@ export function BudgetCalculator() {
           </ul>
 
           <p className="mt-5 text-xs text-muted-foreground">
-            Saved automatically on this device. Housing aid is an illustrative estimate, not an entitlement calculation.
-            Transport uses the current student pass for the selected network — always confirm on the operator&rsquo;s own site.
+            Saved automatically on this device. Housing aid is an illustrative estimate, not an
+            entitlement calculation. Transport uses the current student pass for the selected
+            network — always confirm on the operator&rsquo;s own site.
           </p>
         </div>
       </CardContent>

@@ -1,6 +1,11 @@
 import type { ReactNode } from "react";
 
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
 import { CATEGORY_PAGES, getLatestUpdates, getRelatedGuides } from "@/lib/content";
 import { PageHero } from "./PageHero";
 import { FaqStructuredData } from "./FaqStructuredData";
@@ -15,7 +20,13 @@ import {
   TopicCard,
 } from "./primitives";
 
-export function CategoryPage({ slug, children }: { slug: keyof typeof CATEGORY_PAGES; children?: ReactNode }) {
+export function CategoryPage({
+  slug,
+  children,
+}: {
+  slug: keyof typeof CATEGORY_PAGES;
+  children?: ReactNode;
+}) {
   const data = CATEGORY_PAGES[slug]!;
 
   return (
@@ -72,7 +83,10 @@ export function CategoryPage({ slug, children }: { slug: keyof typeof CATEGORY_P
               body: "Use the dated official links on this page to confirm the process for your nationality, institution and situation.",
             },
           ].map((step) => (
-            <article key={step.number} className="rounded-2xl border border-border bg-card p-5 shadow-card">
+            <article
+              key={step.number}
+              className="rounded-2xl border border-border bg-card p-5 shadow-card"
+            >
               <p className="text-xs font-bold tracking-[0.16em] text-brand">{step.number}</p>
               <h3 className="mt-3 text-lg font-semibold">{step.title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{step.body}</p>
@@ -86,11 +100,19 @@ export function CategoryPage({ slug, children }: { slug: keyof typeof CATEGORY_P
           <ChecklistCard title="Your checklist" items={data.checklist} />
           <div className="space-y-5">
             <SectionHeading title="Frequently asked" />
-            <Accordion type="single" collapsible className="rounded-2xl border border-border bg-card px-5">
+            <Accordion
+              type="single"
+              collapsible
+              className="rounded-2xl border border-border bg-card px-5"
+            >
               {data.faqs.map((f) => (
                 <AccordionItem key={f.q} value={f.q}>
-                  <AccordionTrigger className="text-left text-base font-semibold">{f.q}</AccordionTrigger>
-                  <AccordionContent className="text-sm leading-relaxed text-muted-foreground">{f.a}</AccordionContent>
+                  <AccordionTrigger className="text-left text-base font-semibold">
+                    {f.q}
+                  </AccordionTrigger>
+                  <AccordionContent className="text-sm leading-relaxed text-muted-foreground">
+                    {f.a}
+                  </AccordionContent>
                 </AccordionItem>
               ))}
             </Accordion>

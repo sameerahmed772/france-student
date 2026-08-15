@@ -1,7 +1,16 @@
 import { useEffect, useRef, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { Link } from "@tanstack/react-router";
-import { AlertTriangle, Bot, MessageSquare, RotateCcw, Send, Sparkles, User, X } from "lucide-react";
+import {
+  AlertTriangle,
+  Bot,
+  MessageSquare,
+  RotateCcw,
+  Send,
+  Sparkles,
+  User,
+  X,
+} from "lucide-react";
 import ReactMarkdown from "react-markdown";
 
 import { Button } from "@/components/ui/button";
@@ -12,8 +21,12 @@ import { askAssistant } from "@/lib/chat.functions";
 import { CONTACT_EMAIL } from "@/lib/tools-data";
 import { cn } from "@/lib/utils";
 
-type Message = { role: "user" | "assistant"; content: string; sources?: string[]; uncertain?: boolean };
-
+type Message = {
+  role: "user" | "assistant";
+  content: string;
+  sources?: string[];
+  uncertain?: boolean;
+};
 
 const GREETING: Message = {
   role: "assistant",
@@ -103,16 +116,30 @@ export function AIChat() {
               </span>
               <div>
                 <CardTitle className="text-sm">Hub assistant</CardTitle>
-                <p className="text-xs text-muted-foreground">Clear answers, linked to the relevant guides</p>
+                <p className="text-xs text-muted-foreground">
+                  Clear answers, linked to the relevant guides
+                </p>
               </div>
             </div>
             <div className="flex items-center gap-1">
               {messages.length > 1 ? (
-                <Button variant="ghost" size="icon" className="size-8" onClick={resetChat} aria-label="Start a new chat">
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="size-8"
+                  onClick={resetChat}
+                  aria-label="Start a new chat"
+                >
                   <RotateCcw className="size-3.5" aria-hidden="true" />
                 </Button>
               ) : null}
-              <Button variant="ghost" size="icon" className="size-8" onClick={() => setOpen(false)} aria-label="Close chat">
+              <Button
+                variant="ghost"
+                size="icon"
+                className="size-8"
+                onClick={() => setOpen(false)}
+                aria-label="Close chat"
+              >
                 <X className="size-4" aria-hidden="true" />
               </Button>
             </div>
@@ -122,7 +149,10 @@ export function AIChat() {
             <ScrollArea ref={viewportRef} className="h-[min(380px,50vh)] px-4 py-4">
               <div className="space-y-4">
                 {messages.map((m, i) => (
-                  <div key={i} className={cn("flex gap-2.5", m.role === "user" && "flex-row-reverse")}>
+                  <div
+                    key={i}
+                    className={cn("flex gap-2.5", m.role === "user" && "flex-row-reverse")}
+                  >
                     <span
                       className={cn(
                         "flex size-7 shrink-0 items-center justify-center rounded-full",
@@ -130,7 +160,11 @@ export function AIChat() {
                       )}
                       aria-hidden="true"
                     >
-                      {m.role === "user" ? <User className="size-3.5" /> : <Bot className="size-3.5" />}
+                      {m.role === "user" ? (
+                        <User className="size-3.5" />
+                      ) : (
+                        <Bot className="size-3.5" />
+                      )}
                     </span>
                     <div
                       className={cn(
@@ -164,11 +198,15 @@ export function AIChat() {
 
                           {m.uncertain ? (
                             <p className="flex items-start gap-1.5 rounded-lg border border-warning/40 bg-warning/10 px-2.5 py-2 text-[11px] leading-relaxed text-foreground/80">
-                              <AlertTriangle className="mt-0.5 size-3 shrink-0 text-warning" aria-hidden="true" />
+                              <AlertTriangle
+                                className="mt-0.5 size-3 shrink-0 text-warning"
+                                aria-hidden="true"
+                              />
                               <span>
-                                This is general information, not legal, immigration or medical advice. Requirements
-                                can change, so check the official source or{" "}
-                                <a href={`mailto:${CONTACT_EMAIL}`}>email us</a> for personal guidance.
+                                This is general information, not legal, immigration or medical
+                                advice. Requirements can change, so check the official source or{" "}
+                                <a href={`mailto:${CONTACT_EMAIL}`}>email us</a> for personal
+                                guidance.
                               </span>
                             </p>
                           ) : null}
@@ -182,18 +220,20 @@ export function AIChat() {
 
                 {messages.length === 1 ? (
                   <div className="space-y-2 pt-1">
-                    <p className="text-xs font-medium text-muted-foreground">Popular starting points</p>
+                    <p className="text-xs font-medium text-muted-foreground">
+                      Popular starting points
+                    </p>
                     <div className="flex flex-wrap gap-2">
-                    {SUGGESTIONS.map((s) => (
-                      <button
-                        key={s}
-                        type="button"
-                        onClick={() => void send(s)}
-                        className="rounded-full border border-border px-3 py-1.5 text-xs text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
-                      >
-                        {s}
-                      </button>
-                    ))}
+                      {SUGGESTIONS.map((s) => (
+                        <button
+                          key={s}
+                          type="button"
+                          onClick={() => void send(s)}
+                          className="rounded-full border border-border px-3 py-1.5 text-xs text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+                        >
+                          {s}
+                        </button>
+                      ))}
                     </div>
                   </div>
                 ) : null}
@@ -229,7 +269,12 @@ export function AIChat() {
                 aria-label="Ask the assistant a question"
                 className="h-9"
               />
-              <Button type="submit" size="icon" className="size-9 shrink-0 bg-brand text-brand-foreground" disabled={busy || !input.trim()}>
+              <Button
+                type="submit"
+                size="icon"
+                className="size-9 shrink-0 bg-brand text-brand-foreground"
+                disabled={busy || !input.trim()}
+              >
                 <Send className="size-4" aria-hidden="true" />
                 <span className="sr-only">Send</span>
               </Button>
@@ -251,8 +296,17 @@ export function AIChat() {
         aria-label={open ? "Close assistant" : "Open assistant"}
         className="relative size-14 rounded-full bg-brand-gradient p-0 text-brand-foreground shadow-lift transition-transform hover:scale-105"
       >
-        {open ? <X className="size-6" aria-hidden="true" /> : <MessageSquare className="size-6" aria-hidden="true" />}
-        {!open ? <Sparkles className="absolute -right-0.5 -top-0.5 size-4 text-accent" aria-hidden="true" /> : null}
+        {open ? (
+          <X className="size-6" aria-hidden="true" />
+        ) : (
+          <MessageSquare className="size-6" aria-hidden="true" />
+        )}
+        {!open ? (
+          <Sparkles
+            className="absolute -right-0.5 -top-0.5 size-4 text-accent"
+            aria-hidden="true"
+          />
+        ) : null}
       </Button>
     </div>
   );

@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 import { useCallback, useEffect, useState } from "react";
 import { CalendarCheck, Eye, Loader2, ShieldCheck } from "lucide-react";
 import { Link } from "@tanstack/react-router";
@@ -12,6 +11,19 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
+import type { Database } from "@/integrations/supabase/types";
+
+type RoomRequest = Database["public"]["Tables"]["room_viewing_requests"]["Row"];
+type RoomRequestSummary = Pick<
+  RoomRequest,
+  | "id"
+  | "request_number"
+  | "room_reference"
+  | "preferred_date"
+  | "status"
+  | "service_fee_eur"
+  | "created_at"
+>;
 
 export function RoomViewingRequest() {
   const { user } = useAuth();
@@ -20,11 +32,11 @@ export function RoomViewingRequest() {
   const [alternate, setAlternate] = useState("");
   const [notes, setNotes] = useState("");
   const [busy, setBusy] = useState(false);
-  const [requests, setRequests] = useState<any[]>([]);
+  const [requests, setRequests] = useState<RoomRequestSummary[]>([]);
 
   const loadRequests = useCallback(async () => {
     if (!user) return;
-    const { data } = await (supabase as any)
+    const { data } = await supabase
       .from("room_viewing_requests")
       .select(
         "id, request_number, room_reference, preferred_date, status, service_fee_eur, created_at",
@@ -41,14 +53,24 @@ export function RoomViewingRequest() {
 
   async function submit() {
     if (!user) return;
-    if (!room.trim()) return toast.error("Add the room address, listing link or reference.");
-    if (date && date < today) return toast.error("Preferred date cannot be in the past.");
-    if (alternate && alternate < today)
-      return toast.error("Alternative date cannot be in the past.");
-    if (date && alternate && alternate < date)
-      return toast.error("Alternative date cannot be earlier than your preferred date.");
+    if (!room.trim()) {
+      toast.error("Add the room address, listing link or reference.");
+      return;
+    }
+    if (date && date < today) {
+      toast.error("Preferred date cannot be in the past.");
+      return;
+    }
+    if (alternate && alternate < today) {
+      toast.error("Alternative date cannot be in the past.");
+      return;
+    }
+    if (date && alternate && alternate < date) {
+      toast.error("Alternative date cannot be earlier than your preferred date.");
+      return;
+    }
     setBusy(true);
-    const { error } = await (supabase as any).from("room_viewing_requests").insert({
+    const { error } = await supabase.from("room_viewing_requests").insert({
       user_id: user.id,
       room_reference: room.trim(),
       preferred_date: date || null,
@@ -56,7 +78,10 @@ export function RoomViewingRequest() {
       notes: notes.trim() || null,
     });
     setBusy(false);
-    if (error) return toast.error(error.message);
+    if (error) {
+      toast.error(error.message);
+      return;
+    }
     setRoom("");
     setDate("");
     setAlternate("");

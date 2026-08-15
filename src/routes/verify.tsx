@@ -133,14 +133,16 @@ function VerifyPage() {
       </div>
       <h1 className="mt-2 text-3xl font-semibold tracking-tight">Enter your verification code</h1>
       <p className="mt-2 text-sm text-muted-foreground">
-        We email a 6-digit code when you create an account. Type it below to activate the account and sign in.
+        We email a 6-digit code when you create an account. Type it below to activate the account
+        and sign in.
       </p>
 
       <Card className="mt-8 border-border bg-card shadow-card">
         <CardHeader>
           <CardTitle className="text-lg">Verify your email</CardTitle>
           <CardDescription>
-            Use the newest email you received — older codes stop working as soon as a new one is issued.
+            Use the newest email you received — older codes stop working as soon as a new one is
+            issued.
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -169,8 +171,16 @@ function VerifyPage() {
                 onChange={(e) => setCode(e.target.value.replace(/[^\d]/g, "").slice(0, 6))}
               />
             </div>
-            <Button type="submit" className="w-full bg-brand-gradient text-brand-foreground" disabled={busy}>
-              {busy ? <Loader2 className="size-4 animate-spin" /> : <ShieldCheck className="size-4" />}
+            <Button
+              type="submit"
+              className="w-full bg-brand-gradient text-brand-foreground"
+              disabled={busy}
+            >
+              {busy ? (
+                <Loader2 className="size-4 animate-spin" />
+              ) : (
+                <ShieldCheck className="size-4" />
+              )}
               Verify my email
             </Button>
           </form>
@@ -192,8 +202,8 @@ function VerifyPage() {
           <div>
             <CardTitle className="text-base">When your code expires</CardTitle>
             <CardDescription className="mt-1 text-sm">
-              A verification code stays valid for about an hour. After that it is refused, and it is also refused if a
-              newer code has since been sent.
+              A verification code stays valid for about an hour. After that it is refused, and it is
+              also refused if a newer code has since been sent.
             </CardDescription>
           </div>
         </CardHeader>
@@ -201,10 +211,13 @@ function VerifyPage() {
           <ol className="space-y-2">
             <li>1. Type the email address you signed up with in the field above.</li>
             <li>
-              2. Press <strong>Send a new code</strong>. Requests are throttled to one per minute per address, so the
-              button waits out the countdown before it unlocks.
+              2. Press <strong>Send a new code</strong>. Requests are throttled to one per minute
+              per address, so the button waits out the countdown before it unlocks.
             </li>
-            <li>3. Open the newest email only, and enter that code. Every earlier code is dead at this point.</li>
+            <li>
+              3. Open the newest email only, and enter that code. Every earlier code is dead at this
+              point.
+            </li>
             <li>
               4. If nothing arrives within a few minutes, work through the{" "}
               <Link to="/login-help" className="underline underline-offset-4">

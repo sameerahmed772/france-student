@@ -41,7 +41,12 @@ export function ChecklistTool() {
       <CardHeader className="gap-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <CardTitle className="text-lg">Your personalised checklist</CardTitle>
-          <Button variant="outline" size="sm" onClick={() => setDone([])} disabled={done.length === 0}>
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => setDone([])}
+            disabled={done.length === 0}
+          >
             <RotateCcw className="size-4" aria-hidden="true" />
             Reset
           </Button>
@@ -61,7 +66,10 @@ export function ChecklistTool() {
               {CHECKLIST_ITEMS.filter((i) => i.phase === phase).map((item) => {
                 const checked = done.includes(item.id);
                 return (
-                  <li key={item.id} className="flex items-start gap-3 rounded-xl border border-border/70 p-3">
+                  <li
+                    key={item.id}
+                    className="flex items-start gap-3 rounded-xl border border-border/70 p-3"
+                  >
                     <Checkbox
                       id={item.id}
                       checked={checked}

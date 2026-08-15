@@ -1,4 +1,4 @@
-import * as React from 'react'
+import * as React from "react";
 
 import {
   Body,
@@ -11,16 +11,16 @@ import {
   Link,
   Preview,
   Text,
-} from '@react-email/components'
+} from "@react-email/components";
 
-import * as s from './theme'
+import * as s from "./theme";
 
 interface SignupEmailProps {
-  siteName: string
-  siteUrl: string
-  recipient: string
-  confirmationUrl: string
-  token?: string
+  siteName: string;
+  siteUrl: string;
+  recipient: string;
+  confirmationUrl: string;
+  token?: string;
 }
 
 export const SignupEmail = ({
@@ -33,15 +33,17 @@ export const SignupEmail = ({
   <Html lang="en" dir="ltr">
     <Head />
     <Preview>
-      {token ? `${token} is your ${siteName} verification code` : `Confirm your email for ${siteName}`}
+      {token
+        ? `${token} is your ${siteName} verification code`
+        : `Confirm your email for ${siteName}`}
     </Preview>
     <Body style={s.main}>
       <Container style={s.container}>
         <Text style={s.brand}>{siteName}</Text>
         <Heading style={s.h1}>Confirm your email</Heading>
         <Text style={s.text}>
-          Thanks for creating an account for <strong>{recipient}</strong>. Use the 6-digit code below
-          on the verification page to activate your account.
+          Thanks for creating an account for <strong>{recipient}</strong>. Use the 6-digit code
+          below on the verification page to activate your account.
         </Text>
         {token ? (
           <div style={s.codeBox}>
@@ -55,7 +57,7 @@ export const SignupEmail = ({
         </Button>
         <Hr style={s.hr} />
         <Text style={s.footer}>
-          This code expires in 60 minutes. If you didn't create an account at{' '}
+          This code expires in 60 minutes. If you didn't create an account at{" "}
           <Link href={siteUrl} style={s.link}>
             {siteName}
           </Link>
@@ -64,6 +66,6 @@ export const SignupEmail = ({
       </Container>
     </Body>
   </Html>
-)
+);
 
-export default SignupEmail
+export default SignupEmail;

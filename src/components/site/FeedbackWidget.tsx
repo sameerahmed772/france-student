@@ -105,11 +105,23 @@ export function FeedbackWidget({
             <p className="text-xs text-muted-foreground">{label}</p>
           </div>
           <div className="flex gap-2">
-            <Button size="sm" variant="outline" onClick={() => vote(true)} disabled={busy} aria-label="Yes, this was helpful">
+            <Button
+              size="sm"
+              variant="outline"
+              onClick={() => vote(true)}
+              disabled={busy}
+              aria-label="Yes, this was helpful"
+            >
               <ThumbsUp className="size-4" aria-hidden="true" />
               Yes
             </Button>
-            <Button size="sm" variant="outline" onClick={() => vote(false)} disabled={busy} aria-label="No, this was not helpful">
+            <Button
+              size="sm"
+              variant="outline"
+              onClick={() => vote(false)}
+              disabled={busy}
+              aria-label="No, this was not helpful"
+            >
               <ThumbsDown className="size-4" aria-hidden="true" />
               No
             </Button>

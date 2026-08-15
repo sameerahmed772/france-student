@@ -6,13 +6,41 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { EmptyState } from "@/components/site/primitives";
 import { UNIVERSITIES, type StudyLevel } from "@/lib/tools-data";
 
 const LEVELS: (StudyLevel | "Any")[] = ["Any", "Licence", "Master", "PhD", "Exchange", "Language"];
-const REGIONS = ["Any", "Île-de-France", "Auvergne-Rhône-Alpes", "Occitanie", "Hauts-de-France", "Nouvelle-Aquitaine", "Grand Est", "Pays de la Loire", "Bretagne", "Provence-Alpes-Côte d'Azur", "Normandie", "Centre-Val de Loire", "Bourgogne-Franche-Comté", "Corse", "Overseas"] as const;
-const TYPES = ["Any", "Public university", "Grande école", "Business school", "Art & design school"] as const;
+const REGIONS = [
+  "Any",
+  "Île-de-France",
+  "Auvergne-Rhône-Alpes",
+  "Occitanie",
+  "Hauts-de-France",
+  "Nouvelle-Aquitaine",
+  "Grand Est",
+  "Pays de la Loire",
+  "Bretagne",
+  "Provence-Alpes-Côte d'Azur",
+  "Normandie",
+  "Centre-Val de Loire",
+  "Bourgogne-Franche-Comté",
+  "Corse",
+  "Overseas",
+] as const;
+const TYPES = [
+  "Any",
+  "Public university",
+  "Grande école",
+  "Business school",
+  "Art & design school",
+] as const;
 
 export function UniversityFinder() {
   const [q, setQ] = useState("");
@@ -21,7 +49,10 @@ export function UniversityFinder() {
   const [level, setLevel] = useState<(typeof LEVELS)[number]>("Any");
   const [type, setType] = useState<(typeof TYPES)[number]>("Any");
 
-  const cities = useMemo(() => ["Any", ...Array.from(new Set(UNIVERSITIES.map((u) => u.city))).sort()], []);
+  const cities = useMemo(
+    () => ["Any", ...Array.from(new Set(UNIVERSITIES.map((u) => u.city))).sort()],
+    [],
+  );
   const cityRegion: Record<string, (typeof REGIONS)[number]> = {
     Paris: "Île-de-France",
     Lyon: "Auvergne-Rhône-Alpes",
@@ -73,17 +104,30 @@ export function UniversityFinder() {
           <div className="space-y-2 md:col-span-2">
             <Label htmlFor="uni-q">Search</Label>
             <div className="relative">
-              <Search className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
-              <Input id="uni-q" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Name or field of study" className="pl-10" />
+              <Search
+                className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
+                aria-hidden="true"
+              />
+              <Input
+                id="uni-q"
+                value={q}
+                onChange={(e) => setQ(e.target.value)}
+                placeholder="Name or field of study"
+                className="pl-10"
+              />
             </div>
           </div>
           <div className="space-y-2">
             <Label htmlFor="uni-region">Region</Label>
             <Select value={region} onValueChange={(v) => setRegion(v as (typeof REGIONS)[number])}>
-              <SelectTrigger id="uni-region"><SelectValue /></SelectTrigger>
+              <SelectTrigger id="uni-region">
+                <SelectValue />
+              </SelectTrigger>
               <SelectContent>
                 {REGIONS.map((r) => (
-                  <SelectItem key={r} value={r}>{r}</SelectItem>
+                  <SelectItem key={r} value={r}>
+                    {r}
+                  </SelectItem>
                 ))}
               </SelectContent>
             </Select>
@@ -91,10 +135,14 @@ export function UniversityFinder() {
           <div className="space-y-2">
             <Label htmlFor="uni-city">City</Label>
             <Select value={city} onValueChange={setCity}>
-              <SelectTrigger id="uni-city"><SelectValue /></SelectTrigger>
+              <SelectTrigger id="uni-city">
+                <SelectValue />
+              </SelectTrigger>
               <SelectContent>
                 {cities.map((c) => (
-                  <SelectItem key={c} value={c}>{c}</SelectItem>
+                  <SelectItem key={c} value={c}>
+                    {c}
+                  </SelectItem>
                 ))}
               </SelectContent>
             </Select>
@@ -102,10 +150,14 @@ export function UniversityFinder() {
           <div className="space-y-2">
             <Label htmlFor="uni-level">Level</Label>
             <Select value={level} onValueChange={(v) => setLevel(v as (typeof LEVELS)[number])}>
-              <SelectTrigger id="uni-level"><SelectValue /></SelectTrigger>
+              <SelectTrigger id="uni-level">
+                <SelectValue />
+              </SelectTrigger>
               <SelectContent>
                 {LEVELS.map((l) => (
-                  <SelectItem key={l} value={l}>{l}</SelectItem>
+                  <SelectItem key={l} value={l}>
+                    {l}
+                  </SelectItem>
                 ))}
               </SelectContent>
             </Select>
@@ -113,10 +165,14 @@ export function UniversityFinder() {
           <div className="space-y-2 md:col-span-1">
             <Label htmlFor="uni-type">Type</Label>
             <Select value={type} onValueChange={(v) => setType(v as (typeof TYPES)[number])}>
-              <SelectTrigger id="uni-type"><SelectValue /></SelectTrigger>
+              <SelectTrigger id="uni-type">
+                <SelectValue />
+              </SelectTrigger>
               <SelectContent>
                 {TYPES.map((t) => (
-                  <SelectItem key={t} value={t}>{t}</SelectItem>
+                  <SelectItem key={t} value={t}>
+                    {t}
+                  </SelectItem>
                 ))}
               </SelectContent>
             </Select>
@@ -148,10 +204,15 @@ export function UniversityFinder() {
           <p className="text-sm text-muted-foreground">{results.length} institutions</p>
           <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {results.map((u) => (
-              <Card key={u.id} className="card-hover flex h-full flex-col border-border bg-card shadow-card">
+              <Card
+                key={u.id}
+                className="card-hover flex h-full flex-col border-border bg-card shadow-card"
+              >
                 <CardHeader className="space-y-2">
                   <div className="flex items-center justify-between gap-2">
-                    <Badge variant="secondary" className="bg-secondary">{u.city}</Badge>
+                    <Badge variant="secondary" className="bg-secondary">
+                      {u.city}
+                    </Badge>
                     <span className="text-xs text-muted-foreground">{u.type}</span>
                   </div>
                   <CardTitle className="text-base">{u.name}</CardTitle>

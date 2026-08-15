@@ -4,14 +4,30 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { TIMELINE_TEMPLATE } from "@/lib/tools-data";
 import { COUNTRIES } from "@/lib/content";
 import { COUNTRY_PROFILES } from "@/lib/country-guides";
 
 const MONTHS = [
-  "January", "February", "March", "April", "May", "June",
-  "July", "August", "September", "October", "November", "December",
+  "January",
+  "February",
+  "March",
+  "April",
+  "May",
+  "June",
+  "July",
+  "August",
+  "September",
+  "October",
+  "November",
+  "December",
 ];
 
 function offsetLabel(startIso: string, code: string) {
@@ -29,7 +45,10 @@ export function TimelineTool() {
 
   const route = COUNTRY_PROFILES[country]?.route ?? "eef";
   const steps = TIMELINE_TEMPLATE[route];
-  const countryName = useMemo(() => COUNTRIES.find((c) => c.slug === country)?.name ?? "", [country]);
+  const countryName = useMemo(
+    () => COUNTRIES.find((c) => c.slug === country)?.name ?? "",
+    [country],
+  );
 
   return (
     <div className="space-y-8">
@@ -52,7 +71,12 @@ export function TimelineTool() {
           </div>
           <div className="space-y-2">
             <Label htmlFor="tl-start">Target intake (month)</Label>
-            <Input id="tl-start" type="month" value={start} onChange={(e) => setStart(e.target.value)} />
+            <Input
+              id="tl-start"
+              type="month"
+              value={start}
+              onChange={(e) => setStart(e.target.value)}
+            />
           </div>
         </CardContent>
       </Card>
@@ -60,9 +84,14 @@ export function TimelineTool() {
       <p className="text-sm text-muted-foreground">
         {countryName} follows the{" "}
         <strong className="text-foreground">
-          {route === "eef" ? "Études en France" : route === "direct" ? "direct application" : "EU / EEA / Swiss"}
+          {route === "eef"
+            ? "Études en France"
+            : route === "direct"
+              ? "direct application"
+              : "EU / EEA / Swiss"}
         </strong>{" "}
-        route — {steps.length} milestones{start ? " dated from your intake month" : " counted back from your intake"}.
+        route — {steps.length} milestones
+        {start ? " dated from your intake month" : " counted back from your intake"}.
       </p>
 
       <ol className="relative space-y-4 border-l border-border pl-6">

@@ -49,7 +49,9 @@ export function AuthActivityLog() {
       <CardHeader className="flex-row items-center justify-between space-y-0">
         <div>
           <CardTitle className="text-lg">Authentication activity</CardTitle>
-          <CardDescription>Signups, verifications, password resets and admin role changes.</CardDescription>
+          <CardDescription>
+            Signups, verifications, password resets and admin role changes.
+          </CardDescription>
         </div>
         <Button variant="outline" size="sm" onClick={() => void load()} disabled={loading}>
           <RefreshCw className={`size-4 ${loading ? "animate-spin" : ""}`} /> Refresh
@@ -63,17 +65,25 @@ export function AuthActivityLog() {
         ) : (
           <ul className="divide-y divide-border">
             {entries.map((e) => (
-              <li key={e.id} className="flex flex-wrap items-center justify-between gap-2 py-3 text-sm">
+              <li
+                key={e.id}
+                className="flex flex-wrap items-center justify-between gap-2 py-3 text-sm"
+              >
                 <div className="min-w-0">
                   <p className="truncate font-medium">{e.email ?? "Unknown email"}</p>
-                  {e.detail ? <p className="truncate text-xs text-muted-foreground">{e.detail}</p> : null}
+                  {e.detail ? (
+                    <p className="truncate text-xs text-muted-foreground">{e.detail}</p>
+                  ) : null}
                 </div>
                 <div className="flex items-center gap-3">
                   <Badge variant={e.event.includes("failed") ? "destructive" : "secondary"}>
                     {LABELS[e.event] ?? e.event}
                   </Badge>
                   <span className="text-xs text-muted-foreground">
-                    {new Date(e.created_at).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" })}
+                    {new Date(e.created_at).toLocaleString("en-GB", {
+                      dateStyle: "medium",
+                      timeStyle: "short",
+                    })}
                   </span>
                 </div>
               </li>

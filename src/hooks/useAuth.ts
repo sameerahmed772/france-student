@@ -37,13 +37,11 @@ export function useIsAdmin() {
       return;
     }
     setChecking(true);
-    supabase
-      .rpc("has_role", { _user_id: user.id, _role: "admin" })
-      .then(({ data }) => {
-        if (!active) return;
-        setIsAdmin(Boolean(data));
-        setChecking(false);
-      });
+    supabase.rpc("has_role", { _user_id: user.id, _role: "admin" }).then(({ data }) => {
+      if (!active) return;
+      setIsAdmin(Boolean(data));
+      setChecking(false);
+    });
     return () => {
       active = false;
     };

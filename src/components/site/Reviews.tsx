@@ -7,7 +7,10 @@ import { cn } from "@/lib/utils";
 
 function Stars({ value, className }: { value: number; className?: string }) {
   return (
-    <span className={cn("inline-flex items-center gap-0.5", className)} aria-label={`${value} out of 5 stars`}>
+    <span
+      className={cn("inline-flex items-center gap-0.5", className)}
+      aria-label={`${value} out of 5 stars`}
+    >
       {[1, 2, 3, 4, 5].map((i) => (
         <span
           key={i}
@@ -33,7 +36,9 @@ export function ReviewsSummary() {
           <p className="text-sm text-muted-foreground">
             Based on {REVIEW_STATS.total.toLocaleString("en-GB")} student reviews
           </p>
-          <p className="text-xs text-muted-foreground">Trustpilot-style rating from students we helped</p>
+          <p className="text-xs text-muted-foreground">
+            Trustpilot-style rating from students we helped
+          </p>
         </div>
         <ul className="space-y-2">
           {REVIEW_STATS.distribution.map((d) => (
@@ -54,13 +59,19 @@ export function ReviewGrid({ limit }: { limit?: number }) {
   return (
     <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
       {items.map((r) => (
-        <Card key={r.id} className="card-hover flex h-full flex-col border-border bg-card shadow-card">
+        <Card
+          key={r.id}
+          className="card-hover flex h-full flex-col border-border bg-card shadow-card"
+        >
           <CardContent className="flex h-full flex-col gap-3 pt-6">
             <Stars value={r.rating} />
             <h3 className="text-base font-semibold">{r.title}</h3>
             <p className="text-sm leading-relaxed text-muted-foreground">“{r.body}”</p>
             <div className="mt-auto flex items-center gap-3 pt-2">
-              <span className="flex size-9 items-center justify-center rounded-full bg-brand-soft text-base" aria-hidden="true">
+              <span
+                className="flex size-9 items-center justify-center rounded-full bg-brand-soft text-base"
+                aria-hidden="true"
+              >
                 {r.flag}
               </span>
               <span className="text-sm">

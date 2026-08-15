@@ -52,10 +52,10 @@ function VisaPage() {
             General information, not legal advice
           </p>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-            Everything on this page is general information about publicly documented procedures. It is not legal advice
-            and does not create any right or expectation. Individual cases depend on your file, your nationality and the
-            authority handling it. For a decision that affects your status, consult a qualified professional or the
-            competent administration.
+            Everything on this page is general information about publicly documented procedures. It
+            is not legal advice and does not create any right or expectation. Individual cases
+            depend on your file, your nationality and the authority handling it. For a decision that
+            affects your status, consult a qualified professional or the competent administration.
           </p>
         </div>
 
@@ -85,7 +85,10 @@ function VisaPage() {
                       className="inline-flex items-center gap-1 rounded-full border border-border px-3 py-1 text-xs font-medium transition-colors hover:bg-secondary"
                     >
                       {isOpen ? "Hide steps" : "Show steps"}
-                      <ChevronDown className={cn("size-3.5 transition-transform", isOpen && "rotate-180")} aria-hidden="true" />
+                      <ChevronDown
+                        className={cn("size-3.5 transition-transform", isOpen && "rotate-180")}
+                        aria-hidden="true"
+                      />
                     </button>
                   </div>
                   <CardTitle className="text-lg leading-snug">{card.title}</CardTitle>
@@ -126,12 +129,12 @@ function VisaPage() {
           />
           <div className="space-y-5">
             <WarningCard title="Deadlines are short and strict">
-              A refusal or a request for documents usually comes with a fixed deadline. Missing it can close the route
-              entirely. Read every letter the day it arrives and note the dates.
+              A refusal or a request for documents usually comes with a fixed deadline. Missing it
+              can close the route entirely. Read every letter the day it arrives and note the dates.
             </WarningCard>
             <WarningCard title="Beware of paid “fast-track” intermediaries">
-              Official procedures do not require a paid intermediary. If someone guarantees a result for a fee, treat it
-              as a red flag.
+              Official procedures do not require a paid intermediary. If someone guarantees a result
+              for a fee, treat it as a red flag.
             </WarningCard>
           </div>
         </div>

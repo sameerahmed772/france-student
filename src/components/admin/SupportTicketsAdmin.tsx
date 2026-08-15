@@ -22,11 +22,10 @@ import {
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { supabase } from "@/integrations/supabase/client";
+import type { Database } from "@/integrations/supabase/types";
 
-/* eslint-disable @typescript-eslint/no-explicit-any */
-type Ticket = any;
-type Message = any;
-const db = supabase as any;
+type Ticket = Database["public"]["Tables"]["support_tickets"]["Row"];
+type Message = Database["public"]["Tables"]["support_ticket_messages"]["Row"];
 
 export function SupportTicketsAdmin() {
   const [tickets, setTickets] = useState<Ticket[]>([]);
@@ -38,11 +37,14 @@ export function SupportTicketsAdmin() {
   const [search, setSearch] = useState("");
 
   async function load() {
-    const { data, error } = await db
+    const { data, error } = await supabase
       .from("support_tickets")
       .select("*")
       .order("last_message_at", { ascending: false });
-    if (error) return toast.error(error.message);
+    if (error) {
+      toast.error(error.message);
+      return;
+    }
     setTickets(data ?? []);
   }
   useEffect(() => {
@@ -51,21 +53,27 @@ export function SupportTicketsAdmin() {
 
   async function selectTicket(ticket: Ticket) {
     setSelected(ticket);
-    const { data, error } = await db
+    const { data, error } = await supabase
       .from("support_ticket_messages")
       .select("*")
       .eq("ticket_id", ticket.id)
       .order("created_at");
-    if (error) return toast.error(error.message);
+    if (error) {
+      toast.error(error.message);
+      return;
+    }
     setMessages(data ?? []);
   }
   async function updateStatus(value: string) {
     if (!selected) return;
-    const { error } = await db
+    const { error } = await supabase
       .from("support_tickets")
       .update({ status: value })
       .eq("id", selected.id);
-    if (error) return toast.error(error.message);
+    if (error) {
+      toast.error(error.message);
+      return;
+    }
     setSelected({ ...selected, status: value });
     setTickets((rows) =>
       rows.map((row) => (row.id === selected.id ? { ...row, status: value } : row)),
@@ -80,10 +88,17 @@ export function SupportTicketsAdmin() {
   async function sendReply() {
     if (!selected || !reply.trim()) return;
     const { data: auth } = await supabase.auth.getUser();
-    const { error } = await db
+    if (!auth.user) {
+      toast.error("Your session has expired. Please sign in again.");
+      return;
+    }
+    const { error } = await supabase
       .from("support_ticket_messages")
-      .insert({ ticket_id: selected.id, author_id: auth.user?.id, body: reply.trim() });
-    if (error) return toast.error(error.message);
+      .insert({ ticket_id: selected.id, author_id: auth.user.id, body: reply.trim() });
+    if (error) {
+      toast.error(error.message);
+      return;
+    }
     setReply("");
     await selectTicket(selected);
     await load();

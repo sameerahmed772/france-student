@@ -5,7 +5,13 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { EmptyState } from "@/components/site/primitives";
 import { SCHOLARSHIP_DB, type StudyLevel } from "@/lib/tools-data";
 
@@ -33,10 +39,14 @@ export function ScholarshipFinder() {
           <div className="space-y-2">
             <Label htmlFor="sch-level">Study level</Label>
             <Select value={level} onValueChange={(v) => setLevel(v as (typeof LEVELS)[number])}>
-              <SelectTrigger id="sch-level"><SelectValue /></SelectTrigger>
+              <SelectTrigger id="sch-level">
+                <SelectValue />
+              </SelectTrigger>
               <SelectContent>
                 {LEVELS.map((l) => (
-                  <SelectItem key={l} value={l}>{l}</SelectItem>
+                  <SelectItem key={l} value={l}>
+                    {l}
+                  </SelectItem>
                 ))}
               </SelectContent>
             </Select>
@@ -44,10 +54,14 @@ export function ScholarshipFinder() {
           <div className="space-y-2">
             <Label htmlFor="sch-region">Your region</Label>
             <Select value={region} onValueChange={(v) => setRegion(v as (typeof REGIONS)[number])}>
-              <SelectTrigger id="sch-region"><SelectValue /></SelectTrigger>
+              <SelectTrigger id="sch-region">
+                <SelectValue />
+              </SelectTrigger>
               <SelectContent>
                 {REGIONS.map((r) => (
-                  <SelectItem key={r} value={r}>{r}</SelectItem>
+                  <SelectItem key={r} value={r}>
+                    {r}
+                  </SelectItem>
                 ))}
               </SelectContent>
             </Select>
@@ -59,17 +73,32 @@ export function ScholarshipFinder() {
         <EmptyState
           title="No funding matches that profile"
           description="Try 'Any' region — several French government awards are open worldwide."
-          action={<Button variant="outline" onClick={() => { setLevel("Any"); setRegion("Any"); }}>Clear filters</Button>}
+          action={
+            <Button
+              variant="outline"
+              onClick={() => {
+                setLevel("Any");
+                setRegion("Any");
+              }}
+            >
+              Clear filters
+            </Button>
+          }
         />
       ) : (
         <>
           <p className="text-sm text-muted-foreground">{results.length} funding options</p>
           <div className="grid gap-5 md:grid-cols-2">
             {results.map((s) => (
-              <Card key={s.id} className="card-hover flex h-full flex-col border-border bg-card shadow-card">
+              <Card
+                key={s.id}
+                className="card-hover flex h-full flex-col border-border bg-card shadow-card"
+              >
                 <CardHeader className="space-y-2">
                   <div className="flex flex-wrap items-center gap-2">
-                    <Badge variant="secondary" className="bg-brand-soft text-brand">{s.amount}</Badge>
+                    <Badge variant="secondary" className="bg-brand-soft text-brand">
+                      {s.amount}
+                    </Badge>
                     <Badge variant="outline">{s.levels.join(" · ")}</Badge>
                   </div>
                   <CardTitle className="text-base">{s.name}</CardTitle>

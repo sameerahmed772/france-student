@@ -28,7 +28,8 @@ export function buildKnowledgeBase(): string {
   parts.push(
     "## Cities & monthly budgets\n" +
       CITIES.map(
-        (c) => `- ${c.name}: rent ${c.rent}, total monthly budget ${c.monthlyBudget}, region ${c.region}, housing pressure ${c.housingPressure}. ${c.note}`,
+        (c) =>
+          `- ${c.name}: rent ${c.rent}, total monthly budget ${c.monthlyBudget}, region ${c.region}, housing pressure ${c.housingPressure}. ${c.note}`,
       ).join("\n"),
   );
 
@@ -50,20 +51,34 @@ export function buildKnowledgeBase(): string {
   parts.push(
     "## Scholarships\n" +
       SCHOLARSHIP_DB.map(
-        (s) => `- ${s.name} (${s.provider}) — ${s.amount}, levels ${s.levels.join("/")}, deadline ${s.deadline}. ${s.url}`,
+        (s) =>
+          `- ${s.name} (${s.provider}) — ${s.amount}, levels ${s.levels.join("/")}, deadline ${s.deadline}. ${s.url}`,
       ).join("\n"),
   );
 
   parts.push(
     "## Institutions\n" +
-      UNIVERSITIES.map((u) => `- ${u.name}, ${u.city} — ${u.type}, ${u.language}, ${u.tuition}. ${u.focus}`).join("\n"),
+      UNIVERSITIES.map(
+        (u) => `- ${u.name}, ${u.city} — ${u.type}, ${u.language}, ${u.tuition}. ${u.focus}`,
+      ).join("\n"),
   );
 
-  parts.push("## Tools on the site\n" + TOOLS.map((t) => `- ${t.title} (/tools#${t.slug}): ${t.description}`).join("\n"));
+  parts.push(
+    "## Tools on the site\n" +
+      TOOLS.map((t) => `- ${t.title} (/tools#${t.slug}): ${t.description}`).join("\n"),
+  );
 
-  parts.push("## Recent updates\n" + NEWS.slice(0, 12).map((n) => `- ${n.date} ${n.title}: ${n.summary}`).join("\n"));
+  parts.push(
+    "## Recent updates\n" +
+      NEWS.slice(0, 12)
+        .map((n) => `- ${n.date} ${n.title}: ${n.summary}`)
+        .join("\n"),
+  );
 
-  parts.push("## Student services directory\n" + SERVICES.map((s) => `- ${s.name}: ${s.description}`).join("\n"));
+  parts.push(
+    "## Student services directory\n" +
+      SERVICES.map((s) => `- ${s.name}: ${s.description}`).join("\n"),
+  );
 
   parts.push(
     "## Free advisor guidance\n" +

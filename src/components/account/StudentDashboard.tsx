@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 import { useEffect, useState } from "react";
 import {
   Bell,
@@ -19,21 +18,34 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { supabase } from "@/integrations/supabase/client";
+import type { Database } from "@/integrations/supabase/types";
 
 type Props = { userId: string };
-type Row = Record<string, any>;
+type Listing = Database["public"]["Tables"]["marketplace_listings"]["Row"];
+type Favorite = {
+  listing_id: string;
+  marketplace_listings: Pick<
+    Listing,
+    "title" | "city" | "price_eur" | "availability_status"
+  > | null;
+};
+type SavedSearch = Database["public"]["Tables"]["marketplace_saved_searches"]["Row"];
+type Offer = Database["public"]["Tables"]["marketplace_offers"]["Row"];
+type Deadline = Database["public"]["Tables"]["student_deadlines"]["Row"];
+type GuidanceCase = Database["public"]["Tables"]["guidance_cases"]["Row"];
+type Notification = Database["public"]["Tables"]["marketplace_notifications"]["Row"];
 
 const deadlineCategories = ["university", "visa", "housing", "caf", "scholarship", "general"];
 
 export function StudentDashboard({ userId }: Props) {
   const [loading, setLoading] = useState(true);
-  const [listings, setListings] = useState<Row[]>([]);
-  const [favorites, setFavorites] = useState<Row[]>([]);
-  const [searches, setSearches] = useState<Row[]>([]);
-  const [offers, setOffers] = useState<Row[]>([]);
-  const [deadlines, setDeadlines] = useState<Row[]>([]);
-  const [cases, setCases] = useState<Row[]>([]);
-  const [notifications, setNotifications] = useState<Row[]>([]);
+  const [listings, setListings] = useState<Listing[]>([]);
+  const [favorites, setFavorites] = useState<Favorite[]>([]);
+  const [searches, setSearches] = useState<SavedSearch[]>([]);
+  const [offers, setOffers] = useState<Offer[]>([]);
+  const [deadlines, setDeadlines] = useState<Deadline[]>([]);
+  const [cases, setCases] = useState<GuidanceCase[]>([]);
+  const [notifications, setNotifications] = useState<Notification[]>([]);
   const [digestEnabled, setDigestEnabled] = useState(false);
   const [deadlineTitle, setDeadlineTitle] = useState("");
   const [deadlineDate, setDeadlineDate] = useState("");
@@ -94,71 +106,93 @@ export function StudentDashboard({ userId }: Props) {
   }, [userId]);
 
   async function addDeadline() {
-    if (!deadlineTitle.trim() || !deadlineDate)
-      return toast.error("Add a deadline title and date.");
+    if (!deadlineTitle.trim() || !deadlineDate) {
+      toast.error("Add a deadline title and date.");
+      return;
+    }
     const { error } = await supabase.from("student_deadlines").insert({
       user_id: userId,
       title: deadlineTitle.trim(),
       due_date: deadlineDate,
       category: deadlineCategory,
     });
-    if (error) return toast.error(error.message);
+    if (error) {
+      toast.error(error.message);
+      return;
+    }
     setDeadlineTitle("");
     setDeadlineDate("");
     await load();
     toast.success("Deadline added");
   }
 
-  async function toggleDeadline(item: Row) {
+  async function toggleDeadline(item: Deadline) {
     const { error } = await supabase
       .from("student_deadlines")
       .update({ completed: !item.completed })
       .eq("id", item.id);
-    if (error) return toast.error(error.message);
+    if (error) {
+      toast.error(error.message);
+      return;
+    }
     await load();
   }
 
-  async function toggleDigest(search: Row) {
+  async function toggleDigest(search: SavedSearch) {
     const { error } = await supabase
       .from("marketplace_saved_searches")
       .update({ alerts_enabled: !search.alerts_enabled })
       .eq("id", search.id);
-    if (error) return toast.error(error.message);
+    if (error) {
+      toast.error(error.message);
+      return;
+    }
     await load();
     toast.success(search.alerts_enabled ? "Digest alerts paused" : "Digest alerts enabled");
   }
 
   async function submitCase() {
-    if (caseSubject.trim().length < 3 || caseDetails.trim().length < 10)
-      return toast.error("Add a clear subject and at least a short explanation.");
+    if (caseSubject.trim().length < 3 || caseDetails.trim().length < 10) {
+      toast.error("Add a clear subject and at least a short explanation.");
+      return;
+    }
     const { error } = await supabase
       .from("guidance_cases")
       .insert({ user_id: userId, subject: caseSubject.trim(), details: caseDetails.trim() });
-    if (error) return toast.error(error.message);
+    if (error) {
+      toast.error(error.message);
+      return;
+    }
     setCaseSubject("");
     setCaseDetails("");
     await load();
     toast.success("Guidance request submitted");
   }
 
-  async function updateOffer(offer: Row, status: "accepted" | "rejected") {
+  async function updateOffer(offer: Offer, status: "accepted" | "rejected") {
     const { error } = await supabase
       .from("marketplace_offers")
       .update({ status })
       .eq("id", offer.id);
-    if (error) return toast.error(error.message);
+    if (error) {
+      toast.error(error.message);
+      return;
+    }
     await load();
     toast.success(
       status === "accepted" ? "Offer accepted. Ask admin to finalize the deal." : "Offer declined",
     );
   }
 
-  async function updateAvailability(listing: Row, status: "sold" | "rented") {
+  async function updateAvailability(listing: Listing, status: "sold" | "rented") {
     const { error } = await supabase
       .from("marketplace_listings")
       .update({ availability_status: status, is_active: false })
       .eq("id", listing.id);
-    if (error) return toast.error(error.message);
+    if (error) {
+      toast.error(error.message);
+      return;
+    }
     await load();
     toast.success(`Listing marked ${status}`);
   }

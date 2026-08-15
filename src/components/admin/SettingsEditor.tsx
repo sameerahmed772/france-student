@@ -28,7 +28,9 @@ export function SettingsEditor() {
     const q = query.trim().toLowerCase();
     if (!q) return rows;
     return rows.filter((r) =>
-      [r.key, r.label, r.value, r.description ?? "", r.category].some((f) => f.toLowerCase().includes(q)),
+      [r.key, r.label, r.value, r.description ?? "", r.category].some((f) =>
+        f.toLowerCase().includes(q),
+      ),
     );
   }, [rows, query]);
 
@@ -66,7 +68,10 @@ export function SettingsEditor() {
   return (
     <div className="space-y-6">
       <div className="relative max-w-md">
-        <Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
+        <Search
+          className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
+          aria-hidden="true"
+        />
         <Input
           value={query}
           onChange={(e) => setQuery(e.target.value)}
@@ -82,11 +87,16 @@ export function SettingsEditor() {
           </CardHeader>
           <CardContent className="space-y-5">
             {items.map((row) => (
-              <div key={row.key} className="grid gap-2 border-b border-border/60 pb-5 last:border-0 last:pb-0">
+              <div
+                key={row.key}
+                className="grid gap-2 border-b border-border/60 pb-5 last:border-0 last:pb-0"
+              >
                 <Label htmlFor={`set-${row.key}`} className="text-sm font-medium">
                   {row.label}
                 </Label>
-                {row.description ? <p className="text-xs text-muted-foreground">{row.description}</p> : null}
+                {row.description ? (
+                  <p className="text-xs text-muted-foreground">{row.description}</p>
+                ) : null}
                 <div className="flex flex-wrap items-center gap-2">
                   <Input
                     id={`set-${row.key}`}
@@ -106,7 +116,9 @@ export function SettingsEditor() {
                     )}
                     Save
                   </Button>
-                  <code className="rounded bg-secondary px-2 py-1 text-xs text-muted-foreground">{row.key}</code>
+                  <code className="rounded bg-secondary px-2 py-1 text-xs text-muted-foreground">
+                    {row.key}
+                  </code>
                   {row.source_url ? (
                     <a
                       href={row.source_url}
@@ -124,7 +136,9 @@ export function SettingsEditor() {
         </Card>
       ))}
 
-      {grouped.length === 0 ? <p className="text-sm text-muted-foreground">No figures match “{query}”.</p> : null}
+      {grouped.length === 0 ? (
+        <p className="text-sm text-muted-foreground">No figures match “{query}”.</p>
+      ) : null}
     </div>
   );
 }

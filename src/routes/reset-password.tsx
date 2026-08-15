@@ -104,7 +104,11 @@ function ResetPasswordPage() {
                 onChange={(e) => setConfirm(e.target.value)}
               />
             </div>
-            <Button type="submit" className="w-full bg-brand-gradient text-brand-foreground" disabled={busy}>
+            <Button
+              type="submit"
+              className="w-full bg-brand-gradient text-brand-foreground"
+              disabled={busy}
+            >
               {busy ? <Loader2 className="size-4 animate-spin" /> : <KeyRound className="size-4" />}
               Update password
             </Button>

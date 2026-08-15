@@ -196,10 +196,7 @@ const ITEM_CONDITIONS = [
   "Good",
   "Satisfactory",
 ] as const;
-const HOUSING_CONDITIONS = [
-  "Furnished",
-  "Unfurnished",
-] as const;
+const HOUSING_CONDITIONS = ["Furnished", "Unfurnished"] as const;
 const CONDITION_LABELS: Record<string, string> = {
   Furnished: "Meublé",
   Unfurnished: "Non meublé",
@@ -348,21 +345,37 @@ function CreateListing({
   const imageNotice = "Images must be 10MB max each.";
 
   async function submit() {
-    if (!user) return toast.error("Sign in first.");
-    if (!verified)
-      return toast.error("Your marketplace account must be verified by an admin before posting.");
-    if (profile?.banned) return toast.error("Your marketplace account is banned.");
-    if (!title.trim() || !region || !city.trim() || !description.trim())
-      return toast.error("Fill in the required fields.");
-    if (city.trim().length > 20) return toast.error("City must be 20 characters or fewer.");
-    if (containsContactInfo(title) || containsContactInfo(description))
-      return toast.error("Descriptions and titles cannot contain links, emails, or phone numbers.");
+    if (!user) {
+      toast.error("Sign in first.");
+      return;
+    }
+    if (!verified) {
+      toast.error("Your marketplace account must be verified by an admin before posting.");
+      return;
+    }
+    if (profile?.banned) {
+      toast.error("Your marketplace account is banned.");
+      return;
+    }
+    if (!title.trim() || !region || !city.trim() || !description.trim()) {
+      toast.error("Fill in the required fields.");
+      return;
+    }
+    if (city.trim().length > 20) {
+      toast.error("City must be 20 characters or fewer.");
+      return;
+    }
+    if (containsContactInfo(title) || containsContactInfo(description)) {
+      toast.error("Descriptions and titles cannot contain links, emails, or phone numbers.");
+      return;
+    }
     setPosting(true);
     const urls: string[] = [];
     for (const file of Array.from(files ?? [])) {
       if (file.size > 10 * 1024 * 1024) {
         setPosting(false);
-        return toast.error(`"${file.name}" is larger than 10MB.`);
+        toast.error(`"${file.name}" is larger than 10MB.`);
+        return;
       }
       const path = `marketplace/${user.id}/${crypto.randomUUID()}-${file.name.replace(/[^a-zA-Z0-9._-]/g, "-")}`;
       const { error } = await supabase.storage
@@ -370,7 +383,8 @@ function CreateListing({
         .upload(path, file, { contentType: file.type });
       if (error) {
         setPosting(false);
-        return toast.error(error.message);
+        toast.error(error.message);
+        return;
       }
       urls.push(supabase.storage.from("marketplace-photos").getPublicUrl(path).data.publicUrl);
     }
@@ -393,7 +407,10 @@ function CreateListing({
       approved: false,
     });
     setPosting(false);
-    if (error) return toast.error(error.message);
+    if (error) {
+      toast.error(error.message);
+      return;
+    }
     toast.success("Listing submitted. An admin will review it before it goes live.");
   }
 
@@ -586,13 +603,20 @@ function OfferBox({
   const [sending, setSending] = useState(false);
 
   async function sendOffer(percent: number | "custom") {
-    if (!userId) return toast.error("Sign in first.");
+    if (!userId) {
+      toast.error("Sign in first.");
+      return;
+    }
     const basePrice = Number(listing.price_eur || 0);
     const offerAmount =
       percent === "custom" ? Number(customOffer || 0) : Math.round(basePrice * (1 - percent / 100));
-    if (!offerAmount) return toast.error("Enter a valid offer amount.");
+    if (!offerAmount) {
+      toast.error("Enter a valid offer amount.");
+      return;
+    }
     if (offerAmount < basePrice * 0.6) {
-      return toast.error("Custom offers must be at least 40% of the listing value.");
+      toast.error("Custom offers must be at least 40% of the listing value.");
+      return;
     }
     setSending(true);
     const { error } = await supabase.from("marketplace_offers").insert({
@@ -603,7 +627,10 @@ function OfferBox({
       message: percent === "custom" ? "Custom offer" : `${percent}% below asking price`,
     });
     setSending(false);
-    if (error) return toast.error(error.message);
+    if (error) {
+      toast.error(error.message);
+      return;
+    }
     toast.success("Offer sent");
     setCustomOffer("");
   }
@@ -665,10 +692,14 @@ function BoostRequestBox({
   const [sending, setSending] = useState(false);
 
   async function requestBoost() {
-    if (!userId) return toast.error("Sign in first.");
+    if (!userId) {
+      toast.error("Sign in first.");
+      return;
+    }
     const budgetValue = Math.round(Number(budget || 0));
     if (!Number.isFinite(budgetValue) || budgetValue <= 0) {
-      return toast.error("Enter a valid boost budget.");
+      toast.error("Enter a valid boost budget.");
+      return;
     }
     setSending(true);
     const { error } = await supabase.from("marketplace_boost_requests").insert({
@@ -679,7 +710,10 @@ function BoostRequestBox({
       package_key: packageKey,
     });
     setSending(false);
-    if (error) return toast.error(error.message);
+    if (error) {
+      toast.error(error.message);
+      return;
+    }
     toast.success("Boost request sent to admins");
     setBudget("");
     setNote("");
@@ -806,21 +840,30 @@ function Page() {
   }, [listings]);
 
   async function sendMessage(listing: Listing) {
-    if (!user) return toast.error("Sign in first.");
+    if (!user) {
+      toast.error("Sign in first.");
+      return;
+    }
     if (!acceptedRules) {
       setPendingListing(listing);
       setRulesOpen(true);
       return;
     }
     const body = sanitizeContactInfo((messageDrafts[listing.id] ?? "").trim());
-    if (!body) return toast.error("Write a message first.");
+    if (!body) {
+      toast.error("Write a message first.");
+      return;
+    }
     const { error } = await supabase.from("marketplace_messages").insert({
       listing_id: listing.id,
       sender_id: user.id,
       recipient_id: listing.seller_id,
       body,
     });
-    if (error) return toast.error(error.message);
+    if (error) {
+      toast.error(error.message);
+      return;
+    }
     toast.success("Message sent");
     setMessageDrafts((d) => ({ ...d, [listing.id]: "" }));
   }
@@ -841,35 +884,55 @@ function Page() {
   }
 
   async function reportListing(listing: Listing) {
-    if (!user) return toast.error("Sign in first.");
+    if (!user) {
+      toast.error("Sign in first.");
+      return;
+    }
     const reason = (reportDrafts[listing.id] ?? "").trim();
-    if (!reason) return toast.error("Add a reason for the report.");
+    if (!reason) {
+      toast.error("Add a reason for the report.");
+      return;
+    }
     const { error } = await supabase.from("marketplace_reports").insert({
       listing_id: listing.id,
       reporter_id: user.id,
       reason,
     });
-    if (error) return toast.error(error.message);
+    if (error) {
+      toast.error(error.message);
+      return;
+    }
     toast.success("Report sent to admins");
     setReportDrafts((d) => ({ ...d, [listing.id]: "" }));
   }
 
   async function callAdmin(listing: Listing) {
-    if (!user) return toast.error("Sign in first.");
-    if (user.id !== listing.seller_id)
-      return toast.error("Only the seller can call admin to finalize the deal.");
+    if (!user) {
+      toast.error("Sign in first.");
+      return;
+    }
+    if (user.id !== listing.seller_id) {
+      toast.error("Only the seller can call admin to finalize the deal.");
+      return;
+    }
     const { error } = await supabase.from("marketplace_reports").insert({
       listing_id: listing.id,
       reporter_id: user.id,
       reason: "Seller requested admin call to finalize the deal",
       details: `Finalization requested for listing ${listing.title} in ${listing.city}.`,
     });
-    if (error) return toast.error(error.message);
+    if (error) {
+      toast.error(error.message);
+      return;
+    }
     toast.success("Admin alert sent");
   }
 
   async function toggleFavorite(listingId: string) {
-    if (!user) return toast.error("Sign in to save listings.");
+    if (!user) {
+      toast.error("Sign in to save listings.");
+      return;
+    }
     const isFavorite = favoriteIds.includes(listingId);
     const { error } = isFavorite
       ? await supabase
@@ -880,7 +943,10 @@ function Page() {
       : await supabase
           .from("marketplace_favorites")
           .insert({ user_id: user.id, listing_id: listingId });
-    if (error) return toast.error(error.message);
+    if (error) {
+      toast.error(error.message);
+      return;
+    }
     setFavoriteIds((ids) =>
       isFavorite ? ids.filter((id) => id !== listingId) : [...ids, listingId],
     );
@@ -888,7 +954,10 @@ function Page() {
   }
 
   async function saveSearch() {
-    if (!user) return toast.error("Sign in to save a search.");
+    if (!user) {
+      toast.error("Sign in to save a search.");
+      return;
+    }
     const name = window.prompt(
       "Name this saved search",
       cityFilter ? `Homes in ${cityFilter}` : "My marketplace search",
@@ -912,7 +981,10 @@ function Page() {
         sortBy,
       },
     });
-    if (error) return toast.error(error.message);
+    if (error) {
+      toast.error(error.message);
+      return;
+    }
     toast.success("Search saved. You can manage it in My account.");
   }
 

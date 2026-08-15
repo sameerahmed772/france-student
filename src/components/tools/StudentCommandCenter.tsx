@@ -374,7 +374,9 @@ export function StudentCommandCenter() {
           {
             label: "File health",
             value: state.applications.length ? `${applicationHealth}%` : "--",
-            detail: state.applications.length ? "programme records complete" : "add a programme to track it",
+            detail: state.applications.length
+              ? "programme records complete"
+              : "add a programme to track it",
             icon: FileCheck,
           },
           {
@@ -526,20 +528,32 @@ export function StudentCommandCenter() {
                   <div className="flex items-center justify-between gap-2">
                     <Badge
                       variant="outline"
-                      className={days <= 14 ? "border-warning/40 bg-warning/10 text-warning-foreground" : "border-brand/25 bg-brand-soft text-brand"}
+                      className={
+                        days <= 14
+                          ? "border-warning/40 bg-warning/10 text-warning-foreground"
+                          : "border-brand/25 bg-brand-soft text-brand"
+                      }
                     >
                       {deadlineLabel(days)}
                     </Badge>
-                    {days <= 14 ? <AlertTriangle className="size-4 text-warning-foreground" aria-hidden="true" /> : null}
+                    {days <= 14 ? (
+                      <AlertTriangle
+                        className="size-4 text-warning-foreground"
+                        aria-hidden="true"
+                      />
+                    ) : null}
                   </div>
                   <h3 className="mt-3 truncate text-sm font-semibold">{application.programme}</h3>
-                  <p className="mt-1 text-xs text-muted-foreground">{application.city} · {application.deadline}</p>
+                  <p className="mt-1 text-xs text-muted-foreground">
+                    {application.city} · {application.deadline}
+                  </p>
                 </article>
               ))}
             </div>
           ) : (
             <div className="rounded-2xl border border-dashed border-border p-5 text-sm text-muted-foreground">
-              Add a real deadline to each programme and your most urgent next dates will appear here.
+              Add a real deadline to each programme and your most urgent next dates will appear
+              here.
             </div>
           )}
         </CardContent>
@@ -578,7 +592,9 @@ export function StudentCommandCenter() {
               {state.applications.map((application) => (
                 <div key={application.id} className="rounded-2xl border border-border p-4">
                   <div className="flex items-center justify-between gap-3">
-                    <Badge variant="secondary" className={stageClass(application.stage)}>{application.stage}</Badge>
+                    <Badge variant="secondary" className={stageClass(application.stage)}>
+                      {application.stage}
+                    </Badge>
                     <Button
                       type="button"
                       variant="ghost"

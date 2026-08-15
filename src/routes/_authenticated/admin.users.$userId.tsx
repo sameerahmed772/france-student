@@ -153,7 +153,11 @@ export const Route = createFileRoute("/_authenticated/admin/users/$userId")({
           .order("created_at", { ascending: false })
           .limit(100),
         email
-          ? supabase.from("contact_requests").select("*").eq("email", email).order("created_at", { ascending: false })
+          ? supabase
+              .from("contact_requests")
+              .select("*")
+              .eq("email", email)
+              .order("created_at", { ascending: false })
           : Promise.resolve({ data: [] }),
       ]);
 
@@ -287,7 +291,9 @@ function AdminUserPage() {
                 {data.offers.length ? (
                   data.offers.map((offer) => (
                     <div key={offer.id} className="rounded-xl border border-border p-3 text-sm">
-                      <p>{offer.amount_eur} EUR · {offer.status}</p>
+                      <p>
+                        {offer.amount_eur} EUR · {offer.status}
+                      </p>
                       <p className="text-xs text-muted-foreground">
                         Listing {offer.listing_id} · {fmt(offer.created_at)}
                       </p>

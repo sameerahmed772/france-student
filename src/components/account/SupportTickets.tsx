@@ -9,23 +9,10 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { supabase } from "@/integrations/supabase/client";
+import type { Database } from "@/integrations/supabase/types";
 
-type Ticket = {
-  id: string;
-  ticket_number: number;
-  subject: string;
-  category: string;
-  status: string;
-  priority: string;
-  created_at: string;
-};
-type Message = {
-  id: string;
-  ticket_id: string;
-  author_id: string;
-  body: string;
-  created_at: string;
-};
+type Ticket = Database["public"]["Tables"]["support_tickets"]["Row"];
+type Message = Database["public"]["Tables"]["support_ticket_messages"]["Row"];
 
 export function SupportTickets({ userId }: { userId: string }) {
   const [tickets, setTickets] = useState<Ticket[]>([]);
@@ -40,7 +27,7 @@ export function SupportTickets({ userId }: { userId: string }) {
 
   async function load() {
     const { data } = await supabase
-      .from("support_tickets" as never)
+      .from("support_tickets")
       .select("id, ticket_number, subject, category, status, priority, created_at")
       .order("updated_at", { ascending: false });
     setTickets((data as Ticket[]) ?? []);
@@ -51,21 +38,21 @@ export function SupportTickets({ userId }: { userId: string }) {
   }, [userId]);
 
   async function openTicket() {
-    if (!subject.trim() || !body.trim())
-      return toast.error("Add a subject and describe what you need.");
+    if (!subject.trim() || !body.trim()) {
+      toast.error("Add a subject and describe what you need.");
+      return;
+    }
     setBusy(true);
-    const { data: ticket, error } = await supabase.rpc(
-      "create_support_ticket" as never,
-      {
-        ticket_subject: subject.trim(),
-        ticket_category: category,
-        ticket_priority: priority,
-        initial_body: body.trim(),
-      } as never,
-    );
+    const { data: ticket, error } = await supabase.rpc("create_support_ticket", {
+      ticket_subject: subject.trim(),
+      ticket_category: category,
+      ticket_priority: priority,
+      initial_body: body.trim(),
+    });
     if (error || !ticket) {
       setBusy(false);
-      return toast.error(error?.message ?? "Could not open ticket");
+      toast.error(error?.message ?? "Could not open ticket");
+      return;
     }
     setBusy(false);
     setSubject("");
@@ -79,20 +66,26 @@ export function SupportTickets({ userId }: { userId: string }) {
   async function openConversation(ticket: Ticket) {
     setSelected(ticket);
     const { data, error } = await supabase
-      .from("support_ticket_messages" as never)
+      .from("support_ticket_messages")
       .select("*")
       .eq("ticket_id", ticket.id)
       .order("created_at");
-    if (error) toast.error(error.message);
+    if (error) {
+      toast.error(error.message);
+      return;
+    }
     setMessages((data as Message[]) ?? []);
   }
 
   async function sendReply() {
     if (!selected || !reply.trim()) return;
     const { error } = await supabase
-      .from("support_ticket_messages" as never)
+      .from("support_ticket_messages")
       .insert({ ticket_id: selected.id, author_id: userId, body: reply.trim() });
-    if (error) return toast.error(error.message);
+    if (error) {
+      toast.error(error.message);
+      return;
+    }
     setReply("");
     await openConversation(selected);
     await load();

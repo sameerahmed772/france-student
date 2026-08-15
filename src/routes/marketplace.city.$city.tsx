@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { PageHero } from "@/components/site/PageHero";
@@ -24,7 +25,7 @@ export const Route = createFileRoute("/marketplace/city/$city")({
     ],
     links: [{ rel: "canonical", href: absoluteUrl(`/marketplace/city/${params.city}`) }],
   }),
-  loader: async ({ params }) => {
+  loader: async ({ params }): Promise<{ city: string; listings: Listing[] }> => {
     const city = decodeURIComponent(params.city);
     const { data } = await supabase
       .from("marketplace_listings")
@@ -41,7 +42,23 @@ export const Route = createFileRoute("/marketplace/city/$city")({
 });
 
 function CityPage() {
-  const { city, listings } = Route.useLoaderData();
+  const { city: encodedCity } = Route.useParams();
+  const city = decodeURIComponent(encodedCity);
+  const [listings, setListings] = useState<Listing[]>([]);
+  useEffect(() => {
+    void (async () => {
+      const { data } = await supabase
+        .from("marketplace_listings")
+        .select(
+          "id, created_at, updated_at, seller_id, listing_type, title, title_fr, description, description_fr, category, condition, city, region, price_eur, agency_fee_eur, is_housing, caf_eligible, visale_accepted, domicile_provided, minimum_stay_months, images, is_active, approved, availability_status, boost_level, boost_expires_at, boost_requested_at, boost_note, admin_notes, view_count",
+        )
+        .eq("approved", true)
+        .eq("is_active", true)
+        .ilike("city", city)
+        .order("created_at", { ascending: false });
+      setListings(data ?? []);
+    })();
+  }, [city]);
   const guide = CITIES.find((entry) => entry.name.toLowerCase() === city.toLowerCase());
 
   return (

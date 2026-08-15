@@ -1,4 +1,4 @@
-import * as React from 'react'
+import * as React from "react";
 
 import {
   Body,
@@ -10,14 +10,14 @@ import {
   Html,
   Preview,
   Text,
-} from '@react-email/components'
+} from "@react-email/components";
 
-import * as s from './theme'
+import * as s from "./theme";
 
 interface MagicLinkEmailProps {
-  siteName: string
-  confirmationUrl: string
-  token?: string
+  siteName: string;
+  confirmationUrl: string;
+  token?: string;
 }
 
 export const MagicLinkEmail = ({ siteName, confirmationUrl, token }: MagicLinkEmailProps) => (
@@ -34,7 +34,7 @@ export const MagicLinkEmail = ({ siteName, confirmationUrl, token }: MagicLinkEm
         </Button>
         {token ? (
           <>
-            <Text style={{ ...s.text, margin: '24px 0 12px' }}>Or enter this code:</Text>
+            <Text style={{ ...s.text, margin: "24px 0 12px" }}>Or enter this code:</Text>
             <div style={s.codeBox}>
               <Text style={s.codeLabel}>Sign-in code</Text>
               <Text style={s.codeDigits}>{token}</Text>
@@ -43,12 +43,12 @@ export const MagicLinkEmail = ({ siteName, confirmationUrl, token }: MagicLinkEm
         ) : null}
         <Hr style={s.hr} />
         <Text style={s.footer}>
-          This link expires in 60 minutes and can be used once. If you didn't request it, ignore this
-          email.
+          This link expires in 60 minutes and can be used once. If you didn't request it, ignore
+          this email.
         </Text>
       </Container>
     </Body>
   </Html>
-)
+);
 
-export default MagicLinkEmail
+export default MagicLinkEmail;

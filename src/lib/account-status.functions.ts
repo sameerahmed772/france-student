@@ -31,7 +31,10 @@ export const checkAccountStatus = createServerFn({ method: "POST" })
 
     let match: { id: string; email_confirmed_at: string | null } | null = null;
     for (let page = 1; page <= 5 && !match; page += 1) {
-      const { data: list, error } = await supabaseAdmin.auth.admin.listUsers({ page, perPage: 200 });
+      const { data: list, error } = await supabaseAdmin.auth.admin.listUsers({
+        page,
+        perPage: 200,
+      });
       if (error || !list) break;
       const found = list.users.find((u) => (u.email ?? "").toLowerCase() === email);
       if (found) {

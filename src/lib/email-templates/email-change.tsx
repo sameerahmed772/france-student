@@ -1,4 +1,4 @@
-import * as React from 'react'
+import * as React from "react";
 
 import {
   Body,
@@ -10,17 +10,17 @@ import {
   Html,
   Preview,
   Text,
-} from '@react-email/components'
+} from "@react-email/components";
 
-import * as s from './theme'
+import * as s from "./theme";
 
 interface EmailChangeEmailProps {
-  siteName: string
-  oldEmail: string
-  email: string
-  newEmail: string
-  confirmationUrl: string
-  token?: string
+  siteName: string;
+  oldEmail: string;
+  email: string;
+  newEmail: string;
+  confirmationUrl: string;
+  token?: string;
 }
 
 export const EmailChangeEmail = ({
@@ -38,7 +38,7 @@ export const EmailChangeEmail = ({
         <Text style={s.brand}>{siteName}</Text>
         <Heading style={s.h1}>Confirm your new email</Heading>
         <Text style={s.text}>
-          You asked to change your account email from <strong>{oldEmail}</strong> to{' '}
+          You asked to change your account email from <strong>{oldEmail}</strong> to{" "}
           <strong>{newEmail}</strong>. Confirm the change below.
         </Text>
         <Button style={s.button} href={confirmationUrl}>
@@ -46,7 +46,7 @@ export const EmailChangeEmail = ({
         </Button>
         {token ? (
           <>
-            <Text style={{ ...s.text, margin: '24px 0 12px' }}>Or enter this code:</Text>
+            <Text style={{ ...s.text, margin: "24px 0 12px" }}>Or enter this code:</Text>
             <div style={s.codeBox}>
               <Text style={s.codeLabel}>Confirmation code</Text>
               <Text style={s.codeDigits}>{token}</Text>
@@ -60,6 +60,6 @@ export const EmailChangeEmail = ({
       </Container>
     </Body>
   </Html>
-)
+);
 
-export default EmailChangeEmail
+export default EmailChangeEmail;

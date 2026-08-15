@@ -19,12 +19,10 @@ export function NewsletterForm({ compact = false }: { compact?: boolean }) {
       toast.error("Enter a valid email address");
       return;
     }
-    const { error } = await supabase
-      .from("newsletter_subscribers")
-      .insert({
-        email: email.trim().toLowerCase().slice(0, 255),
-        source: compact ? "footer" : "cta",
-      });
+    const { error } = await supabase.from("newsletter_subscribers").insert({
+      email: email.trim().toLowerCase().slice(0, 255),
+      source: compact ? "footer" : "cta",
+    });
     if (error && !error.message.toLowerCase().includes("duplicate")) {
       toast.error(error.message);
       return;

@@ -4,7 +4,12 @@ import { ArrowRight, ExternalLink, Search } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 
 import { Badge } from "@/components/ui/badge";
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -85,7 +90,9 @@ function CountryGuides() {
                 aria-pressed={region === r}
                 className={cn(
                   "rounded-full border border-border px-4 py-1.5 text-sm font-medium transition-colors",
-                  region === r ? "bg-brand-gradient text-brand-foreground" : "bg-card hover:bg-secondary",
+                  region === r
+                    ? "bg-brand-gradient text-brand-foreground"
+                    : "bg-card hover:bg-secondary",
                 )}
               >
                 {r}
@@ -134,11 +141,7 @@ function CountryGuides() {
                     <li>• {c.language}</li>
                     <li>• {c.students} in France</li>
                   </ul>
-                  <Button
-                    variant="outline"
-                    className="w-full"
-                    asChild
-                  >
+                  <Button variant="outline" className="w-full" asChild>
                     <Link
                       to="/country/$country"
                       params={{ country: c.slug }}
@@ -173,7 +176,9 @@ function CountryGuides() {
                 <CardTitle className="text-base">{s.title}</CardTitle>
               </CardHeader>
               <CardContent className="space-y-4">
-                <p className="text-sm leading-relaxed text-muted-foreground">{applyFigures(s.body, figures)}</p>
+                <p className="text-sm leading-relaxed text-muted-foreground">
+                  {applyFigures(s.body, figures)}
+                </p>
                 {s.bullets.length > 0 && (
                   <ul className="space-y-1.5 text-sm text-muted-foreground">
                     {s.bullets.map((b) => (
@@ -220,8 +225,15 @@ function CountryGuides() {
         </div>
         <div className="mt-10 grid gap-8 lg:grid-cols-[1fr_1.1fr] lg:items-start">
           <div className="space-y-5">
-            <SectionHeading eyebrow="Frequently asked" title="Questions people usually have before applying" />
-            <Accordion type="single" collapsible className="rounded-2xl border border-border bg-card px-5">
+            <SectionHeading
+              eyebrow="Frequently asked"
+              title="Questions people usually have before applying"
+            />
+            <Accordion
+              type="single"
+              collapsible
+              className="rounded-2xl border border-border bg-card px-5"
+            >
               {[
                 {
                   q: "Do I need Campus France for every country?",
@@ -237,8 +249,12 @@ function CountryGuides() {
                 },
               ].map((item) => (
                 <AccordionItem key={item.q} value={item.q}>
-                  <AccordionTrigger className="text-left text-base font-semibold">{item.q}</AccordionTrigger>
-                  <AccordionContent className="text-sm leading-relaxed text-muted-foreground">{item.a}</AccordionContent>
+                  <AccordionTrigger className="text-left text-base font-semibold">
+                    {item.q}
+                  </AccordionTrigger>
+                  <AccordionContent className="text-sm leading-relaxed text-muted-foreground">
+                    {item.a}
+                  </AccordionContent>
                 </AccordionItem>
               ))}
             </Accordion>

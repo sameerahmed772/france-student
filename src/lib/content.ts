@@ -586,7 +586,10 @@ export const CATEGORY_PAGES: Record<string, CategoryPageData> = {
         q: "Is public university cheaper than a private school?",
         a: "Generally, yes. Public university tuition for non-EU students is set by the state (e.g., €2,770/year for Licence, €3,770/year for Master's), while private schools (écoles de commerce, etc.) can range from €10,000 to €25,000+. However, living costs are your biggest expense. A cheaper tuition in Paris may still be more expensive overall than a private school in a smaller city.",
       },
-      { q: "What is the difference between a university and a 'grande école'?", a: "French universities are public institutions offering academic degrees (Licence, Master, Doctorat) to all students with a baccalauréat. 'Grandes écoles' are highly selective public or private institutions, often focused on engineering, business, or public administration. They are typically smaller, more expensive, and have stronger industry ties, often with specific entrance exams and curricula." },
+      {
+        q: "What is the difference between a university and a 'grande école'?",
+        a: "French universities are public institutions offering academic degrees (Licence, Master, Doctorat) to all students with a baccalauréat. 'Grandes écoles' are highly selective public or private institutions, often focused on engineering, business, or public administration. They are typically smaller, more expensive, and have stronger industry ties, often with specific entrance exams and curricula.",
+      },
     ],
   },
   "apply-to-universities": {
@@ -656,7 +659,8 @@ export const CATEGORY_PAGES: Record<string, CategoryPageData> = {
   scholarships: {
     eyebrow: "Funding",
     title: "Scholarships",
-    summary: "Explore government, institutional, and regional funding routes, understand realistic application timelines, and learn what selection committees typically expect from a strong application.",
+    summary:
+      "Explore government, institutional, and regional funding routes, understand realistic application timelines, and learn what selection committees typically expect from a strong application.",
     topics: [
       {
         title: "Government scholarship programmes",
@@ -667,12 +671,14 @@ export const CATEGORY_PAGES: Record<string, CategoryPageData> = {
       },
       {
         title: "Institutional scholarships",
-        description: "Merit-based grants, diversity scholarships, or tuition fee waivers offered directly by universities and 'grandes écoles'. These are often decided automatically alongside your admission decision, so check the institution's website carefully.",
+        description:
+          "Merit-based grants, diversity scholarships, or tuition fee waivers offered directly by universities and 'grandes écoles'. These are often decided automatically alongside your admission decision, so check the institution's website carefully.",
         badge: "Institution",
       },
       {
         title: "Regional and local aid",
-        description: "Support programmes from French regions, departments, and cities, which can include grants for mobility, housing, or public transport. Eligibility often depends on your study location and specific criteria.",
+        description:
+          "Support programmes from French regions, departments, and cities, which can include grants for mobility, housing, or public transport. Eligibility often depends on your study location and specific criteria.",
         badge: "Local",
       },
       {
@@ -708,7 +714,10 @@ export const CATEGORY_PAGES: Record<string, CategoryPageData> = {
         q: "Does a scholarship count as financial proof?",
         a: "Yes, a formal award letter ('attestation de bourse') specifying the amount and duration is excellent financial proof for your visa application. If it covers the full required amount (around €615/month), you may not need additional bank statements. If it's partial, you must show the remaining balance.",
       },
-      { q: "Can I combine multiple scholarships?", a: "It depends on the rules of each scholarship. The Eiffel scholarship, for example, cannot be combined with another French government grant or an Erasmus+ grant. However, you can often combine an institutional scholarship (like a tuition waiver) with a living stipend from another source. Always check the 'règlement' (rules) for each award to ensure compatibility." },
+      {
+        q: "Can I combine multiple scholarships?",
+        a: "It depends on the rules of each scholarship. The Eiffel scholarship, for example, cannot be combined with another French government grant or an Erasmus+ grant. However, you can often combine an institutional scholarship (like a tuition waiver) with a living stipend from another source. Always check the 'règlement' (rules) for each award to ensure compatibility.",
+      },
     ],
   },
   "dse-crous": {
@@ -722,7 +731,11 @@ export const CATEGORY_PAGES: Record<string, CategoryPageData> = {
         description:
           "The Dossier social étudiant is the main application for CROUS grants and residence requests. One file can cover both needs.",
         badge: "Start here",
-        verification: v("15 August 2026", "messervices.etudiant.gouv.fr", "https://www.messervices.etudiant.gouv.fr"),
+        verification: v(
+          "15 August 2026",
+          "messervices.etudiant.gouv.fr",
+          "https://www.messervices.etudiant.gouv.fr",
+        ),
       },
       {
         title: "CROUS grant criteria",
@@ -786,7 +799,8 @@ export const CATEGORY_PAGES: Record<string, CategoryPageData> = {
   housing: {
     eyebrow: "Housing",
     title: "Housing & Domiciliation",
-    summary: "Navigate the French student housing market, from public CROUS residences to private rentals. Understand guarantor requirements, how to establish proof of address, and what to do if you arrive without a fixed address.",
+    summary:
+      "Navigate the French student housing market, from public CROUS residences to private rentals. Understand guarantor requirements, how to establish proof of address, and what to do if you arrive without a fixed address.",
     topics: [
       {
         title: "CROUS student residences",
@@ -801,7 +815,8 @@ export const CATEGORY_PAGES: Record<string, CategoryPageData> = {
       },
       {
         title: "Private student residences",
-        description: "An alternative to CROUS, these offer furnished studios with various services (laundry, internet, gym). Deposits are typically higher, but the application process is often faster and more straightforward for international students.",
+        description:
+          "An alternative to CROUS, these offer furnished studios with various services (laundry, internet, gym). Deposits are typically higher, but the application process is often faster and more straightforward for international students.",
         badge: "Private",
       },
       {
@@ -813,17 +828,19 @@ export const CATEGORY_PAGES: Record<string, CategoryPageData> = {
       },
       {
         title: "DossierFacile",
-        description: "A free government service that helps you create a standardized, verified, and secure rental application file ('dossier de location'). This digital file is trusted by landlords and helps you stand out.",
+        description:
+          "A free government service that helps you create a standardized, verified, and secure rental application file ('dossier de location'). This digital file is trusted by landlords and helps you stand out.",
         badge: "Rental file",
         verification: v(
           "18 May 2026",
           "dossierfacile.logement.gouv.fr",
-          "https://www.dossierfacile.logement.gouv.fr"
+          "https://www.dossierfacile.logement.gouv.fr",
         ),
       },
       {
         title: "The rental process step by step",
-        description: "A detailed walkthrough of the rental journey: from visiting properties and preparing your application file ('dossier') to signing the lease ('bail'), conducting the entry inventory ('état des lieux'), securing home insurance, and paying the security deposit.",
+        description:
+          "A detailed walkthrough of the rental journey: from visiting properties and preparing your application file ('dossier') to signing the lease ('bail'), conducting the entry inventory ('état des lieux'), securing home insurance, and paying the security deposit.",
       },
       {
         title: "Avoiding housing scams",
@@ -833,11 +850,13 @@ export const CATEGORY_PAGES: Record<string, CategoryPageData> = {
       },
       {
         title: "Proof of address (justificatif de domicile)",
-        description: "A critical document for all French administration. Learn which documents (e.g., lease, utility bill, 'attestation d'hébergement') are officially accepted and how to obtain one quickly after arrival.",
+        description:
+          "A critical document for all French administration. Learn which documents (e.g., lease, utility bill, 'attestation d'hébergement') are officially accepted and how to obtain one quickly after arrival.",
       },
       {
         title: "Attestation d'hébergement",
-        description: "A formal letter from a host confirming they are housing you. Understand when it's used (e.g., for visa validation, bank account) and what documents must accompany it (host's ID and proof of address).",
+        description:
+          "A formal letter from a host confirming they are housing you. Understand when it's used (e.g., for visa validation, bank account) and what documents must accompany it (host's ID and proof of address).",
       },
       {
         title: "Domiciliation, including free options",
@@ -863,7 +882,10 @@ export const CATEGORY_PAGES: Record<string, CategoryPageData> = {
         q: "What if I arrive without any address?",
         a: "This is a common situation. Book a short-term rental (Airbnb, aparthotel) for 2-4 weeks. For administrative needs (like opening a bank account), get a free 'attestation de domiciliation' from an association like a CCAS or specific student support groups. This gives you an official address while you find a permanent one.",
       },
-      { q: "What is an 'état des lieux'?", a: "It's a mandatory, detailed inspection of the property's condition, conducted with the landlord when you move in ('état des lieux d'entrée') and when you move out ('état des lieux de sortie'). Be extremely thorough and take photos during the entry inspection to avoid unfair deductions from your security deposit later. This document is legally binding." },
+      {
+        q: "What is an 'état des lieux'?",
+        a: "It's a mandatory, detailed inspection of the property's condition, conducted with the landlord when you move in ('état des lieux d'entrée') and when you move out ('état des lieux de sortie'). Be extremely thorough and take photos during the entry inspection to avoid unfair deductions from your security deposit later. This document is legally binding.",
+      },
     ],
   },
   "arrival-admin": {
@@ -950,7 +972,11 @@ export const CATEGORY_PAGES: Record<string, CategoryPageData> = {
         description:
           "How to prepare scans, follow the upload order and keep proof of submission while the file is reviewed.",
         badge: "Process",
-        verification: v("15 August 2026", "ANEF", "https://administration-etrangers-en-france.interieur.gouv.fr"),
+        verification: v(
+          "15 August 2026",
+          "ANEF",
+          "https://administration-etrangers-en-france.interieur.gouv.fr",
+        ),
       },
       {
         title: "Change of address",
@@ -1008,7 +1034,11 @@ export const CATEGORY_PAGES: Record<string, CategoryPageData> = {
         description:
           "What the student and solidarity pricing options are, and how to check the right pass for your age and zone.",
         badge: "Paris region",
-        verification: v("15 August 2026", "iledefrance-mobilites.fr", "https://www.iledefrance-mobilites.fr"),
+        verification: v(
+          "15 August 2026",
+          "iledefrance-mobilites.fr",
+          "https://www.iledefrance-mobilites.fr",
+        ),
       },
       {
         title: "Local transport passes",
@@ -1086,13 +1116,11 @@ export const CATEGORY_PAGES: Record<string, CategoryPageData> = {
       },
       {
         title: "Doctor declaration",
-        description:
-          "Why declaring a primary doctor matters for reimbursements and everyday care.",
+        description: "Why declaring a primary doctor matters for reimbursements and everyday care.",
       },
       {
         title: "Address and account changes",
-        description:
-          "How to keep your health and welfare accounts aligned after a move.",
+        description: "How to keep your health and welfare accounts aligned after a move.",
       },
       {
         title: "Renewals and deadlines",
@@ -1195,7 +1223,11 @@ export const CATEGORY_PAGES: Record<string, CategoryPageData> = {
         description:
           "It packages your documents into a clean, secure rental file and can verify that the file looks complete.",
         badge: "Overview",
-        verification: v("15 August 2026", "dossierfacile.logement.gouv.fr", "https://www.dossierfacile.logement.gouv.fr"),
+        verification: v(
+          "15 August 2026",
+          "dossierfacile.logement.gouv.fr",
+          "https://www.dossierfacile.logement.gouv.fr",
+        ),
       },
       {
         title: "Required documents",
@@ -1257,12 +1289,15 @@ export const CATEGORY_PAGES: Record<string, CategoryPageData> = {
         description:
           "Students with a long-stay visa usually need to validate it online soon after arrival.",
         badge: "Validation",
-        verification: v("15 August 2026", "administration-etrangers-en-france.interieur.gouv.fr", "https://administration-etrangers-en-france.interieur.gouv.fr"),
+        verification: v(
+          "15 August 2026",
+          "administration-etrangers-en-france.interieur.gouv.fr",
+          "https://administration-etrangers-en-france.interieur.gouv.fr",
+        ),
       },
       {
         title: "Renewal timing",
-        description:
-          "Start early so you are not caught by slow appointment or upload queues.",
+        description: "Start early so you are not caught by slow appointment or upload queues.",
         badge: "Timing",
       },
       {
@@ -1273,8 +1308,7 @@ export const CATEGORY_PAGES: Record<string, CategoryPageData> = {
       },
       {
         title: "Proof to save",
-        description:
-          "Store receipts, confirmation emails and screenshots from each filing step.",
+        description: "Store receipts, confirmation emails and screenshots from each filing step.",
       },
       {
         title: "When something is missing",
@@ -1283,8 +1317,7 @@ export const CATEGORY_PAGES: Record<string, CategoryPageData> = {
       },
       {
         title: "Follow-up after submission",
-        description:
-          "You may still need to monitor messages or book a later step in the process.",
+        description: "You may still need to monitor messages or book a later step in the process.",
       },
     ],
     checklist: [
@@ -1311,7 +1344,8 @@ export const CATEGORY_PAGES: Record<string, CategoryPageData> = {
   money: {
     eyebrow: "Money",
     title: "Money & Financial Aid",
-    summary: "Understand how to open a French bank account, apply for housing aid (CAF), create a realistic student budget, and prepare the financial evidence required for visa and administrative procedures.",
+    summary:
+      "Understand how to open a French bank account, apply for housing aid (CAF), create a realistic student budget, and prepare the financial evidence required for visa and administrative procedures.",
     topics: [
       {
         title: "Opening a French bank account",
@@ -1328,20 +1362,24 @@ export const CATEGORY_PAGES: Record<string, CategoryPageData> = {
       },
       {
         title: "Monthly budget benchmarks",
-        description: "Realistic monthly budget estimates covering rent, food, transport, phone, insurance, and leisure, with variations based on city size (e.g., Paris vs. smaller towns).",
+        description:
+          "Realistic monthly budget estimates covering rent, food, transport, phone, insurance, and leisure, with variations based on city size (e.g., Paris vs. smaller towns).",
         badge: "Budget",
       },
       {
         title: "Financial proof for your file",
-        description: "Detailed guidance on how financial evidence (e.g., sponsor letters, bank statements, scholarship attestations) should be presented and documented for visa applications and other administrative needs.",
+        description:
+          "Detailed guidance on how financial evidence (e.g., sponsor letters, bank statements, scholarship attestations) should be presented and documented for visa applications and other administrative needs.",
       },
       {
         title: "Student discounts",
-        description: "Information on various student discounts available for public transport, cultural activities, software, and campus catering, which can significantly reduce your monthly expenses.",
+        description:
+          "Information on various student discounts available for public transport, cultural activities, software, and campus catering, which can significantly reduce your monthly expenses.",
       },
       {
         title: "Sending and receiving money",
-        description: "Comparing international money transfer services, understanding potential currency exchange risks, and advice on avoiding informal or unregulated transfer schemes.",
+        description:
+          "Comparing international money transfer services, understanding potential currency exchange risks, and advice on avoiding informal or unregulated transfer schemes.",
       },
     ],
     checklist: [
@@ -1360,13 +1398,17 @@ export const CATEGORY_PAGES: Record<string, CategoryPageData> = {
         q: "When does housing aid start?",
         a: "CAF aid is not retroactive to your lease start date. It typically starts the month after your application is processed, and the first payment can take 2-4 months to arrive (though it will be back-paid from the start month). File your application in the same month you move in to maximise your entitlement.",
       },
-      { q: "What is a 'RIB' and why do I need it?", a: "The 'Relevé d'Identité Bancaire' (RIB) is a document with your French bank account details (IBAN, BIC). It is not a bank card. You will need a PDF or printout of your RIB for almost everything: setting up your phone plan, electricity, CAF aid, social security reimbursements, and getting paid for a job. It's your bank identity." },
+      {
+        q: "What is a 'RIB' and why do I need it?",
+        a: "The 'Relevé d'Identité Bancaire' (RIB) is a document with your French bank account details (IBAN, BIC). It is not a bank card. You will need a PDF or printout of your RIB for almost everything: setting up your phone plan, electricity, CAF aid, social security reimbursements, and getting paid for a job. It's your bank identity.",
+      },
     ],
   },
   "crous-student-life": {
     eyebrow: "Campus",
     title: "CROUS & Student Life",
-    summary: "Discover the comprehensive services offered by CROUS (Centre Régional des Œuvres Universitaires et Scolaires) and explore other essential aspects of student life that facilitate settling into France.",
+    summary:
+      "Discover the comprehensive services offered by CROUS (Centre Régional des Œuvres Universitaires et Scolaires) and explore other essential aspects of student life that facilitate settling into France.",
     topics: [
       {
         title: "What CROUS does",
@@ -1376,7 +1418,8 @@ export const CATEGORY_PAGES: Record<string, CategoryPageData> = {
       },
       {
         title: "Restaurants and cafétérias U",
-        description: "Access to low-cost campus meals ('Restos U') at €1 or €3.30, and how to pay using your student card or the Izly app. These are a key part of student budgeting.",
+        description:
+          "Access to low-cost campus meals ('Restos U') at €1 or €3.30, and how to pay using your student card or the Izly app. These are a key part of student budgeting.",
         badge: "Food",
       },
       {
@@ -1387,11 +1430,13 @@ export const CATEGORY_PAGES: Record<string, CategoryPageData> = {
       },
       {
         title: "Student associations",
-        description: "Guidance on finding and joining student clubs, 'buddy' programmes for international students, and professional networks related to your field of study.",
+        description:
+          "Guidance on finding and joining student clubs, 'buddy' programmes for international students, and professional networks related to your field of study.",
       },
       {
         title: "Sport and culture",
-        description: "Information on campus sports facilities, discounted access to cinemas, theatres, and museums, and cultural events organized specifically for students.",
+        description:
+          "Information on campus sports facilities, discounted access to cinemas, theatres, and museums, and cultural events organized specifically for students.",
       },
       {
         title: "Mental health and wellbeing",
@@ -1414,13 +1459,17 @@ export const CATEGORY_PAGES: Record<string, CategoryPageData> = {
         q: "Can international students use CROUS services?",
         a: "Yes. All enrolled students, regardless of nationality, can eat at CROUS restaurants and access social and cultural services. For housing and needs-based scholarships ('bourse sur critères sociaux'), specific eligibility conditions apply, often linked to residency status or being an EU national.",
       },
-      { q: "What is the CVEC and what does it pay for?", a: "The 'Contribution de Vie Étudiante et de Campus' (CVEC), costing €100-€105/year, is a mandatory contribution that funds CROUS social, health, cultural, and sports services for students. You must pay it online before you can complete your university enrolment each year. Scholarship students are exempt but must still get an exemption certificate online." },
+      {
+        q: "What is the CVEC and what does it pay for?",
+        a: "The 'Contribution de Vie Étudiante et de Campus' (CVEC), costing €100-€105/year, is a mandatory contribution that funds CROUS social, health, cultural, and sports services for students. You must pay it online before you can complete your university enrolment each year. Scholarship students are exempt but must still get an exemption certificate online.",
+      },
     ],
   },
   healthcare: {
     eyebrow: "Health",
     title: "Healthcare & Social Security",
-    summary: "A comprehensive guide to navigating the French healthcare system: registering for social security, understanding medical reimbursements, choosing a doctor, and knowing where to go for urgent care.",
+    summary:
+      "A comprehensive guide to navigating the French healthcare system: registering for social security, understanding medical reimbursements, choosing a doctor, and knowing where to go for urgent care.",
     topics: [
       {
         title: "Student social security registration",
@@ -1430,30 +1479,35 @@ export const CATEGORY_PAGES: Record<string, CategoryPageData> = {
         verification: v(
           "22 May 2026",
           "etudiant-etranger.ameli.fr",
-          "https://etudiant-etranger.ameli.fr"
+          "https://etudiant-etranger.ameli.fr",
         ),
       },
       {
         title: "Carte Vitale",
-        description: "What the 'Carte Vitale' (French health insurance card) is, how to apply for it, when it typically arrives, and what documents to use (e.g., 'attestation de droits', 'feuille de soins') while you wait for the physical card.",
+        description:
+          "What the 'Carte Vitale' (French health insurance card) is, how to apply for it, when it typically arrives, and what documents to use (e.g., 'attestation de droits', 'feuille de soins') while you wait for the physical card.",
         badge: "Card",
       },
       {
         title: "Choosing a médecin traitant",
-        description: "Understanding the importance of declaring a primary referring doctor ('médecin traitant') to ensure you receive the maximum reimbursement rate from social security for your medical consultations.",
+        description:
+          "Understanding the importance of declaring a primary referring doctor ('médecin traitant') to ensure you receive the maximum reimbursement rate from social security for your medical consultations.",
       },
       {
         title: "Mutuelle (top-up insurance)",
-        description: "An explanation of what a 'mutuelle' (complementary or top-up insurance) is, what it covers (the remaining portion of medical costs not covered by social security), how much it costs, and whether it's essential for students.",
+        description:
+          "An explanation of what a 'mutuelle' (complementary or top-up insurance) is, what it covers (the remaining portion of medical costs not covered by social security), how much it costs, and whether it's essential for students.",
       },
       {
         title: "Emergencies and out-of-hours care",
-        description: "Knowing which emergency numbers to call (15 for medical emergencies, 112 for general emergencies) and when it's appropriate to use hospital emergency services ('urgences') versus an on-duty pharmacy ('pharmacie de garde').",
+        description:
+          "Knowing which emergency numbers to call (15 for medical emergencies, 112 for general emergencies) and when it's appropriate to use hospital emergency services ('urgences') versus an on-duty pharmacy ('pharmacie de garde').",
         badge: "Urgent",
       },
       {
         title: "Mental health support",
-        description: "Information on accessing free psychological support through university health services and national schemes like 'Santé Psy Étudiant', as well as other mental health resources available to students.",
+        description:
+          "Information on accessing free psychological support through university health services and national schemes like 'Santé Psy Étudiant', as well as other mental health resources available to students.",
       },
     ],
     checklist: [
@@ -1472,13 +1526,17 @@ export const CATEGORY_PAGES: Record<string, CategoryPageData> = {
         q: "What if my Carte Vitale is delayed?",
         a: "This is very common. While you wait for the physical card, you are still covered. You must pay the doctor upfront and get a 'feuille de soins' (a brown paper form). You fill it out, attach it to your 'attestation de droits' (downloadable from your Ameli account), and mail it to your local CPAM office to be reimbursed.",
       },
-      { q: "What is the difference between social security and a 'mutuelle'?", a: "Social security ('sécurité sociale' or 'l'assurance maladie') is the mandatory public health insurance system. It's free for students and reimburses approximately 70% of most medical costs. A 'mutuelle' is optional, private top-up insurance that you pay for, which covers most of the remaining 30%. Most students choose to take out a mutuelle for better coverage." },
+      {
+        q: "What is the difference between social security and a 'mutuelle'?",
+        a: "Social security ('sécurité sociale' or 'l'assurance maladie') is the mandatory public health insurance system. It's free for students and reimburses approximately 70% of most medical costs. A 'mutuelle' is optional, private top-up insurance that you pay for, which covers most of the remaining 30%. Most students choose to take out a mutuelle for better coverage.",
+      },
     ],
   },
   documents: {
     eyebrow: "Admin",
     title: "Documents & Administration",
-    summary: "Master the logic of French paperwork: understand which document proves what, how to request official papers, and best practices for organizing your administrative file to avoid delays and rejections.",
+    summary:
+      "Master the logic of French paperwork: understand which document proves what, how to request official papers, and best practices for organizing your administrative file to avoid delays and rejections.",
     topics: [
       {
         title: "Your core document folder",
@@ -1488,20 +1546,24 @@ export const CATEGORY_PAGES: Record<string, CategoryPageData> = {
       },
       {
         title: "Certified translations",
-        description: "Guidance on when a 'traduction assermentée' (sworn translation) is required for official documents and how to find a court-certified translator ('traducteur assermenté') in France or your home country.",
+        description:
+          "Guidance on when a 'traduction assermentée' (sworn translation) is required for official documents and how to find a court-certified translator ('traducteur assermenté') in France or your home country.",
       },
       {
         title: "Apostille and legalisation",
-        description: "Understanding the process of authenticating official documents from your home country (via apostille or consular legalisation) to ensure they are recognized by French authorities before you travel.",
+        description:
+          "Understanding the process of authenticating official documents from your home country (via apostille or consular legalisation) to ensure they are recognized by French authorities before you travel.",
       },
       {
         title: "Booking administrative appointments",
-        description: "Strategies for successfully securing online appointment slots at prefectures and other administrative offices, managing long waiting times, and keeping proof of every attempt to book.",
+        description:
+          "Strategies for successfully securing online appointment slots at prefectures and other administrative offices, managing long waiting times, and keeping proof of every attempt to book.",
         badge: "Appointments",
       },
       {
         title: "Digital identity accounts",
-        description: "An overview of the key online public service accounts you will need to create (e.g., Ameli, CAF, ANEF, FranceConnect) and essential tips for securing them and managing your digital identity.",
+        description:
+          "An overview of the key online public service accounts you will need to create (e.g., Ameli, CAF, ANEF, FranceConnect) and essential tips for securing them and managing your digital identity.",
         verification: v("15 May 2026", "service-public.fr", "https://www.service-public.fr"),
       },
       {
@@ -1526,13 +1588,17 @@ export const CATEGORY_PAGES: Record<string, CategoryPageData> = {
         q: "How long should I keep old documents?",
         a: "A good rule is to keep everything for the duration of your studies plus five years. Keep residence permits, OFII/ANEF attestations, and tax records indefinitely. Keep rental agreements and proof of payment for 3 years after you leave. Keep payslips forever, as they contribute to your pension rights.",
       },
-      { q: "What is an 'attestation'?", a: "An 'attestation' is a formal certificate or sworn statement confirming a fact. You will encounter them constantly in French administration (e.g., 'attestation de réussite' for passing an exam, 'attestation d'hébergement' for housing, 'attestation de droits' for health cover). Always download and save the PDF version of any attestation you receive." },
+      {
+        q: "What is an 'attestation'?",
+        a: "An 'attestation' is a formal certificate or sworn statement confirming a fact. You will encounter them constantly in French administration (e.g., 'attestation de réussite' for passing an exam, 'attestation d'hébergement' for housing, 'attestation de droits' for health cover). Always download and save the PDF version of any attestation you receive.",
+      },
     ],
   },
   jobs: {
     eyebrow: "Work",
     title: "Jobs & Apprenticeships",
-    summary: "A comprehensive guide to working as an international student in France, covering legal work limits, common contract types, internships ('stages'), and the specific requirements for work-study programmes ('alternance').",
+    summary:
+      "A comprehensive guide to working as an international student in France, covering legal work limits, common contract types, internships ('stages'), and the specific requirements for work-study programmes ('alternance').",
     topics: [
       {
         title: "Work rights for student residence permits",
@@ -1542,11 +1608,13 @@ export const CATEGORY_PAGES: Record<string, CategoryPageData> = {
       },
       {
         title: "Student jobs on and off campus",
-        description: "Finding part-time work opportunities in tutoring, campus services, retail, or hospitality. Includes tips on how to apply effectively with a French-style CV and cover letter.",
+        description:
+          "Finding part-time work opportunities in tutoring, campus services, retail, or hospitality. Includes tips on how to apply effectively with a French-style CV and cover letter.",
       },
       {
         title: "Internships (stage) and conventions",
-        description: "An explanation of the rules for internships ('stages'), the critical role of the 'convention de stage' (internship agreement), and the minimum mandatory pay ('gratification') for internships longer than two months.",
+        description:
+          "An explanation of the rules for internships ('stages'), the critical role of the 'convention de stage' (internship agreement), and the minimum mandatory pay ('gratification') for internships longer than two months.",
         badge: "Stage",
       },
       {
@@ -1557,7 +1625,8 @@ export const CATEGORY_PAGES: Record<string, CategoryPageData> = {
       },
       {
         title: "CV and cover letter in French",
-        description: "Guidance on adapting your CV and cover letter to French format expectations, understanding the appropriate tone, and highlighting the details that French recruiters typically look for.",
+        description:
+          "Guidance on adapting your CV and cover letter to French format expectations, understanding the appropriate tone, and highlighting the details that French recruiters typically look for.",
       },
       {
         title: "After graduation",
@@ -1582,13 +1651,17 @@ export const CATEGORY_PAGES: Record<string, CategoryPageData> = {
         q: "Is alternance open to international students?",
         a: "Yes, but it's complex. If you have been in France for one year, you can apply for an 'autorisation provisoire de travail' (APT) to do an 'alternance'. For first-year arrivals, the employer must go through a more complex work authorization process. It is much easier for students already in their second year of studies in France.",
       },
-      { q: "What is a 'convention de stage'?", a: "It is a mandatory tripartite agreement between you, your university, and the company for any internship. You cannot legally start an internship without a signed 'convention'. Your university provides the template. It defines your missions, hours, and pay. It is also what provides your insurance coverage at work, and it's essential for visa renewals." },
+      {
+        q: "What is a 'convention de stage'?",
+        a: "It is a mandatory tripartite agreement between you, your university, and the company for any internship. You cannot legally start an internship without a signed 'convention'. Your university provides the template. It defines your missions, hours, and pay. It is also what provides your insurance coverage at work, and it's essential for visa renewals.",
+      },
     ],
   },
   "french-language": {
     eyebrow: "Language",
     title: "French Language",
-    summary: "Explore official French language certifications (DELF, DALF, TCF), discover free and low-cost courses, and develop a realistic plan to achieve a usable French level for your studies and daily life.",
+    summary:
+      "Explore official French language certifications (DELF, DALF, TCF), discover free and low-cost courses, and develop a realistic plan to achieve a usable French level for your studies and daily life.",
     topics: [
       {
         title: "DELF and DALF",
@@ -1640,19 +1713,43 @@ export const CATEGORY_PAGES: Record<string, CategoryPageData> = {
         q: "Can I improve while studying in English?",
         a: "Absolutely, and you should. While your classes may be in English, all administration (CAF, prefecture, banks) and most part-time jobs will require French. Enrol in your university's FLE (Français Langue Étrangère) courses, use language exchange apps, and practice in shops and cafés. Your quality of life will improve dramatically.",
       },
-      { q: "What level of French do I need for a part-time job?", a: "For customer-facing roles (e.g., retail, restaurants), a solid conversational level (B1-B2) is usually necessary. For back-office or manual jobs (e.g., kitchen staff, delivery), a basic functional level (A2) might be sufficient. Your ability to understand instructions and basic workplace safety is key, and it's always best to have at least an A2 level for daily interactions." },
+      {
+        q: "What level of French do I need for a part-time job?",
+        a: "For customer-facing roles (e.g., retail, restaurants), a solid conversational level (B1-B2) is usually necessary. For back-office or manual jobs (e.g., kitchen staff, delivery), a basic functional level (A2) might be sufficient. Your ability to understand instructions and basic workplace safety is key, and it's always best to have at least an A2 level for daily interactions.",
+      },
     ],
   },
   "city-guides": {
     eyebrow: "Cities",
     title: "City Guides",
-    summary: "Compare the cost of living, housing pressure, public transport options, and overall student atmosphere across major French student cities to help you choose the best location for your studies.",
+    summary:
+      "Compare the cost of living, housing pressure, public transport options, and overall student atmosphere across major French student cities to help you choose the best location for your studies.",
     topics: [
-      { title: "Cost of Living Comparison", description: "Detailed breakdown of average monthly expenses including rent, food, transport, and leisure activities across different French cities." },
-      { title: "Housing Market Overview", description: "Analysis of housing availability and pressure in various student cities, including tips for finding accommodation in competitive markets." },
-      { title: "Public Transport & Mobility", description: "Information on public transport networks, student passes, and accessibility within and between French cities." },
-      { title: "Student Life & Culture", description: "Insights into the student community, cultural activities, nightlife, and social opportunities available in each city." },
-      { title: "Job Market for Students", description: "Overview of part-time job opportunities and internship prospects for students in different urban areas." },
+      {
+        title: "Cost of Living Comparison",
+        description:
+          "Detailed breakdown of average monthly expenses including rent, food, transport, and leisure activities across different French cities.",
+      },
+      {
+        title: "Housing Market Overview",
+        description:
+          "Analysis of housing availability and pressure in various student cities, including tips for finding accommodation in competitive markets.",
+      },
+      {
+        title: "Public Transport & Mobility",
+        description:
+          "Information on public transport networks, student passes, and accessibility within and between French cities.",
+      },
+      {
+        title: "Student Life & Culture",
+        description:
+          "Insights into the student community, cultural activities, nightlife, and social opportunities available in each city.",
+      },
+      {
+        title: "Job Market for Students",
+        description:
+          "Overview of part-time job opportunities and internship prospects for students in different urban areas.",
+      },
     ],
     checklist: [
       "Compare rent and transport, not rent alone",
@@ -1665,7 +1762,10 @@ export const CATEGORY_PAGES: Record<string, CategoryPageData> = {
         q: "Is Paris always more expensive?",
         a: "For rent, yes, significantly. A small studio in Paris can cost €800-€1100, compared to €450-€650 in Lyon or Toulouse. However, other costs can be similar. A CROUS meal is €1 or €3.30 everywhere, and an unlimited monthly transport pass in Paris ('Navigo') is cheaper than in many other large cities. The main budget difference is accommodation.",
       },
-      { q: "Are smaller cities harder for jobs?", a: "Not necessarily. While Paris has the largest job market, it also has the most competition. A smaller city with a strong local industry (e.g., aerospace in Toulouse, micro-electronics in Grenoble, wine in Bordeaux) can offer excellent opportunities, especially for internships and post-study jobs in your specific field. Service jobs are generally available everywhere, though perhaps with less variety than in Paris." },
+      {
+        q: "Are smaller cities harder for jobs?",
+        a: "Not necessarily. While Paris has the largest job market, it also has the most competition. A smaller city with a strong local industry (e.g., aerospace in Toulouse, micro-electronics in Grenoble, wine in Bordeaux) can offer excellent opportunities, especially for internships and post-study jobs in your specific field. Service jobs are generally available everywhere, though perhaps with less variety than in Paris.",
+      },
     ],
   },
 };
@@ -1791,7 +1891,8 @@ export const VISA_CARDS: VisaCard[] = [
     slug: "student-visa",
     title: "Long-stay student visa",
     kind: "Procedure",
-    summary: "The standard route for international students pursuing programmes longer than 90 days. This process typically begins after you have secured an admission decision from a French educational institution.",
+    summary:
+      "The standard route for international students pursuing programmes longer than 90 days. This process typically begins after you have secured an admission decision from a French educational institution.",
     steps: [
       "Secure admission",
       "Complete the pre-consular procedure",
@@ -1805,7 +1906,8 @@ export const VISA_CARDS: VisaCard[] = [
     slug: "vls-ts-validation",
     title: "VLS-TS validation after arrival",
     kind: "Procedure",
-    summary: "A long-stay visa (VLS-TS) acts as a residence permit and *must* be validated online through the ANEF platform within three months of your arrival in France to remain legal.",
+    summary:
+      "A long-stay visa (VLS-TS) acts as a residence permit and *must* be validated online through the ANEF platform within three months of your arrival in France to remain legal.",
     steps: [
       "Create your account online",
       "Enter visa details",
@@ -1823,7 +1925,8 @@ export const VISA_CARDS: VisaCard[] = [
     slug: "anef",
     title: "Using the ANEF platform",
     kind: "Procedure",
-    summary: "The 'Administration Numérique des Étrangers en France' (ANEF) is the mandatory online portal used for most residence permit procedures, including initial VLS-TS validation, renewals, and updating personal information.",
+    summary:
+      "The 'Administration Numérique des Étrangers en France' (ANEF) is the mandatory online portal used for most residence permit procedures, including initial VLS-TS validation, renewals, and updating personal information.",
     steps: [
       "Create or recover your account",
       "Choose the correct procedure",
@@ -1841,7 +1944,8 @@ export const VISA_CARDS: VisaCard[] = [
     slug: "renewal",
     title: "Residence permit renewal",
     kind: "Renewal",
-    summary: "Residence permit renewal applications typically open a defined period (usually 2-4 months) before your current permit expires. Starting late is the most common reason for complications and delays.",
+    summary:
+      "Residence permit renewal applications typically open a defined period (usually 2-4 months) before your current permit expires. Starting late is the most common reason for complications and delays.",
     steps: [
       "Check your expiry date now",
       "Gather proof of enrolment, resources and address",
@@ -1869,7 +1973,8 @@ export const VISA_CARDS: VisaCard[] = [
     slug: "lost-permit",
     title: "Lost or stolen residence permit",
     kind: "Problem",
-    summary: "If your residence permit is lost or stolen, you will typically need to file a declaration of loss/theft and then submit a replacement request, with a temporary receipt covering your legal stay in the interim.",
+    summary:
+      "If your residence permit is lost or stolen, you will typically need to file a declaration of loss/theft and then submit a replacement request, with a temporary receipt covering your legal stay in the interim.",
     steps: [
       "Declare the loss or theft",
       "Prepare identity and photo documents",
@@ -1948,7 +2053,8 @@ export const NEWS: NewsItem[] = [
     category: "Housing",
     impact: "High",
     affected: "New arrivals and students changing accommodation",
-    summary: "A new arrival-admin guide groups Visale, CAF, transport passes and address updates in one place.",
+    summary:
+      "A new arrival-admin guide groups Visale, CAF, transport passes and address updates in one place.",
     sourceLabel: "France Student Hub",
     sourceUrl: "https://francestudentguide.com",
   },
@@ -1960,7 +2066,8 @@ export const NEWS: NewsItem[] = [
     category: "Immigration",
     impact: "High",
     affected: "Students renewing permits or moving cities",
-    summary: "Added practical steps for renewal timing, address changes and keeping status documents aligned.",
+    summary:
+      "Added practical steps for renewal timing, address changes and keeping status documents aligned.",
     sourceLabel: "France Student Hub",
     sourceUrl: "https://francestudentguide.com",
   },

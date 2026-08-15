@@ -66,14 +66,20 @@ export function MarketplaceAdmin() {
       .from("marketplace_listings")
       .update({ approved: true })
       .eq("id", id);
-    if (error) return toast.error(error.message);
+    if (error) {
+      toast.error(error.message);
+      return;
+    }
     toast.success("Listing approved");
     void load();
   }
 
   async function removeListing(id: string) {
     const { error } = await supabase.from("marketplace_listings").delete().eq("id", id);
-    if (error) return toast.error(error.message);
+    if (error) {
+      toast.error(error.message);
+      return;
+    }
     toast.success("Listing deleted");
     void load();
   }
@@ -83,7 +89,10 @@ export function MarketplaceAdmin() {
       .from("marketplace_profiles")
       .update({ verified: true, verification_status: "approved" })
       .eq("user_id", userId);
-    if (error) return toast.error(error.message);
+    if (error) {
+      toast.error(error.message);
+      return;
+    }
     toast.success("Seller verified");
     void load();
   }
@@ -93,13 +102,19 @@ export function MarketplaceAdmin() {
       .from("marketplace_profiles")
       .update({ banned, verification_status: banned ? "banned" : "approved" })
       .eq("user_id", profile.user_id);
-    if (error) return toast.error(error.message);
+    if (error) {
+      toast.error(error.message);
+      return;
+    }
     if (banned) {
       const { error: listingError } = await supabase
         .from("marketplace_listings")
         .update({ is_active: false })
         .eq("seller_id", profile.user_id);
-      if (listingError) return toast.error(listingError.message);
+      if (listingError) {
+        toast.error(listingError.message);
+        return;
+      }
     }
     toast.success(banned ? "User banned from marketplace" : "User unbanned");
     void load();
@@ -112,8 +127,10 @@ export function MarketplaceAdmin() {
     );
     if (entered === null) return;
     const finalPrice = Math.round(Number(entered));
-    if (!Number.isFinite(finalPrice) || finalPrice < 0)
-      return toast.error("Enter a valid final price.");
+    if (!Number.isFinite(finalPrice) || finalPrice < 0) {
+      toast.error("Enter a valid final price.");
+      return;
+    }
     const fee = listing.is_housing ? 50 : Math.round(finalPrice * 0.025);
     const { error } = await supabase.from("marketplace_deals").insert({
       listing_id: listing.id,
@@ -123,12 +140,18 @@ export function MarketplaceAdmin() {
       service_fee_eur: fee,
       notes: "Recorded by admin after finalization request",
     });
-    if (error) return toast.error(error.message);
+    if (error) {
+      toast.error(error.message);
+      return;
+    }
     const { error: listingError } = await supabase
       .from("marketplace_listings")
       .update({ availability_status: listing.is_housing ? "rented" : "sold", is_active: false })
       .eq("id", listing.id);
-    if (listingError) return toast.error(listingError.message);
+    if (listingError) {
+      toast.error(listingError.message);
+      return;
+    }
     toast.success(`Deal closed. Admin earnings recorded: ${fee} EUR.`);
     void load();
   }
@@ -148,7 +171,10 @@ export function MarketplaceAdmin() {
         ends_at: endsAt,
       })
       .eq("id", request.id);
-    if (error) return toast.error(error.message);
+    if (error) {
+      toast.error(error.message);
+      return;
+    }
     const { error: listingError } = await supabase
       .from("marketplace_listings")
       .update({
@@ -158,7 +184,10 @@ export function MarketplaceAdmin() {
         boost_note: request.request_note,
       })
       .eq("id", request.listing_id);
-    if (listingError) return toast.error(listingError.message);
+    if (listingError) {
+      toast.error(listingError.message);
+      return;
+    }
     toast.success(`${pkg.label} boost activated`);
     void load();
   }
@@ -171,7 +200,10 @@ export function MarketplaceAdmin() {
         admin_note: "Boost request rejected by admin",
       })
       .eq("id", request.id);
-    if (error) return toast.error(error.message);
+    if (error) {
+      toast.error(error.message);
+      return;
+    }
     toast.success("Boost request rejected");
     void load();
   }

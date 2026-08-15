@@ -6,7 +6,13 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { PageHero } from "@/components/site/PageHero";
 import {
   VerifyNotice,
@@ -33,14 +39,25 @@ const URGENCY_STYLES: Record<string, string> = {
   "Plan ahead": "bg-secondary text-muted-foreground",
 };
 
-const TYPES = ["All", "Association", "Food assistance", "Domiciliation", "Legal help", "Healthcare", "Student support"] as const;
+const TYPES = [
+  "All",
+  "Association",
+  "Food assistance",
+  "Domiciliation",
+  "Legal help",
+  "Healthcare",
+  "Student support",
+] as const;
 
 function HelpPage() {
   const [query, setQuery] = useState("");
   const [type, setType] = useState<(typeof TYPES)[number]>("All");
   const [city, setCity] = useState("All cities");
 
-  const cities = useMemo(() => ["All cities", ...Array.from(new Set(SERVICES.map((s) => s.city))).sort()], []);
+  const cities = useMemo(
+    () => ["All cities", ...Array.from(new Set(SERVICES.map((s) => s.city))).sort()],
+    [],
+  );
 
   const results = useMemo(
     () =>
@@ -89,12 +106,12 @@ function HelpPage() {
 
         <div className="mt-10 grid gap-5 md:grid-cols-2">
           <WarningCard title="If a deadline is involved, act today">
-            Administrative decisions often carry a short response window. Note every date, keep the original letter and
-            seek qualified help immediately rather than waiting.
+            Administrative decisions often carry a short response window. Note every date, keep the
+            original letter and seek qualified help immediately rather than waiting.
           </WarningCard>
           <WarningCard title="Free help exists — you should not have to pay for basic support">
-            Student services, university international offices and associations provide free guidance. Be cautious with
-            anyone charging for access to a free public procedure.
+            Student services, university international offices and associations provide free
+            guidance. Be cautious with anyone charging for access to a free public procedure.
           </WarningCard>
         </div>
       </Section>
@@ -164,7 +181,9 @@ function HelpPage() {
               aria-pressed={type === t}
               className={cn(
                 "rounded-full border border-border px-3.5 py-1.5 text-sm font-medium transition-colors",
-                type === t ? "bg-brand-gradient text-brand-foreground" : "bg-card hover:bg-secondary",
+                type === t
+                  ? "bg-brand-gradient text-brand-foreground"
+                  : "bg-card hover:bg-secondary",
               )}
             >
               {t}

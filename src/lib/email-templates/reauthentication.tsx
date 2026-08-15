@@ -1,26 +1,17 @@
-import * as React from 'react'
+import * as React from "react";
 
-import {
-  Body,
-  Container,
-  Head,
-  Heading,
-  Hr,
-  Html,
-  Preview,
-  Text,
-} from '@react-email/components'
+import { Body, Container, Head, Heading, Hr, Html, Preview, Text } from "@react-email/components";
 
-import * as s from './theme'
+import * as s from "./theme";
 
 interface ReauthenticationEmailProps {
-  token: string
-  siteName?: string
+  token: string;
+  siteName?: string;
 }
 
 export const ReauthenticationEmail = ({
   token,
-  siteName = 'France Student Hub',
+  siteName = "France Student Hub",
 }: ReauthenticationEmailProps) => (
   <Html lang="en" dir="ltr">
     <Head />
@@ -41,6 +32,6 @@ export const ReauthenticationEmail = ({
       </Container>
     </Body>
   </Html>
-)
+);
 
-export default ReauthenticationEmail
+export default ReauthenticationEmail;

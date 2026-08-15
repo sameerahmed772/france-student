@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 import { useEffect, useState } from "react";
 import { BarChart3, BellRing, ClipboardCheck, Handshake } from "lucide-react";
 import { toast } from "sonner";
@@ -8,13 +7,16 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Textarea } from "@/components/ui/textarea";
 import { supabase } from "@/integrations/supabase/client";
+import type { Database } from "@/integrations/supabase/types";
 
-type Row = Record<string, any>;
+type GuidanceCase = Database["public"]["Tables"]["guidance_cases"]["Row"];
+type Offer = Database["public"]["Tables"]["marketplace_offers"]["Row"];
+type SavedSearch = Database["public"]["Tables"]["marketplace_saved_searches"]["Row"];
 
 export function PlatformOperations() {
-  const [cases, setCases] = useState<Row[]>([]);
-  const [offers, setOffers] = useState<Row[]>([]);
-  const [searches, setSearches] = useState<Row[]>([]);
+  const [cases, setCases] = useState<GuidanceCase[]>([]);
+  const [offers, setOffers] = useState<Offer[]>([]);
+  const [searches, setSearches] = useState<SavedSearch[]>([]);
   const [loading, setLoading] = useState(true);
   const [reply, setReply] = useState<Record<string, string>>({});
 
@@ -38,12 +40,15 @@ export function PlatformOperations() {
     void load();
   }, []);
 
-  async function updateCase(item: Row, status: string) {
+  async function updateCase(item: GuidanceCase, status: string) {
     const { error } = await supabase
       .from("guidance_cases")
       .update({ status, admin_response: reply[item.id] || item.admin_response || null })
       .eq("id", item.id);
-    if (error) return toast.error(error.message);
+    if (error) {
+      toast.error(error.message);
+      return;
+    }
     toast.success("Guidance case updated");
     await load();
   }

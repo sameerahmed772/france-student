@@ -33,8 +33,10 @@ export function ThemeToggle() {
 
     const media = window.matchMedia("(prefers-color-scheme: dark)");
     const onChange = () => {
-      if ((localStorage.getItem(STORAGE_KEY) as ThemeChoice | null) !== "dark" &&
-        (localStorage.getItem(STORAGE_KEY) as ThemeChoice | null) !== "light") {
+      if (
+        (localStorage.getItem(STORAGE_KEY) as ThemeChoice | null) !== "dark" &&
+        (localStorage.getItem(STORAGE_KEY) as ThemeChoice | null) !== "light"
+      ) {
         applyTheme("system");
       }
     };
@@ -51,19 +53,33 @@ export function ThemeToggle() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="ghost" size="icon" className="min-h-11 min-w-11" aria-label="Change colour theme">
+        <Button
+          variant="ghost"
+          size="icon"
+          className="min-h-11 min-w-11"
+          aria-label="Change colour theme"
+        >
           <Sun className="size-5 dark:hidden" aria-hidden="true" />
           <Moon className="hidden size-5 dark:block" aria-hidden="true" />
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-40">
-        <DropdownMenuItem onClick={() => select("light")} className={choice === "light" ? "font-semibold" : ""}>
+        <DropdownMenuItem
+          onClick={() => select("light")}
+          className={choice === "light" ? "font-semibold" : ""}
+        >
           <Sun className="size-4" aria-hidden="true" /> Light
         </DropdownMenuItem>
-        <DropdownMenuItem onClick={() => select("dark")} className={choice === "dark" ? "font-semibold" : ""}>
+        <DropdownMenuItem
+          onClick={() => select("dark")}
+          className={choice === "dark" ? "font-semibold" : ""}
+        >
           <Moon className="size-4" aria-hidden="true" /> Dark
         </DropdownMenuItem>
-        <DropdownMenuItem onClick={() => select("system")} className={choice === "system" ? "font-semibold" : ""}>
+        <DropdownMenuItem
+          onClick={() => select("system")}
+          className={choice === "system" ? "font-semibold" : ""}
+        >
           <Monitor className="size-4" aria-hidden="true" /> System
         </DropdownMenuItem>
       </DropdownMenuContent>
