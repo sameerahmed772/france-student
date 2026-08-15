@@ -121,10 +121,14 @@ export type Database = {
           listing_type: string;
           minimum_stay_months: number | null;
           price_eur: number;
+          region: string | null;
           seller_id: string;
           title: string;
+          title_fr: string | null;
           updated_at: string;
           visale_accepted: boolean;
+          description_fr: string | null;
+          view_count: number;
         };
         Insert: {
           admin_notes?: string | null;
@@ -145,10 +149,14 @@ export type Database = {
           listing_type: string;
           minimum_stay_months?: number | null;
           price_eur: number;
+          region?: string | null;
           seller_id: string;
           title: string;
+          title_fr?: string | null;
           updated_at?: string;
           visale_accepted?: boolean;
+          description_fr?: string | null;
+          view_count?: number;
         };
         Update: {
           admin_notes?: string | null;
@@ -169,10 +177,206 @@ export type Database = {
           listing_type?: string;
           minimum_stay_months?: number | null;
           price_eur?: number;
+          region?: string | null;
           seller_id?: string;
           title?: string;
+          title_fr?: string | null;
           updated_at?: string;
           visale_accepted?: boolean;
+          description_fr?: string | null;
+          view_count?: number;
+        };
+        Relationships: [];
+      };
+      marketplace_favorites: {
+        Row: { user_id: string; listing_id: string; created_at: string };
+        Insert: { user_id: string; listing_id: string; created_at?: string };
+        Update: { user_id?: string; listing_id?: string; created_at?: string };
+        Relationships: [];
+      };
+      marketplace_saved_searches: {
+        Row: {
+          id: string;
+          user_id: string;
+          name: string;
+          query: string;
+          listing_type: string;
+          city: string | null;
+          min_price_eur: number | null;
+          max_price_eur: number | null;
+          filters: Json;
+          alerts_enabled: boolean;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          user_id: string;
+          name: string;
+          query?: string;
+          listing_type?: string;
+          city?: string | null;
+          min_price_eur?: number | null;
+          max_price_eur?: number | null;
+          filters?: Json;
+          alerts_enabled?: boolean;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          user_id?: string;
+          name?: string;
+          query?: string;
+          listing_type?: string;
+          city?: string | null;
+          min_price_eur?: number | null;
+          max_price_eur?: number | null;
+          filters?: Json;
+          alerts_enabled?: boolean;
+          created_at?: string;
+        };
+        Relationships: [];
+      };
+      marketplace_offers: {
+        Row: {
+          id: string;
+          listing_id: string;
+          buyer_id: string;
+          seller_id: string;
+          amount_eur: number;
+          message: string | null;
+          status: string;
+          counter_amount_eur: number | null;
+          expires_at: string;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          listing_id: string;
+          buyer_id: string;
+          seller_id: string;
+          amount_eur: number;
+          message?: string | null;
+          status?: string;
+          counter_amount_eur?: number | null;
+          expires_at?: string;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          listing_id?: string;
+          buyer_id?: string;
+          seller_id?: string;
+          amount_eur?: number;
+          message?: string | null;
+          status?: string;
+          counter_amount_eur?: number | null;
+          expires_at?: string;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
+      marketplace_notifications: {
+        Row: {
+          id: string;
+          user_id: string;
+          type: string;
+          title: string;
+          body: string | null;
+          link: string | null;
+          read_at: string | null;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          user_id: string;
+          type: string;
+          title: string;
+          body?: string | null;
+          link?: string | null;
+          read_at?: string | null;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          user_id?: string;
+          type?: string;
+          title?: string;
+          body?: string | null;
+          link?: string | null;
+          read_at?: string | null;
+          created_at?: string;
+        };
+        Relationships: [];
+      };
+      student_deadlines: {
+        Row: {
+          id: string;
+          user_id: string;
+          title: string;
+          category: string;
+          due_date: string;
+          notes: string | null;
+          completed: boolean;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          user_id: string;
+          title: string;
+          category?: string;
+          due_date: string;
+          notes?: string | null;
+          completed?: boolean;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          user_id?: string;
+          title?: string;
+          category?: string;
+          due_date?: string;
+          notes?: string | null;
+          completed?: boolean;
+          created_at?: string;
+        };
+        Relationships: [];
+      };
+      guidance_cases: {
+        Row: {
+          id: string;
+          user_id: string;
+          subject: string;
+          category: string;
+          details: string;
+          status: string;
+          admin_response: string | null;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          user_id: string;
+          subject: string;
+          category?: string;
+          details: string;
+          status?: string;
+          admin_response?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          user_id?: string;
+          subject?: string;
+          category?: string;
+          details?: string;
+          status?: string;
+          admin_response?: string | null;
+          created_at?: string;
+          updated_at?: string;
         };
         Relationships: [];
       };

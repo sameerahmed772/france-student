@@ -3,6 +3,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { PageHero } from "@/components/site/PageHero";
 import { Section, SourcePolicyBlock } from "@/components/site/primitives";
 import { routeSeo } from "@/lib/seo";
+import { SUPPORT_EMAIL } from "@/lib/contact";
 
 export const Route = createFileRoute("/legal")({
   head: () => routeSeo("/legal"),
@@ -36,7 +37,7 @@ const BLOCKS = [
   },
   {
     title: "Publisher and hosting",
-    body: "France Student Hub is published as an independent information service. As required by the French LCEN (Article 6), the publisher's full legal identity, address and contact details, the publication director and the host's identity are provided on request at yafemedo@gmail.com and are added here as soon as the legal entity is registered.",
+    body: `France Student Hub is published as an independent information service. As required by the French LCEN (Article 6), the publisher's full legal identity, address and contact details, the publication director and the host's identity are provided on request at ${SUPPORT_EMAIL} and are added here as soon as the legal entity is registered.`,
   },
   {
     title: "Selling services online",
@@ -48,7 +49,7 @@ const BLOCKS = [
   },
   {
     title: "Reporting illegal or harmful content",
-    body: "Under the EU Digital Services Act you can report content you consider illegal or inaccurate by writing to yafemedo@gmail.com. We acknowledge reports, act without undue delay and explain our decision to the reporter.",
+    body: `Under the EU Digital Services Act you can report content you consider illegal or inaccurate by writing to ${SUPPORT_EMAIL}. We acknowledge reports, act without undue delay and explain our decision to the reporter.`,
   },
   {
     title: "Corrections",
@@ -69,7 +70,10 @@ function LegalPage() {
       <Section>
         <div className="grid gap-5 md:grid-cols-2">
           {BLOCKS.map((b) => (
-            <article key={b.title} className="rounded-2xl border border-border bg-card p-6 shadow-card">
+            <article
+              key={b.title}
+              className="rounded-2xl border border-border bg-card p-6 shadow-card"
+            >
               <h2 className="text-lg font-semibold">{b.title}</h2>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{b.body}</p>
             </article>

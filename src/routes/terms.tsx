@@ -3,13 +3,14 @@ import { createFileRoute } from "@tanstack/react-router";
 import { PageHero } from "@/components/site/PageHero";
 import { Section } from "@/components/site/primitives";
 import { routeSeo } from "@/lib/seo";
+import { SUPPORT_EMAIL } from "@/lib/contact";
 
 export const Route = createFileRoute("/terms")({
   head: () => routeSeo("/terms"),
   component: TermsPage,
 });
 
-const CONTACT = "yafemedo@gmail.com";
+const CONTACT = SUPPORT_EMAIL;
 
 const BLOCKS: { title: string; body: string; list?: string[] }[] = [
   {
@@ -26,7 +27,8 @@ const BLOCKS: { title: string; body: string; list?: string[] }[] = [
   },
   {
     title: "Right of withdrawal (14 days)",
-    body: "The service is free, so no payment or refund can arise. You may stop using it, or ask us to stop replying, at any time by writing to " +
+    body:
+      "The service is free, so no payment or refund can arise. You may stop using it, or ask us to stop replying, at any time by writing to " +
       CONTACT +
       ". Consumer rights under Articles L221-18 et seq. of the French Consumer Code are unaffected.",
     list: [
@@ -57,7 +59,8 @@ const BLOCKS: { title: string; body: string; list?: string[] }[] = [
   },
   {
     title: "Complaints, mediation and disputes",
-    body: "Write to " +
+    body:
+      "Write to " +
       CONTACT +
       " first — most issues are resolved directly. If you are not satisfied, as a consumer you may refer the dispute free of charge to a consumer mediator (Article L612-1 of the French Consumer Code) or use the European Commission's online dispute resolution platform. These terms are governed by French law, without depriving you of the protection of the mandatory rules of your country of residence in the EU.",
   },
@@ -76,7 +79,10 @@ function TermsPage() {
       <Section>
         <div className="grid gap-5 md:grid-cols-2">
           {BLOCKS.map((b) => (
-            <article key={b.title} className="rounded-2xl border border-border bg-card p-6 shadow-card">
+            <article
+              key={b.title}
+              className="rounded-2xl border border-border bg-card p-6 shadow-card"
+            >
               <h2 className="text-lg font-semibold">{b.title}</h2>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{b.body}</p>
               {b.list ? (

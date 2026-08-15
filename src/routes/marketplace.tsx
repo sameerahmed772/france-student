@@ -167,6 +167,64 @@ const HOUSING_CATEGORIES = [
   "Other",
 ] as const;
 
+const FRENCH_REGIONS = [
+  "Auvergne-Rhône-Alpes",
+  "Bourgogne-Franche-Comté",
+  "Bretagne",
+  "Centre-Val de Loire",
+  "Corse",
+  "Grand Est",
+  "Hauts-de-France",
+  "Île-de-France",
+  "Normandie",
+  "Nouvelle-Aquitaine",
+  "Occitanie",
+  "Pays de la Loire",
+  "Provence-Alpes-Côte d'Azur",
+  "Guadeloupe",
+  "Guyane",
+  "Martinique",
+  "Mayotte",
+  "La Réunion",
+] as const;
+
+const ITEM_CONDITIONS = [
+  "New with tags",
+  "New without tags",
+  "Very good",
+  "Good",
+  "Satisfactory",
+] as const;
+const HOUSING_CONDITIONS = [
+  "New",
+  "Recently renovated",
+  "Very good",
+  "Good",
+  "Needs renovation",
+] as const;
+const CONDITION_LABELS: Record<string, string> = {
+  "New with tags": "Neuf avec étiquette",
+  "New without tags": "Neuf sans étiquette",
+  "Very good": "Très bon état",
+  Good: "Bon état",
+  Satisfactory: "État satisfaisant",
+  New: "Neuf",
+  "Recently renovated": "Récemment rénové",
+  "Needs renovation": "À rénover",
+};
+
+function conditionLabel(condition: string, language: MarketplaceLanguage) {
+  return language === "fr" ? (CONDITION_LABELS[condition] ?? condition) : condition;
+}
+
+function parisDateTime(date: string, language: MarketplaceLanguage) {
+  return new Intl.DateTimeFormat(language === "fr" ? "fr-FR" : "en-GB", {
+    dateStyle: "medium",
+    timeStyle: "short",
+    timeZone: "Europe/Paris",
+  }).format(new Date(date));
+}
+
 export const Route = createFileRoute("/marketplace")({
   head: () => routeSeo("/marketplace"),
   loader: async () => {
@@ -244,10 +302,17 @@ function CreateListing({
   const [listingType, setListingType] = useState<"sell" | "housing">("sell");
   const [title, setTitle] = useState("");
   const [category, setCategory] = useState("Furniture");
+  const [region, setRegion] = useState("");
   const [city, setCity] = useState("");
   const [price, setPrice] = useState("");
   const [description, setDescription] = useState("");
+  const [titleFr, setTitleFr] = useState("");
+  const [descriptionFr, setDescriptionFr] = useState("");
   const [condition, setCondition] = useState("");
+  const [cafEligible, setCafEligible] = useState(false);
+  const [visaleAccepted, setVisaleAccepted] = useState(false);
+  const [domicileProvided, setDomicileProvided] = useState(false);
+  const [minimumStay, setMinimumStay] = useState("");
   const [files, setFiles] = useState<FileList | null>(null);
   const [posting, setPosting] = useState(false);
 
@@ -259,9 +324,15 @@ function CreateListing({
     if (!verified)
       return toast.error("Your marketplace account must be verified by an admin before posting.");
     if (profile?.banned) return toast.error("Your marketplace account is banned.");
-    if (!title.trim() || !city.trim() || !description.trim())
+    if (!title.trim() || !region || !city.trim() || !description.trim())
       return toast.error("Fill in the required fields.");
-    if (containsContactInfo(title) || containsContactInfo(description))
+    if (city.trim().length > 20) return toast.error("City must be 20 characters or fewer.");
+    if (
+      containsContactInfo(title) ||
+      containsContactInfo(description) ||
+      containsContactInfo(titleFr) ||
+      containsContactInfo(descriptionFr)
+    )
       return toast.error("Descriptions and titles cannot contain links, emails, or phone numbers.");
     setPosting(true);
     const urls: string[] = [];
@@ -284,13 +355,20 @@ function CreateListing({
       seller_id: user.id,
       listing_type: listingType,
       title: title.trim(),
+      title_fr: titleFr.trim() || null,
       category: category.trim(),
+      region,
       city: city.trim(),
       price_eur: Number(price || 0),
       description: description.trim(),
+      description_fr: descriptionFr.trim() || null,
       condition: condition.trim() || null,
       images: urls,
       is_housing: listingType === "housing",
+      caf_eligible: cafEligible,
+      visale_accepted: visaleAccepted,
+      domicile_provided: domicileProvided,
+      minimum_stay_months: listingType === "housing" && minimumStay ? Number(minimumStay) : null,
       approved: false,
     });
     setPosting(false);
@@ -317,13 +395,19 @@ function CreateListing({
         <div className="grid gap-3 sm:grid-cols-2">
           <Button
             variant={listingType === "sell" ? "default" : "outline"}
-            onClick={() => setListingType("sell")}
+            onClick={() => {
+              setListingType("sell");
+              setCategory("Furniture");
+            }}
           >
             {COPY[language].buySell}
           </Button>
           <Button
             variant={listingType === "housing" ? "default" : "outline"}
-            onClick={() => setListingType("housing")}
+            onClick={() => {
+              setListingType("housing");
+              setCategory("Studio");
+            }}
           >
             {COPY[language].housing}
           </Button>
@@ -332,6 +416,12 @@ function CreateListing({
         <div className="space-y-2">
           <Label>{language === "fr" ? "Titre" : "Title"}</Label>
           <Input value={title} onChange={(e) => setTitle(e.target.value)} />
+        </div>
+        <div className="space-y-2">
+          <Label>
+            {language === "fr" ? "Titre anglais (optionnel)" : "French title (optional)"}
+          </Label>
+          <Input value={titleFr} onChange={(e) => setTitleFr(e.target.value)} />
         </div>
         <div className="space-y-2">
           <Label>{language === "fr" ? "Catégorie" : "Category"}</Label>
@@ -348,21 +438,106 @@ function CreateListing({
           </select>
         </div>
         <div className="space-y-2">
+          <Label>{language === "fr" ? "Région" : "Region"}</Label>
+          <select
+            value={region}
+            onChange={(e) => setRegion(e.target.value)}
+            className="h-11 w-full rounded-md border border-input bg-background px-3 text-sm"
+          >
+            <option value="">
+              {language === "fr" ? "Sélectionner une région" : "Select a region"}
+            </option>
+            {FRENCH_REGIONS.map((item) => (
+              <option key={item} value={item}>
+                {item}
+              </option>
+            ))}
+          </select>
+        </div>
+        <div className="space-y-2">
           <Label>{language === "fr" ? "Ville" : "City"}</Label>
-          <Input value={city} onChange={(e) => setCity(e.target.value)} />
+          <Input value={city} maxLength={20} onChange={(e) => setCity(e.target.value)} />
+          <p className="text-xs text-muted-foreground">{city.length}/20</p>
         </div>
         <div className="space-y-2">
           <Label>{language === "fr" ? "Prix (EUR)" : "Price (EUR)"}</Label>
           <Input type="number" value={price} onChange={(e) => setPrice(e.target.value)} />
         </div>
         <div className="space-y-2">
-          <Label>{language === "fr" ? "État / détails" : "Condition / details"}</Label>
-          <Input value={condition} onChange={(e) => setCondition(e.target.value)} />
+          <Label>{language === "fr" ? "État" : "Condition"}</Label>
+          <select
+            value={condition}
+            onChange={(e) => setCondition(e.target.value)}
+            className="h-11 w-full rounded-md border border-input bg-background px-3 text-sm"
+          >
+            <option value="">
+              {language === "fr" ? "Sélectionner l’état" : "Select condition"}
+            </option>
+            {(listingType === "housing" ? HOUSING_CONDITIONS : ITEM_CONDITIONS).map((item) => (
+              <option key={item} value={item}>
+                {conditionLabel(item, language)}
+              </option>
+            ))}
+          </select>
         </div>
         <div className="space-y-2">
           <Label>{language === "fr" ? "Description" : "Description"}</Label>
-          <Textarea rows={5} value={description} onChange={(e) => setDescription(e.target.value)} />
+          <Textarea
+            rows={5}
+            maxLength={1000}
+            value={description}
+            onChange={(e) => setDescription(e.target.value)}
+          />
+          <p className="text-xs text-muted-foreground">{description.length}/1000</p>
         </div>
+        <div className="space-y-2">
+          <Label>
+            {language === "fr"
+              ? "Description anglaise (optionnelle)"
+              : "French description (optional)"}
+          </Label>
+          <Textarea
+            rows={4}
+            maxLength={1000}
+            value={descriptionFr}
+            onChange={(e) => setDescriptionFr(e.target.value)}
+          />
+          <p className="text-xs text-muted-foreground">{descriptionFr.length}/1000</p>
+        </div>
+        {listingType === "housing" ? (
+          <div className="space-y-3 rounded-xl border border-border p-3 text-sm">
+            <div className="grid gap-2 sm:grid-cols-2">
+              <label className="flex items-center gap-2">
+                <Checkbox
+                  checked={cafEligible}
+                  onCheckedChange={(checked) => setCafEligible(checked === true)}
+                />{" "}
+                CAF eligible
+              </label>
+              <label className="flex items-center gap-2">
+                <Checkbox
+                  checked={visaleAccepted}
+                  onCheckedChange={(checked) => setVisaleAccepted(checked === true)}
+                />{" "}
+                Visale accepted
+              </label>
+              <label className="flex items-center gap-2">
+                <Checkbox
+                  checked={domicileProvided}
+                  onCheckedChange={(checked) => setDomicileProvided(checked === true)}
+                />{" "}
+                Domicile provided
+              </label>
+            </div>
+            <Input
+              type="number"
+              min="1"
+              value={minimumStay}
+              onChange={(e) => setMinimumStay(e.target.value)}
+              placeholder="Minimum stay in months"
+            />
+          </div>
+        ) : null}
         <div className="space-y-2">
           <Label>{language === "fr" ? "Images" : "Images"}</Label>
           <Input type="file" accept="image/*" multiple onChange={(e) => setFiles(e.target.files)} />
@@ -416,11 +591,12 @@ function OfferBox({
       return toast.error("Custom offers must be at least 40% of the listing value.");
     }
     setSending(true);
-    const { error } = await supabase.from("marketplace_messages").insert({
+    const { error } = await supabase.from("marketplace_offers").insert({
       listing_id: listing.id,
-      sender_id: userId,
-      recipient_id: listing.seller_id,
-      body: `Offer submitted: ${offerAmount} EUR${percent === "custom" ? " (custom)" : ` (${percent}% off)`}.`,
+      buyer_id: userId,
+      seller_id: listing.seller_id,
+      amount_eur: offerAmount,
+      message: percent === "custom" ? "Custom offer" : `${percent}% below asking price`,
     });
     setSending(false);
     if (error) return toast.error(error.message);
@@ -476,6 +652,20 @@ function Page() {
   const [pendingListing, setPendingListing] = useState<Listing | null>(null);
   const [agreed, setAgreed] = useState(false);
   const [acceptedRules, setAcceptedRules] = useState(false);
+  const [favoriteIds, setFavoriteIds] = useState<string[]>([]);
+  const [cityFilter, setCityFilter] = useState("");
+  const [regionFilter, setRegionFilter] = useState("all");
+  const [minPrice, setMinPrice] = useState("");
+  const [maxPrice, setMaxPrice] = useState("");
+  const [availability, setAvailability] = useState<"all" | "available" | "sold" | "rented">(
+    "available",
+  );
+  const [cafOnly, setCafOnly] = useState(false);
+  const [visaleOnly, setVisaleOnly] = useState(false);
+  const [domicileOnly, setDomicileOnly] = useState(false);
+  const [sortBy, setSortBy] = useState<"recent" | "price_asc" | "price_desc" | "relevant">(
+    "recent",
+  );
 
   useEffect(() => {
     if (!user) return;
@@ -485,10 +675,34 @@ function Page() {
       .eq("user_id", user.id)
       .maybeSingle()
       .then(({ data }) => setProfile((data as Profile) ?? null));
+    void supabase
+      .from("marketplace_favorites")
+      .select("listing_id")
+      .eq("user_id", user.id)
+      .then(({ data }: { data: { listing_id: string }[] | null }) =>
+        setFavoriteIds((data ?? []).map((favorite) => favorite.listing_id)),
+      );
     if (typeof window !== "undefined") {
       setAcceptedRules(window.localStorage.getItem("marketplace-chat-rules") === "yes");
     }
   }, [user]);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const viewed = new Set(
+      JSON.parse(window.sessionStorage.getItem("marketplace-viewed-listings") ?? "[]") as string[],
+    );
+    const unseen = listings.filter(
+      (listing) => listing.availability_status === "available" && !viewed.has(listing.id),
+    );
+    if (!unseen.length) return;
+    unseen.forEach((listing) => viewed.add(listing.id));
+    window.sessionStorage.setItem("marketplace-viewed-listings", JSON.stringify([...viewed]));
+    unseen.forEach(
+      (listing) =>
+        void supabase.rpc("record_marketplace_listing_view", { target_listing_id: listing.id }),
+    );
+  }, [listings]);
 
   async function sendMessage(listing: Listing) {
     if (!user) return toast.error("Sign in first.");
@@ -553,17 +767,108 @@ function Page() {
     toast.success("Admin alert sent");
   }
 
+  async function toggleFavorite(listingId: string) {
+    if (!user) return toast.error("Sign in to save listings.");
+    const isFavorite = favoriteIds.includes(listingId);
+    const { error } = isFavorite
+      ? await supabase
+          .from("marketplace_favorites")
+          .delete()
+          .eq("user_id", user.id)
+          .eq("listing_id", listingId)
+      : await supabase
+          .from("marketplace_favorites")
+          .insert({ user_id: user.id, listing_id: listingId });
+    if (error) return toast.error(error.message);
+    setFavoriteIds((ids) =>
+      isFavorite ? ids.filter((id) => id !== listingId) : [...ids, listingId],
+    );
+    toast.success(isFavorite ? "Removed from saved listings" : "Listing saved");
+  }
+
+  async function saveSearch() {
+    if (!user) return toast.error("Sign in to save a search.");
+    const name = window.prompt(
+      "Name this saved search",
+      cityFilter ? `Homes in ${cityFilter}` : "My marketplace search",
+    );
+    if (!name?.trim()) return;
+    const { error } = await supabase.from("marketplace_saved_searches").insert({
+      user_id: user.id,
+      name: name.trim(),
+      query,
+      listing_type: listingType,
+      city: cityFilter.trim() || null,
+      min_price_eur: minPrice ? Number(minPrice) : null,
+      max_price_eur: maxPrice ? Number(maxPrice) : null,
+      filters: { region: regionFilter, availability, cafOnly, visaleOnly, domicileOnly, sortBy },
+    });
+    if (error) return toast.error(error.message);
+    toast.success("Search saved. You can manage it in My account.");
+  }
+
   const filtered = useMemo(() => {
     const term = query.trim().toLowerCase();
-    return listings.filter((l) => {
-      const matchesQuery =
-        !term ||
-        [l.title, l.category, l.city, l.description].some((v) => v.toLowerCase().includes(term));
-      const matchesType = listingType === "all" || l.listing_type === listingType;
-      const matchesCategory = activeCategory === "All" || l.category === activeCategory;
-      return matchesQuery && matchesType && matchesCategory;
-    });
-  }, [activeCategory, listingType, listings, query]);
+    return listings
+      .filter((l) => {
+        const matchesQuery =
+          !term ||
+          [l.title, l.category, l.city, l.description].some((v) => v.toLowerCase().includes(term));
+        const matchesType = listingType === "all" || l.listing_type === listingType;
+        const matchesCategory = activeCategory === "All" || l.category === activeCategory;
+        const matchesCity =
+          !cityFilter.trim() || l.city.toLowerCase().includes(cityFilter.trim().toLowerCase());
+        const matchesRegion = regionFilter === "all" || l.region === regionFilter;
+        const matchesMin = !minPrice || l.price_eur >= Number(minPrice);
+        const matchesMax = !maxPrice || l.price_eur <= Number(maxPrice);
+        const matchesAvailability =
+          availability === "all" || l.availability_status === availability;
+        const matchesHousing =
+          (!cafOnly || l.caf_eligible) &&
+          (!visaleOnly || l.visale_accepted) &&
+          (!domicileOnly || l.domicile_provided);
+        return (
+          matchesQuery &&
+          matchesType &&
+          matchesCategory &&
+          matchesCity &&
+          matchesRegion &&
+          matchesMin &&
+          matchesMax &&
+          matchesAvailability &&
+          matchesHousing
+        );
+      })
+      .sort((a, b) => {
+        if (sortBy === "price_asc") return a.price_eur - b.price_eur;
+        if (sortBy === "price_desc") return b.price_eur - a.price_eur;
+        if (sortBy === "relevant") {
+          const score = (listing: Listing) =>
+            (listing.title.toLowerCase().includes(term) ? 4 : 0) +
+            (listing.city.toLowerCase().includes(term) ? 2 : 0) +
+            (listing.view_count ?? 0) / 1000;
+          return (
+            score(b) - score(a) ||
+            new Date(b.created_at).getTime() - new Date(a.created_at).getTime()
+          );
+        }
+        return new Date(b.created_at).getTime() - new Date(a.created_at).getTime();
+      });
+  }, [
+    activeCategory,
+    availability,
+    cafOnly,
+    cityFilter,
+    domicileOnly,
+    listingType,
+    listings,
+    maxPrice,
+    minPrice,
+    query,
+    regionFilter,
+    sortBy,
+    visaleOnly,
+  ]);
 
   const activeCategories = listingType === "housing" ? HOUSING_CATEGORIES : SELL_CATEGORIES;
 
@@ -668,6 +973,97 @@ function Page() {
                   <Link to="/login-help">{COPY[language].help}</Link>
                 </Button>
               </div>
+              <Card className="border-border bg-secondary/20 shadow-none">
+                <CardContent className="grid gap-3 p-4 sm:grid-cols-2 lg:grid-cols-4">
+                  <select
+                    value={regionFilter}
+                    onChange={(e) => setRegionFilter(e.target.value)}
+                    className="h-10 rounded-md border border-input bg-background px-3 text-sm"
+                  >
+                    <option value="all">
+                      {language === "fr" ? "Toutes les régions" : "All regions"}
+                    </option>
+                    {FRENCH_REGIONS.map((item) => (
+                      <option key={item} value={item}>
+                        {item}
+                      </option>
+                    ))}
+                  </select>
+                  <Input
+                    value={cityFilter}
+                    onChange={(e) => setCityFilter(e.target.value)}
+                    placeholder={language === "fr" ? "Ville" : "City"}
+                  />
+                  <Input
+                    type="number"
+                    min="0"
+                    value={minPrice}
+                    onChange={(e) => setMinPrice(e.target.value)}
+                    placeholder={language === "fr" ? "Prix min. EUR" : "Min price EUR"}
+                  />
+                  <Input
+                    type="number"
+                    min="0"
+                    value={maxPrice}
+                    onChange={(e) => setMaxPrice(e.target.value)}
+                    placeholder={language === "fr" ? "Prix max. EUR" : "Max price EUR"}
+                  />
+                  <select
+                    value={availability}
+                    onChange={(e) => setAvailability(e.target.value as typeof availability)}
+                    className="h-10 rounded-md border border-input bg-background px-3 text-sm"
+                  >
+                    <option value="available">{COPY[language].available}</option>
+                    <option value="all">
+                      {language === "fr" ? "Toutes disponibilités" : "Any availability"}
+                    </option>
+                    <option value="sold">{COPY[language].sold}</option>
+                    <option value="rented">{COPY[language].rented}</option>
+                  </select>
+                  <select
+                    value={sortBy}
+                    onChange={(e) => setSortBy(e.target.value as typeof sortBy)}
+                    className="h-10 rounded-md border border-input bg-background px-3 text-sm"
+                  >
+                    <option value="recent">
+                      {language === "fr" ? "Plus récentes" : "Most recent"}
+                    </option>
+                    <option value="relevant">
+                      {language === "fr" ? "Pertinence" : "Relevant"}
+                    </option>
+                    <option value="price_asc">
+                      {language === "fr" ? "Prix croissant" : "Price: low to high"}
+                    </option>
+                    <option value="price_desc">
+                      {language === "fr" ? "Prix décroissant" : "Price: high to low"}
+                    </option>
+                  </select>
+                  <label className="flex items-center gap-2 text-sm">
+                    <Checkbox
+                      checked={cafOnly}
+                      onCheckedChange={(checked) => setCafOnly(checked === true)}
+                    />{" "}
+                    CAF eligible
+                  </label>
+                  <label className="flex items-center gap-2 text-sm">
+                    <Checkbox
+                      checked={visaleOnly}
+                      onCheckedChange={(checked) => setVisaleOnly(checked === true)}
+                    />{" "}
+                    Visale accepted
+                  </label>
+                  <label className="flex items-center gap-2 text-sm">
+                    <Checkbox
+                      checked={domicileOnly}
+                      onCheckedChange={(checked) => setDomicileOnly(checked === true)}
+                    />{" "}
+                    Domicile provided
+                  </label>
+                  <Button variant="outline" onClick={() => void saveSearch()}>
+                    {language === "fr" ? "Enregistrer la recherche" : "Save search"}
+                  </Button>
+                </CardContent>
+              </Card>
               <div className="grid gap-4 md:grid-cols-2">
                 {filtered.map((listing) => (
                   <Card
@@ -689,15 +1085,38 @@ function Page() {
                       )}
                     </div>
                     <CardHeader>
-                      <CardTitle className="text-base">{listing.title}</CardTitle>
+                      <div className="flex items-start justify-between gap-3">
+                        <CardTitle className="text-base">
+                          {language === "fr" && listing.title_fr ? listing.title_fr : listing.title}
+                        </CardTitle>
+                        <Button
+                          size="sm"
+                          variant={favoriteIds.includes(listing.id) ? "default" : "outline"}
+                          onClick={() => void toggleFavorite(listing.id)}
+                        >
+                          {favoriteIds.includes(listing.id) ? "Saved" : "Save"}
+                        </Button>
+                      </div>
                       <p className="text-xs text-muted-foreground">
                         {categoryLabel(listing.category, language)} · {listing.city} ·{" "}
                         {listing.price_eur} EUR
                       </p>
+                      <p className="text-xs text-muted-foreground">
+                        {listing.region ??
+                          (language === "fr"
+                            ? "Région non renseignée"
+                            : "Region not specified")}{" "}
+                        · {parisDateTime(listing.created_at, language)}{" "}
+                        {language === "fr" ? "(heure de Paris)" : "(Paris time)"}
+                      </p>
                     </CardHeader>
                     <CardContent className="space-y-3">
                       <p className="text-sm text-muted-foreground">
-                        {sanitizeContactInfo(listing.description)}
+                        {sanitizeContactInfo(
+                          language === "fr" && listing.description_fr
+                            ? listing.description_fr
+                            : listing.description,
+                        )}
                       </p>
                       <div className="flex flex-wrap gap-2 text-xs">
                         <Badge>
@@ -707,6 +1126,11 @@ function Page() {
                         </Badge>
                         {listing.is_housing ? (
                           <Badge variant="secondary">{COPY[language].housing}</Badge>
+                        ) : null}
+                        {listing.condition ? (
+                          <Badge variant="outline">
+                            {conditionLabel(listing.condition, language)}
+                          </Badge>
                         ) : null}
                         {listing.availability_status !== "available" ? (
                           <Badge variant="destructive">
@@ -719,7 +1143,9 @@ function Page() {
                           <Badge variant="outline">Pending</Badge>
                         )}
                       </div>
-                      {user && listing.availability_status === "available" ? (
+                      {user &&
+                      user.id !== listing.seller_id &&
+                      listing.availability_status === "available" ? (
                         <OfferBox listing={listing} userId={user.id} language={language} />
                       ) : null}
                       <div className="space-y-2">

@@ -6,13 +6,20 @@ import { toast } from "sonner";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { SettingsEditor } from "@/components/admin/SettingsEditor";
 import { AdminAccess } from "@/components/admin/AdminAccess";
 import { AccommodationManager } from "@/components/admin/AccommodationManager";
 import { MarketplaceAdmin } from "@/components/admin/MarketplaceAdmin";
 import { AuthActivityLog } from "@/components/admin/AuthActivityLog";
+import { PlatformOperations } from "@/components/admin/PlatformOperations";
 import { Input } from "@/components/ui/input";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth, useIsAdmin } from "@/hooks/useAuth";
@@ -21,7 +28,10 @@ export const Route = createFileRoute("/_authenticated/admin")({
   head: () => ({
     meta: [
       { title: "Admin | France Student Hub" },
-      { name: "description", content: "Internal dashboard for guidance requests, feedback and subscribers." },
+      {
+        name: "description",
+        content: "Internal dashboard for guidance requests, feedback and subscribers.",
+      },
       { name: "robots", content: "noindex" },
     ],
   }),
@@ -66,11 +76,22 @@ function download(name: string, rows: Record<string, unknown>[]) {
 function AdminPage() {
   const { isAdmin, checking } = useIsAdmin();
   const [requests, setRequests] = useState<Request[]>([]);
-  const [subscribers, setSubscribers] = useState<{ id: string; email: string; source: string | null; created_at: string }[]>([]);
-  const [feedback, setFeedback] = useState<
-    { id: string; content_label: string | null; page_path: string | null; helpful: boolean; comment: string | null; created_at: string }[]
+  const [subscribers, setSubscribers] = useState<
+    { id: string; email: string; source: string | null; created_at: string }[]
   >([]);
-  const [questions, setQuestions] = useState<{ id: string; question: string; answered: boolean; created_at: string }[]>([]);
+  const [feedback, setFeedback] = useState<
+    {
+      id: string;
+      content_label: string | null;
+      page_path: string | null;
+      helpful: boolean;
+      comment: string | null;
+      created_at: string;
+    }[]
+  >([]);
+  const [questions, setQuestions] = useState<
+    { id: string; question: string; answered: boolean; created_at: string }[]
+  >([]);
   const [loading, setLoading] = useState(true);
   const [query, setQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState("all");
@@ -82,7 +103,11 @@ function AdminPage() {
       supabase.from("contact_requests").select("*").order("created_at", { ascending: false }),
       supabase.from("newsletter_subscribers").select("*").order("created_at", { ascending: false }),
       supabase.from("content_feedback").select("*").order("created_at", { ascending: false }),
-      supabase.from("ai_questions").select("*").order("created_at", { ascending: false }).limit(200),
+      supabase
+        .from("ai_questions")
+        .select("*")
+        .order("created_at", { ascending: false })
+        .limit(200),
     ]);
     setRequests((r.data as Request[]) ?? []);
     setSubscribers(s.data ?? []);
@@ -131,13 +156,12 @@ function AdminPage() {
         <ShieldAlert className="mx-auto size-8 text-muted-foreground" />
         <h1 className="mt-4 text-2xl font-semibold">Admins only</h1>
         <p className="mt-2 text-sm text-muted-foreground">
-          Role check failed: the account{user?.email ? ` ${user.email}` : ""} is signed in but does not hold the admin
-          role, so this dashboard stays locked.
+          Role check failed: the account{user?.email ? ` ${user.email}` : ""} is signed in but does
+          not hold the admin role, so this dashboard stays locked.
         </p>
         <p className="mt-3 text-sm text-muted-foreground">
-          Admin rights are granted automatically only to the site owner address{" "}
-          <span className="font-medium text-foreground">yafemedo@gmail.com</span>. Sign out and sign in with that exact
-          email — other inboxes and aliases will not work.
+          Admin rights are granted automatically only to the configured site-owner account. Contact
+          support if you need help recovering admin access.
         </p>
         <div className="mt-6 flex justify-center gap-2">
           <Button asChild variant="outline">
@@ -177,7 +201,6 @@ function AdminPage() {
         </Button>
       </div>
 
-
       <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {stats.map((s) => (
           <Card key={s.label} className="border-border bg-card shadow-card">
@@ -201,6 +224,7 @@ function AdminPage() {
           <TabsTrigger value="access">Admin access</TabsTrigger>
           <TabsTrigger value="housing">Accommodation</TabsTrigger>
           <TabsTrigger value="marketplace">Marketplace</TabsTrigger>
+          <TabsTrigger value="operations">Operations</TabsTrigger>
           <TabsTrigger value="settings">Key figures</TabsTrigger>
         </TabsList>
 
@@ -211,7 +235,11 @@ function AdminPage() {
                 <CardTitle className="text-lg">Guidance & contact requests</CardTitle>
                 <CardDescription>Update the status as you work through them.</CardDescription>
               </div>
-              <Button variant="outline" size="sm" onClick={() => download("requests.csv", requests)}>
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => download("requests.csv", requests)}
+              >
                 <Download className="size-4" /> CSV
               </Button>
             </CardHeader>
@@ -250,7 +278,10 @@ function AdminPage() {
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <div>
                       <p className="font-medium">
-                        {r.full_name} · <a className="underline underline-offset-4" href={`mailto:${r.email}`}>{r.email}</a>
+                        {r.full_name} ·{" "}
+                        <a className="underline underline-offset-4" href={`mailto:${r.email}`}>
+                          {r.email}
+                        </a>
                       </p>
                       <p className="text-xs text-muted-foreground">
                         {fmt(r.created_at)} · {r.topic ?? "General"}
@@ -282,7 +313,9 @@ function AdminPage() {
           <Card className="border-border bg-card shadow-card">
             <CardHeader>
               <CardTitle className="text-lg">Content feedback</CardTitle>
-              <CardDescription>“Was this helpful?” votes and comments, newest first.</CardDescription>
+              <CardDescription>
+                “Was this helpful?” votes and comments, newest first.
+              </CardDescription>
             </CardHeader>
             <CardContent>
               {feedback.length === 0 ? (
@@ -292,11 +325,15 @@ function AdminPage() {
                   {feedback.map((f) => (
                     <li key={f.id} className="py-3">
                       <div className="flex items-center gap-3 text-sm">
-                        <Badge variant={f.helpful ? "default" : "destructive"}>{f.helpful ? "Helpful" : "Not helpful"}</Badge>
+                        <Badge variant={f.helpful ? "default" : "destructive"}>
+                          {f.helpful ? "Helpful" : "Not helpful"}
+                        </Badge>
                         <span className="font-medium">{f.content_label ?? f.page_path ?? "—"}</span>
                         <span className="text-xs text-muted-foreground">{fmt(f.created_at)}</span>
                       </div>
-                      {f.comment ? <p className="mt-1 text-sm text-muted-foreground">{f.comment}</p> : null}
+                      {f.comment ? (
+                        <p className="mt-1 text-sm text-muted-foreground">{f.comment}</p>
+                      ) : null}
                     </li>
                   ))}
                 </ul>
@@ -309,7 +346,9 @@ function AdminPage() {
           <Card className="border-border bg-card shadow-card">
             <CardHeader>
               <CardTitle className="text-lg">AI assistant questions</CardTitle>
-              <CardDescription>What students ask. Unanswered ones are content gaps worth writing.</CardDescription>
+              <CardDescription>
+                What students ask. Unanswered ones are content gaps worth writing.
+              </CardDescription>
             </CardHeader>
             <CardContent>
               {questions.length === 0 ? (
@@ -319,7 +358,9 @@ function AdminPage() {
                   {questions.map((q) => (
                     <li key={q.id} className="flex items-start justify-between gap-4 py-3 text-sm">
                       <span>{q.question}</span>
-                      <Badge variant={q.answered ? "secondary" : "destructive"}>{q.answered ? "answered" : "gap"}</Badge>
+                      <Badge variant={q.answered ? "secondary" : "destructive"}>
+                        {q.answered ? "answered" : "gap"}
+                      </Badge>
                     </li>
                   ))}
                 </ul>
@@ -332,7 +373,11 @@ function AdminPage() {
           <Card className="border-border bg-card shadow-card">
             <CardHeader className="flex-row items-center justify-between space-y-0">
               <CardTitle className="text-lg">Newsletter subscribers</CardTitle>
-              <Button variant="outline" size="sm" onClick={() => download("subscribers.csv", subscribers)}>
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => download("subscribers.csv", subscribers)}
+              >
                 <Download className="size-4" /> CSV
               </Button>
             </CardHeader>
@@ -373,6 +418,10 @@ function AdminPage() {
 
         <TabsContent value="marketplace">
           <MarketplaceAdmin />
+        </TabsContent>
+
+        <TabsContent value="operations">
+          <PlatformOperations />
         </TabsContent>
       </Tabs>
     </div>

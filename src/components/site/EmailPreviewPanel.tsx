@@ -112,7 +112,7 @@ function SendTestEmail() {
       {isOwner ? (
         <>
           <p className="mt-3 rounded-md bg-secondary px-3 py-2 text-sm">
-            Test recipient: <span className="font-medium">{OWNER_EMAIL}</span>
+            Test recipient: <span className="font-medium">verified owner account</span>
           </p>
           <div className="mt-3 flex flex-wrap gap-2">
             <Button

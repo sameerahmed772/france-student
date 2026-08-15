@@ -19,7 +19,11 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { checkAccountStatus, OWNER_EMAIL, type AccountStatus } from "@/lib/account-status.functions";
+import {
+  checkAccountStatus,
+  OWNER_EMAIL,
+  type AccountStatus,
+} from "@/lib/account-status.functions";
 import { EmailPreviewPanel } from "@/components/site/EmailPreviewPanel";
 
 const DESC =
@@ -43,32 +47,27 @@ const CASES = [
   {
     icon: UserPlus,
     title: '"Invalid login credentials" on your first try',
-    body:
-      "This almost always means the account does not exist yet. Signing in never creates an account. Open the sign-in page, switch to the Create account tab, and register with the same email first.",
+    body: "This almost always means the account does not exist yet. Signing in never creates an account. Open the sign-in page, switch to the Create account tab, and register with the same email first.",
   },
   {
     icon: ShieldCheck,
     title: "Email not verified yet",
-    body:
-      "After you create an account we email a 6-digit verification code. Enter it on the verification screen to activate the account. Until it is verified, sign-in will be refused. You can request a new code from the same screen.",
+    body: "After you create an account we email a 6-digit verification code. Enter it on the verification screen to activate the account. Until it is verified, sign-in will be refused. You can request a new code from the same screen.",
   },
   {
     icon: KeyRound,
     title: "You forgot or mistyped your password",
-    body:
-      "Use the \"Forgot password\" link on the sign-in tab. We email a reset link that opens the reset page where you choose a new password. The link works once and expires after about an hour.",
+    body: 'Use the "Forgot password" link on the sign-in tab. We email a reset link that opens the reset page where you choose a new password. The link works once and expires after about an hour.',
   },
   {
     icon: ShieldCheck,
     title: '"Admins only" when you open /admin',
-    body:
-      "Your account exists but has no admin role. Admin access is granted automatically only to the owner email registered for this site (yafemedo@gmail.com). Sign out, then sign in with that exact address — aliases and other inboxes will not work.",
+    body: "Your account exists but has no admin role. Admin access is granted automatically only to the configured site-owner account. Sign out, then sign in with that exact address — aliases and other inboxes will not work.",
   },
   {
     icon: CheckCircle2,
     title: "Signed in but the header still shows Sign in",
-    body:
-      "Refresh the page once. If it persists, sign out fully and sign back in — a stale browser session can keep an expired token.",
+    body: "Refresh the page once. If it persists, sign out fully and sign back in — a stale browser session can keep an expired token.",
   },
 ];
 
@@ -82,7 +81,6 @@ const EMAIL_CHECKS = [
   "Check the address is not blocking unknown senders — school and company mailboxes often quarantine automated mail. A personal address usually gets through.",
   "If nothing arrives after two attempts and ten minutes, contact us and we will verify the account manually.",
 ];
-
 
 function StatusRow({ ok, label, detail }: { ok: boolean; label: string; detail: string }) {
   return (
@@ -130,8 +128,8 @@ function AccountChecker() {
         <div>
           <CardTitle className="text-base">Check my account status</CardTitle>
           <CardDescription className="mt-1 text-sm">
-            Tells you whether the account exists, whether the email is verified and whether it has admin access, plus
-            the exact next step.
+            Tells you whether the account exists, whether the email is verified and whether it has
+            admin access, plus the exact next step.
           </CardDescription>
         </div>
       </CardHeader>
@@ -151,16 +149,17 @@ function AccountChecker() {
             />
           </div>
           <Button type="submit" disabled={busy}>
-            {busy ? <Loader2 className="size-4 animate-spin" /> : <Search className="size-4" />} Run check
+            {busy ? <Loader2 className="size-4 animate-spin" /> : <Search className="size-4" />} Run
+            check
           </Button>
         </form>
 
         {result && !result.disclosed ? (
           <div className="rounded-md border border-border bg-muted/40 p-4 text-sm text-muted-foreground">
-            For privacy we only report detailed account status for the site owner address. For any other email, follow
-            this order: create the account on the sign-in page, enter the verification code we email you, then sign in.
-            If sign-in still fails, use &ldquo;Forgot password&rdquo;. Admin access is never granted to addresses other
-            than the owner one.
+            For privacy we only report detailed account status for the site owner address. For any
+            other email, follow this order: create the account on the sign-in page, enter the
+            verification code we email you, then sign in. If sign-in still fails, use &ldquo;Forgot
+            password&rdquo;. Admin access is never granted to addresses other than the owner one.
           </div>
         ) : null}
 
@@ -212,9 +211,6 @@ function AccountChecker() {
   );
 }
 
-
-
-
 function LoginHelpPage() {
   return (
     <div className="mx-auto w-full max-w-3xl px-4 py-16">
@@ -223,7 +219,8 @@ function LoginHelpPage() {
       </div>
       <h1 className="mt-2 text-3xl font-semibold tracking-tight">Login troubleshooting</h1>
       <p className="mt-2 text-sm text-muted-foreground">
-        Work through these in order — the first two cover nearly every &ldquo;invalid login&rdquo; report.
+        Work through these in order — the first two cover nearly every &ldquo;invalid login&rdquo;
+        report.
       </p>
 
       <AccountChecker />
@@ -246,7 +243,9 @@ function LoginHelpPage() {
         <CardHeader className="flex-row items-start gap-3 space-y-0">
           <MailQuestion className="mt-0.5 size-5 text-muted-foreground" />
           <div>
-            <CardTitle className="text-base">The verification or reset email never arrived</CardTitle>
+            <CardTitle className="text-base">
+              The verification or reset email never arrived
+            </CardTitle>
             <CardDescription className="mt-1 text-sm">
               Work down this list before requesting a third message.
             </CardDescription>

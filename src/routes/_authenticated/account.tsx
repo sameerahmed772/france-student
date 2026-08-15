@@ -10,12 +10,16 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth, useIsAdmin } from "@/hooks/useAuth";
+import { StudentDashboard } from "@/components/account/StudentDashboard";
 
 export const Route = createFileRoute("/_authenticated/account")({
   head: () => ({
     meta: [
       { title: "My account | France Student Hub" },
-      { name: "description", content: "Manage your France Student Hub profile and guidance requests." },
+      {
+        name: "description",
+        content: "Manage your France Student Hub profile and guidance requests.",
+      },
       { name: "robots", content: "noindex" },
     ],
   }),
@@ -30,7 +34,13 @@ type ProfileForm = {
   target_intake: string;
 };
 
-const EMPTY: ProfileForm = { full_name: "", nationality: "", study_level: "", target_city: "", target_intake: "" };
+const EMPTY: ProfileForm = {
+  full_name: "",
+  nationality: "",
+  study_level: "",
+  target_city: "",
+  target_intake: "",
+};
 
 function AccountPage() {
   const { user } = useAuth();
@@ -39,7 +49,9 @@ function AccountPage() {
   const [form, setForm] = useState<ProfileForm>(EMPTY);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
-  const [requests, setRequests] = useState<{ id: string; topic: string | null; status: string; created_at: string; message: string }[]>([]);
+  const [requests, setRequests] = useState<
+    { id: string; topic: string | null; status: string; created_at: string; message: string }[]
+  >([]);
 
   useEffect(() => {
     if (!user) return;
@@ -47,7 +59,10 @@ function AccountPage() {
     (async () => {
       const [{ data: profile }, { data: reqs }] = await Promise.all([
         supabase.from("profiles").select("*").eq("id", user.id).maybeSingle(),
-        supabase.from("contact_requests").select("id, topic, status, created_at, message").order("created_at", { ascending: false }),
+        supabase
+          .from("contact_requests")
+          .select("id, topic, status, created_at, message")
+          .order("created_at", { ascending: false }),
       ]);
       if (!active) return;
       if (profile) {
@@ -70,9 +85,12 @@ function AccountPage() {
   async function save() {
     if (!user) return;
     setSaving(true);
-    const { error } = await supabase
-      .from("profiles")
-      .upsert({ id: user.id, email: user.email ?? null, ...form, updated_at: new Date().toISOString() });
+    const { error } = await supabase.from("profiles").upsert({
+      id: user.id,
+      email: user.email ?? null,
+      ...form,
+      updated_at: new Date().toISOString(),
+    });
     setSaving(false);
     if (error) {
       toast.error(error.message);
@@ -111,7 +129,9 @@ function AccountPage() {
       <Card className="mt-8 border-border bg-card shadow-card">
         <CardHeader>
           <CardTitle className="text-lg">Your study profile</CardTitle>
-          <CardDescription>We use this to tailor roadmaps, budgets and answers to your situation.</CardDescription>
+          <CardDescription>
+            We use this to tailor roadmaps, budgets and answers to your situation.
+          </CardDescription>
         </CardHeader>
         <CardContent className="grid gap-5 sm:grid-cols-2">
           {(
@@ -135,8 +155,13 @@ function AccountPage() {
             </div>
           ))}
           <div className="sm:col-span-2">
-            <Button onClick={save} disabled={saving} className="bg-brand-gradient text-brand-foreground">
-              {saving ? <Loader2 className="size-4 animate-spin" /> : <Save className="size-4" />} Save profile
+            <Button
+              onClick={save}
+              disabled={saving}
+              className="bg-brand-gradient text-brand-foreground"
+            >
+              {saving ? <Loader2 className="size-4 animate-spin" /> : <Save className="size-4" />}{" "}
+              Save profile
             </Button>
           </div>
         </CardContent>
@@ -173,6 +198,7 @@ function AccountPage() {
         </CardContent>
       </Card>
 
+      {user ? <StudentDashboard userId={user.id} /> : null}
     </div>
   );
 }

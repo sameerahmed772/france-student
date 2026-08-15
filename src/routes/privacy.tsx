@@ -3,13 +3,14 @@ import { createFileRoute } from "@tanstack/react-router";
 import { PageHero } from "@/components/site/PageHero";
 import { Section } from "@/components/site/primitives";
 import { routeSeo } from "@/lib/seo";
+import { SUPPORT_EMAIL } from "@/lib/contact";
 
 export const Route = createFileRoute("/privacy")({
   head: () => routeSeo("/privacy"),
   component: PrivacyPage,
 });
 
-const CONTACT = "yafemedo@gmail.com";
+const CONTACT = SUPPORT_EMAIL;
 
 type Block = { title: string; body: string; list?: string[] };
 
@@ -40,7 +41,7 @@ const BLOCKS: Block[] = [
     body: "Your data is not sold or rented. It is shared only with processors acting on our documented instructions under Article 28 GDPR:",
     list: [
       "Our hosting, database and authentication provider, which stores the application data.",
-      
+
       "Our AI model provider, which processes the text of a question in order to generate an answer.",
       "Public authorities, only where we are legally required to disclose data.",
     ],
@@ -62,7 +63,8 @@ const BLOCKS: Block[] = [
   },
   {
     title: "Your rights",
-    body: "Under Articles 15 to 22 GDPR you have the right to access your data, to have it corrected or erased, to restrict or object to processing, to portability, and to withdraw consent at any time without affecting past processing. You may also give instructions on the fate of your data after your death (Article 85 of the French Data Protection Act). Write to " +
+    body:
+      "Under Articles 15 to 22 GDPR you have the right to access your data, to have it corrected or erased, to restrict or object to processing, to portability, and to withdraw consent at any time without affecting past processing. You may also give instructions on the fate of your data after your death (Article 85 of the French Data Protection Act). Write to " +
       CONTACT +
       "; we answer within one month. If you believe your rights are not respected, you may lodge a complaint with the CNIL (cnil.fr) or with your national supervisory authority.",
   },
@@ -96,12 +98,16 @@ function PrivacyPage() {
 
       <Section>
         <p className="max-w-3xl text-sm text-muted-foreground">
-          This policy applies to France Student Hub and is written under Regulation (EU) 2016/679 (GDPR), the French Data
-          Protection Act (Loi Informatique et Libertés) and the ePrivacy rules on terminal storage.
+          This policy applies to France Student Hub and is written under Regulation (EU) 2016/679
+          (GDPR), the French Data Protection Act (Loi Informatique et Libertés) and the ePrivacy
+          rules on terminal storage.
         </p>
         <div className="mt-8 grid gap-5 md:grid-cols-2">
           {BLOCKS.map((b) => (
-            <article key={b.title} className="rounded-2xl border border-border bg-card p-6 shadow-card">
+            <article
+              key={b.title}
+              className="rounded-2xl border border-border bg-card p-6 shadow-card"
+            >
               <h2 className="text-lg font-semibold">{b.title}</h2>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{b.body}</p>
               {b.list ? (

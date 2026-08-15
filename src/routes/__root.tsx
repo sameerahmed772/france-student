@@ -12,6 +12,7 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { absoluteUrl } from "../lib/deployment";
+import { SUPPORT_EMAIL } from "../lib/contact";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { AIChat } from "@/components/site/AIChat";
@@ -115,7 +116,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
               name: "France Student Hub",
               url: absoluteUrl("/"),
               logo: absoluteUrl("/favicon.png"),
-              email: "yafemedo@gmail.com",
+              email: SUPPORT_EMAIL,
             },
             {
               "@type": "WebSite",
