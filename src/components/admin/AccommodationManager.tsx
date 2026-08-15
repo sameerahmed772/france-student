@@ -12,7 +12,9 @@ import { Textarea } from "@/components/ui/textarea";
 import { supabase } from "@/integrations/supabase/client";
 import type { Database } from "@/integrations/supabase/types";
 
-type Row = Database["public"]["Tables"]["accommodation_listings"]["Row"];
+type Row = Database["public"]["Tables"]["accommodation_listings"]["Row"] & {
+  intake: "september" | "february";
+};
 
 const EMPTY = {
   title: "",
@@ -31,6 +33,7 @@ const EMPTY = {
   contact_email: "",
   website_url: "",
   is_active: true,
+  intake: "september" as "september" | "february",
 };
 
 export function AccommodationManager() {
@@ -80,6 +83,7 @@ export function AccommodationManager() {
       contact_email: current.contact_email ?? "",
       website_url: current.website_url ?? "",
       is_active: current.is_active,
+      intake: current.intake,
     });
   }, [current]);
 
@@ -125,6 +129,7 @@ export function AccommodationManager() {
       contact_email: draft.contact_email.trim() || null,
       website_url: draft.website_url.trim() || null,
       is_active: draft.is_active,
+      intake: draft.intake,
     };
 
     const query =
@@ -243,6 +248,19 @@ export function AccommodationManager() {
                 setDraft((d) => ({ ...d, minimum_stay_months: Number(e.target.value) }))
               }
             />
+          </div>
+          <div className="space-y-2">
+            <Label>Student intake</Label>
+            <select
+              value={draft.intake}
+              onChange={(e) =>
+                setDraft((d) => ({ ...d, intake: e.target.value as "september" | "february" }))
+              }
+              className="h-10 w-full rounded-md border border-input bg-background px-3 text-sm"
+            >
+              <option value="september">September / Septembre</option>
+              <option value="february">February / Février</option>
+            </select>
           </div>
           <div className="space-y-2">
             <Label>Website URL</Label>
