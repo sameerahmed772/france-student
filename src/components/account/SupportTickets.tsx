@@ -33,6 +33,7 @@ export function SupportTickets({ userId }: { userId: string }) {
   const [messages, setMessages] = useState<Message[]>([]);
   const [subject, setSubject] = useState("");
   const [category, setCategory] = useState("general");
+  const [priority, setPriority] = useState("normal");
   const [body, setBody] = useState("");
   const [reply, setReply] = useState("");
   const [busy, setBusy] = useState(false);
@@ -55,7 +56,7 @@ export function SupportTickets({ userId }: { userId: string }) {
     setBusy(true);
     const { data: ticket, error } = await supabase
       .from("support_tickets" as never)
-      .insert({ user_id: userId, subject: subject.trim(), category })
+      .insert({ user_id: userId, subject: subject.trim(), category, priority })
       .select()
       .single();
     if (error || !ticket) {
@@ -69,6 +70,7 @@ export function SupportTickets({ userId }: { userId: string }) {
     if (messageError) return toast.error(messageError.message);
     setSubject("");
     setCategory("general");
+    setPriority("normal");
     setBody("");
     await load();
     toast.success("Support ticket opened");
@@ -124,6 +126,19 @@ export function SupportTickets({ userId }: { userId: string }) {
                 onChange={(e) => setSubject(e.target.value)}
                 placeholder="e.g. Help with my housing documents"
               />
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="ticket-priority">Priority</Label>
+              <select
+                id="ticket-priority"
+                value={priority}
+                onChange={(e) => setPriority(e.target.value)}
+                className="h-10 w-full rounded-md border border-input bg-background px-3 text-sm"
+              >
+                <option value="normal">Normal</option>
+                <option value="high">High</option>
+                <option value="urgent">Urgent</option>
+              </select>
             </div>
             <div className="space-y-2">
               <Label htmlFor="ticket-category">Category</Label>
@@ -214,9 +229,17 @@ export function SupportTickets({ userId }: { userId: string }) {
                       void sendReply();
                     }
                   }}
-                  placeholder="Reply to this ticket…"
+                  placeholder={
+                    selected.status === "closed" ? "This ticket is closed" : "Reply to this ticket…"
+                  }
+                  disabled={selected.status === "closed"}
                 />
-                <Button size="icon" onClick={() => void sendReply()} aria-label="Send reply">
+                <Button
+                  size="icon"
+                  onClick={() => void sendReply()}
+                  aria-label="Send reply"
+                  disabled={selected.status === "closed"}
+                >
                   <MessageCircle className="size-4" />
                 </Button>
               </div>

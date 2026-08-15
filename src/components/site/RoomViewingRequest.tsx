@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { CalendarCheck, Eye, Loader2, ShieldCheck } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { toast } from "sonner";
@@ -20,6 +20,20 @@ export function RoomViewingRequest() {
   const [alternate, setAlternate] = useState("");
   const [notes, setNotes] = useState("");
   const [busy, setBusy] = useState(false);
+  const [requests, setRequests] = useState<any[]>([]);
+
+  async function loadRequests() {
+    if (!user) return;
+    const { data } = await (supabase as any)
+      .from("room_viewing_requests")
+      .select("id, room_reference, preferred_date, status, service_fee_eur, created_at")
+      .order("created_at", { ascending: false });
+    setRequests(data ?? []);
+  }
+
+  useEffect(() => {
+    void loadRequests();
+  }, [user]);
 
   async function submit() {
     if (!user) return;
@@ -38,6 +52,7 @@ export function RoomViewingRequest() {
     setDate("");
     setAlternate("");
     setNotes("");
+    await loadRequests();
     toast.success("Room viewing request sent");
   }
 
@@ -98,6 +113,28 @@ export function RoomViewingRequest() {
                 />
               </div>
             </div>
+            {requests.length ? (
+              <div className="space-y-2 border-t border-border pt-4">
+                <p className="text-sm font-medium">Your room requests</p>
+                {requests.map((request) => (
+                  <div
+                    key={request.id}
+                    className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border bg-card/70 p-3 text-sm"
+                  >
+                    <div>
+                      <p className="font-medium">{request.room_reference}</p>
+                      <p className="text-xs text-muted-foreground">
+                        {request.preferred_date ? `Preferred ${request.preferred_date} · ` : ""}
+                        {request.service_fee_eur != null
+                          ? `Fee €${request.service_fee_eur}`
+                          : "Fee to be confirmed"}
+                      </p>
+                    </div>
+                    <Badge variant="secondary">{request.status.replaceAll("_", " ")}</Badge>
+                  </div>
+                ))}
+              </div>
+            ) : null}
             <div className="space-y-2">
               <Label htmlFor="viewer-notes">What should we check?</Label>
               <Textarea
