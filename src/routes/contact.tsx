@@ -8,11 +8,18 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { PageHero } from "@/components/site/PageHero";
 import { Section, SectionHeading, SourcePolicyBlock } from "@/components/site/primitives";
 import { ReviewGrid, ReviewsSummary } from "@/components/site/Reviews";
 import { CONTACT_EMAIL, GUIDANCE_PLANS } from "@/lib/tools-data";
+import { SUPPORT_INBOX_READY } from "@/lib/contact";
 import { routeSeo } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
@@ -46,9 +53,11 @@ function ContactForm() {
   const [message, setMessage] = useState("");
   const [saving, setSaving] = useState(false);
 
-  const mailto = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
-    `[France Student Hub] ${topic}`,
-  )}&body=${encodeURIComponent(`Name: ${name}\nEmail: ${email}\nTopic: ${topic}\n\n${message}`)}`;
+  const mailto = SUPPORT_INBOX_READY
+    ? `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
+        `[France Student Hub] ${topic}`,
+      )}&body=${encodeURIComponent(`Name: ${name}\nEmail: ${email}\nTopic: ${topic}\n\n${message}`)}`
+    : null;
 
   async function submit() {
     if (name.trim().length < 2) {
@@ -77,9 +86,14 @@ function ContactForm() {
       return;
     }
     toast.success("Request received — we'll reply by email.");
-    window.location.href = mailto;
+    if (mailto) {
+      window.location.href = mailto;
+    } else {
+      toast.info(
+        "The support mailbox is still being provisioned, so we kept your request in the site inbox.",
+      );
+    }
   }
-
 
   return (
     <Card className="border-border bg-card shadow-card">
@@ -90,20 +104,35 @@ function ContactForm() {
         <div className="grid gap-5 sm:grid-cols-2">
           <div className="space-y-2">
             <Label htmlFor="c-name">Your name</Label>
-            <Input id="c-name" value={name} onChange={(e) => setName(e.target.value)} placeholder="Amina D." />
+            <Input
+              id="c-name"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              placeholder="Amina D."
+            />
           </div>
           <div className="space-y-2">
             <Label htmlFor="c-email">Your email</Label>
-            <Input id="c-email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" />
+            <Input
+              id="c-email"
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="you@example.com"
+            />
           </div>
         </div>
         <div className="space-y-2">
           <Label htmlFor="c-topic">Topic</Label>
           <Select value={topic} onValueChange={setTopic}>
-            <SelectTrigger id="c-topic"><SelectValue /></SelectTrigger>
+            <SelectTrigger id="c-topic">
+              <SelectValue />
+            </SelectTrigger>
             <SelectContent>
               {TOPICS.map((t) => (
-                <SelectItem key={t} value={t}>{t}</SelectItem>
+                <SelectItem key={t} value={t}>
+                  {t}
+                </SelectItem>
               ))}
             </SelectContent>
           </Select>
@@ -118,16 +147,29 @@ function ContactForm() {
             placeholder="Describe your situation: nationality, level of study, city, and what you're stuck on."
           />
         </div>
-        <Button size="lg" className="w-full bg-brand-gradient text-brand-foreground" onClick={submit} disabled={saving}>
+        <Button
+          size="lg"
+          className="w-full bg-brand-gradient text-brand-foreground"
+          onClick={submit}
+          disabled={saving}
+        >
           <Mail className="size-4" aria-hidden="true" />
           {saving ? "Sending…" : "Send request"}
         </Button>
         <p className="text-xs leading-relaxed text-muted-foreground">
-          Your request is saved to our inbox and your email app opens with a copy pre-filled for{" "}
-          <a href={`mailto:${CONTACT_EMAIL}`} className="underline">
-            {CONTACT_EMAIL}
-          </a>
-          . We usually reply within a few working days.
+          Your request is saved to our inbox and the public support address is{" "}
+          <span className="font-medium text-foreground">{CONTACT_EMAIL}</span>.{" "}
+          {SUPPORT_INBOX_READY ? (
+            <>
+              Your email app opens with a copy pre-filled. We usually reply within a few working
+              days.
+            </>
+          ) : (
+            <>
+              The mailbox is still being set up, so please use the form and we will reply from the
+              site inbox meanwhile.
+            </>
+          )}
         </p>
       </CardContent>
     </Card>
@@ -153,12 +195,13 @@ function ContactPage() {
                 <CardTitle className="text-lg">Direct email</CardTitle>
               </CardHeader>
               <CardContent className="space-y-3">
-                <a href={`mailto:${CONTACT_EMAIL}`} className="block break-all text-lg font-semibold text-brand underline">
+                <span className="block break-all text-lg font-semibold text-brand">
                   {CONTACT_EMAIL}
-                </a>
+                </span>
                 <p className="text-sm leading-relaxed text-muted-foreground">
-                  Prefer to write yourself? Email us directly with your nationality, study level and target city — that's
-                  enough for us to point you to the right procedure.
+                  Prefer to write yourself? If the mailbox is live, email us with your nationality,
+                  study level and target city. Otherwise, use the form on this page and we’ll answer
+                  from the site inbox.
                 </p>
               </CardContent>
             </Card>
@@ -168,8 +211,8 @@ function ContactPage() {
               </CardHeader>
               <CardContent className="space-y-3">
                 <p className="text-sm leading-relaxed text-muted-foreground">
-                  The Hub assistant (bottom-right of every page) answers instantly from the guides published here. If it
-                  can't answer, it hands you over to us by email.
+                  The Hub assistant (bottom-right of every page) answers instantly from the guides
+                  published here. If it can't answer, it hands you over to us by email.
                 </p>
                 <p className="flex items-center gap-2 text-sm font-medium">
                   <MessageSquare className="size-4 text-brand" aria-hidden="true" />
@@ -215,8 +258,17 @@ function ContactPage() {
                     </li>
                   ))}
                 </ul>
-                <Button asChild className={cn("w-full", p.featured ? "bg-brand-gradient text-brand-foreground" : "")} variant={p.featured ? "default" : "outline"}>
-                  <a href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(`[France Student Hub] ${p.name}`)}`}>
+                <Button
+                  asChild
+                  className={cn(
+                    "w-full",
+                    p.featured ? "bg-brand-gradient text-brand-foreground" : "",
+                  )}
+                  variant={p.featured ? "default" : "outline"}
+                >
+                  <a
+                    href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(`[France Student Hub] ${p.name}`)}`}
+                  >
                     <Mail className="size-4" aria-hidden="true" />
                     {p.cta}
                   </a>
@@ -226,13 +278,17 @@ function ContactPage() {
           ))}
         </div>
         <p className="mt-6 text-xs text-muted-foreground">
-          Guidance is informational support, not legal or immigration representation. Official procedures are always
-          decided by the French authorities.
+          Guidance is informational support, not legal or immigration representation. Official
+          procedures are always decided by the French authorities.
         </p>
       </Section>
 
       <Section id="reviews">
-        <SectionHeading eyebrow="Reviews" title="What students say" description="Ratings collected from students we've helped." />
+        <SectionHeading
+          eyebrow="Reviews"
+          title="What students say"
+          description="Ratings collected from students we've helped."
+        />
         <div className="mt-10 space-y-8">
           <ReviewsSummary />
           <ReviewGrid />

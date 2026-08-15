@@ -17,6 +17,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { PageHero } from "@/components/site/PageHero";
 import { Section } from "@/components/site/primitives";
 import { routeSeo } from "@/lib/seo";
+import { absoluteUrl } from "@/lib/deployment";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { useEffect, useMemo, useState } from "react";
@@ -226,7 +227,35 @@ function parisDateTime(date: string, language: MarketplaceLanguage) {
 }
 
 export const Route = createFileRoute("/marketplace")({
-  head: () => routeSeo("/marketplace"),
+  head: () => ({
+    ...routeSeo("/marketplace"),
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "CollectionPage",
+              "@id": absoluteUrl("/marketplace#page"),
+              url: absoluteUrl("/marketplace"),
+              name: "France Student Hub Marketplace",
+              description:
+                "Student marketplace for items and housing with admin moderation, messaging and reporting.",
+              isPartOf: { "@id": absoluteUrl("/#website") },
+            },
+            {
+              "@type": "ItemList",
+              "@id": absoluteUrl("/marketplace#listings"),
+              name: "Marketplace listings",
+              itemListOrder: "https://schema.org/ItemListOrderDescending",
+              numberOfItems: 3,
+            },
+          ],
+        }),
+      },
+    ],
+  }),
   loader: async () => {
     const { data } = await supabase
       .from("marketplace_listings")
@@ -871,6 +900,18 @@ function Page() {
   ]);
 
   const activeCategories = listingType === "housing" ? HOUSING_CATEGORIES : SELL_CATEGORIES;
+  const topViewed = useMemo(
+    () => [...listings].sort((a, b) => (b.view_count ?? 0) - (a.view_count ?? 0)).slice(0, 3),
+    [listings],
+  );
+  const topRegions = useMemo(
+    () =>
+      [...new Set(listings.map((listing) => listing.region).filter(Boolean))].slice(
+        0,
+        6,
+      ) as string[],
+    [listings],
+  );
 
   return (
     <>
@@ -949,6 +990,44 @@ function Page() {
                     {COPY[language].professional}
                   </p>
                   <p className="mt-2 text-sm">{COPY[language].professionalText}</p>
+                </div>
+                <div className="rounded-2xl border border-border bg-secondary/40 p-4 sm:col-span-3">
+                  <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground">
+                    {language === "fr" ? "Signaux de confiance" : "Trust signals"}
+                  </p>
+                  <p className="mt-2 text-sm">
+                    {language === "fr"
+                      ? "Les annonces populaires, les vendeurs vérifiés et les annonces marquées vendu/loué aident les visiteurs à juger rapidement la fiabilité."
+                      : "Popular listings, verified sellers and sold/rented badges help visitors judge trust quickly."}
+                  </p>
+                  {topViewed.length ? (
+                    <div className="mt-3 flex flex-wrap gap-2">
+                      {topViewed.map((listing) => (
+                        <Badge key={listing.id} variant="secondary">
+                          {listing.title} · {listing.view_count ?? 0} views
+                        </Badge>
+                      ))}
+                    </div>
+                  ) : null}
+                </div>
+                <div className="rounded-2xl border border-border bg-secondary/40 p-4 sm:col-span-3">
+                  <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground">
+                    {language === "fr" ? "Pages locales" : "Local pages"}
+                  </p>
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    {topRegions.map((region) => (
+                      <Button key={region} asChild size="sm" variant="outline">
+                        <Link to="/marketplace/region/$region" params={{ region }}>
+                          {region}
+                        </Link>
+                      </Button>
+                    ))}
+                    <Button asChild size="sm" variant="outline">
+                      <Link to="/city-guides">
+                        {language === "fr" ? "Guides des villes" : "City guides"}
+                      </Link>
+                    </Button>
+                  </div>
                 </div>
               </div>
             </CardContent>

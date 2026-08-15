@@ -50,6 +50,9 @@ import { Route as VisaRenewalRouteImport } from './routes/visa-renewal'
 import { Route as AuthenticatedAccountRouteImport } from './routes/_authenticated/account'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as CountryCountryRouteImport } from './routes/country.$country'
+import { Route as LovableCronMarketplaceDigestRouteImport } from './routes/lovable/cron/marketplace-digest'
+import { Route as MarketplaceCityCityRouteImport } from './routes/marketplace.city.$city'
+import { Route as MarketplaceRegionRegionRouteImport } from './routes/marketplace.region.$region'
 import { Route as LovableEmailAuthPreviewRouteImport } from './routes/lovable/email/auth/preview'
 import { Route as LovableEmailAuthWebhookRouteImport } from './routes/lovable/email/auth/webhook'
 
@@ -257,6 +260,22 @@ const CountryCountryRoute = CountryCountryRouteImport.update({
   path: '/country/$country',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LovableCronMarketplaceDigestRoute =
+  LovableCronMarketplaceDigestRouteImport.update({
+    id: '/lovable/cron/marketplace-digest',
+    path: '/lovable/cron/marketplace-digest',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const MarketplaceCityCityRoute = MarketplaceCityCityRouteImport.update({
+  id: '/city/$city',
+  path: '/city/$city',
+  getParentRoute: () => MarketplaceRoute,
+} as any)
+const MarketplaceRegionRegionRoute = MarketplaceRegionRegionRouteImport.update({
+  id: '/region/$region',
+  path: '/region/$region',
+  getParentRoute: () => MarketplaceRoute,
+} as any)
 const LovableEmailAuthPreviewRoute = LovableEmailAuthPreviewRouteImport.update({
   id: '/lovable/email/auth/preview',
   path: '/lovable/email/auth/preview',
@@ -290,7 +309,7 @@ export interface FileRoutesByFullPath {
   '/jobs': typeof JobsRoute
   '/legal': typeof LegalRoute
   '/login-help': typeof LoginHelpRoute
-  '/marketplace': typeof MarketplaceRoute
+  '/marketplace': typeof MarketplaceRouteWithChildren
   '/money': typeof MoneyRoute
   '/news': typeof NewsRoute
   '/planner': typeof PlannerRoute
@@ -309,6 +328,9 @@ export interface FileRoutesByFullPath {
   '/account': typeof AuthenticatedAccountRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/country/$country': typeof CountryCountryRoute
+  '/lovable/cron/marketplace-digest': typeof LovableCronMarketplaceDigestRoute
+  '/marketplace/city/$city': typeof MarketplaceCityCityRoute
+  '/marketplace/region/$region': typeof MarketplaceRegionRegionRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
 }
@@ -334,7 +356,7 @@ export interface FileRoutesByTo {
   '/jobs': typeof JobsRoute
   '/legal': typeof LegalRoute
   '/login-help': typeof LoginHelpRoute
-  '/marketplace': typeof MarketplaceRoute
+  '/marketplace': typeof MarketplaceRouteWithChildren
   '/money': typeof MoneyRoute
   '/news': typeof NewsRoute
   '/planner': typeof PlannerRoute
@@ -353,6 +375,9 @@ export interface FileRoutesByTo {
   '/account': typeof AuthenticatedAccountRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/country/$country': typeof CountryCountryRoute
+  '/lovable/cron/marketplace-digest': typeof LovableCronMarketplaceDigestRoute
+  '/marketplace/city/$city': typeof MarketplaceCityCityRoute
+  '/marketplace/region/$region': typeof MarketplaceRegionRegionRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
 }
@@ -380,7 +405,7 @@ export interface FileRoutesById {
   '/jobs': typeof JobsRoute
   '/legal': typeof LegalRoute
   '/login-help': typeof LoginHelpRoute
-  '/marketplace': typeof MarketplaceRoute
+  '/marketplace': typeof MarketplaceRouteWithChildren
   '/money': typeof MoneyRoute
   '/news': typeof NewsRoute
   '/planner': typeof PlannerRoute
@@ -399,6 +424,9 @@ export interface FileRoutesById {
   '/_authenticated/account': typeof AuthenticatedAccountRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
   '/country/$country': typeof CountryCountryRoute
+  '/lovable/cron/marketplace-digest': typeof LovableCronMarketplaceDigestRoute
+  '/marketplace/city/$city': typeof MarketplaceCityCityRoute
+  '/marketplace/region/$region': typeof MarketplaceRegionRegionRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
 }
@@ -445,6 +473,9 @@ export interface FileRouteTypes {
     | '/account'
     | '/admin'
     | '/country/$country'
+    | '/lovable/cron/marketplace-digest'
+    | '/marketplace/city/$city'
+    | '/marketplace/region/$region'
     | '/lovable/email/auth/preview'
     | '/lovable/email/auth/webhook'
   fileRoutesByTo: FileRoutesByTo
@@ -489,6 +520,9 @@ export interface FileRouteTypes {
     | '/account'
     | '/admin'
     | '/country/$country'
+    | '/lovable/cron/marketplace-digest'
+    | '/marketplace/city/$city'
+    | '/marketplace/region/$region'
     | '/lovable/email/auth/preview'
     | '/lovable/email/auth/webhook'
   id:
@@ -534,6 +568,9 @@ export interface FileRouteTypes {
     | '/_authenticated/account'
     | '/_authenticated/admin'
     | '/country/$country'
+    | '/lovable/cron/marketplace-digest'
+    | '/marketplace/city/$city'
+    | '/marketplace/region/$region'
     | '/lovable/email/auth/preview'
     | '/lovable/email/auth/webhook'
   fileRoutesById: FileRoutesById
@@ -561,7 +598,7 @@ export interface RootRouteChildren {
   JobsRoute: typeof JobsRoute
   LegalRoute: typeof LegalRoute
   LoginHelpRoute: typeof LoginHelpRoute
-  MarketplaceRoute: typeof MarketplaceRoute
+  MarketplaceRoute: typeof MarketplaceRouteWithChildren
   MoneyRoute: typeof MoneyRoute
   NewsRoute: typeof NewsRoute
   PlannerRoute: typeof PlannerRoute
@@ -578,6 +615,7 @@ export interface RootRouteChildren {
   VisaImmigrationRoute: typeof VisaImmigrationRoute
   VisaRenewalRoute: typeof VisaRenewalRoute
   CountryCountryRoute: typeof CountryCountryRoute
+  LovableCronMarketplaceDigestRoute: typeof LovableCronMarketplaceDigestRoute
   LovableEmailAuthPreviewRoute: typeof LovableEmailAuthPreviewRoute
   LovableEmailAuthWebhookRoute: typeof LovableEmailAuthWebhookRoute
 }
@@ -871,6 +909,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CountryCountryRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/lovable/cron/marketplace-digest': {
+      id: '/lovable/cron/marketplace-digest'
+      path: '/lovable/cron/marketplace-digest'
+      fullPath: '/lovable/cron/marketplace-digest'
+      preLoaderRoute: typeof LovableCronMarketplaceDigestRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/marketplace/city/$city': {
+      id: '/marketplace/city/$city'
+      path: '/city/$city'
+      fullPath: '/marketplace/city/$city'
+      preLoaderRoute: typeof MarketplaceCityCityRouteImport
+      parentRoute: typeof MarketplaceRoute
+    }
+    '/marketplace/region/$region': {
+      id: '/marketplace/region/$region'
+      path: '/region/$region'
+      fullPath: '/marketplace/region/$region'
+      preLoaderRoute: typeof MarketplaceRegionRegionRouteImport
+      parentRoute: typeof MarketplaceRoute
+    }
     '/lovable/email/auth/preview': {
       id: '/lovable/email/auth/preview'
       path: '/lovable/email/auth/preview'
@@ -901,6 +960,20 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
 const AuthenticatedRouteRouteWithChildren =
   AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
 
+interface MarketplaceRouteChildren {
+  MarketplaceCityCityRoute: typeof MarketplaceCityCityRoute
+  MarketplaceRegionRegionRoute: typeof MarketplaceRegionRegionRoute
+}
+
+const MarketplaceRouteChildren: MarketplaceRouteChildren = {
+  MarketplaceCityCityRoute: MarketplaceCityCityRoute,
+  MarketplaceRegionRegionRoute: MarketplaceRegionRegionRoute,
+}
+
+const MarketplaceRouteWithChildren = MarketplaceRoute._addFileChildren(
+  MarketplaceRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
@@ -924,7 +997,7 @@ const rootRouteChildren: RootRouteChildren = {
   JobsRoute: JobsRoute,
   LegalRoute: LegalRoute,
   LoginHelpRoute: LoginHelpRoute,
-  MarketplaceRoute: MarketplaceRoute,
+  MarketplaceRoute: MarketplaceRouteWithChildren,
   MoneyRoute: MoneyRoute,
   NewsRoute: NewsRoute,
   PlannerRoute: PlannerRoute,
@@ -941,6 +1014,7 @@ const rootRouteChildren: RootRouteChildren = {
   VisaImmigrationRoute: VisaImmigrationRoute,
   VisaRenewalRoute: VisaRenewalRoute,
   CountryCountryRoute: CountryCountryRoute,
+  LovableCronMarketplaceDigestRoute: LovableCronMarketplaceDigestRoute,
   LovableEmailAuthPreviewRoute: LovableEmailAuthPreviewRoute,
   LovableEmailAuthWebhookRoute: LovableEmailAuthWebhookRoute,
 }

@@ -1,6 +1,16 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { useEffect, useState } from "react";
-import { Bell, CalendarDays, Heart, Loader2, PackageCheck, Send } from "lucide-react";
+import {
+  Bell,
+  CalendarDays,
+  Heart,
+  Loader2,
+  PackageCheck,
+  Send,
+  Star,
+  TrendingUp,
+  MessageSquare,
+} from "lucide-react";
 import { toast } from "sonner";
 
 import { Badge } from "@/components/ui/badge";
@@ -24,6 +34,7 @@ export function StudentDashboard({ userId }: Props) {
   const [deadlines, setDeadlines] = useState<Row[]>([]);
   const [cases, setCases] = useState<Row[]>([]);
   const [notifications, setNotifications] = useState<Row[]>([]);
+  const [digestEnabled, setDigestEnabled] = useState(false);
   const [deadlineTitle, setDeadlineTitle] = useState("");
   const [deadlineDate, setDeadlineDate] = useState("");
   const [deadlineCategory, setDeadlineCategory] = useState("general");
@@ -72,6 +83,7 @@ export function StudentDashboard({ userId }: Props) {
     setDeadlines(e.data ?? []);
     setCases(f.data ?? []);
     setNotifications(g.data ?? []);
+    setDigestEnabled((c.data ?? []).some((item) => item.alerts_enabled));
     setLoading(false);
   }
 
@@ -104,6 +116,16 @@ export function StudentDashboard({ userId }: Props) {
       .eq("id", item.id);
     if (error) return toast.error(error.message);
     await load();
+  }
+
+  async function toggleDigest(search: Row) {
+    const { error } = await supabase
+      .from("marketplace_saved_searches")
+      .update({ alerts_enabled: !search.alerts_enabled })
+      .eq("id", search.id);
+    if (error) return toast.error(error.message);
+    await load();
+    toast.success(search.alerts_enabled ? "Digest alerts paused" : "Digest alerts enabled");
   }
 
   async function submitCase() {
@@ -143,6 +165,23 @@ export function StudentDashboard({ userId }: Props) {
 
   const pendingDeadlines = deadlines.filter((item) => !item.completed);
   const unread = notifications.filter((item) => !item.read_at).length;
+  const sellerViews = listings.reduce((sum, item) => sum + (item.view_count ?? 0), 0);
+  const sellerOffers = offers.filter((offer) => offer.seller_id === userId);
+  const receivedOffers = sellerOffers.filter((offer) => offer.status === "pending");
+  const soldOrRented = listings.filter((item) => item.availability_status !== "available");
+  const avgOffer =
+    receivedOffers.length > 0
+      ? Math.round(
+          receivedOffers.reduce((sum, offer) => sum + Number(offer.amount_eur ?? 0), 0) /
+            receivedOffers.length,
+        )
+      : 0;
+  const replyRate = sellerOffers.length
+    ? Math.round(
+        (sellerOffers.filter((offer) => offer.status !== "pending").length / sellerOffers.length) *
+          100,
+      )
+    : 0;
 
   return (
     <section className="mt-8 space-y-6">
@@ -156,6 +195,25 @@ export function StudentDashboard({ userId }: Props) {
           },
           { label: "Upcoming deadlines", value: pendingDeadlines.length, icon: CalendarDays },
           { label: "Unread updates", value: unread, icon: Bell },
+        ].map(({ label, value, icon: Icon }) => (
+          <Card key={label} className="border-border bg-card shadow-card">
+            <CardContent className="flex items-center gap-3 pt-6">
+              <Icon className="size-5 text-brand" />
+              <div>
+                <p className="text-sm text-muted-foreground">{label}</p>
+                <p className="text-2xl font-semibold">{value}</p>
+              </div>
+            </CardContent>
+          </Card>
+        ))}
+      </div>
+
+      <div className="grid gap-4 md:grid-cols-4">
+        {[
+          { label: "Listing views", value: sellerViews, icon: TrendingUp },
+          { label: "Offers received", value: sellerOffers.length, icon: MessageSquare },
+          { label: "Avg offer", value: avgOffer ? `${avgOffer} EUR` : "n/a", icon: Star },
+          { label: "Response rate", value: `${replyRate}%`, icon: Bell },
         ].map(({ label, value, icon: Icon }) => (
           <Card key={label} className="border-border bg-card shadow-card">
             <CardContent className="flex items-center gap-3 pt-6">
@@ -278,6 +336,90 @@ export function StudentDashboard({ userId }: Props) {
           </CardContent>
         </Card>
       </div>
+
+      <Card className="border-border bg-card shadow-card">
+        <CardHeader>
+          <CardTitle>Seller dashboard</CardTitle>
+          <CardDescription>
+            Track your marketplace performance, saved searches and what still needs attention.
+          </CardDescription>
+        </CardHeader>
+        <CardContent className="grid gap-6 lg:grid-cols-2">
+          <div className="space-y-3">
+            <p className="text-sm font-medium">My listings</p>
+            <div className="space-y-2">
+              {listings.length ? (
+                listings.map((item) => (
+                  <div key={item.id} className="rounded-xl border border-border p-3 text-sm">
+                    <div className="flex items-center justify-between gap-2">
+                      <p className="font-medium">{item.title}</p>
+                      <Badge variant="secondary">{item.availability_status}</Badge>
+                    </div>
+                    <p className="text-muted-foreground">
+                      {item.city} · {item.region} · {item.view_count ?? 0} views
+                    </p>
+                  </div>
+                ))
+              ) : (
+                <p className="text-sm text-muted-foreground">No listings yet.</p>
+              )}
+            </div>
+          </div>
+          <div className="space-y-3">
+            <p className="text-sm font-medium">Saved search alerts</p>
+            <div className="space-y-2">
+              {searches.length ? (
+                searches.map((search) => (
+                  <div key={search.id} className="rounded-xl border border-border p-3 text-sm">
+                    <div className="flex items-center justify-between gap-2">
+                      <p className="font-medium">{search.name}</p>
+                      <Button size="sm" variant="outline" onClick={() => void toggleDigest(search)}>
+                        {search.alerts_enabled ? "Pause digest" : "Enable digest"}
+                      </Button>
+                    </div>
+                    <p className="text-muted-foreground">
+                      {search.query || "All listings"} ·{" "}
+                      {search.city ? `City: ${search.city}` : "Any city"} ·{" "}
+                      {search.alerts_enabled ? "alerts on" : "alerts off"}
+                    </p>
+                  </div>
+                ))
+              ) : (
+                <p className="text-sm text-muted-foreground">
+                  Save a search in the marketplace to get alert-ready.
+                </p>
+              )}
+            </div>
+          </div>
+        </CardContent>
+      </Card>
+
+      <Card className="border-border bg-card shadow-card">
+        <CardHeader>
+          <CardTitle>Digest summary</CardTitle>
+          <CardDescription>
+            A quick snapshot you can use for a weekly email digest or follow-up reminder.
+          </CardDescription>
+        </CardHeader>
+        <CardContent className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="rounded-xl border border-border p-4">
+            <p className="text-xs text-muted-foreground">Listings sold/rented</p>
+            <p className="text-2xl font-semibold">{soldOrRented.length}</p>
+          </div>
+          <div className="rounded-xl border border-border p-4">
+            <p className="text-xs text-muted-foreground">Unread notifications</p>
+            <p className="text-2xl font-semibold">{unread}</p>
+          </div>
+          <div className="rounded-xl border border-border p-4">
+            <p className="text-xs text-muted-foreground">Digest alerts</p>
+            <p className="text-2xl font-semibold">{digestEnabled ? "On" : "Off"}</p>
+          </div>
+          <div className="rounded-xl border border-border p-4">
+            <p className="text-xs text-muted-foreground">Offers pending</p>
+            <p className="text-2xl font-semibold">{receivedOffers.length}</p>
+          </div>
+        </CardContent>
+      </Card>
 
       <div className="grid gap-6 lg:grid-cols-2">
         <Card className="border-border bg-card shadow-card">
