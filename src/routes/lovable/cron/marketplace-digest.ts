@@ -9,6 +9,7 @@ type Listing = {
   region: string | null;
   price_eur: number;
   listing_type: "sell" | "housing";
+  condition: string | null;
   created_at: string;
 };
 
@@ -39,8 +40,11 @@ function matchesSearch(listing: Listing, search: SavedSearch) {
   const min = search.min_price_eur ?? 0;
   const max = search.max_price_eur ?? Number.POSITIVE_INFINITY;
   const matchesPrice = listing.price_eur >= min && listing.price_eur <= max;
+  const condition =
+    typeof search.filters?.["condition"] === "string" ? search.filters["condition"] : "all";
+  const matchesCondition = condition === "all" || listing.condition === condition;
 
-  return matchesQuery && matchesType && matchesCity && matchesPrice;
+  return matchesQuery && matchesType && matchesCity && matchesPrice && matchesCondition;
 }
 
 function buildSummary(search: SavedSearch, listings: Listing[]) {
@@ -81,7 +85,7 @@ export const Route = createFileRoute("/lovable/cron/marketplace-digest")({
           supabaseAdmin.from("marketplace_saved_searches").select("*").eq("alerts_enabled", true),
           supabaseAdmin
             .from("marketplace_listings")
-            .select("id, title, city, region, price_eur, listing_type, created_at")
+            .select("id, title, city, region, price_eur, listing_type, condition, created_at")
             .eq("approved", true)
             .eq("is_active", true)
             .gte("created_at", windowStart)

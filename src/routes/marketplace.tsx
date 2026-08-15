@@ -263,7 +263,9 @@ export const Route = createFileRoute("/marketplace")({
   loader: async () => {
     const { data } = await supabase
       .from("marketplace_listings")
-      .select("*")
+      .select(
+        "id, created_at, updated_at, seller_id, listing_type, title, title_fr, description, description_fr, category, condition, city, region, price_eur, agency_fee_eur, is_housing, caf_eligible, visale_accepted, domicile_provided, minimum_stay_months, images, is_active, approved, availability_status, boost_level, boost_expires_at, boost_requested_at, view_count",
+      )
       .eq("approved", true)
       .order("created_at", { ascending: false });
     return { listings: (data as Listing[]) ?? [] };
@@ -1342,7 +1344,10 @@ function Page() {
                         ) : (
                           <Badge variant="outline">Pending</Badge>
                         )}
-                        {listing.boost_level && listing.boost_level !== "none" ? (
+                        {listing.boost_level &&
+                        listing.boost_level !== "none" &&
+                        (!listing.boost_expires_at ||
+                          new Date(listing.boost_expires_at) > new Date()) ? (
                           <Badge className="bg-brand/15 text-brand">
                             {language === "fr" ? "Boost actif" : "Boosted"}
                           </Badge>
