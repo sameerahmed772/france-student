@@ -47,7 +47,7 @@ const COPY = {
     professional: "Professional",
     professionalText: "Clear fees, chat rules and reporting tools help make it feel more reliable.",
     feeText:
-      "To post items, the service fee is 25% of the final sale price. To post housing, the seller-paid middleman service fee is 50 EUR after a successful rental.",
+      "To post items, the service fee is 2.5% of the final sale price. To post housing, the seller-paid middleman service fee is 50 EUR after a successful rental.",
     noPayment:
       "No payment is processed inside the site. Every sale or rental interaction is reviewed by admin before anything can proceed.",
     verifiedPost: "Users must make an account and be verified by admin before posting.",
@@ -81,7 +81,7 @@ const COPY = {
     professionalText:
       "Des frais clairs, des règles de messagerie et des outils de signalement renforcent la confiance.",
     feeText:
-      "Pour publier un article, des frais de service de 25 % du prix final s’appliquent après une vente. Pour un logement, les frais de service d’intermédiation de 50 EUR sont payés par le vendeur après une location réussie.",
+      "Pour publier un article, des frais de service de 2,5 % du prix final s’appliquent après une vente. Pour un logement, les frais de service d’intermédiation de 50 EUR sont payés par le vendeur après une location réussie.",
     noPayment:
       "Aucun paiement n’est traité sur le site. Chaque vente ou location est examinée par l’administrateur avant de continuer.",
     verifiedPost:
@@ -280,12 +280,12 @@ function MoneyNotice({
         {type === "sell" ? (
           language === "fr" ? (
             <>
-              Des frais de service de <strong>25 %</strong> sur le prix final sont dus par le
+              Des frais de service de <strong>2,5 %</strong> sur le prix final sont dus par le
               vendeur uniquement si l’article est vendu avec succès via ce site.
             </>
           ) : (
             <>
-              A <strong>25%</strong> service fee based on the final sale price applies only if an
+              A <strong>2.5%</strong> service fee based on the final sale price applies only if an
               item is successfully sold through this site. No payment is processed at the time of
               posting.
             </>
@@ -1016,7 +1016,26 @@ function Page() {
         title={COPY[language].title}
         summary={COPY[language].summary}
         crumbs={[{ label: "Marketplace" }]}
-      />
+      >
+        <div className="grid gap-3 sm:grid-cols-3">
+          {[
+            { value: "2.5%", label: language === "fr" ? "Frais clairs" : "Clear fees" },
+            {
+              value: "100%",
+              label: language === "fr" ? "Annonces modérées" : "Moderated listings",
+            },
+            { value: "24/7", label: language === "fr" ? "Accès aux outils" : "Always-on tools" },
+          ].map((item) => (
+            <div
+              key={item.label}
+              className="rounded-2xl border border-border bg-card/75 p-4 shadow-card backdrop-blur"
+            >
+              <p className="text-2xl font-semibold text-brand">{item.value}</p>
+              <p className="mt-1 text-xs text-muted-foreground">{item.label}</p>
+            </div>
+          ))}
+        </div>
+      </PageHero>
       <Section>
         <div className="space-y-6">
           <div className="flex justify-end gap-2" role="group" aria-label="Marketplace language">
@@ -1035,7 +1054,7 @@ function Page() {
               {COPY[language].french}
             </Button>
           </div>
-          <Card className="border-border bg-card shadow-card">
+          <Card className="border-brand/15 bg-card shadow-lift">
             <CardContent className="space-y-4 p-5">
               <div className="grid gap-3 md:grid-cols-3">
                 {[

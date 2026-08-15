@@ -103,7 +103,7 @@ export function Header() {
       >
         Skip to content
       </a>
-      <header className="sticky top-0 z-40 border-b border-border/70 bg-background/85 backdrop-blur-xl">
+      <header className="sticky top-0 z-40 border-b border-border/70 bg-background/85 shadow-[0_1px_0_color-mix(in_oklab,var(--brand)_8%,transparent)] backdrop-blur-xl">
         <div className="container-page flex h-16 items-center justify-between gap-4">
           <Logo />
 
@@ -115,7 +115,7 @@ export function Header() {
                   aria-expanded={openGroup === group.label}
                   onClick={() => setOpenGroup((g) => (g === group.label ? null : group.label))}
                   className={cn(
-                    "inline-flex items-center gap-1 rounded-full px-3.5 py-2 text-sm font-medium text-foreground/80 transition-colors hover:bg-secondary hover:text-foreground",
+                    "inline-flex items-center gap-1 rounded-full px-3.5 py-2 text-sm font-medium text-foreground/75 transition-colors hover:bg-secondary hover:text-foreground",
                     openGroup === group.label && "bg-secondary text-foreground",
                   )}
                 >

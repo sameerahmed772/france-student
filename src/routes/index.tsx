@@ -12,6 +12,9 @@ import {
   Search,
   Sparkles,
   Stamp,
+  ShieldCheck,
+  Stars,
+  Landmark,
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -70,7 +73,7 @@ function Index() {
     <>
       {/* Hero */}
       <section className="relative overflow-hidden border-b border-border bg-hero-gradient">
-        <div className="container-page py-16 md:py-24">
+        <div className="container-page grid gap-12 py-16 md:py-24 lg:grid-cols-[minmax(0,1.05fr)_minmax(20rem,0.75fr)] lg:items-center">
           <div className="max-w-3xl space-y-6">
             <Eyebrow>France for international students</Eyebrow>
             <h1 className="text-balance text-4xl font-semibold leading-[1.05] md:text-6xl">
@@ -78,8 +81,8 @@ function Index() {
               <span className="text-gradient-brand">study, live, work and settle</span> in France.
             </h1>
             <p className="text-pretty text-lg leading-relaxed text-muted-foreground md:text-xl">
-              Clear guidance for visas, housing, money, health and paperwork, with sources to
-              check and tools that help you make a plan.
+              Clear guidance for visas, housing, money, health and paperwork, with sources to check
+              and tools that help you make a plan.
             </p>
 
             <form
@@ -126,6 +129,71 @@ function Index() {
                 ),
               )}
             </div>
+
+            <div className="grid gap-3 pt-2 sm:grid-cols-3">
+              {[
+                { icon: ShieldCheck, label: "Moderated marketplace", value: "Admin reviewed" },
+                { icon: Stars, label: "High-trust guidance", value: "Official sources" },
+                { icon: Landmark, label: "Local student help", value: "France-focused" },
+              ].map((item) => (
+                <div
+                  key={item.label}
+                  className="rounded-2xl border border-border bg-card/80 p-4 shadow-card"
+                >
+                  <div className="flex items-start gap-3">
+                    <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-brand-soft text-brand">
+                      <item.icon className="size-5" aria-hidden="true" />
+                    </span>
+                    <div>
+                      <p className="text-sm font-semibold">{item.value}</p>
+                      <p className="text-xs text-muted-foreground">{item.label}</p>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+          <div className="relative hidden lg:block">
+            <div
+              className="absolute -inset-6 rounded-[2rem] bg-brand/10 blur-3xl"
+              aria-hidden="true"
+            />
+            <Card className="relative overflow-hidden rounded-[2rem] border-brand/20 bg-card/90 shadow-lift backdrop-blur">
+              <CardHeader className="border-b border-border/70 bg-gradient-to-br from-brand/10 via-card to-card pb-5">
+                <div className="flex items-center justify-between">
+                  <Badge className="bg-brand-soft text-brand">Your France plan</Badge>
+                  <Sparkles className="size-5 text-brand" aria-hidden="true" />
+                </div>
+                <CardTitle className="mt-5 text-2xl">Make the next step feel obvious.</CardTitle>
+                <p className="text-sm leading-relaxed text-muted-foreground">
+                  A practical path from first search to settled-in student life.
+                </p>
+              </CardHeader>
+              <CardContent className="space-y-3 p-5">
+                {["Choose your route", "Build your checklist", "Find trusted support"].map(
+                  (item, index) => (
+                    <div
+                      key={item}
+                      className="flex items-center gap-3 rounded-2xl border border-border bg-background/70 p-3"
+                    >
+                      <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-brand text-sm font-bold text-brand-foreground">
+                        {index + 1}
+                      </span>
+                      <span className="text-sm font-semibold">{item}</span>
+                      <ArrowRight
+                        className="ml-auto size-4 text-muted-foreground"
+                        aria-hidden="true"
+                      />
+                    </div>
+                  ),
+                )}
+                <Button asChild className="mt-2 w-full bg-brand-gradient text-brand-foreground">
+                  <Link to="/planner">
+                    Open my planner <ArrowRight className="size-4" />
+                  </Link>
+                </Button>
+              </CardContent>
+            </Card>
           </div>
         </div>
       </section>
@@ -150,7 +218,10 @@ function Index() {
               <CardTitle className="text-lg">Find housing</CardTitle>
             </CardHeader>
             <CardContent className="space-y-3 text-sm leading-relaxed text-muted-foreground">
-              <p>Student rentals, room shares and accommodation offers, with CAF, Visale and domicile details.</p>
+              <p>
+                Student rentals, room shares and accommodation offers, with CAF, Visale and domicile
+                details.
+              </p>
               <Button asChild variant="outline" className="w-full">
                 <Link to="/find-accommodation">Browse accommodation</Link>
               </Button>
@@ -161,7 +232,10 @@ function Index() {
               <CardTitle className="text-lg">Buy and sell</CardTitle>
             </CardHeader>
             <CardContent className="space-y-3 text-sm leading-relaxed text-muted-foreground">
-              <p>Furniture, phones, bikes and student essentials. Users must be verified by admin first.</p>
+              <p>
+                Furniture, phones, bikes and student essentials. Users must be verified by admin
+                first.
+              </p>
               <Button asChild variant="outline" className="w-full">
                 <Link to="/marketplace">Post or search listings</Link>
               </Button>

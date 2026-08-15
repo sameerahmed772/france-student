@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
-import { ChevronRight } from "lucide-react";
+import { ChevronRight, Sparkles } from "lucide-react";
 
 import { Eyebrow } from "./primitives";
 
@@ -46,15 +46,28 @@ export function PageHero({
   children?: ReactNode;
 }) {
   return (
-    <header className="border-b border-border bg-hero-gradient">
-      <div className="container-page py-10 md:py-16">
-        <Breadcrumbs items={crumbs} />
-        <div className="mt-6 max-w-3xl space-y-4">
-          <Eyebrow>{eyebrow}</Eyebrow>
-          <h1 className="text-balance text-4xl font-semibold leading-[1.08] md:text-5xl">{title}</h1>
-          <p className="text-pretty text-lg leading-relaxed text-muted-foreground">{summary}</p>
+    <header className="relative overflow-hidden border-b border-border bg-hero-gradient">
+      <div
+        className="pointer-events-none absolute -right-24 -top-28 size-80 rounded-full bg-brand/10 blur-3xl"
+        aria-hidden="true"
+      />
+      <div className="container-page relative py-10 md:py-16">
+        <div className="flex items-center justify-between gap-4">
+          <Breadcrumbs items={crumbs} />
+          <span className="hidden items-center gap-1.5 text-xs font-medium text-muted-foreground sm:inline-flex">
+            <Sparkles className="size-3.5 text-brand" /> France Student Hub
+          </span>
         </div>
-        {children ? <div className="mt-8">{children}</div> : null}
+        <div className="mt-7 max-w-3xl space-y-5">
+          <Eyebrow>{eyebrow}</Eyebrow>
+          <h1 className="text-balance text-4xl font-semibold leading-[1.02] md:text-6xl">
+            {title}
+          </h1>
+          <p className="max-w-2xl text-pretty text-lg leading-relaxed text-muted-foreground md:text-xl">
+            {summary}
+          </p>
+        </div>
+        {children ? <div className="mt-8 max-w-4xl">{children}</div> : null}
       </div>
     </header>
   );

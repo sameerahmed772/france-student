@@ -160,9 +160,21 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <div className="flex min-h-screen flex-col">
+      <div className="relative flex min-h-screen flex-col overflow-hidden">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[32rem] bg-hero-gradient"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute left-[8%] top-24 -z-10 size-[28rem] rounded-full bg-brand/10 blur-3xl"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute right-[-8rem] top-40 -z-10 size-[24rem] rounded-full bg-warning/10 blur-3xl"
+        />
         <Header />
-        <main id="main" className="flex-1">
+        <main id="main" className="relative z-10 flex-1">
           {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
           <Outlet />
         </main>

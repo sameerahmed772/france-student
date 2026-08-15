@@ -15,7 +15,12 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { PageHero } from "@/components/site/PageHero";
-import { VerifyNotice, Section, SectionHeading, SourcePolicyBlock } from "@/components/site/primitives";
+import {
+  VerifyNotice,
+  Section,
+  SectionHeading,
+  SourcePolicyBlock,
+} from "@/components/site/primitives";
 import { BudgetCalculator } from "@/components/tools/BudgetCalculator";
 import { RoadmapDialog } from "@/components/tools/RoadmapDialog";
 import { ChecklistTool } from "@/components/tools/ChecklistTool";
@@ -60,7 +65,10 @@ function ToolsPage() {
           {TOOLS.map((t) => {
             const Icon = ICONS[t.icon] ?? Calculator;
             return (
-              <Card key={t.slug} className="card-hover flex h-full flex-col border-border bg-card shadow-card">
+              <Card
+                key={t.slug}
+                className="card-hover flex h-full flex-col overflow-hidden border-border bg-panel-gradient shadow-card"
+              >
                 <CardHeader className="space-y-3">
                   <div className="flex items-center justify-between">
                     <span className="flex size-11 items-center justify-center rounded-xl bg-brand-soft text-brand">
@@ -68,7 +76,9 @@ function ToolsPage() {
                     </span>
                     <Badge
                       variant="secondary"
-                      className={t.status === "Available" ? "bg-success/15 text-success" : "bg-secondary"}
+                      className={
+                        t.status === "Available" ? "bg-success/15 text-success" : "bg-secondary"
+                      }
                     >
                       {t.status}
                     </Badge>
@@ -178,8 +188,9 @@ function ToolsPage() {
           <div className="max-w-2xl space-y-4">
             <h2 className="text-3xl font-semibold">Turn everything into one plan</h2>
             <p className="text-base leading-relaxed text-muted-foreground">
-              The roadmap builder asks six questions — nationality, degree, city, arrival date, accommodation and visa
-              status — then generates a phased action plan you can come back to.
+              The roadmap builder asks six questions — nationality, degree, city, arrival date,
+              accommodation and visa status — then generates a phased action plan you can come back
+              to.
             </p>
             <RoadmapDialog>
               <Button size="lg" className="bg-brand-gradient text-brand-foreground">

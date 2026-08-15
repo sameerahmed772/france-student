@@ -21,7 +21,10 @@ export function NewsletterForm({ compact = false }: { compact?: boolean }) {
     }
     const { error } = await supabase
       .from("newsletter_subscribers")
-      .insert({ email: email.trim().toLowerCase().slice(0, 255), source: compact ? "footer" : "cta" });
+      .insert({
+        email: email.trim().toLowerCase().slice(0, 255),
+        source: compact ? "footer" : "cta",
+      });
     if (error && !error.message.toLowerCase().includes("duplicate")) {
       toast.error(error.message);
       return;
@@ -40,7 +43,10 @@ export function NewsletterForm({ compact = false }: { compact?: boolean }) {
 
   return (
     <form onSubmit={submit} className="space-y-2">
-      <Label htmlFor={compact ? "newsletter-footer" : "newsletter-cta"} className="text-sm font-medium">
+      <Label
+        htmlFor={compact ? "newsletter-footer" : "newsletter-cta"}
+        className="text-sm font-medium"
+      >
         Get the monthly rule-change digest
       </Label>
       <div className="flex flex-col gap-2 sm:flex-row">
@@ -65,17 +71,26 @@ export function NewsletterForm({ compact = false }: { compact?: boolean }) {
 
 export function Footer() {
   return (
-    <footer className="border-t border-border bg-secondary/50">
+    <footer className="relative border-t border-border/70 bg-secondary/40">
       <div className="container-page py-14">
-        <div className="grid gap-10 lg:grid-cols-[1.2fr_2fr]">
+        <div className="grid gap-10 lg:grid-cols-[1.15fr_1.85fr]">
           <div className="space-y-5">
             <div className="flex items-center gap-2.5">
-              <span className="flex size-9 items-center justify-center rounded-xl bg-brand-gradient text-sm font-bold text-brand-foreground">
+              <span className="flex size-9 items-center justify-center rounded-xl bg-brand-gradient text-sm font-bold text-brand-foreground shadow-card">
                 FS
               </span>
-              <span className="text-base font-semibold">{SITE.name}</span>
+              <span className="text-base font-semibold tracking-tight">{SITE.name}</span>
             </div>
             <p className="max-w-sm text-sm leading-relaxed text-muted-foreground">{SITE.tagline}</p>
+            <div className="rounded-2xl border border-border bg-card p-4 shadow-card">
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+                Designed for trust
+              </p>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                Clear steps, dated guidance, marketplace moderation and admin review for a more
+                reliable student experience.
+              </p>
+            </div>
             <NewsletterForm compact />
           </div>
 
@@ -86,7 +101,10 @@ export function Footer() {
                 <ul className="mt-3 space-y-2">
                   {group.items.map((item) => (
                     <li key={item.to}>
-                      <Link to={item.to} className="text-sm text-muted-foreground transition-colors hover:text-brand">
+                      <Link
+                        to={item.to}
+                        className="text-sm text-muted-foreground transition-colors hover:text-brand"
+                      >
                         {item.label}
                       </Link>
                     </li>
@@ -97,23 +115,30 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 rounded-2xl border border-border bg-card p-5">
-          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">Source policy</p>
+        <div className="mt-12 rounded-2xl border border-border bg-card p-5 shadow-card">
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+            Source policy
+          </p>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-            We publish general information, always dated and linked to an official source. We are not a government
-            service, a lawyer or an immigration adviser.
+            We publish general information, always dated and linked to an official source. We are
+            not a government service, a lawyer or an immigration adviser.
           </p>
           <ul className="mt-3 flex flex-wrap gap-2">
             {TRUSTED_SOURCES.map((s) => (
-              <li key={s} className="rounded-full border border-border bg-secondary px-3 py-1 text-xs text-muted-foreground">
+              <li
+                key={s}
+                className="rounded-full border border-border bg-secondary px-3 py-1 text-xs text-muted-foreground"
+              >
                 {s}
               </li>
             ))}
           </ul>
         </div>
 
-        <div className="mt-8 flex flex-col gap-3 border-t border-border pt-6 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
-          <p>© {new Date().getFullYear()} {SITE.name}. Independent student information project.</p>
+        <div className="mt-8 flex flex-col gap-3 border-t border-border/70 pt-6 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+          <p>
+            © {new Date().getFullYear()} {SITE.name}. Independent student information project.
+          </p>
           <ul className="flex flex-wrap gap-4">
             <li>
               <Link to="/contact" className="hover:text-foreground">

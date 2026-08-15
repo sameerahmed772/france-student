@@ -11,6 +11,7 @@ import { Label } from "@/components/ui/label";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth, useIsAdmin } from "@/hooks/useAuth";
 import { StudentDashboard } from "@/components/account/StudentDashboard";
+import { SupportTickets } from "@/components/account/SupportTickets";
 
 export const Route = createFileRoute("/_authenticated/account")({
   head: () => ({
@@ -106,27 +107,48 @@ function AccountPage() {
   }
 
   return (
-    <div className="mx-auto w-full max-w-4xl px-4 py-14">
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <h1 className="text-3xl font-semibold tracking-tight">My account</h1>
-          <p className="mt-1 text-sm text-muted-foreground">{user?.email}</p>
-        </div>
-        <div className="flex gap-2">
-          {isAdmin ? (
-            <Button asChild variant="outline">
-              <Link to="/admin">
-                <ShieldCheck className="size-4" /> Admin
-              </Link>
+    <div className="mx-auto w-full max-w-6xl px-4 py-10 md:py-14">
+      <div className="rounded-3xl border border-brand/20 bg-panel-gradient p-6 shadow-lift md:p-8">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand">
+              Student command center
+            </p>
+            <h1 className="mt-2 text-3xl font-semibold tracking-tight md:text-4xl">My account</h1>
+            <p className="mt-1 text-sm text-muted-foreground">{user?.email}</p>
+          </div>
+          <div className="flex gap-2">
+            {isAdmin ? (
+              <Button asChild variant="outline">
+                <Link to="/admin">
+                  <ShieldCheck className="size-4" /> Admin
+                </Link>
+              </Button>
+            ) : null}
+            <Button variant="outline" onClick={signOut}>
+              <LogOut className="size-4" /> Sign out
             </Button>
-          ) : null}
-          <Button variant="outline" onClick={signOut}>
-            <LogOut className="size-4" /> Sign out
-          </Button>
+          </div>
+        </div>
+        <div className="mt-6 grid gap-3 sm:grid-cols-3">
+          <div className="rounded-2xl border border-border bg-card/75 p-4">
+            <p className="text-xs text-muted-foreground">Profile status</p>
+            <p className="mt-1 font-semibold">
+              {form.full_name ? "Personalised" : "Complete your profile"}
+            </p>
+          </div>
+          <div className="rounded-2xl border border-border bg-card/75 p-4">
+            <p className="text-xs text-muted-foreground">Your next step</p>
+            <p className="mt-1 font-semibold">Build your roadmap</p>
+          </div>
+          <div className="rounded-2xl border border-border bg-card/75 p-4">
+            <p className="text-xs text-muted-foreground">Support</p>
+            <p className="mt-1 font-semibold">Available when you need it</p>
+          </div>
         </div>
       </div>
 
-      <Card className="mt-8 border-border bg-card shadow-card">
+      <Card className="mt-8 border-brand/15 bg-card shadow-card">
         <CardHeader>
           <CardTitle className="text-lg">Your study profile</CardTitle>
           <CardDescription>
@@ -199,6 +221,7 @@ function AccountPage() {
       </Card>
 
       {user ? <StudentDashboard userId={user.id} /> : null}
+      {user ? <SupportTickets userId={user.id} /> : null}
     </div>
   );
 }

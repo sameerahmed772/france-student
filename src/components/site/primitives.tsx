@@ -1,5 +1,12 @@
 import { Link } from "@tanstack/react-router";
-import { AlertTriangle, ArrowRight, CheckCircle2, ExternalLink, Info, ShieldCheck } from "lucide-react";
+import {
+  AlertTriangle,
+  ArrowRight,
+  CheckCircle2,
+  ExternalLink,
+  Info,
+  ShieldCheck,
+} from "lucide-react";
 import type { ReactNode } from "react";
 
 import { Badge } from "@/components/ui/badge";
@@ -38,7 +45,11 @@ export function SectionHeading({
       <div className={cn("max-w-2xl space-y-3", align === "center" && "mx-auto text-center")}>
         {eyebrow ? <Eyebrow>{eyebrow}</Eyebrow> : null}
         <h2 className="text-balance text-3xl font-semibold leading-tight md:text-4xl">{title}</h2>
-        {description ? <p className="text-pretty text-base leading-relaxed text-muted-foreground">{description}</p> : null}
+        {description ? (
+          <p className="text-pretty text-base leading-relaxed text-muted-foreground">
+            {description}
+          </p>
+        ) : null}
       </div>
       {action}
     </div>
@@ -57,15 +68,26 @@ export function Section({
   muted?: boolean;
 }) {
   return (
-    <section id={id} className={cn("py-14 md:py-20", muted && "bg-secondary/60", className)}>
+    <section id={id} className={cn("py-16 md:py-24", muted && "bg-secondary/45", className)}>
       <div className="container-page">{children}</div>
     </section>
   );
 }
 
-export function VerifiedMeta({ verification, className }: { verification: Verification; className?: string }) {
+export function VerifiedMeta({
+  verification,
+  className,
+}: {
+  verification: Verification;
+  className?: string;
+}) {
   return (
-    <div className={cn("flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground", className)}>
+    <div
+      className={cn(
+        "flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground",
+        className,
+      )}
+    >
       <span className="inline-flex items-center gap-1.5">
         <ShieldCheck className="size-3.5 text-success" aria-hidden="true" />
         Last verified {verification.lastVerified}
@@ -83,7 +105,13 @@ export function VerifiedMeta({ verification, className }: { verification: Verifi
   );
 }
 
-export function VerifyNotice({ className, children }: { className?: string; children?: ReactNode }) {
+export function VerifyNotice({
+  className,
+  children,
+}: {
+  className?: string;
+  children?: ReactNode;
+}) {
   return (
     <p
       className={cn(
@@ -114,7 +142,7 @@ export function WarningCard({ title, children }: { title: string; children: Reac
 
 export function ChecklistCard({ title, items }: { title: string; items: string[] }) {
   return (
-    <Card className="border-border bg-panel-gradient shadow-card">
+    <Card className="overflow-hidden border-border bg-panel-gradient shadow-card">
       <CardHeader>
         <CardTitle className="text-lg">{title}</CardTitle>
       </CardHeader>
@@ -144,7 +172,7 @@ export function TopicCard({
   verification?: Verification;
 }) {
   return (
-    <Card className="card-hover h-full border-border bg-card shadow-card">
+    <Card className="card-hover h-full overflow-hidden border-border bg-card shadow-card">
       <CardHeader className="space-y-2">
         {badge ? (
           <Badge variant="secondary" className="w-fit bg-brand-soft text-brand">
@@ -229,7 +257,9 @@ export function LatestUpdates({ items }: { items: NewsItem[] }) {
           </CardHeader>
           <CardContent className="space-y-3 text-sm leading-relaxed text-muted-foreground">
             <p>{item.summary}</p>
-            <p className="text-xs uppercase tracking-wide text-muted-foreground">Affects: {item.affected}</p>
+            <p className="text-xs uppercase tracking-wide text-muted-foreground">
+              Affects: {item.affected}
+            </p>
             <a
               href={item.sourceUrl}
               target="_blank"
@@ -251,13 +281,14 @@ export function SourcePolicyBlock() {
     <div className="rounded-2xl border border-border bg-secondary/70 p-6 text-sm leading-relaxed text-muted-foreground">
       <h3 className="text-base font-semibold text-foreground">Sources & disclaimer</h3>
       <p className="mt-2">
-        France Student Hub publishes general information only. It is not legal advice and does not replace an official
-        decision from an administration, consulate or institution. Every page shows when it was last checked and links to
-        the official source so you can verify before you act.
+        France Student Hub publishes general information only. It is not legal advice and does not
+        replace an official decision from an administration, consulate or institution. Every page
+        shows when it was last checked and links to the official source so you can verify before you
+        act.
       </p>
       <p className="mt-2">
-        If a rule affects your status, confirm it with the relevant official body or a qualified professional before
-        you act on it.
+        If a rule affects your status, confirm it with the relevant official body or a qualified
+        professional before you act on it.
       </p>
     </div>
   );

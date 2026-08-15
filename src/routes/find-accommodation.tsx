@@ -1,7 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Search } from "lucide-react";
+import { CheckCircle2, Search, ShieldCheck, Sparkles } from "lucide-react";
 
 import { AccommodationListings } from "@/components/site/AccommodationListings";
+import { RoomViewingRequest } from "@/components/site/RoomViewingRequest";
 import { CategoryPage } from "@/components/site/CategoryPage";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -26,9 +27,9 @@ function Page() {
 
   return (
     <CategoryPage slug="housing">
-      <section className="mx-auto w-full max-w-6xl px-4 pb-10">
-        <Card className="border-border bg-panel-gradient shadow-card">
-          <CardContent className="grid gap-6 p-6 md:p-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
+      <section className="mx-auto w-full max-w-6xl px-4 pb-10 pt-4">
+        <Card className="overflow-hidden border-brand/20 bg-panel-gradient shadow-lift">
+          <CardContent className="grid gap-8 p-6 md:p-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
             <div className="space-y-3">
               <p className="text-sm font-semibold uppercase tracking-[0.2em] text-brand">
                 New service
@@ -41,19 +42,47 @@ function Page() {
               </p>
             </div>
             <div className="flex flex-wrap gap-3 lg:justify-end">
-              <Button asChild className="bg-brand-gradient text-brand-foreground">
-                <a href="#listings">
-                  <Search className="size-4" />
-                  Browse listings
-                </a>
-              </Button>
+              <div className="w-full rounded-2xl border border-brand/20 bg-card/80 p-5 shadow-card backdrop-blur">
+                <div className="flex items-center gap-2 text-sm font-semibold">
+                  <ShieldCheck className="size-4 text-brand" /> Built for confident decisions
+                </div>
+                <div className="mt-4 grid grid-cols-2 gap-3 text-sm">
+                  <div className="rounded-xl bg-brand-soft/70 p-3">
+                    <p className="font-semibold">CAF + Visale</p>
+                    <p className="mt-1 text-xs text-muted-foreground">Key eligibility signals</p>
+                  </div>
+                  <div className="rounded-xl bg-secondary p-3">
+                    <p className="font-semibold">Admin curated</p>
+                    <p className="mt-1 text-xs text-muted-foreground">
+                      Details checked before publishing
+                    </p>
+                  </div>
+                </div>
+                <Button asChild className="mt-4 w-full bg-brand-gradient text-brand-foreground">
+                  <a href="#listings">
+                    <Search className="size-4" /> Browse listings
+                  </a>
+                </Button>
+              </div>
             </div>
           </CardContent>
         </Card>
       </section>
 
       <section id="listings" className="mx-auto w-full max-w-6xl px-4 pb-14">
+        <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <p className="flex items-center gap-2 text-sm font-semibold text-brand">
+              <Sparkles className="size-4" /> Curated for students
+            </p>
+            <h3 className="mt-1 text-2xl font-semibold tracking-tight">Available accommodation</h3>
+          </div>
+          <p className="flex items-center gap-1.5 text-sm text-muted-foreground">
+            <CheckCircle2 className="size-4 text-success" /> Admin-reviewed details
+          </p>
+        </div>
         <AccommodationListings listings={listings} />
+        <RoomViewingRequest />
       </section>
     </CategoryPage>
   );

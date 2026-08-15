@@ -114,7 +114,7 @@ export function MarketplaceAdmin() {
     const finalPrice = Math.round(Number(entered));
     if (!Number.isFinite(finalPrice) || finalPrice < 0)
       return toast.error("Enter a valid final price.");
-    const fee = listing.is_housing ? 50 : Math.round(finalPrice * 0.25);
+    const fee = listing.is_housing ? 50 : Math.round(finalPrice * 0.025);
     const { error } = await supabase.from("marketplace_deals").insert({
       listing_id: listing.id,
       seller_id: listing.seller_id,
