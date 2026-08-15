@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
-import type { Verification } from "@/lib/content";
+import type { NewsItem, Verification } from "@/lib/content";
 
 export function Eyebrow({ children }: { children: ReactNode }) {
   return (
@@ -194,6 +194,53 @@ export function RelatedGuides({ links }: { links: { title: string; to: string }[
           {l.title}
           <ArrowRight className="size-4 shrink-0 text-brand" aria-hidden="true" />
         </Link>
+      ))}
+    </div>
+  );
+}
+
+export function LatestUpdates({ items }: { items: NewsItem[] }) {
+  return (
+    <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+      {items.map((item) => (
+        <Card key={item.id} className="card-hover h-full border-border bg-card shadow-card">
+          <CardHeader className="space-y-2">
+            <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+              <time dateTime={item.isoDate} className="font-medium text-foreground">
+                {item.date}
+              </time>
+              <Badge variant="secondary" className="bg-brand-soft text-brand">
+                {item.category}
+              </Badge>
+              <Badge
+                variant="outline"
+                className={
+                  item.impact === "High"
+                    ? "border-destructive/40 text-destructive"
+                    : item.impact === "Medium"
+                      ? "border-warning/50 text-warning-foreground"
+                      : "border-border"
+                }
+              >
+                {item.impact} impact
+              </Badge>
+            </div>
+            <CardTitle className="text-base leading-snug">{item.title}</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-3 text-sm leading-relaxed text-muted-foreground">
+            <p>{item.summary}</p>
+            <p className="text-xs uppercase tracking-wide text-muted-foreground">Affects: {item.affected}</p>
+            <a
+              href={item.sourceUrl}
+              target="_blank"
+              rel="noreferrer noopener"
+              className="inline-flex items-center gap-1.5 font-medium text-brand underline-offset-4 hover:underline"
+            >
+              Official source: {item.sourceLabel}
+              <ExternalLink className="size-3" aria-hidden="true" />
+            </a>
+          </CardContent>
+        </Card>
       ))}
     </div>
   );

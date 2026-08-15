@@ -11,6 +11,7 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { absoluteUrl, appPath, githubPagesBootstrapScript } from "../lib/deployment";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { AIChat } from "@/components/site/AIChat";
@@ -64,7 +65,7 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
             Try again
           </button>
           <a
-            href="/"
+            href={appPath("/")}
             className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
           >
             Go home
@@ -108,18 +109,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           "@graph": [
             {
               "@type": "Organization",
-              "@id": "https://www.francestudentguide.com/#organization",
+              "@id": absoluteUrl("/#organization"),
               name: "France Student Hub",
-              url: "https://www.francestudentguide.com",
-              logo: "https://www.francestudentguide.com/favicon.png",
+              url: absoluteUrl("/"),
+              logo: absoluteUrl("/favicon.png"),
               email: "yafemedo@gmail.com",
             },
             {
               "@type": "WebSite",
-              "@id": "https://www.francestudentguide.com/#website",
+              "@id": absoluteUrl("/#website"),
               name: "France Student Hub",
-              url: "https://www.francestudentguide.com",
-              publisher: { "@id": "https://www.francestudentguide.com/#organization" },
+              url: absoluteUrl("/"),
+              publisher: { "@id": absoluteUrl("/#organization") },
               inLanguage: "en",
             },
           ],
@@ -139,6 +140,7 @@ function RootShell({ children }: { children: ReactNode }) {
     <html lang="en" suppressHydrationWarning>
       <head>
         <HeadContent />
+        <script dangerouslySetInnerHTML={{ __html: githubPagesBootstrapScript }} />
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
       <body>

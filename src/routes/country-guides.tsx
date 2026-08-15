@@ -3,6 +3,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { ArrowRight, ExternalLink, Search } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -10,17 +11,19 @@ import { PageHero } from "@/components/site/PageHero";
 import {
   VerifyNotice,
   EmptyState,
+  LatestUpdates,
+  RelatedGuides,
   Section,
   SectionHeading,
   SourcePolicyBlock,
 } from "@/components/site/primitives";
-import { COUNTRIES } from "@/lib/content";
+import { COUNTRIES, getLatestUpdates, getRelatedGuides } from "@/lib/content";
 import { getCountryGuide } from "@/lib/country-guides";
 import { applyFigures, useSiteFigures } from "@/lib/site-settings";
 import { cn } from "@/lib/utils";
 
 const DESC =
-  "Country-by-country routes to France: admissions, Campus France, visa, documents, financial proof, arrival and the first 30 days.";
+  "Country-by-country playbooks to France: admissions, Campus France, visa, documents, financial proof, arrival and the first 30 days.";
 
 export const Route = createFileRoute("/country-guides")({
   head: () => ({
@@ -61,8 +64,8 @@ function CountryGuides() {
     <>
       <PageHero
         eyebrow="Country guides"
-        title="Your route to France, from your country"
-        summary="Requirements differ by nationality. Each guide uses the same reusable template so you always know what comes next."
+        title="Your route to France, written like a guide"
+        summary="Requirements differ by nationality, so each country page reads like a step-by-step article: what to prepare, what to do next and which official source to check first."
         crumbs={[{ label: "Country Guides" }]}
       >
         <VerifyNotice />
@@ -105,7 +108,7 @@ function CountryGuides() {
           <div className="mt-10">
             <EmptyState
               title="No country matches that search"
-              description="Try another spelling, or clear the filters to see all 21 country guides."
+              description="Try another spelling, or clear the filters to see all 21 country guides and their step-by-step routes."
               action={
                 <Button
                   variant="outline"
@@ -211,6 +214,46 @@ function CountryGuides() {
               </CardContent>
             </Card>
           ))}
+        </div>
+        <div className="mt-10">
+          <SectionHeading
+            eyebrow="Latest updates"
+            title="Recent changes that can affect country routes"
+            description="Calendar shifts, campus deadlines and visa process changes are easiest to catch when they are grouped together here."
+          />
+          <div className="mt-8">
+            <LatestUpdates items={getLatestUpdates("country-guides")} />
+          </div>
+        </div>
+        <div className="mt-10 grid gap-8 lg:grid-cols-[1fr_1.1fr] lg:items-start">
+          <div className="space-y-5">
+            <SectionHeading eyebrow="Frequently asked" title="Questions people usually have before applying" />
+            <Accordion type="single" collapsible className="rounded-2xl border border-border bg-card px-5">
+              {[
+                {
+                  q: "Do I need Campus France for every country?",
+                  a: "No. Some countries use Études en France, while others apply directly to institutions before the visa step.",
+                },
+                {
+                  q: "Why do two students from the same country get different steps?",
+                  a: "Programme level, language, institution type and whether the route is EEF or direct can change the path.",
+                },
+                {
+                  q: "When should I start?",
+                  a: "For most countries, the safest answer is 8 to 12 months before the intake so you can handle admissions, funding and the visa in order.",
+                },
+              ].map((item) => (
+                <AccordionItem key={item.q} value={item.q}>
+                  <AccordionTrigger className="text-left text-base font-semibold">{item.q}</AccordionTrigger>
+                  <AccordionContent className="text-sm leading-relaxed text-muted-foreground">{item.a}</AccordionContent>
+                </AccordionItem>
+              ))}
+            </Accordion>
+          </div>
+          <div className="space-y-5">
+            <SectionHeading eyebrow="Keep going" title="Related guides" />
+            <RelatedGuides links={getRelatedGuides("country-guides")} />
+          </div>
         </div>
         <div className="mt-10">
           <SourcePolicyBlock />

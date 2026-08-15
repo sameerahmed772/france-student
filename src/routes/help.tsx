@@ -11,13 +11,14 @@ import { PageHero } from "@/components/site/PageHero";
 import {
   VerifyNotice,
   EmptyState,
+  LatestUpdates,
   RelatedGuides,
   Section,
   SectionHeading,
   SourcePolicyBlock,
   WarningCard,
 } from "@/components/site/primitives";
-import { PROBLEMS, SERVICES } from "@/lib/content";
+import { PROBLEMS, SERVICES, getLatestUpdates } from "@/lib/content";
 import { cn } from "@/lib/utils";
 
 const DESC =
@@ -106,6 +107,17 @@ function HelpPage() {
             Student services, university international offices and associations provide free guidance. Be cautious with
             anyone charging for access to a free public procedure.
           </WarningCard>
+        </div>
+      </Section>
+
+      <Section muted>
+        <SectionHeading
+          eyebrow="Latest updates"
+          title="Recent changes that can affect students in trouble"
+          description="Administrative deadlines, housing rules and support pathways change often. These recent updates are worth checking if your issue is time-sensitive."
+        />
+        <div className="mt-8">
+          <LatestUpdates items={getLatestUpdates("help")} />
         </div>
       </Section>
 
@@ -225,6 +237,16 @@ function HelpPage() {
           </Link>
           .
         </p>
+        <div className="mt-8">
+          <RelatedGuides
+            links={[
+              { title: "Visa & immigration", to: "/visa-immigration" },
+              { title: "Housing & domiciliation", to: "/housing" },
+              { title: "Money & financial aid", to: "/money" },
+              { title: "Healthcare & social security", to: "/healthcare" },
+            ]}
+          />
+        </div>
         <div className="mt-8">
           <SourcePolicyBlock />
         </div>

@@ -11,11 +11,13 @@ import {
   ChecklistCard,
   VerifyNotice,
   EmptyState,
+  LatestUpdates,
+  RelatedGuides,
   Section,
   SectionHeading,
   SourcePolicyBlock,
 } from "@/components/site/primitives";
-import { CATEGORY_PAGES, CITIES } from "@/lib/content";
+import { CATEGORY_PAGES, CITIES, getLatestUpdates, getRelatedGuides } from "@/lib/content";
 
 const DESC =
   "Compare French student cities: indicative rent, monthly budget, housing pressure, student population and campus atmosphere.";
@@ -142,6 +144,22 @@ function CityGuides() {
                 <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{f.a}</p>
               </div>
             ))}
+          </div>
+        </div>
+        <div className="mt-10">
+          <SectionHeading
+            eyebrow="Latest updates"
+            title="City-related updates worth checking"
+            description="Housing pressure, university deadlines and public-service changes can shift the best city choice."
+          />
+          <div className="mt-8">
+            <LatestUpdates items={getLatestUpdates("city-guides")} />
+          </div>
+        </div>
+        <div className="mt-10">
+          <SectionHeading eyebrow="Keep going" title="Related guides" />
+          <div className="mt-8">
+            <RelatedGuides links={getRelatedGuides("city-guides")} />
           </div>
         </div>
         <div className="mt-10">

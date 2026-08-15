@@ -8,6 +8,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { supabase } from "@/integrations/supabase/client";
+import { absoluteUrl } from "@/lib/deployment";
 import {
   cooldownRemaining,
   logAuthActivity,
@@ -74,7 +75,7 @@ function SendTestEmail() {
       kind === "code"
         ? await supabase.auth.resend({ type: "signup", email: address })
         : await supabase.auth.resetPasswordForEmail(address, {
-            redirectTo: `${window.location.origin}/reset-password`,
+            redirectTo: absoluteUrl("/reset-password"),
           });
     setBusy(null);
 

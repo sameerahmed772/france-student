@@ -386,52 +386,68 @@ export const COUNTRIES: Country[] = [
     .sort((a, b) => a.name.localeCompare(b.name)),
 ];
 
+/** Popular study routes shown on the homepage to keep the landing page scannable. */
+export const POPULAR_COUNTRIES: Country[] = COUNTRIES.filter((country) =>
+  [
+    "morocco",
+    "algeria",
+    "tunisia",
+    "india",
+    "china",
+    "bangladesh",
+    "nigeria",
+    "pakistan",
+    "vietnam",
+    "cameroon",
+  ].includes(country.slug),
+);
+
 export const COUNTRY_TEMPLATE_SECTIONS = [
   {
     key: "admissions",
     title: "Admissions",
 
-    body: "How institutions in France assess your academic file, which diploma equivalences matter, and the realistic application calendar for your country.",
+    body: "Start with the right admission lane, then match your previous diploma to the French level expected by the programme. The timeline is usually the first thing that slips, so track deadlines before you write the motivation letter.",
   },
   {
     key: "campus-france",
     title: "Campus France / Études en France",
-    body: "Whether the Études en France platform applies to you, how to build the online file, and how the interview stage typically works.",
+    body: "Check whether Études en France applies to you, build the online file in the right order, and treat the interview as a consistency check on your story, documents and funding.",
   },
   {
     key: "visa",
     title: "Visa",
-    body: "The long-stay student visa route, appointment logistics, and what usually needs to be validated after arrival.",
+    body: "After admission, the visa file becomes a logistics exercise: booking the appointment, preparing the exact document set, and validating the VLS-TS once you land in France.",
   },
   {
     key: "documents",
     title: "Documents",
-    body: "Diplomas, transcripts, translations, legalisation or apostille, birth certificate and photo/ID requirements.",
+    body: "Gather diplomas, transcripts, translations and civil-status documents early. If your country needs apostille or legalisation, that step often takes longer than the application itself.",
   },
   {
     key: "financial-proof",
     title: "Financial proof",
-    body: "The type of resource evidence typically requested, who can act as a sponsor, and how to present bank documents clearly.",
+    body: "Show one clear source of funds and keep the supporting bank documents recent, readable and traceable. Sponsors, scholarships and loans all work better when the paper trail is clean.",
   },
   {
     key: "arrival",
     title: "Arrival",
-    body: "Airport to accommodation, SIM card, transport pass, and the paperwork to start in your first week.",
+    body: "The first week is about moving from airport to accommodation, then getting the basics in place: SIM card, transport card, bank account and proof of address.",
   },
   {
     key: "first-30-days",
     title: "First 30 days",
-    body: "Validating your visa, bank account, social security registration, CAF housing aid and university enrolment.",
+    body: "Treat the first month as an admin sprint. Enrol at the university, validate the visa, start social security registration and file CAF as soon as you have a lease.",
   },
   {
     key: "common-mistakes",
     title: "Common mistakes",
-    body: "Late applications, mismatched names across documents, unverified sponsors and missed validation deadlines.",
+    body: "Late applications, mismatched names across documents, unverified sponsors and missed validation deadlines are the recurring causes of delays and refusals.",
   },
   {
     key: "official-links",
     title: "Official links",
-    body: "A curated list of government and institutional sources for each step, with the date each link was last checked.",
+    body: "Every guide points back to government and institutional sources, so you can double-check the rule before you submit anything.",
   },
 ] as const;
 
@@ -1076,7 +1092,9 @@ export type NewsCategory =
   | "Universities"
   | "Tuition"
   | "Housing"
-  | "Jobs";
+  | "Jobs"
+  | "Health"
+  | "Language";
 
 export type NewsItem = {
   id: string;
@@ -1188,7 +1206,159 @@ export const NEWS: NewsItem[] = [
     sourceLabel: "Institution websites",
     sourceUrl: "https://www.enseignementsup-recherche.gouv.fr",
   },
+  {
+    id: "n9",
+    date: "29 April 2026",
+    isoDate: "2026-04-29",
+    title: "Sample: social-security account recovery flow simplified for students",
+    category: "Health",
+    impact: "Medium",
+    affected: "Students registering for French healthcare",
+    summary: "Updated steps for recovering access and finishing a delayed registration.",
+    sourceLabel: "etudiant-etranger.ameli.fr",
+    sourceUrl: "https://etudiant-etranger.ameli.fr",
+  },
+  {
+    id: "n10",
+    date: "18 April 2026",
+    isoDate: "2026-04-18",
+    title: "Sample: language test guidance updated for several French-taught programmes",
+    category: "Language",
+    impact: "Low",
+    affected: "Applicants to French-language degree programmes",
+    summary: "Clarified which DELF, DALF, TCF or TEF results are usually accepted.",
+    sourceLabel: "France Éducation international",
+    sourceUrl: "https://www.france-education-international.fr",
+  },
+  {
+    id: "n11",
+    date: "7 April 2026",
+    isoDate: "2026-04-07",
+    title: "Sample: returning students get a clearer CROUS file renewal reminder",
+    category: "CROUS",
+    impact: "Medium",
+    affected: "Students applying for campus housing again",
+    summary: "A reminder to update the student social file before the new cycle opens.",
+    sourceLabel: "etudiant.gouv.fr",
+    sourceUrl: "https://www.etudiant.gouv.fr",
+  },
+  {
+    id: "n12",
+    date: "21 March 2026",
+    isoDate: "2026-03-21",
+    title: "Sample: student work-hour reminder clarified for employer declarations",
+    category: "Jobs",
+    impact: "Low",
+    affected: "Students working part-time during term time",
+    summary: "Clarified how to keep copies of contracts and payslips for later checks.",
+    sourceLabel: "service-public.fr",
+    sourceUrl: "https://www.service-public.fr",
+  },
 ];
+
+const NEWS_BY_ID = Object.fromEntries(NEWS.map((item) => [item.id, item]));
+
+function news(id: keyof typeof NEWS_BY_ID) {
+  return NEWS_BY_ID[id];
+}
+
+const PAGE_RELATED_GUIDES: Record<string, NavLink[]> = {
+  "study-in-france": [
+    { title: "Country guides", to: "/country-guides" },
+    { title: "Scholarships", to: "/scholarships" },
+    { title: "Visa & immigration", to: "/visa-immigration" },
+    { title: "Documents & administration", to: "/documents" },
+  ],
+  scholarships: [
+    { title: "Study in France", to: "/study-in-france" },
+    { title: "Money & financial aid", to: "/money" },
+    { title: "Visa & immigration", to: "/visa-immigration" },
+    { title: "Country guides", to: "/country-guides" },
+  ],
+  housing: [
+    { title: "Money & financial aid", to: "/money" },
+    { title: "Visa & immigration", to: "/visa-immigration" },
+    { title: "Documents & administration", to: "/documents" },
+    { title: "I have a problem", to: "/help" },
+  ],
+  money: [
+    { title: "Housing & domiciliation", to: "/housing" },
+    { title: "Healthcare & social security", to: "/healthcare" },
+    { title: "Scholarships", to: "/scholarships" },
+    { title: "Tools & calculators", to: "/tools" },
+  ],
+  "crous-student-life": [
+    { title: "Housing & domiciliation", to: "/housing" },
+    { title: "Money & financial aid", to: "/money" },
+    { title: "Healthcare & social security", to: "/healthcare" },
+    { title: "Jobs & apprenticeships", to: "/jobs" },
+  ],
+  healthcare: [
+    { title: "Money & financial aid", to: "/money" },
+    { title: "Housing & domiciliation", to: "/housing" },
+    { title: "Jobs & apprenticeships", to: "/jobs" },
+    { title: "Documents & administration", to: "/documents" },
+  ],
+  documents: [
+    { title: "Visa & immigration", to: "/visa-immigration" },
+    { title: "Housing & domiciliation", to: "/housing" },
+    { title: "Country guides", to: "/country-guides" },
+    { title: "I have a problem", to: "/help" },
+  ],
+  jobs: [
+    { title: "Money & financial aid", to: "/money" },
+    { title: "Healthcare & social security", to: "/healthcare" },
+    { title: "French language", to: "/french-language" },
+    { title: "Visa & immigration", to: "/visa-immigration" },
+  ],
+  "french-language": [
+    { title: "Study in France", to: "/study-in-france" },
+    { title: "Jobs & apprenticeships", to: "/jobs" },
+    { title: "Country guides", to: "/country-guides" },
+    { title: "Scholarships", to: "/scholarships" },
+  ],
+  "city-guides": [
+    { title: "Housing & domiciliation", to: "/housing" },
+    { title: "Money & financial aid", to: "/money" },
+    { title: "Country guides", to: "/country-guides" },
+    { title: "Study in France", to: "/study-in-france" },
+  ],
+  "visa-immigration": [
+    { title: "Housing & domiciliation", to: "/housing" },
+    { title: "Documents & administration", to: "/documents" },
+    { title: "Jobs & apprenticeships", to: "/jobs" },
+    { title: "I have a problem", to: "/help" },
+  ],
+};
+
+const PAGE_LATEST_UPDATES: Record<string, NewsItem[]> = {
+  "study-in-france": [news("n8")!, news("n11")!, news("n10")!],
+  scholarships: [news("n8")!, news("n4")!, news("n11")!],
+  housing: [news("n3")!, news("n6")!, news("n11")!],
+  money: [news("n2")!, news("n4")!, news("n6")!],
+  "crous-student-life": [news("n3")!, news("n11")!, news("n2")!],
+  healthcare: [news("n9")!, news("n1")!, news("n7")!],
+  documents: [news("n1")!, news("n12")!, news("n8")!],
+  jobs: [news("n12")!, news("n7")!, news("n8")!],
+  "french-language": [news("n10")!, news("n8")!, news("n9")!],
+  "city-guides": [news("n3")!, news("n2")!, news("n8")!],
+  "visa-immigration": [news("n5")!, news("n1")!, news("n12")!],
+  help: [news("n1")!, news("n3")!, news("n6")!],
+  "country-guides": [news("n5")!, news("n8")!, news("n11")!],
+};
+
+export function getRelatedGuides(page: string): NavLink[] {
+  return PAGE_RELATED_GUIDES[page] ?? [
+    { title: "Study in France", to: "/study-in-france" },
+    { title: "Country guides", to: "/country-guides" },
+    { title: "Visa & immigration", to: "/visa-immigration" },
+    { title: "Housing & domiciliation", to: "/housing" },
+  ];
+}
+
+export function getLatestUpdates(page: string): NewsItem[] {
+  return PAGE_LATEST_UPDATES[page] ?? [news("n1")!, news("n2")!, news("n3")!];
+}
 
 /* ------------------------------------------------------------------ */
 /* Tools                                                               */

@@ -1,10 +1,11 @@
 import type { ReactNode } from "react";
 
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { CATEGORY_PAGES, POPULAR_GUIDES } from "@/lib/content";
+import { CATEGORY_PAGES, getLatestUpdates, getRelatedGuides } from "@/lib/content";
 import { PageHero } from "./PageHero";
 import {
   ChecklistCard,
+  LatestUpdates,
   VerifyNotice,
   RelatedGuides,
   Section,
@@ -62,9 +63,20 @@ export function CategoryPage({ slug, children }: { slug: keyof typeof CATEGORY_P
       </Section>
 
       <Section>
+        <SectionHeading
+          eyebrow="Latest updates"
+          title={`What changed recently in ${data.title.toLowerCase()}`}
+          description="These short updates highlight recent rule, deadline or process changes that are worth checking before you apply or renew."
+        />
+        <div className="mt-8">
+          <LatestUpdates items={getLatestUpdates(slug)} />
+        </div>
+      </Section>
+
+      <Section>
         <SectionHeading eyebrow="Keep going" title="Related guides" />
         <div className="mt-8">
-          <RelatedGuides links={POPULAR_GUIDES.map((g) => ({ title: g.title, to: g.to }))} />
+          <RelatedGuides links={getRelatedGuides(slug)} />
         </div>
         <div className="mt-10">
           <SourcePolicyBlock />

@@ -11,6 +11,7 @@ import { Label } from "@/components/ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
+import { absoluteUrl } from "@/lib/deployment";
 import {
   cooldownRemaining,
   lastEmailDelivery,
@@ -225,7 +226,7 @@ function AuthPage() {
     const { data, error } = await supabase.auth.signUp({
       ...parsed.data,
       options: {
-        emailRedirectTo: window.location.origin,
+        emailRedirectTo: absoluteUrl("/"),
         data: { full_name: fullName.trim() },
       },
     });
@@ -307,7 +308,7 @@ function AuthPage() {
     }
     setBusy(true);
     const { error } = await supabase.auth.resetPasswordForEmail(parsed.data, {
-      redirectTo: `${window.location.origin}/reset-password`,
+      redirectTo: absoluteUrl("/reset-password"),
     });
     setBusy(false);
     if (error) {

@@ -23,7 +23,7 @@ import { ReviewGrid, ReviewsSummary } from "@/components/site/Reviews";
 import { SearchDialog } from "@/components/site/SearchDialog";
 import { RoadmapDialog } from "@/components/tools/RoadmapDialog";
 import { VerifyNotice, Eyebrow, Section, SectionHeading } from "@/components/site/primitives";
-import { COUNTRIES, JOURNEYS, NEWS, POPULAR_GUIDES, ROADMAP_PHASES, TRUSTED_SOURCES } from "@/lib/content";
+import { COUNTRIES, JOURNEYS, NEWS, POPULAR_COUNTRIES, POPULAR_GUIDES, ROADMAP_PHASES, TRUSTED_SOURCES } from "@/lib/content";
 
 const DESC =
   "The complete guide to studying in France as an international student — visas, housing, budget tools, roadmaps, and advice to live, work and stay.";
@@ -143,9 +143,9 @@ function Index() {
       {/* Country selector */}
       <Section muted>
         <SectionHeading
-          eyebrow="Country guides"
-          title="Coming to France from…"
-          description="Each country guide follows the same structure: admissions, Campus France, visa, documents, financial proof, arrival, first 30 days and common mistakes."
+          eyebrow="Popular routes"
+          title="Coming to France from the countries we see most"
+          description="A shorter list for the homepage so people can scan quickly. The full directory still has all 21 country guides, each with the same step-by-step structure."
           action={
             <Button asChild variant="outline">
               <Link to="/country-guides">
@@ -156,7 +156,7 @@ function Index() {
           }
         />
         <div className="mt-8 flex flex-wrap gap-2">
-          {COUNTRIES.map((c) => (
+          {POPULAR_COUNTRIES.map((c) => (
             <button
               key={c.slug}
               type="button"
@@ -172,6 +172,9 @@ function Index() {
             </button>
           ))}
         </div>
+        <p className="mt-4 text-sm text-muted-foreground">
+          Need a different route? Search the full country guide index for your exact case.
+        </p>
       </Section>
 
       {/* Popular guides */}

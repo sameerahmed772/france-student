@@ -11,6 +11,12 @@
 
 🌐 **Live website:** https://francestudentguide.com
 
+### GitHub Pages hosting
+
+The repo now includes a GitHub Pages workflow and a base-path-aware build so it can be hosted from a project site such as `https://<owner>.github.io/<repo>/`.
+
+Set `VITE_BASE_PATH` to the project subpath and `VITE_SITE_URL` to the final public URL when building outside GitHub Actions. The default workflow uses the repository name as the subpath and leaves the Lovable/Supabase bot environment untouched.
+
 ---
 
 ## 🎯 Mission
