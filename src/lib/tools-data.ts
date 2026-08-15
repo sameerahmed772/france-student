@@ -192,60 +192,47 @@ export const REVIEW_STATS = {
   ],
 };
 
-/* ---------------- Guidance / paid help ---------------- */
+/* ---------------- Free advisor guidance ---------------- */
 
 export const CONTACT_EMAIL = "yafemedo@gmail.com";
 
 export type GuidancePlan = {
   id: string;
   name: string;
-  price: string;
   tagline: string;
   features: string[];
   cta: string;
   featured?: boolean;
-  priceId?: string;
-  priceCents?: number;
 };
 
 export const GUIDANCE_PLANS: GuidancePlan[] = [
   {
-    id: "free",
-    name: "Free guidance",
-    price: "€0",
-    tagline: "Ask one question by email and get pointed to the right guide and official source.",
-    features: ["One question per email", "Answer within a few working days", "Links to the official source", "No account needed"],
-    cta: "Ask a free question",
+    id: "question",
+    name: "Ask a question",
+    tagline: "One question about your situation, answered with a link to the official source.",
+    features: ["Any topic covered on the site", "Answer within a few working days", "Links to the official source", "No account needed"],
+    cta: "Contact an advisor",
   },
   {
     id: "document_check",
-    name: "Express document check",
-    price: "€19",
-    tagline: "A 48-hour check of one document set before you submit it.",
-    features: ["One document set reviewed", "48-hour turnaround", "Written fix list", "Links to the official requirement"],
-    cta: "Add document check",
-    priceId: "document_check_onetime",
-    priceCents: 1900,
+    name: "Document check",
+    tagline: "Send us a document set before you submit it and we flag what looks wrong.",
+    features: ["One document set reviewed", "Written fix list", "Links to the official requirement", "Free of charge"],
+    cta: "Contact an advisor",
   },
   {
     id: "call",
-    name: "1:1 guidance call",
-    price: "€39",
-    tagline: "A 45-minute video call on your specific situation, with written notes afterwards.",
-    features: ["45-minute video call", "Screen-share on your file", "Written summary and action list", "Follow-up question by email"],
-    cta: "Add guidance call",
+    name: "Guidance conversation",
+    tagline: "Talk through your application, visa or housing situation step by step.",
+    features: ["Personalised action list", "Nationality-specific route", "Follow-up questions by email", "Free of charge"],
+    cta: "Contact an advisor",
     featured: true,
-    priceId: "guidance_call_onetime",
-    priceCents: 3900,
   },
   {
     id: "review",
     name: "Full file review",
-    price: "€89",
     tagline: "We go through your application, visa or housing file document by document.",
-    features: ["Document-by-document review", "Gap list with priorities", "Two revision rounds", "30-minute wrap-up call"],
-    cta: "Add file review",
-    priceId: "file_review_onetime",
-    priceCents: 8900,
+    features: ["Document-by-document review", "Gap list with priorities", "Two revision rounds", "Free of charge"],
+    cta: "Contact an advisor",
   },
 ];
