@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { Check, Mail, MessageSquare, ShoppingCart, Star } from "lucide-react";
+import { Check, Mail, MessageSquare, Star } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -17,7 +17,6 @@ import { cn } from "@/lib/utils";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
-import { useCart } from "@/lib/cart";
 
 const DESC =
   "Contact France Student Hub for free guidance, a 1:1 call or a full file review. Email us and get practical help with your French studies.";
@@ -135,13 +134,12 @@ function ContactForm() {
 }
 
 function ContactPage() {
-  const { add } = useCart();
   return (
     <>
       <PageHero
         eyebrow="Contact"
         title="Contact us & get guidance"
-        summary="Ask a free question, book a 1:1 call, or have your full application file reviewed by someone who has been through the French system."
+        summary="Every kind of guidance here is free. Ask a question, have your documents checked, or get your full application file reviewed by someone who has been through the French system."
         crumbs={[{ label: "Contact & guidance" }]}
       />
 
@@ -184,9 +182,9 @@ function ContactPage() {
 
       <Section muted id="guidance">
         <SectionHeading
-          eyebrow="Paid help"
-          title="Get guidance"
-          description="Free answers stay free. When you need someone to look at your actual file, these are the options."
+          eyebrow="Free help"
+          title="Contact an advisor"
+          description="All guidance is free. Tell us what you need and an advisor replies by email."
         />
         <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
           {GUIDANCE_PLANS.map((p) => (
@@ -205,7 +203,6 @@ function ContactPage() {
                   </Badge>
                 ) : null}
                 <CardTitle className="text-lg">{p.name}</CardTitle>
-                <p className="text-3xl font-semibold">{p.price}</p>
                 <p className="text-sm leading-relaxed text-muted-foreground">{p.tagline}</p>
               </CardHeader>
               <CardContent className="mt-auto space-y-4">
@@ -217,25 +214,12 @@ function ContactPage() {
                     </li>
                   ))}
                 </ul>
-                {p.priceId && p.priceCents ? (
-                  <Button
-                    className={cn("w-full", p.featured ? "bg-brand-gradient text-brand-foreground" : "")}
-                    variant={p.featured ? "default" : "outline"}
-                    onClick={() => {
-                      add({ priceId: p.priceId!, name: p.name, priceCents: p.priceCents! });
-                      toast.success(`${p.name} added to your cart`);
-                    }}
-                  >
-                    <ShoppingCart className="size-4" aria-hidden="true" />
+                <Button asChild className={cn("w-full", p.featured ? "bg-brand-gradient text-brand-foreground" : "")} variant={p.featured ? "default" : "outline"}>
+                  <a href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(`[France Student Hub] ${p.name}`)}`}>
+                    <Mail className="size-4" aria-hidden="true" />
                     {p.cta}
-                  </Button>
-                ) : (
-                  <Button asChild className="w-full" variant="outline">
-                    <a href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(`[France Student Hub] ${p.name}`)}`}>
-                      {p.cta}
-                    </a>
-                  </Button>
-                )}
+                  </a>
+                </Button>
               </CardContent>
             </Card>
           ))}
