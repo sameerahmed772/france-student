@@ -342,6 +342,48 @@ const CURATED_COUNTRIES: Country[] = [
   },
 ];
 
+/* ------------------------------------------------------------------ */
+/* Every country in the world                                          */
+/* ------------------------------------------------------------------ */
+
+const ROUTE_LABEL: Record<WorldRoute, Country["campusFrance"]> = {
+  eef: "Études en France procedure",
+  eu: "EU / EEA / Swiss — no visa",
+  direct: "Direct application",
+};
+
+const ROUTE_SUMMARY: Record<WorldRoute, (name: string) => string> = {
+  eef: (n) =>
+    `Applicants from ${n} go through the Études en France platform: online file, Campus France interview, then the long-stay student visa.`,
+  eu: (n) =>
+    `Nationals of ${n} enjoy free movement — no visa and no Études en France file. Apply directly on Parcoursup, Mon Master or to the school.`,
+  direct: (n) =>
+    `${n} is outside the Études en France network: apply directly to institutions, then book the long-stay student visa at the consulate.`,
+};
+
+function fromWorldCountry(c: WorldCountry): Country {
+  return {
+    slug: c.slug,
+    name: c.name,
+    flag: c.flag,
+    region: c.region,
+    campusFrance: ROUTE_LABEL[c.route],
+    language: c.french ? "French required for some programmes" : "English-taught options common",
+    students: c.french ? "Francophone pathway" : "English & French pathways",
+    summary: ROUTE_SUMMARY[c.route](c.name),
+  };
+}
+
+const CURATED_SLUGS = new Set(CURATED_COUNTRIES.map((c) => c.slug));
+
+/** Every country in the world, curated entries first, then the rest alphabetically. */
+export const COUNTRIES: Country[] = [
+  ...CURATED_COUNTRIES,
+  ...WORLD_COUNTRIES.filter((c) => !CURATED_SLUGS.has(c.slug))
+    .map(fromWorldCountry)
+    .sort((a, b) => a.name.localeCompare(b.name)),
+];
+
 export const COUNTRY_TEMPLATE_SECTIONS = [
   {
     key: "admissions",
