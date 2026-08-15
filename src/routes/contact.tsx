@@ -13,29 +13,30 @@ import { PageHero } from "@/components/site/PageHero";
 import { Section, SectionHeading, SourcePolicyBlock } from "@/components/site/primitives";
 import { ReviewGrid, ReviewsSummary } from "@/components/site/Reviews";
 import { CONTACT_EMAIL, GUIDANCE_PLANS } from "@/lib/tools-data";
+import { routeSeo } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 
-const DESC =
-  "Contact France Student Hub for free guidance, a 1:1 call or a full file review. Email us and get practical help with your French studies.";
-
 export const Route = createFileRoute("/contact")({
-  head: () => ({
-    meta: [
-      { title: "Contact & Get Guidance | France Student Hub" },
-      { name: "description", content: DESC },
-      { property: "og:title", content: "Contact & Get Guidance | France Student Hub" },
-      { property: "og:description", content: DESC },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: () => routeSeo("/contact"),
   component: ContactPage,
 });
 
-const TOPICS = ["Visa & residence permit", "Housing", "Admissions & Campus France", "Money & scholarships", "Work & jobs", "Something else"];
+const TOPICS = [
+  "Visa & residence permit",
+  "Admissions & Campus France",
+  "Housing, Visale & rental file",
+  "CAF, DSE & CROUS support",
+  "Bank account & RIB",
+  "Social security, CSS & mutuelle",
+  "Navigo & transport",
+  "Money & scholarships",
+  "Work & jobs",
+  "Arrival plan & address change",
+  "Something else",
+];
 
 function ContactForm() {
   const { user } = useAuth();

@@ -16,22 +16,11 @@ import {
   WarningCard,
 } from "@/components/site/primitives";
 import { VISA_CARDS } from "@/lib/content";
+import { routeSeo } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 
-const DESC =
-  "Student visa, VLS-TS validation, ANEF, residence permit renewal, change of address, lost permits, refusals and post-study routes.";
-
 export const Route = createFileRoute("/visa-immigration")({
-  head: () => ({
-    meta: [
-      { title: "Visa & Immigration | France Student Hub" },
-      { name: "description", content: DESC },
-      { property: "og:title", content: "Visa & Immigration | France Student Hub" },
-      { property: "og:description", content: DESC },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: () => routeSeo("/visa-immigration"),
   component: VisaPage,
 });
 

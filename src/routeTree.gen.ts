@@ -11,12 +11,19 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
+import { Route as AnefRouteImport } from './routes/anef'
+import { Route as ApplyToUniversitiesRouteImport } from './routes/apply-to-universities'
+import { Route as ArrivalAdminRouteImport } from './routes/arrival-admin'
 import { Route as AuthRouteImport } from './routes/auth'
+import { Route as BankAccountRouteImport } from './routes/bank-account'
 import { Route as CityGuidesRouteImport } from './routes/city-guides'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as CountryGuidesRouteImport } from './routes/country-guides'
 import { Route as CrousStudentLifeRouteImport } from './routes/crous-student-life'
 import { Route as DocumentsRouteImport } from './routes/documents'
+import { Route as DossierFacileRouteImport } from './routes/dossier-facile'
+import { Route as DseCrousRouteImport } from './routes/dse-crous'
+import { Route as FindAccommodationRouteImport } from './routes/find-accommodation'
 import { Route as FrenchLanguageRouteImport } from './routes/french-language'
 import { Route as HealthcareRouteImport } from './routes/healthcare'
 import { Route as HelpRouteImport } from './routes/help'
@@ -24,6 +31,7 @@ import { Route as HousingRouteImport } from './routes/housing'
 import { Route as JobsRouteImport } from './routes/jobs'
 import { Route as LegalRouteImport } from './routes/legal'
 import { Route as LoginHelpRouteImport } from './routes/login-help'
+import { Route as MarketplaceRouteImport } from './routes/marketplace'
 import { Route as MoneyRouteImport } from './routes/money'
 import { Route as NewsRouteImport } from './routes/news'
 import { Route as PlannerRouteImport } from './routes/planner'
@@ -31,13 +39,17 @@ import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as ScholarshipsRouteImport } from './routes/scholarships'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as SocialSecurityRouteImport } from './routes/social-security'
 import { Route as StudyInFranceRouteImport } from './routes/study-in-france'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as ToolsRouteImport } from './routes/tools'
+import { Route as TransportAidRouteImport } from './routes/transport-aid'
 import { Route as VerifyRouteImport } from './routes/verify'
 import { Route as VisaImmigrationRouteImport } from './routes/visa-immigration'
+import { Route as VisaRenewalRouteImport } from './routes/visa-renewal'
 import { Route as AuthenticatedAccountRouteImport } from './routes/_authenticated/account'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
+import { Route as CountryCountryRouteImport } from './routes/country.$country'
 import { Route as LovableEmailAuthPreviewRouteImport } from './routes/lovable/email/auth/preview'
 import { Route as LovableEmailAuthWebhookRouteImport } from './routes/lovable/email/auth/webhook'
 
@@ -50,9 +62,29 @@ const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
   id: '/_authenticated',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AnefRoute = AnefRouteImport.update({
+  id: '/anef',
+  path: '/anef',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApplyToUniversitiesRoute = ApplyToUniversitiesRouteImport.update({
+  id: '/apply-to-universities',
+  path: '/apply-to-universities',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ArrivalAdminRoute = ArrivalAdminRouteImport.update({
+  id: '/arrival-admin',
+  path: '/arrival-admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthRoute = AuthRouteImport.update({
   id: '/auth',
   path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BankAccountRoute = BankAccountRouteImport.update({
+  id: '/bank-account',
+  path: '/bank-account',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CityGuidesRoute = CityGuidesRouteImport.update({
@@ -78,6 +110,21 @@ const CrousStudentLifeRoute = CrousStudentLifeRouteImport.update({
 const DocumentsRoute = DocumentsRouteImport.update({
   id: '/documents',
   path: '/documents',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DossierFacileRoute = DossierFacileRouteImport.update({
+  id: '/dossier-facile',
+  path: '/dossier-facile',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DseCrousRoute = DseCrousRouteImport.update({
+  id: '/dse-crous',
+  path: '/dse-crous',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FindAccommodationRoute = FindAccommodationRouteImport.update({
+  id: '/find-accommodation',
+  path: '/find-accommodation',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FrenchLanguageRoute = FrenchLanguageRouteImport.update({
@@ -115,6 +162,11 @@ const LoginHelpRoute = LoginHelpRouteImport.update({
   path: '/login-help',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MarketplaceRoute = MarketplaceRouteImport.update({
+  id: '/marketplace',
+  path: '/marketplace',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MoneyRoute = MoneyRouteImport.update({
   id: '/money',
   path: '/money',
@@ -150,6 +202,11 @@ const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SocialSecurityRoute = SocialSecurityRouteImport.update({
+  id: '/social-security',
+  path: '/social-security',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const StudyInFranceRoute = StudyInFranceRouteImport.update({
   id: '/study-in-france',
   path: '/study-in-france',
@@ -165,6 +222,11 @@ const ToolsRoute = ToolsRouteImport.update({
   path: '/tools',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TransportAidRoute = TransportAidRouteImport.update({
+  id: '/transport-aid',
+  path: '/transport-aid',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const VerifyRoute = VerifyRouteImport.update({
   id: '/verify',
   path: '/verify',
@@ -173,6 +235,11 @@ const VerifyRoute = VerifyRouteImport.update({
 const VisaImmigrationRoute = VisaImmigrationRouteImport.update({
   id: '/visa-immigration',
   path: '/visa-immigration',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VisaRenewalRoute = VisaRenewalRouteImport.update({
+  id: '/visa-renewal',
+  path: '/visa-renewal',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthenticatedAccountRoute = AuthenticatedAccountRouteImport.update({
@@ -184,6 +251,11 @@ const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
   id: '/admin',
   path: '/admin',
   getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const CountryCountryRoute = CountryCountryRouteImport.update({
+  id: '/country/$country',
+  path: '/country/$country',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const LovableEmailAuthPreviewRoute = LovableEmailAuthPreviewRouteImport.update({
   id: '/lovable/email/auth/preview',
@@ -198,12 +270,19 @@ const LovableEmailAuthWebhookRoute = LovableEmailAuthWebhookRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/anef': typeof AnefRoute
+  '/apply-to-universities': typeof ApplyToUniversitiesRoute
+  '/arrival-admin': typeof ArrivalAdminRoute
   '/auth': typeof AuthRoute
+  '/bank-account': typeof BankAccountRoute
   '/city-guides': typeof CityGuidesRoute
   '/contact': typeof ContactRoute
   '/country-guides': typeof CountryGuidesRoute
   '/crous-student-life': typeof CrousStudentLifeRoute
   '/documents': typeof DocumentsRoute
+  '/dossier-facile': typeof DossierFacileRoute
+  '/dse-crous': typeof DseCrousRoute
+  '/find-accommodation': typeof FindAccommodationRoute
   '/french-language': typeof FrenchLanguageRoute
   '/healthcare': typeof HealthcareRoute
   '/help': typeof HelpRoute
@@ -211,6 +290,7 @@ export interface FileRoutesByFullPath {
   '/jobs': typeof JobsRoute
   '/legal': typeof LegalRoute
   '/login-help': typeof LoginHelpRoute
+  '/marketplace': typeof MarketplaceRoute
   '/money': typeof MoneyRoute
   '/news': typeof NewsRoute
   '/planner': typeof PlannerRoute
@@ -218,24 +298,35 @@ export interface FileRoutesByFullPath {
   '/reset-password': typeof ResetPasswordRoute
   '/scholarships': typeof ScholarshipsRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/social-security': typeof SocialSecurityRoute
   '/study-in-france': typeof StudyInFranceRoute
   '/terms': typeof TermsRoute
   '/tools': typeof ToolsRoute
+  '/transport-aid': typeof TransportAidRoute
   '/verify': typeof VerifyRoute
   '/visa-immigration': typeof VisaImmigrationRoute
+  '/visa-renewal': typeof VisaRenewalRoute
   '/account': typeof AuthenticatedAccountRoute
   '/admin': typeof AuthenticatedAdminRoute
+  '/country/$country': typeof CountryCountryRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/anef': typeof AnefRoute
+  '/apply-to-universities': typeof ApplyToUniversitiesRoute
+  '/arrival-admin': typeof ArrivalAdminRoute
   '/auth': typeof AuthRoute
+  '/bank-account': typeof BankAccountRoute
   '/city-guides': typeof CityGuidesRoute
   '/contact': typeof ContactRoute
   '/country-guides': typeof CountryGuidesRoute
   '/crous-student-life': typeof CrousStudentLifeRoute
   '/documents': typeof DocumentsRoute
+  '/dossier-facile': typeof DossierFacileRoute
+  '/dse-crous': typeof DseCrousRoute
+  '/find-accommodation': typeof FindAccommodationRoute
   '/french-language': typeof FrenchLanguageRoute
   '/healthcare': typeof HealthcareRoute
   '/help': typeof HelpRoute
@@ -243,6 +334,7 @@ export interface FileRoutesByTo {
   '/jobs': typeof JobsRoute
   '/legal': typeof LegalRoute
   '/login-help': typeof LoginHelpRoute
+  '/marketplace': typeof MarketplaceRoute
   '/money': typeof MoneyRoute
   '/news': typeof NewsRoute
   '/planner': typeof PlannerRoute
@@ -250,13 +342,17 @@ export interface FileRoutesByTo {
   '/reset-password': typeof ResetPasswordRoute
   '/scholarships': typeof ScholarshipsRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/social-security': typeof SocialSecurityRoute
   '/study-in-france': typeof StudyInFranceRoute
   '/terms': typeof TermsRoute
   '/tools': typeof ToolsRoute
+  '/transport-aid': typeof TransportAidRoute
   '/verify': typeof VerifyRoute
   '/visa-immigration': typeof VisaImmigrationRoute
+  '/visa-renewal': typeof VisaRenewalRoute
   '/account': typeof AuthenticatedAccountRoute
   '/admin': typeof AuthenticatedAdminRoute
+  '/country/$country': typeof CountryCountryRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
 }
@@ -264,12 +360,19 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
+  '/anef': typeof AnefRoute
+  '/apply-to-universities': typeof ApplyToUniversitiesRoute
+  '/arrival-admin': typeof ArrivalAdminRoute
   '/auth': typeof AuthRoute
+  '/bank-account': typeof BankAccountRoute
   '/city-guides': typeof CityGuidesRoute
   '/contact': typeof ContactRoute
   '/country-guides': typeof CountryGuidesRoute
   '/crous-student-life': typeof CrousStudentLifeRoute
   '/documents': typeof DocumentsRoute
+  '/dossier-facile': typeof DossierFacileRoute
+  '/dse-crous': typeof DseCrousRoute
+  '/find-accommodation': typeof FindAccommodationRoute
   '/french-language': typeof FrenchLanguageRoute
   '/healthcare': typeof HealthcareRoute
   '/help': typeof HelpRoute
@@ -277,6 +380,7 @@ export interface FileRoutesById {
   '/jobs': typeof JobsRoute
   '/legal': typeof LegalRoute
   '/login-help': typeof LoginHelpRoute
+  '/marketplace': typeof MarketplaceRoute
   '/money': typeof MoneyRoute
   '/news': typeof NewsRoute
   '/planner': typeof PlannerRoute
@@ -284,13 +388,17 @@ export interface FileRoutesById {
   '/reset-password': typeof ResetPasswordRoute
   '/scholarships': typeof ScholarshipsRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/social-security': typeof SocialSecurityRoute
   '/study-in-france': typeof StudyInFranceRoute
   '/terms': typeof TermsRoute
   '/tools': typeof ToolsRoute
+  '/transport-aid': typeof TransportAidRoute
   '/verify': typeof VerifyRoute
   '/visa-immigration': typeof VisaImmigrationRoute
+  '/visa-renewal': typeof VisaRenewalRoute
   '/_authenticated/account': typeof AuthenticatedAccountRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
+  '/country/$country': typeof CountryCountryRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
 }
@@ -298,12 +406,19 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/anef'
+    | '/apply-to-universities'
+    | '/arrival-admin'
     | '/auth'
+    | '/bank-account'
     | '/city-guides'
     | '/contact'
     | '/country-guides'
     | '/crous-student-life'
     | '/documents'
+    | '/dossier-facile'
+    | '/dse-crous'
+    | '/find-accommodation'
     | '/french-language'
     | '/healthcare'
     | '/help'
@@ -311,6 +426,7 @@ export interface FileRouteTypes {
     | '/jobs'
     | '/legal'
     | '/login-help'
+    | '/marketplace'
     | '/money'
     | '/news'
     | '/planner'
@@ -318,24 +434,35 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/scholarships'
     | '/sitemap.xml'
+    | '/social-security'
     | '/study-in-france'
     | '/terms'
     | '/tools'
+    | '/transport-aid'
     | '/verify'
     | '/visa-immigration'
+    | '/visa-renewal'
     | '/account'
     | '/admin'
+    | '/country/$country'
     | '/lovable/email/auth/preview'
     | '/lovable/email/auth/webhook'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/anef'
+    | '/apply-to-universities'
+    | '/arrival-admin'
     | '/auth'
+    | '/bank-account'
     | '/city-guides'
     | '/contact'
     | '/country-guides'
     | '/crous-student-life'
     | '/documents'
+    | '/dossier-facile'
+    | '/dse-crous'
+    | '/find-accommodation'
     | '/french-language'
     | '/healthcare'
     | '/help'
@@ -343,6 +470,7 @@ export interface FileRouteTypes {
     | '/jobs'
     | '/legal'
     | '/login-help'
+    | '/marketplace'
     | '/money'
     | '/news'
     | '/planner'
@@ -350,25 +478,36 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/scholarships'
     | '/sitemap.xml'
+    | '/social-security'
     | '/study-in-france'
     | '/terms'
     | '/tools'
+    | '/transport-aid'
     | '/verify'
     | '/visa-immigration'
+    | '/visa-renewal'
     | '/account'
     | '/admin'
+    | '/country/$country'
     | '/lovable/email/auth/preview'
     | '/lovable/email/auth/webhook'
   id:
     | '__root__'
     | '/'
     | '/_authenticated'
+    | '/anef'
+    | '/apply-to-universities'
+    | '/arrival-admin'
     | '/auth'
+    | '/bank-account'
     | '/city-guides'
     | '/contact'
     | '/country-guides'
     | '/crous-student-life'
     | '/documents'
+    | '/dossier-facile'
+    | '/dse-crous'
+    | '/find-accommodation'
     | '/french-language'
     | '/healthcare'
     | '/help'
@@ -376,6 +515,7 @@ export interface FileRouteTypes {
     | '/jobs'
     | '/legal'
     | '/login-help'
+    | '/marketplace'
     | '/money'
     | '/news'
     | '/planner'
@@ -383,13 +523,17 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/scholarships'
     | '/sitemap.xml'
+    | '/social-security'
     | '/study-in-france'
     | '/terms'
     | '/tools'
+    | '/transport-aid'
     | '/verify'
     | '/visa-immigration'
+    | '/visa-renewal'
     | '/_authenticated/account'
     | '/_authenticated/admin'
+    | '/country/$country'
     | '/lovable/email/auth/preview'
     | '/lovable/email/auth/webhook'
   fileRoutesById: FileRoutesById
@@ -397,12 +541,19 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
+  AnefRoute: typeof AnefRoute
+  ApplyToUniversitiesRoute: typeof ApplyToUniversitiesRoute
+  ArrivalAdminRoute: typeof ArrivalAdminRoute
   AuthRoute: typeof AuthRoute
+  BankAccountRoute: typeof BankAccountRoute
   CityGuidesRoute: typeof CityGuidesRoute
   ContactRoute: typeof ContactRoute
   CountryGuidesRoute: typeof CountryGuidesRoute
   CrousStudentLifeRoute: typeof CrousStudentLifeRoute
   DocumentsRoute: typeof DocumentsRoute
+  DossierFacileRoute: typeof DossierFacileRoute
+  DseCrousRoute: typeof DseCrousRoute
+  FindAccommodationRoute: typeof FindAccommodationRoute
   FrenchLanguageRoute: typeof FrenchLanguageRoute
   HealthcareRoute: typeof HealthcareRoute
   HelpRoute: typeof HelpRoute
@@ -410,6 +561,7 @@ export interface RootRouteChildren {
   JobsRoute: typeof JobsRoute
   LegalRoute: typeof LegalRoute
   LoginHelpRoute: typeof LoginHelpRoute
+  MarketplaceRoute: typeof MarketplaceRoute
   MoneyRoute: typeof MoneyRoute
   NewsRoute: typeof NewsRoute
   PlannerRoute: typeof PlannerRoute
@@ -417,11 +569,15 @@ export interface RootRouteChildren {
   ResetPasswordRoute: typeof ResetPasswordRoute
   ScholarshipsRoute: typeof ScholarshipsRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  SocialSecurityRoute: typeof SocialSecurityRoute
   StudyInFranceRoute: typeof StudyInFranceRoute
   TermsRoute: typeof TermsRoute
   ToolsRoute: typeof ToolsRoute
+  TransportAidRoute: typeof TransportAidRoute
   VerifyRoute: typeof VerifyRoute
   VisaImmigrationRoute: typeof VisaImmigrationRoute
+  VisaRenewalRoute: typeof VisaRenewalRoute
+  CountryCountryRoute: typeof CountryCountryRoute
   LovableEmailAuthPreviewRoute: typeof LovableEmailAuthPreviewRoute
   LovableEmailAuthWebhookRoute: typeof LovableEmailAuthWebhookRoute
 }
@@ -442,11 +598,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/anef': {
+      id: '/anef'
+      path: '/anef'
+      fullPath: '/anef'
+      preLoaderRoute: typeof AnefRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/apply-to-universities': {
+      id: '/apply-to-universities'
+      path: '/apply-to-universities'
+      fullPath: '/apply-to-universities'
+      preLoaderRoute: typeof ApplyToUniversitiesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/arrival-admin': {
+      id: '/arrival-admin'
+      path: '/arrival-admin'
+      fullPath: '/arrival-admin'
+      preLoaderRoute: typeof ArrivalAdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/auth': {
       id: '/auth'
       path: '/auth'
       fullPath: '/auth'
       preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/bank-account': {
+      id: '/bank-account'
+      path: '/bank-account'
+      fullPath: '/bank-account'
+      preLoaderRoute: typeof BankAccountRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/city-guides': {
@@ -482,6 +666,27 @@ declare module '@tanstack/react-router' {
       path: '/documents'
       fullPath: '/documents'
       preLoaderRoute: typeof DocumentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dossier-facile': {
+      id: '/dossier-facile'
+      path: '/dossier-facile'
+      fullPath: '/dossier-facile'
+      preLoaderRoute: typeof DossierFacileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dse-crous': {
+      id: '/dse-crous'
+      path: '/dse-crous'
+      fullPath: '/dse-crous'
+      preLoaderRoute: typeof DseCrousRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/find-accommodation': {
+      id: '/find-accommodation'
+      path: '/find-accommodation'
+      fullPath: '/find-accommodation'
+      preLoaderRoute: typeof FindAccommodationRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/french-language': {
@@ -533,6 +738,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LoginHelpRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/marketplace': {
+      id: '/marketplace'
+      path: '/marketplace'
+      fullPath: '/marketplace'
+      preLoaderRoute: typeof MarketplaceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/money': {
       id: '/money'
       path: '/money'
@@ -582,6 +794,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/social-security': {
+      id: '/social-security'
+      path: '/social-security'
+      fullPath: '/social-security'
+      preLoaderRoute: typeof SocialSecurityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/study-in-france': {
       id: '/study-in-france'
       path: '/study-in-france'
@@ -603,6 +822,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ToolsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/transport-aid': {
+      id: '/transport-aid'
+      path: '/transport-aid'
+      fullPath: '/transport-aid'
+      preLoaderRoute: typeof TransportAidRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/verify': {
       id: '/verify'
       path: '/verify'
@@ -615,6 +841,13 @@ declare module '@tanstack/react-router' {
       path: '/visa-immigration'
       fullPath: '/visa-immigration'
       preLoaderRoute: typeof VisaImmigrationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/visa-renewal': {
+      id: '/visa-renewal'
+      path: '/visa-renewal'
+      fullPath: '/visa-renewal'
+      preLoaderRoute: typeof VisaRenewalRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authenticated/account': {
@@ -630,6 +863,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/admin'
       preLoaderRoute: typeof AuthenticatedAdminRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/country/$country': {
+      id: '/country/$country'
+      path: '/country/$country'
+      fullPath: '/country/$country'
+      preLoaderRoute: typeof CountryCountryRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/lovable/email/auth/preview': {
       id: '/lovable/email/auth/preview'
@@ -664,12 +904,19 @@ const AuthenticatedRouteRouteWithChildren =
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
+  AnefRoute: AnefRoute,
+  ApplyToUniversitiesRoute: ApplyToUniversitiesRoute,
+  ArrivalAdminRoute: ArrivalAdminRoute,
   AuthRoute: AuthRoute,
+  BankAccountRoute: BankAccountRoute,
   CityGuidesRoute: CityGuidesRoute,
   ContactRoute: ContactRoute,
   CountryGuidesRoute: CountryGuidesRoute,
   CrousStudentLifeRoute: CrousStudentLifeRoute,
   DocumentsRoute: DocumentsRoute,
+  DossierFacileRoute: DossierFacileRoute,
+  DseCrousRoute: DseCrousRoute,
+  FindAccommodationRoute: FindAccommodationRoute,
   FrenchLanguageRoute: FrenchLanguageRoute,
   HealthcareRoute: HealthcareRoute,
   HelpRoute: HelpRoute,
@@ -677,6 +924,7 @@ const rootRouteChildren: RootRouteChildren = {
   JobsRoute: JobsRoute,
   LegalRoute: LegalRoute,
   LoginHelpRoute: LoginHelpRoute,
+  MarketplaceRoute: MarketplaceRoute,
   MoneyRoute: MoneyRoute,
   NewsRoute: NewsRoute,
   PlannerRoute: PlannerRoute,
@@ -684,11 +932,15 @@ const rootRouteChildren: RootRouteChildren = {
   ResetPasswordRoute: ResetPasswordRoute,
   ScholarshipsRoute: ScholarshipsRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  SocialSecurityRoute: SocialSecurityRoute,
   StudyInFranceRoute: StudyInFranceRoute,
   TermsRoute: TermsRoute,
   ToolsRoute: ToolsRoute,
+  TransportAidRoute: TransportAidRoute,
   VerifyRoute: VerifyRoute,
   VisaImmigrationRoute: VisaImmigrationRoute,
+  VisaRenewalRoute: VisaRenewalRoute,
+  CountryCountryRoute: CountryCountryRoute,
   LovableEmailAuthPreviewRoute: LovableEmailAuthPreviewRoute,
   LovableEmailAuthWebhookRoute: LovableEmailAuthWebhookRoute,
 }

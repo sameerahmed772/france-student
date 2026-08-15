@@ -11,97 +11,152 @@ export const PAGE_SEO = {
   "/": {
     title: "Study in France: Visa, Housing & Tools | France Student Hub",
     description:
-      "The complete guide to studying in France as an international student — visas, housing, budget tools, roadmaps, and advice to live, work and stay.",
+      "Planning to study in France? Find clear help with visas, CROUS housing, tuition, budgets and the steps that come after arrival.",
   },
   "/study-in-france": {
-    title: "Study in France: Universities, Tuition & Applications",
+    title: "How to Study in France: Universities, Fees & Applications",
     description:
-      "Choose the right French university or grande école, understand tuition fees, and build an application file that holds up on Campus France, Mon Master and Parcoursup.",
+      "Make sense of French universities, grandes écoles, applications, tuition and the main platforms, including Parcoursup, Mon Master and Campus France.",
+  },
+  "/apply-to-universities": {
+    title: "Apply to Universities in France",
+    description:
+      "Shortlist French universities, compare school types and work out which application portal and deadline applies to you.",
   },
   "/country-guides": {
-    title: "Country Guides: Apply to France From Your Country",
+    title: "Country-Specific Guides to Study in France | 2026",
     description:
-      "Personalised study-in-France guides for 21 nationalities: Campus France or Études en France status, documents, financial proof, scholarships and the EU free-movement route.",
+      "Start with your home country. Find your likely application route, visa paperwork and financial-proof basics for studying in France.",
   },
   "/visa-immigration": {
     title: "France Student Visa & Residence Permit Guide",
     description:
-      "VLS-TS long-stay student visa, validation, ANEF renewal, change of status and APS explained step by step, with official France-Visas and ANEF links.",
+      "A plain-English starting point for the French student visa, VLS-TS validation, ANEF and residence-permit renewal steps.",
+  },
+  "/arrival-admin": {
+    title: "Visale, CAF, Navigo & Arrival Admin Guide",
+    description:
+      "Just arrived in France? Work through Visale, CAF, Navigo, address changes and the admin tasks students often miss.",
+  },
+  "/visa-renewal": {
+    title: "Visa Renewal & Address Change Guide for Students",
+    description:
+      "Know when to start a renewal, how ANEF fits in, and which services to update when you move or your situation changes.",
+  },
+  "/transport-aid": {
+    title: "Navigo, Student Transport Passes & Discounts",
+    description:
+      "Compare student transport options in Paris and other French cities, including Navigo and local discount schemes.",
+  },
+  "/social-security": {
+    title: "Student Social Security, CSS & Health Cover",
+    description:
+      "Get oriented on French student health cover, social security registration, CSS, mutuelle choices and keeping your details up to date.",
+  },
+  "/bank-account": {
+    title: "Opening a French Bank Account",
+    description:
+      "What students usually need to open a French bank account, receive a RIB and deal with common proof-of-address issues.",
+  },
+  "/dossier-facile": {
+    title: "DossierFacile Guide for Student Renters",
+    description:
+      "Put together a safer, more organised private-rental file with DossierFacile, Visale and the documents landlords commonly request.",
+  },
+  "/anef": {
+    title: "ANEF, VLS-TS Validation & Online Renewals",
+    description:
+      "Understand the ANEF steps for validating a VLS-TS, filing a renewal, changing an address and keeping proof of submission.",
   },
   "/housing": {
     title: "Student Housing in France: CROUS, Rent & Guarantors",
     description:
-      "Find student accommodation in France: CROUS residences, private rentals, Visale guarantor, deposits, CAF housing aid and how to avoid rental scams.",
+      "Looking for a place to live in France? Compare CROUS, private rentals, Visale and CAF housing aid without losing track of the paperwork.",
+  },
+  "/find-accommodation": {
+    title: "Find Accommodation in France",
+    description:
+      "Browse student-friendly rentals in France with rent, seller-paid middleman service fees, CAF eligibility and Visale support.",
+  },
+  "/marketplace": {
+    title: "Student Marketplace in France",
+    description:
+      "Buy and sell student items or post housing listings with admin verification, messaging and reporting built in.",
   },
   "/money": {
     title: "Student Money in France: Budgets, Banks & CAF Aid",
     description:
-      "Open a French bank account, plan a realistic monthly budget, claim CAF housing aid and prepare the financial proof required for your student visa.",
+      "Plan your student budget, banking, CAF housing aid and visa financial proof with realistic next steps for life in France.",
   },
   "/scholarships": {
     title: "Scholarships in France for International Students",
     description:
-      "Eiffel, Charpak, Erasmus+, regional and institutional funding for international students in France — who is eligible, amounts and when to apply.",
+      "Search for funding routes to study in France, from Eiffel and Erasmus+ to embassy awards, fee waivers and university support.",
+  },
+  "/dse-crous": {
+    title: "DSE & CROUS Grants and Housing Guide",
+    description:
+      "Understand DSE, CROUS grants and student housing, prepare your documents and find the right place to ask for urgent support.",
   },
   "/jobs": {
     title: "Working in France as a Student: Jobs & Alternance",
     description:
-      "Student work hours, internships, alternance contracts, contract types and post-graduation options such as the APS residence permit in France.",
+      "Get your bearings on student jobs, internships, alternance, work-hour limits and the questions to check before accepting an offer.",
   },
   "/healthcare": {
     title: "Healthcare in France for Students: Sécu & Mutuelle",
     description:
-      "Register with French social security, choose a médecin traitant, understand reimbursements, mutuelle top-up cover and campus health services.",
+      "A practical introduction to French student healthcare: social security registration, the Carte Vitale and choosing complementary cover.",
   },
   "/documents": {
     title: "French Paperwork: Translations, Apostille & Attestations",
     description:
-      "How French administration handles documents: sworn translations, apostille, attestations, appointments and how to keep a file that never gets rejected.",
+      "Make French paperwork less overwhelming: certified translations, apostilles, attestations and keeping documents ready for your next procedure.",
   },
   "/french-language": {
     title: "Learning French: DELF, DALF, TCF & Free Courses",
     description:
-      "Language requirements for French universities, DELF, DALF and TCF exams, free and low-cost courses, and a realistic plan to reach a usable level.",
+      "Find your way around DELF, DALF and TCF, then build a realistic French-learning plan for study and everyday life.",
   },
   "/crous-student-life": {
     title: "CROUS & Student Life in France: Campus Essentials",
     description:
-      "CROUS restaurants, social support, student associations, transport discounts and everyday campus life for international students in France.",
+      "See what CROUS can help with, from Resto'U meals and social support to practical ways to settle into campus life.",
   },
   "/city-guides": {
     title: "Best Student Cities in France: Rent & Cost Compared",
     description:
-      "Compare Paris, Lyon, Toulouse, Lille and more on rent, monthly budget, transport and student life to pick the right French city for your studies.",
+      "Compare French student cities by rent, living costs, housing pressure and campus feel before choosing where to apply.",
   },
   "/news": {
-    title: "France Student News: Visa, CROUS & Fee Updates",
+    title: "France Student Updates: Visa, CROUS & Fee Notes",
     description:
-      "Tracked updates that affect international students in France — visa procedures, housing, fees and deadlines — each with impact level and official source.",
+      "Read editorial notes about visa, housing, fees and deadlines, with context and official sources to verify before acting.",
   },
   "/tools": {
     title: "Free Tools for Students in France: Budget & Roadmap",
     description:
-      "Budget calculator, personalised roadmap builder, application checklist, timeline, document checker, university finder and scholarship matcher — all free.",
+      "Use practical planning tools for France: budget and CAF estimates, checklists, timelines, a university finder and a personal roadmap.",
   },
   "/help": {
     title: "I Have a Problem: Student Support in France",
     description:
-      "Stuck with a refused visa, no housing, blocked bank account or missing documents? Find the right support service in France and what to do next.",
+      "Stuck with housing, CAF, a visa question or another student problem? Start with clear options and trusted support routes.",
   },
   "/contact": {
     title: "Contact & Get Guidance | France Student Hub",
     description:
-      "Ask a free question, book a 1:1 call or have your full French application file reviewed. Personal guidance for international students moving to France.",
+      "Tell us where you are stuck with your France plans. Ask a question or choose the guidance support that fits your next step.",
   },
   "/legal": {
     title: "Legal Notice & Disclaimer | France Student Hub",
     description:
-      "How France Student Hub sources and dates its information, what it is not (legal or immigration advice), external links and how to request a correction.",
+      "How France Student Hub checks and dates information, uses external links and handles corrections. This site does not provide legal or immigration advice.",
   },
   "/auth": {
     title: "Sign In or Create Your Account | France Student Hub",
     description:
-      "Create a free France Student Hub account to save your roadmap, checklist and budget, and to follow your guidance requests in one place.",
+      "Create an account to keep your roadmap, checklist, budget and student-planning progress in one place.",
   },
 } as const satisfies Record<string, PageSeo>;
 
@@ -118,4 +173,37 @@ export function pageMeta(path: SeoPath) {
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary_large_image" },
   ];
+}
+
+export function routeSeo(path: SeoPath, opts?: { noIndex?: boolean }) {
+  const meta = pageMeta(path);
+  if (!opts?.noIndex) return { meta };
+  return {
+    meta: [...meta, { name: "robots", content: "noindex,follow" }],
+  };
+}
+
+export function countrySeo(country: {
+  name: string;
+  slug: string;
+  region: string;
+  campusFrance: string;
+  language: string;
+}) {
+  const title = `France student guide for ${country.name} | France Student Hub`;
+  const description = `Thinking about studying in France from ${country.name}? Start with the application route, visa paperwork, funding proof and documents that are likely to matter.`;
+
+  return {
+    meta: [
+      { title },
+      { name: "description", content: description },
+      { property: "og:title", content: title },
+      { property: "og:description", content: description },
+      { property: "og:type", content: "article" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "robots", content: "index,follow" },
+      { name: "language", content: "en" },
+    ],
+    links: [{ rel: "canonical", href: `/country/${country.slug}` }],
+  };
 }

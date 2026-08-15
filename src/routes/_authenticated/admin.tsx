@@ -10,6 +10,8 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { SettingsEditor } from "@/components/admin/SettingsEditor";
 import { AdminAccess } from "@/components/admin/AdminAccess";
+import { AccommodationManager } from "@/components/admin/AccommodationManager";
+import { MarketplaceAdmin } from "@/components/admin/MarketplaceAdmin";
 import { AuthActivityLog } from "@/components/admin/AuthActivityLog";
 import { Input } from "@/components/ui/input";
 import { supabase } from "@/integrations/supabase/client";
@@ -197,6 +199,8 @@ function AdminPage() {
           <TabsTrigger value="subscribers">Subscribers ({subscribers.length})</TabsTrigger>
           <TabsTrigger value="activity">Auth activity</TabsTrigger>
           <TabsTrigger value="access">Admin access</TabsTrigger>
+          <TabsTrigger value="housing">Accommodation</TabsTrigger>
+          <TabsTrigger value="marketplace">Marketplace</TabsTrigger>
           <TabsTrigger value="settings">Key figures</TabsTrigger>
         </TabsList>
 
@@ -361,6 +365,14 @@ function AdminPage() {
 
         <TabsContent value="settings">
           <SettingsEditor />
+        </TabsContent>
+
+        <TabsContent value="housing">
+          <AccommodationManager />
+        </TabsContent>
+
+        <TabsContent value="marketplace">
+          <MarketplaceAdmin />
         </TabsContent>
       </Tabs>
     </div>

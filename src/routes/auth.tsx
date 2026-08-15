@@ -12,6 +12,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { absoluteUrl } from "@/lib/deployment";
+import { routeSeo } from "@/lib/seo";
 import {
   cooldownRemaining,
   lastEmailDelivery,
@@ -21,23 +22,11 @@ import {
   type EmailDelivery,
 } from "@/lib/auth-activity";
 
-const DESC =
-  "Create a free France Student Hub account to save your roadmap, budget, checklist and document progress across devices.";
-
 /** Accounts created with this address receive the admin role automatically. */
 const ADMIN_EMAIL = "yafemedo@gmail.com";
 
 export const Route = createFileRoute("/auth")({
-  head: () => ({
-    meta: [
-      { title: "Sign in or create an account | France Student Hub" },
-      { name: "description", content: DESC },
-      { property: "og:title", content: "Sign in | France Student Hub" },
-      { property: "og:description", content: DESC },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: () => routeSeo("/auth", { noIndex: true }),
   component: AuthPage,
 });
 
@@ -362,19 +351,18 @@ function AuthPage() {
               <MailCheck className="size-5" /> Verify your email
             </CardTitle>
             <CardDescription>
-              We emailed {email}. The fastest way to activate the account is to click the
-              <strong> confirmation link</strong> in that email — you&rsquo;ll be signed in automatically.
+              We emailed {email} a <strong>6-digit verification code</strong>. Enter the newest code below to activate
+              your account. The email also includes a confirmation link as a fallback.
             </CardDescription>
           </CardHeader>
           <CardContent>
             <SignupChecklist step={1} />
             <p className="mb-4 rounded-md bg-muted p-3 text-xs text-muted-foreground">
-              The default mail sender only includes the confirmation link. If your email also shows a 6-digit code, you
-              can type it here instead.
+              For security, use only the newest code. Sending a new code makes any earlier one invalid.
             </p>
             <form className="space-y-4" onSubmit={verifyCode}>
               <div className="space-y-2">
-                <Label htmlFor="otp">Verification code (if your email shows one)</Label>
+                <Label htmlFor="otp">6-digit verification code</Label>
                 <Input
                   id="otp"
                   inputMode="numeric"

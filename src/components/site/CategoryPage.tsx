@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { CATEGORY_PAGES, getLatestUpdates, getRelatedGuides } from "@/lib/content";
 import { PageHero } from "./PageHero";
+import { FaqStructuredData } from "./FaqStructuredData";
 import {
   ChecklistCard,
   LatestUpdates,
@@ -28,6 +29,8 @@ export function CategoryPage({ slug, children }: { slug: keyof typeof CATEGORY_P
         <VerifyNotice />
       </PageHero>
 
+      <FaqStructuredData faqs={data.faqs} />
+
       {children}
 
       {data.topics.length > 0 ? (
@@ -35,7 +38,7 @@ export function CategoryPage({ slug, children }: { slug: keyof typeof CATEGORY_P
           <SectionHeading
             eyebrow="Guides"
             title={`Key topics in ${data.title.toLowerCase()}`}
-            description="Each guide follows the same pattern: summary, step-by-step sections, checklists, warnings and an official source with a verification date."
+            description="Each topic gives you the essentials, what to prepare and an official source to check before you act."
           />
           <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {data.topics.map((topic) => (
@@ -44,6 +47,39 @@ export function CategoryPage({ slug, children }: { slug: keyof typeof CATEGORY_P
           </div>
         </Section>
       ) : null}
+
+      <Section>
+        <SectionHeading
+          eyebrow="Use this guide"
+          title={`How to work through ${data.title.toLowerCase()}`}
+          description="Start with the decisions that affect your route, get your documents in order, then confirm the latest rule with the official source before submitting or paying for anything."
+        />
+        <div className="mt-8 grid gap-5 md:grid-cols-3">
+          {[
+            {
+              number: "01",
+              title: "Orient yourself",
+              body: data.topics[0]?.description ?? data.summary,
+            },
+            {
+              number: "02",
+              title: "Prepare deliberately",
+              body: "Use the checklist to organise documents, dates and decisions before you start a time-sensitive step.",
+            },
+            {
+              number: "03",
+              title: "Verify before acting",
+              body: "Use the dated official links on this page to confirm the process for your nationality, institution and situation.",
+            },
+          ].map((step) => (
+            <article key={step.number} className="rounded-2xl border border-border bg-card p-5 shadow-card">
+              <p className="text-xs font-bold tracking-[0.16em] text-brand">{step.number}</p>
+              <h3 className="mt-3 text-lg font-semibold">{step.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{step.body}</p>
+            </article>
+          ))}
+        </div>
+      </Section>
 
       <Section muted>
         <div className="grid gap-8 lg:grid-cols-[1fr_1.1fr] lg:items-start">

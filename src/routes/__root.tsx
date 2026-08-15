@@ -87,7 +87,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         name: "description",
         content:
-          "The complete guide to studying in France as an international student — visas, housing, budget tools, roadmaps, and advice to live, work and stay.",
+          "Planning to study in France? Find clear help with visas, housing, budgets, paperwork and the next steps after you arrive.",
       },
       { property: "og:site_name", content: "France Student Hub" },
       { property: "og:type", content: "website" },

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
-import { ChevronDown, LayoutDashboard, Menu, Search, Sparkles } from "lucide-react";
+import { ChevronDown, LayoutDashboard, Menu, Search } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
@@ -12,7 +12,6 @@ import {
 } from "@/components/ui/accordion";
 import { NAV_GROUPS, SITE } from "@/lib/content";
 import { cn } from "@/lib/utils";
-import { RoadmapDialog } from "@/components/tools/RoadmapDialog";
 import logoMark from "@/assets/logo-mark.png";
 import { SearchDialog } from "./SearchDialog";
 import { ThemeToggle } from "./ThemeToggle";
@@ -164,6 +163,10 @@ export function Header() {
             <AccountMenu />
 
             <Button asChild variant="outline" className="hidden xl:inline-flex">
+              <Link to="/marketplace">Marketplace</Link>
+            </Button>
+
+            <Button asChild variant="outline" className="hidden xl:inline-flex">
               <Link to="/planner">
                 <LayoutDashboard className="size-4" aria-hidden="true" />
                 My plan
@@ -173,13 +176,6 @@ export function Header() {
             <Button asChild variant="outline" className="hidden md:inline-flex">
               <Link to="/contact">Get guidance</Link>
             </Button>
-
-            <RoadmapDialog>
-              <Button className="hidden bg-brand-gradient text-brand-foreground shadow-card hover:opacity-95 sm:inline-flex">
-                <Sparkles className="size-4" aria-hidden="true" />
-                Build my roadmap
-              </Button>
-            </RoadmapDialog>
 
             <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
               <SheetTrigger asChild>
@@ -220,7 +216,10 @@ export function Header() {
                       </AccordionItem>
                     ))}
                   </Accordion>
-                  <Button asChild variant="outline" className="mt-6 w-full">
+                  <Button asChild variant="outline" className="mt-3 w-full">
+                    <Link to="/marketplace">Marketplace</Link>
+                  </Button>
+                  <Button asChild variant="outline" className="mt-3 w-full">
                     <Link to="/planner">
                       <LayoutDashboard className="size-4" aria-hidden="true" />
                       My student command center
@@ -232,12 +231,6 @@ export function Header() {
                   <Button asChild variant="outline" className="mt-3 w-full">
                     <Link to="/account">My account</Link>
                   </Button>
-                  <RoadmapDialog>
-                    <Button className="mt-3 w-full bg-brand-gradient text-brand-foreground">
-                      <Sparkles className="size-4" aria-hidden="true" />
-                      Build my roadmap
-                    </Button>
-                  </RoadmapDialog>
                 </div>
               </SheetContent>
             </Sheet>

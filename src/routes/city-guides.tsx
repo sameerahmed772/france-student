@@ -17,22 +17,12 @@ import {
   SectionHeading,
   SourcePolicyBlock,
 } from "@/components/site/primitives";
+import { FaqStructuredData } from "@/components/site/FaqStructuredData";
 import { CATEGORY_PAGES, CITIES, getLatestUpdates, getRelatedGuides } from "@/lib/content";
-
-const DESC =
-  "Compare French student cities: indicative rent, monthly budget, housing pressure, student population and campus atmosphere.";
+import { routeSeo } from "@/lib/seo";
 
 export const Route = createFileRoute("/city-guides")({
-  head: () => ({
-    meta: [
-      { title: "City Guides | France Student Hub" },
-      { name: "description", content: DESC },
-      { property: "og:title", content: "City Guides | France Student Hub" },
-      { property: "og:description", content: DESC },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: () => routeSeo("/city-guides"),
   component: CityGuides,
 });
 
@@ -42,16 +32,21 @@ const PRESSURE_STYLES: Record<string, string> = {
   Moderate: "bg-success/15 text-success",
 };
 
+const REGIONS = ["All regions", ...new Set(CITIES.map((city) => city.region))];
+
 function CityGuides() {
   const [query, setQuery] = useState("");
+  const [region, setRegion] = useState("All regions");
   const data = CATEGORY_PAGES["city-guides"]!;
 
   const results = useMemo(
     () =>
-      CITIES.filter((c) =>
-        (c.name + c.region + c.note).toLowerCase().includes(query.trim().toLowerCase()),
-      ),
-    [query],
+      CITIES.filter((c) => {
+        const search = (c.name + c.region + c.note).toLowerCase().includes(query.trim().toLowerCase());
+        const regionMatch = region === "All regions" || c.region === region;
+        return search && regionMatch;
+      }),
+    [query, region],
   );
 
   return (
@@ -68,21 +63,38 @@ function CityGuides() {
         </VerifyNotice>
       </PageHero>
 
+      <FaqStructuredData faqs={data.faqs} />
+
       <Section>
         <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
           <SectionHeading eyebrow="Compare" title="French student cities" />
-          <div className="relative w-full md:max-w-xs">
-            <Search
-              className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
-              aria-hidden="true"
-            />
-            <Input
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search a city"
-              aria-label="Search a city"
-              className="pl-10"
-            />
+          <div className="flex w-full flex-col gap-3 md:max-w-2xl md:flex-row">
+            <div className="relative w-full">
+              <Search
+                className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
+                aria-hidden="true"
+              />
+              <Input
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="Search a city or note"
+                aria-label="Search a city or note"
+                className="pl-10"
+              />
+            </div>
+            <div className="flex flex-wrap gap-2">
+              {REGIONS.map((item) => (
+                <Button
+                  key={item}
+                  type="button"
+                  variant={region === item ? "default" : "outline"}
+                  size="sm"
+                  onClick={() => setRegion(item)}
+                >
+                  {item}
+                </Button>
+              ))}
+            </div>
           </div>
         </div>
 
@@ -90,10 +102,16 @@ function CityGuides() {
           <div className="mt-10">
             <EmptyState
               title="No city matches that search"
-              description="Try another name, or clear the search to compare all ten cities."
+              description="Try another name, change the region filter, or clear the search to compare all cities."
               action={
-                <Button variant="outline" onClick={() => setQuery("")}>
-                  Clear search
+                <Button
+                  variant="outline"
+                  onClick={() => {
+                    setQuery("");
+                    setRegion("All regions");
+                  }}
+                >
+                  Clear filters
                 </Button>
               }
             />

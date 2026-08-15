@@ -8,22 +8,11 @@ import { Input } from "@/components/ui/input";
 import { PageHero } from "@/components/site/PageHero";
 import { VerifyNotice, EmptyState, Section, SourcePolicyBlock } from "@/components/site/primitives";
 import { NEWS, type NewsCategory } from "@/lib/content";
+import { routeSeo } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 
-const DESC =
-  "A dated timeline of what changed for international students in France: immigration, visa, CAF, CROUS, universities, tuition, housing and jobs.";
-
 export const Route = createFileRoute("/news")({
-  head: () => ({
-    meta: [
-      { title: "Student News & Updates | France Student Hub" },
-      { name: "description", content: DESC },
-      { property: "og:title", content: "Student News & Updates | France Student Hub" },
-      { property: "og:description", content: DESC },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: () => routeSeo("/news"),
   component: NewsPage,
 });
 
@@ -63,19 +52,23 @@ function NewsPage() {
     <>
       <PageHero
         eyebrow="Updates"
-        title="What changed?"
-        summary="A running timeline of changes that affect international students, with impact level, who is affected and the official source."
+        title="Student updates and source notes"
+        summary="Editorial summaries of changes that may affect international students, with impact level, review date and an official source to check."
         crumbs={[{ label: "Student News & Updates" }]}
       >
         <VerifyNotice>
-          Entries are summaries of tracked changes. They are
-          not real announcements.
+          These are editorial source notes, not official announcements. Confirm the current rule at
+          the linked source before acting.
         </VerifyNotice>
       </PageHero>
 
       <Section>
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-          <div className="flex flex-wrap gap-2" role="group" aria-label="Filter updates by category">
+          <div
+            className="flex flex-wrap gap-2"
+            role="group"
+            aria-label="Filter updates by category"
+          >
             {CATEGORIES.map((c) => (
               <button
                 key={c}
@@ -84,7 +77,9 @@ function NewsPage() {
                 aria-pressed={category === c}
                 className={cn(
                   "rounded-full border border-border px-3.5 py-1.5 text-sm font-medium transition-colors",
-                  category === c ? "bg-brand-gradient text-brand-foreground" : "bg-card hover:bg-secondary",
+                  category === c
+                    ? "bg-brand-gradient text-brand-foreground"
+                    : "bg-card hover:bg-secondary",
                 )}
               >
                 {c}
@@ -131,7 +126,12 @@ function NewsPage() {
                     <Badge variant="secondary" className="bg-brand-soft text-brand">
                       {n.category}
                     </Badge>
-                    <span className={cn("rounded-full border px-2.5 py-0.5 text-xs font-medium", IMPACT_STYLES[n.impact])}>
+                    <span
+                      className={cn(
+                        "rounded-full border px-2.5 py-0.5 text-xs font-medium",
+                        IMPACT_STYLES[n.impact],
+                      )}
+                    >
                       {n.impact} impact
                     </span>
                     <Badge variant="outline" className="border-border text-xs">
@@ -142,11 +142,15 @@ function NewsPage() {
                   <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{n.summary}</p>
                   <dl className="mt-4 grid gap-3 sm:grid-cols-2">
                     <div className="rounded-xl bg-secondary/70 px-4 py-3">
-                      <dt className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Who is affected</dt>
+                      <dt className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                        Who is affected
+                      </dt>
                       <dd className="mt-1 text-sm">{n.affected}</dd>
                     </div>
                     <div className="rounded-xl bg-secondary/70 px-4 py-3">
-                      <dt className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Official source</dt>
+                      <dt className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                        Official source
+                      </dt>
                       <dd className="mt-1 text-sm">
                         <a
                           href={n.sourceUrl}

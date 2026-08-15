@@ -34,7 +34,7 @@ import {
 } from "@/lib/content";
 
 const DESC =
-  "The complete guide to studying in France as an international student — visas, housing, budget tools, roadmaps, and advice to live, work and stay.";
+  "Planning to study in France? Find clear help with visas, housing, budgets, paperwork and the next steps after you arrive.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -74,12 +74,12 @@ function Index() {
           <div className="max-w-3xl space-y-6">
             <Eyebrow>France for international students</Eyebrow>
             <h1 className="text-balance text-4xl font-semibold leading-[1.05] md:text-6xl">
-              Everything you need to{" "}
-              <span className="text-gradient-brand">study, live, work and stay</span> in France.
+              A clearer way to{" "}
+              <span className="text-gradient-brand">study, live, work and settle</span> in France.
             </h1>
             <p className="text-pretty text-lg leading-relaxed text-muted-foreground md:text-xl">
-              Clear, dated and sourced guidance across visas, housing, money, health and
-              administration — plus tools that turn it into a personal plan.
+              Clear guidance for visas, housing, money, health and paperwork, with sources to
+              check and tools that help you make a plan.
             </p>
 
             <form
@@ -129,6 +129,46 @@ function Index() {
           </div>
         </div>
       </section>
+
+      <Section>
+        <SectionHeading
+          eyebrow="Marketplace"
+          title="Accommodation and buy/sell"
+          description="Browse public listings first, then create an account if you want to post or chat. Admin approval is required before a listing goes live."
+          action={
+            <Button asChild variant="outline">
+              <Link to="/marketplace">
+                Open marketplace
+                <ArrowRight className="size-4" aria-hidden="true" />
+              </Link>
+            </Button>
+          }
+        />
+        <div className="mt-10 grid gap-5 md:grid-cols-2">
+          <Card className="border-border bg-card shadow-card">
+            <CardHeader>
+              <CardTitle className="text-lg">Find housing</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-3 text-sm leading-relaxed text-muted-foreground">
+              <p>Student rentals, room shares and accommodation offers, with CAF, Visale and domicile details.</p>
+              <Button asChild variant="outline" className="w-full">
+                <Link to="/find-accommodation">Browse accommodation</Link>
+              </Button>
+            </CardContent>
+          </Card>
+          <Card className="border-border bg-card shadow-card">
+            <CardHeader>
+              <CardTitle className="text-lg">Buy and sell</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-3 text-sm leading-relaxed text-muted-foreground">
+              <p>Furniture, phones, bikes and student essentials. Users must be verified by admin first.</p>
+              <Button asChild variant="outline" className="w-full">
+                <Link to="/marketplace">Post or search listings</Link>
+              </Button>
+            </CardContent>
+          </Card>
+        </div>
+      </Section>
 
       {/* Journeys */}
       <Section>

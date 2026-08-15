@@ -1,25 +1,14 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, MapPin } from "lucide-react";
+import { ArrowRight, MapPin, Search } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { CategoryPage } from "@/components/site/CategoryPage";
 import { Section } from "@/components/site/primitives";
 import { SERVICES } from "@/lib/content";
-
-const DESC =
-  "CROUS, Visale, DossierFacile, proof of address, attestation d'hébergement and domiciliation for international students in France.";
+import { routeSeo } from "@/lib/seo";
 
 export const Route = createFileRoute("/housing")({
-  head: () => ({
-    meta: [
-      { title: "Housing & Domiciliation | France Student Hub" },
-      { name: "description", content: DESC },
-      { property: "og:title", content: "Housing & Domiciliation | France Student Hub" },
-      { property: "og:description", content: DESC },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: () => routeSeo("/housing"),
   component: Page,
 });
 
@@ -39,6 +28,12 @@ function Page() {
                 <Link to="/help">
                   Open the service directory
                   <ArrowRight className="size-4" aria-hidden="true" />
+                </Link>
+              </Button>
+              <Button asChild variant="outline" size="lg">
+                <Link to="/find-accommodation">
+                  Find accommodation
+                  <Search className="size-4" aria-hidden="true" />
                 </Link>
               </Button>
             </div>

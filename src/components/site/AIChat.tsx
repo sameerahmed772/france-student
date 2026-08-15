@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { Link } from "@tanstack/react-router";
-import { AlertTriangle, Bot, MessageSquare, Send, Sparkles, User, X } from "lucide-react";
+import { AlertTriangle, Bot, MessageSquare, RotateCcw, Send, Sparkles, User, X } from "lucide-react";
 import ReactMarkdown from "react-markdown";
 
 import { Button } from "@/components/ui/button";
@@ -18,13 +18,16 @@ type Message = { role: "user" | "assistant"; content: string; sources?: string[]
 const GREETING: Message = {
   role: "assistant",
   content:
-    "Hi! I'm the France Student Hub assistant. Ask me about visas, housing, budgets, scholarships or your country's application route — I answer from the guides published on this site.",
+    "Hi, I can help you find your next step for studying and living in France. Ask about visas, housing, budgets, scholarships or your country route, and I’ll point you to the relevant guides.",
 };
 
 const SUGGESTIONS = [
   "How do I validate my VLS-TS?",
   "What budget do I need in Lyon?",
   "Which scholarships fit a Master's student?",
+  "How do Visale and DossierFacile work together?",
+  "What should I do in my first week in France?",
+  "How do I renew my student residence permit?",
 ];
 
 export function AIChat() {
@@ -84,10 +87,15 @@ export function AIChat() {
     }
   }
 
+  function resetChat() {
+    setMessages([GREETING]);
+    setInput("");
+  }
+
   return (
     <div className="fixed bottom-5 right-5 z-50 flex flex-col items-end print:hidden">
       {open ? (
-        <Card className="mb-3 flex w-[min(400px,calc(100vw-2.5rem))] flex-col border-border bg-card shadow-lift">
+        <Card className="animate-in fade-in zoom-in-95 mb-3 flex w-[min(400px,calc(100vw-2.5rem))] flex-col border-border bg-card shadow-lift duration-200">
           <CardHeader className="flex flex-row items-center justify-between gap-2 border-b border-border/70 px-4 py-3">
             <div className="flex items-center gap-2.5">
               <span className="flex size-9 items-center justify-center rounded-xl bg-brand-gradient text-brand-foreground">
@@ -95,12 +103,19 @@ export function AIChat() {
               </span>
               <div>
                 <CardTitle className="text-sm">Hub assistant</CardTitle>
-                <p className="text-xs text-muted-foreground">Answers from this site's guides</p>
+                <p className="text-xs text-muted-foreground">Clear answers, linked to the relevant guides</p>
               </div>
             </div>
-            <Button variant="ghost" size="icon" className="size-8" onClick={() => setOpen(false)} aria-label="Close chat">
-              <X className="size-4" aria-hidden="true" />
-            </Button>
+            <div className="flex items-center gap-1">
+              {messages.length > 1 ? (
+                <Button variant="ghost" size="icon" className="size-8" onClick={resetChat} aria-label="Start a new chat">
+                  <RotateCcw className="size-3.5" aria-hidden="true" />
+                </Button>
+              ) : null}
+              <Button variant="ghost" size="icon" className="size-8" onClick={() => setOpen(false)} aria-label="Close chat">
+                <X className="size-4" aria-hidden="true" />
+              </Button>
+            </div>
           </CardHeader>
 
           <CardContent className="p-0">
@@ -151,8 +166,8 @@ export function AIChat() {
                             <p className="flex items-start gap-1.5 rounded-lg border border-warning/40 bg-warning/10 px-2.5 py-2 text-[11px] leading-relaxed text-foreground/80">
                               <AlertTriangle className="mt-0.5 size-3 shrink-0 text-warning" aria-hidden="true" />
                               <span>
-                                General information only — not legal, immigration or medical advice, and details can
-                                change. Confirm with the official source, or{" "}
+                                This is general information, not legal, immigration or medical advice. Requirements
+                                can change, so check the official source or{" "}
                                 <a href={`mailto:${CONTACT_EMAIL}`}>email us</a> for personal guidance.
                               </span>
                             </p>
@@ -166,7 +181,9 @@ export function AIChat() {
                 ))}
 
                 {messages.length === 1 ? (
-                  <div className="flex flex-wrap gap-2 pt-1">
+                  <div className="space-y-2 pt-1">
+                    <p className="text-xs font-medium text-muted-foreground">Popular starting points</p>
+                    <div className="flex flex-wrap gap-2">
                     {SUGGESTIONS.map((s) => (
                       <button
                         key={s}
@@ -177,6 +194,7 @@ export function AIChat() {
                         {s}
                       </button>
                     ))}
+                    </div>
                   </div>
                 ) : null}
 
@@ -207,7 +225,7 @@ export function AIChat() {
               <Input
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
-                placeholder="Ask about visas, housing, budget…"
+                placeholder="Ask about your next step…"
                 aria-label="Ask the assistant a question"
                 className="h-9"
               />

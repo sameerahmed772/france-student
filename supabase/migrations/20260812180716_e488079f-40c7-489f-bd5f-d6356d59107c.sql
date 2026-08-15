@@ -17,8 +17,8 @@ CREATE POLICY "Users leave feedback as themselves"
 
 -- 2) ai_questions: let users insert and read their own rows
 CREATE POLICY "Users insert own ai questions"
-  ON public.ai_questions FOR INSERT TO authenticated
-  WITH CHECK (user_id IS NULL OR auth.uid() = user_id);
+  ON public.ai_questions FOR INSERT TO authenticated -- Changed
+  WITH CHECK (auth.uid() = user_id);
 CREATE POLICY "Anonymous insert ai questions"
   ON public.ai_questions FOR INSERT TO anon
   WITH CHECK (user_id IS NULL);

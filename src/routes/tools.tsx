@@ -23,22 +23,12 @@ import { TimelineTool } from "@/components/tools/TimelineTool";
 import { DocumentChecker } from "@/components/tools/DocumentChecker";
 import { UniversityFinder } from "@/components/tools/UniversityFinder";
 import { ScholarshipFinder } from "@/components/tools/ScholarshipFinder";
+import { CafCalculator } from "@/components/tools/CafCalculator";
 import { TOOLS } from "@/lib/content";
-
-const DESC =
-  "Free front-end tools for international students in France: budget calculator, roadmap builder, checklists, timelines and finders.";
+import { routeSeo } from "@/lib/seo";
 
 export const Route = createFileRoute("/tools")({
-  head: () => ({
-    meta: [
-      { title: "Tools & Calculators | France Student Hub" },
-      { name: "description", content: DESC },
-      { property: "og:title", content: "Tools & Calculators | France Student Hub" },
-      { property: "og:description", content: DESC },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: () => routeSeo("/tools"),
   component: ToolsPage,
 });
 
@@ -114,6 +104,17 @@ function ToolsPage() {
         />
         <div className="mt-10">
           <BudgetCalculator />
+        </div>
+      </Section>
+
+      <Section id="caf">
+        <SectionHeading
+          eyebrow="Live tool"
+          title="CAF housing-aid estimator"
+          description="A quick estimate of what CAF housing support could look like after you arrive in France."
+        />
+        <div className="mt-10">
+          <CafCalculator />
         </div>
       </Section>
 

@@ -2,21 +2,10 @@ import { createFileRoute } from "@tanstack/react-router";
 
 import { PageHero } from "@/components/site/PageHero";
 import { Section, SourcePolicyBlock } from "@/components/site/primitives";
-
-const DESC =
-  "Legal notice, editorial disclaimer and source policy for France Student Hub, an independent information project for international students.";
+import { routeSeo } from "@/lib/seo";
 
 export const Route = createFileRoute("/legal")({
-  head: () => ({
-    meta: [
-      { title: "Legal & Disclaimer | France Student Hub" },
-      { name: "description", content: DESC },
-      { property: "og:title", content: "Legal & Disclaimer | France Student Hub" },
-      { property: "og:description", content: DESC },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: () => routeSeo("/legal"),
   component: LegalPage,
 });
 

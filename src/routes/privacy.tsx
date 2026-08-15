@@ -2,21 +2,10 @@ import { createFileRoute } from "@tanstack/react-router";
 
 import { PageHero } from "@/components/site/PageHero";
 import { Section } from "@/components/site/primitives";
-
-const DESC =
-  "How France Student Hub collects, uses and protects personal data under the GDPR and the French Data Protection Act, including your rights and how to exercise them.";
+import { routeSeo } from "@/lib/seo";
 
 export const Route = createFileRoute("/privacy")({
-  head: () => ({
-    meta: [
-      { title: "Privacy Policy (GDPR) | France Student Hub" },
-      { name: "description", content: DESC },
-      { property: "og:title", content: "Privacy Policy (GDPR) | France Student Hub" },
-      { property: "og:description", content: DESC },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: () => routeSeo("/privacy"),
   component: PrivacyPage,
 });
 

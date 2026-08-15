@@ -19,22 +19,11 @@ import {
   WarningCard,
 } from "@/components/site/primitives";
 import { PROBLEMS, SERVICES, getLatestUpdates } from "@/lib/content";
+import { routeSeo } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 
-const DESC =
-  "Stuck? Scenario-based help for visa refusals, housing emergencies, guarantors, CAF and social security, plus a searchable directory of student support services.";
-
 export const Route = createFileRoute("/help")({
-  head: () => ({
-    meta: [
-      { title: "I Have a Problem | France Student Hub" },
-      { name: "description", content: DESC },
-      { property: "og:title", content: "I Have a Problem | France Student Hub" },
-      { property: "og:description", content: DESC },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: () => routeSeo("/help"),
   component: HelpPage,
 });
 

@@ -2,21 +2,10 @@ import { createFileRoute } from "@tanstack/react-router";
 
 import { PageHero } from "@/components/site/PageHero";
 import { Section } from "@/components/site/primitives";
-
-const DESC =
-  "Terms of use and conditions of sale for France Student Hub guidance services, including pricing, the 14-day right of withdrawal, legal guarantees and dispute resolution under French and EU consumer law.";
+import { routeSeo } from "@/lib/seo";
 
 export const Route = createFileRoute("/terms")({
-  head: () => ({
-    meta: [
-      { title: "Terms & Conditions of Sale | France Student Hub" },
-      { name: "description", content: DESC },
-      { property: "og:title", content: "Terms & Conditions of Sale | France Student Hub" },
-      { property: "og:description", content: DESC },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: () => routeSeo("/terms"),
   component: TermsPage,
 });
 

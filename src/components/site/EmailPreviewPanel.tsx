@@ -1,22 +1,19 @@
 import { useState } from "react";
 import { CheckCircle2, Loader2, Mail, Send, XCircle } from "lucide-react";
 import { toast } from "sonner";
-import { z } from "zod";
 
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { supabase } from "@/integrations/supabase/client";
 import { absoluteUrl } from "@/lib/deployment";
+import { useAuth } from "@/hooks/useAuth";
+import { OWNER_EMAIL } from "@/lib/account-status.functions";
 import {
   cooldownRemaining,
   logAuthActivity,
   recordEmailSent,
   startCooldown,
 } from "@/lib/auth-activity";
-
-const emailSchema = z.string().trim().email({ message: "Enter a valid email address" }).max(255);
 
 /** Sender + subject reference: what the mailbox shows today vs. once a domain is connected. */
 const SENDERS = {
@@ -52,18 +49,19 @@ function TestResult({ result }: { result: { ok: boolean; message: string } }) {
 }
 
 function SendTestEmail() {
-  const [email, setEmail] = useState("");
+  const { user } = useAuth();
   const [busy, setBusy] = useState<TestKind | null>(null);
   const [result, setResult] = useState<{ ok: boolean; message: string } | null>(null);
 
+  const isOwner = user?.email?.trim().toLowerCase() === OWNER_EMAIL;
+
   async function sendTest(kind: TestKind) {
-    const parsed = emailSchema.safeParse(email);
-    if (!parsed.success) {
-      toast.error(parsed.error.issues[0]?.message ?? "Enter a valid email address");
+    if (!isOwner) {
+      toast.error("Only the verified site owner can send email tests.");
       return;
     }
-    const address = parsed.data;
-    const key = `${kind}:${address.toLowerCase()}`;
+    const address = OWNER_EMAIL;
+    const key = `${kind}:${address}`;
     const wait = cooldownRemaining(key);
     if (wait > 0) {
       toast.error(`Please wait ${wait}s before sending another test to this address.`);
@@ -108,30 +106,48 @@ function SendTestEmail() {
     <div className="rounded-md border border-border p-4">
       <p className="text-sm font-medium">Send a test email to your own inbox</p>
       <p className="mt-1 text-sm text-muted-foreground">
-        Confirms that verification and password reset messages actually reach you. Nothing is charged and no account is
-        created — we simply re-send the real message to the address below.
+        This diagnostic is restricted to the verified site owner. It cannot be used to create an
+        account or send test messages to another person.
       </p>
-      <div className="mt-3 space-y-2">
-        <Label htmlFor="test-email">Your email address</Label>
-        <Input
-          id="test-email"
-          type="email"
-          autoComplete="email"
-          placeholder="you@example.com"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-        />
-      </div>
-      <div className="mt-3 flex flex-wrap gap-2">
-        <Button variant="outline" size="sm" disabled={busy !== null} onClick={() => void sendTest("code")}>
-          {busy === "code" ? <Loader2 className="size-4 animate-spin" /> : <Send className="size-4" />}
-          Test verification email
-        </Button>
-        <Button variant="outline" size="sm" disabled={busy !== null} onClick={() => void sendTest("reset")}>
-          {busy === "reset" ? <Loader2 className="size-4 animate-spin" /> : <Send className="size-4" />}
-          Test password reset email
-        </Button>
-      </div>
+      {isOwner ? (
+        <>
+          <p className="mt-3 rounded-md bg-secondary px-3 py-2 text-sm">
+            Test recipient: <span className="font-medium">{OWNER_EMAIL}</span>
+          </p>
+          <div className="mt-3 flex flex-wrap gap-2">
+            <Button
+              variant="outline"
+              size="sm"
+              disabled={busy !== null}
+              onClick={() => void sendTest("code")}
+            >
+              {busy === "code" ? (
+                <Loader2 className="size-4 animate-spin" />
+              ) : (
+                <Send className="size-4" />
+              )}
+              Test verification email
+            </Button>
+            <Button
+              variant="outline"
+              size="sm"
+              disabled={busy !== null}
+              onClick={() => void sendTest("reset")}
+            >
+              {busy === "reset" ? (
+                <Loader2 className="size-4 animate-spin" />
+              ) : (
+                <Send className="size-4" />
+              )}
+              Test password reset email
+            </Button>
+          </div>
+        </>
+      ) : (
+        <p className="mt-3 rounded-md bg-secondary px-3 py-2 text-sm text-muted-foreground">
+          Sign in with the verified site-owner account to access email diagnostics.
+        </p>
+      )}
       {result ? <TestResult result={result} /> : null}
     </div>
   );
@@ -146,8 +162,9 @@ export function EmailPreviewPanel({ className }: { className?: string }) {
         <div>
           <CardTitle className="text-base">What our emails look like</CardTitle>
           <CardDescription className="mt-1 text-sm">
-            Messages are sent today by the default no-reply mail service, so they are plain and carry no France Student
-            Hub branding. Once a sender domain is connected, the same two emails arrive branded with a 6-digit code.
+            Messages are sent today by the default no-reply mail service, so they are plain and
+            carry no France Student Hub branding. Once a sender domain is connected, the same two
+            emails arrive branded with a 6-digit code.
           </CardDescription>
         </div>
       </CardHeader>
@@ -163,7 +180,9 @@ export function EmailPreviewPanel({ className }: { className?: string }) {
                   branded ? "border-primary/40 bg-secondary/40" : "border-border bg-muted/40"
                 }`}
               >
-                <p className="text-xs uppercase tracking-wide text-muted-foreground">{sender.label}</p>
+                <p className="text-xs uppercase tracking-wide text-muted-foreground">
+                  {sender.label}
+                </p>
                 <dl className="mt-3 space-y-2 text-muted-foreground">
                   <div>
                     <dt className="text-foreground">Sender name</dt>
@@ -176,8 +195,13 @@ export function EmailPreviewPanel({ className }: { className?: string }) {
                   <div>
                     <dt className="text-foreground">Subject lines</dt>
                     <dd>
-                      &ldquo;{branded ? "Your France Student Hub verification code" : "Confirm your signup"}&rdquo; and
-                      &ldquo;{branded ? "Reset your France Student Hub password" : "Reset your password"}&rdquo;
+                      &ldquo;
+                      {branded
+                        ? "Your France Student Hub verification code"
+                        : "Confirm your signup"}
+                      &rdquo; and &ldquo;
+                      {branded ? "Reset your France Student Hub password" : "Reset your password"}
+                      &rdquo;
                     </dd>
                   </div>
                   <div>
@@ -196,15 +220,21 @@ export function EmailPreviewPanel({ className }: { className?: string }) {
 
         <div className="grid gap-4 sm:grid-cols-2">
           <div className="rounded-md border border-border p-4">
-            <p className="text-xs uppercase tracking-wide text-muted-foreground">Verification email (today)</p>
+            <p className="text-xs uppercase tracking-wide text-muted-foreground">
+              Verification email (today)
+            </p>
             <p className="mt-2 text-sm font-medium">Confirm your signup</p>
             <p className="mt-2 text-sm text-muted-foreground">
               Click the confirmation link and you are signed in automatically.
             </p>
-            <p className="mt-3 rounded bg-secondary px-3 py-2 text-center text-sm font-medium">Confirm your mail &rarr;</p>
+            <p className="mt-3 rounded bg-secondary px-3 py-2 text-center text-sm font-medium">
+              Confirm your mail &rarr;
+            </p>
           </div>
           <div className="rounded-md border border-primary/40 p-4">
-            <p className="text-xs uppercase tracking-wide text-muted-foreground">Verification email (branded)</p>
+            <p className="text-xs uppercase tracking-wide text-muted-foreground">
+              Verification email (branded)
+            </p>
             <p className="mt-2 text-sm font-medium">Your France Student Hub verification code</p>
             <p className="mt-2 text-sm text-muted-foreground">
               Type the code on the verification page. It expires after about an hour.
@@ -218,8 +248,8 @@ export function EmailPreviewPanel({ className }: { className?: string }) {
         <SendTestEmail />
 
         <p className="text-xs text-muted-foreground">
-          Illustration only &mdash; the code shown is not a real code. Never share a verification code with anyone, and
-          ignore any message asking you to forward one.
+          Illustration only &mdash; the code shown is not a real code. Never share a verification
+          code with anyone, and ignore any message asking you to forward one.
         </p>
       </CardContent>
     </Card>

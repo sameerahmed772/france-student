@@ -13,6 +13,8 @@ export function buildKnowledgeBase(): string {
           ([slug, c]) =>
             `- ${c.title} (/${slug}): ${c.summary}\n  Topics: ${c.topics
               .map((t) => `${t.title} — ${t.description}`)
+              .join("; ")}\n  Checklist: ${c.checklist.join("; ")}\n  FAQs: ${c.faqs
+              .map((f) => `${f.q} — ${f.a}`)
               .join("; ")}`,
         )
         .join("\n"),

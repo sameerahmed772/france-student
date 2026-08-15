@@ -1,3 +1,5 @@
+import { COUNTRIES } from "./content";
+
 const DEFAULT_SITE_URL = "https://francestudentguide.com";
 
 export const PUBLIC_SITE_URL = (
@@ -10,10 +12,21 @@ export const SITEMAP_PATHS = [
   "/",
   "/study-in-france",
   "/country-guides",
+  ...COUNTRIES.map((country) => `/country/${country.slug}`),
+  "/arrival-admin",
+  "/visa-renewal",
+  "/transport-aid",
+  "/social-security",
+  "/bank-account",
+  "/dossier-facile",
+  "/anef",
   "/visa-immigration",
   "/housing",
+  "/find-accommodation",
+  "/marketplace",
   "/money",
   "/scholarships",
+  "/dse-crous",
   "/jobs",
   "/healthcare",
   "/documents",

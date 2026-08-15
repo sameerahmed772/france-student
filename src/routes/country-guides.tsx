@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { ArrowRight, ExternalLink, Search } from "lucide-react";
+import { Link } from "@tanstack/react-router";
 
 import { Badge } from "@/components/ui/badge";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
@@ -19,23 +20,12 @@ import {
 } from "@/components/site/primitives";
 import { COUNTRIES, getLatestUpdates, getRelatedGuides } from "@/lib/content";
 import { getCountryGuide } from "@/lib/country-guides";
+import { routeSeo } from "@/lib/seo";
 import { applyFigures, useSiteFigures } from "@/lib/site-settings";
 import { cn } from "@/lib/utils";
 
-const DESC =
-  "Country-by-country playbooks to France: admissions, Campus France, visa, documents, financial proof, arrival and the first 30 days.";
-
 export const Route = createFileRoute("/country-guides")({
-  head: () => ({
-    meta: [
-      { title: "Country Guides | France Student Hub" },
-      { name: "description", content: DESC },
-      { property: "og:title", content: "Country Guides | France Student Hub" },
-      { property: "og:description", content: DESC },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: () => routeSeo("/country-guides"),
   component: CountryGuides,
 });
 
@@ -147,13 +137,16 @@ function CountryGuides() {
                   <Button
                     variant="outline"
                     className="w-full"
-                    onClick={() => {
-                      setSelected(c.slug);
-                      document.getElementById("template")?.scrollIntoView({ behavior: "smooth" });
-                    }}
+                    asChild
                   >
-                    Preview guide template
-                    <ArrowRight className="size-4" aria-hidden="true" />
+                    <Link
+                      to="/country/$country"
+                      params={{ country: c.slug }}
+                      onClick={() => setSelected(c.slug)}
+                    >
+                      Open full guide
+                      <ArrowRight className="size-4" aria-hidden="true" />
+                    </Link>
                   </Button>
                 </CardContent>
               </Card>
@@ -262,4 +255,3 @@ function CountryGuides() {
     </>
   );
 }
-

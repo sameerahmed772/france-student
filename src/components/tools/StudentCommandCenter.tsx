@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import {
   ArrowRight,
+  AlertTriangle,
   CalendarClock,
   CheckCircle2,
   Circle,
@@ -12,6 +13,7 @@ import {
   Plus,
   Sparkles,
   Target,
+  Trash2,
 } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
@@ -63,6 +65,25 @@ const STAGES: ApplicationStage[] = [
   "Offer received",
   "Decision made",
 ];
+
+function isDate(value: string) {
+  return /^\d{4}-\d{2}-\d{2}$/.test(value);
+}
+
+function daysUntil(value: string) {
+  if (!isDate(value)) return null;
+  const today = new Date();
+  const due = new Date(`${value}T00:00:00`);
+  today.setHours(0, 0, 0, 0);
+  return Math.round((due.getTime() - today.getTime()) / 86_400_000);
+}
+
+function deadlineLabel(days: number) {
+  if (days < 0) return `${Math.abs(days)} days overdue`;
+  if (days === 0) return "Due today";
+  if (days === 1) return "Due tomorrow";
+  return `Due in ${days} days`;
+}
 
 function createStarterState(roadmap: RoadmapAnswers | null): CommandCenterState {
   const city = roadmap?.city ? ` in ${roadmap.city}` : "";
@@ -234,7 +255,7 @@ export function StudentCommandCenter() {
           programme: "New programme",
           city: roadmap?.city || "Choose a city",
           stage: "Researching",
-          deadline: "Add a deadline",
+          deadline: "",
         },
       ],
     }));
@@ -249,9 +270,37 @@ export function StudentCommandCenter() {
     }));
   }
 
+  function removeApplication(id: string) {
+    setState((current) => ({
+      ...current,
+      applications: current.applications.filter((application) => application.id !== id),
+    }));
+  }
+
   function resetCenter() {
     setState(createStarterState(roadmap));
   }
+
+  const applicationHealth = state.applications.length
+    ? Math.round(
+        (state.applications.reduce((score, application) => {
+          const complete = [
+            application.programme !== "New programme" && Boolean(application.programme),
+            application.city !== "Choose a city" && Boolean(application.city),
+            isDate(application.deadline),
+          ].filter(Boolean).length;
+          return score + complete / 3;
+        }, 0) /
+          state.applications.length) *
+          100,
+      )
+    : 0;
+  const deadlineRadar = state.applications
+    .map((application) => ({ application, days: daysUntil(application.deadline) }))
+    .filter((item): item is { application: Application; days: number } => item.days !== null)
+    .filter((item) => item.application.stage !== "Decision made")
+    .sort((a, b) => a.days - b.days)
+    .slice(0, 4);
 
   return (
     <div className="space-y-6">
@@ -306,7 +355,7 @@ export function StudentCommandCenter() {
         </div>
       </section>
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
         {[
           {
             label: "Action progress",
@@ -321,6 +370,12 @@ export function StudentCommandCenter() {
               ? `${submittedCount} submitted or offered`
               : "start your shortlist",
             icon: GraduationCap,
+          },
+          {
+            label: "File health",
+            value: state.applications.length ? `${applicationHealth}%` : "--",
+            detail: state.applications.length ? "programme records complete" : "add a programme to track it",
+            icon: FileCheck,
           },
           {
             label: "Profile signal",
@@ -449,6 +504,47 @@ export function StudentCommandCenter() {
         </Card>
       </div>
 
+      <Card className="overflow-hidden border-border bg-card shadow-card">
+        <CardHeader className="border-b border-border bg-secondary/35">
+          <div className="flex items-start gap-3">
+            <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-brand-soft text-brand">
+              <CalendarClock className="size-5" aria-hidden="true" />
+            </span>
+            <div>
+              <CardTitle className="text-xl">Deadline radar</CardTitle>
+              <CardDescription className="mt-1">
+                Your nearest programme deadlines, ordered by urgency.
+              </CardDescription>
+            </div>
+          </div>
+        </CardHeader>
+        <CardContent className="pt-5">
+          {deadlineRadar.length ? (
+            <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-4">
+              {deadlineRadar.map(({ application, days }) => (
+                <article key={application.id} className="rounded-2xl border border-border p-4">
+                  <div className="flex items-center justify-between gap-2">
+                    <Badge
+                      variant="outline"
+                      className={days <= 14 ? "border-warning/40 bg-warning/10 text-warning-foreground" : "border-brand/25 bg-brand-soft text-brand"}
+                    >
+                      {deadlineLabel(days)}
+                    </Badge>
+                    {days <= 14 ? <AlertTriangle className="size-4 text-warning-foreground" aria-hidden="true" /> : null}
+                  </div>
+                  <h3 className="mt-3 truncate text-sm font-semibold">{application.programme}</h3>
+                  <p className="mt-1 text-xs text-muted-foreground">{application.city} · {application.deadline}</p>
+                </article>
+              ))}
+            </div>
+          ) : (
+            <div className="rounded-2xl border border-dashed border-border p-5 text-sm text-muted-foreground">
+              Add a real deadline to each programme and your most urgent next dates will appear here.
+            </div>
+          )}
+        </CardContent>
+      </Card>
+
       <Card className="border-border bg-card shadow-card">
         <CardHeader className="flex flex-row flex-wrap items-start justify-between gap-4">
           <div>
@@ -482,10 +578,16 @@ export function StudentCommandCenter() {
               {state.applications.map((application) => (
                 <div key={application.id} className="rounded-2xl border border-border p-4">
                   <div className="flex items-center justify-between gap-3">
-                    <Badge variant="secondary" className={stageClass(application.stage)}>
-                      {application.stage}
-                    </Badge>
-                    <GraduationCap className="size-5 text-brand" aria-hidden="true" />
+                    <Badge variant="secondary" className={stageClass(application.stage)}>{application.stage}</Badge>
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="icon"
+                      onClick={() => removeApplication(application.id)}
+                      aria-label={`Remove ${application.programme}`}
+                    >
+                      <Trash2 className="size-4 text-muted-foreground" aria-hidden="true" />
+                    </Button>
                   </div>
                   <div className="mt-4 grid gap-3 sm:grid-cols-2">
                     <div className="space-y-1.5 sm:col-span-2">
@@ -523,11 +625,12 @@ export function StudentCommandCenter() {
                         className="text-xs font-medium text-muted-foreground"
                         htmlFor={`deadline-${application.id}`}
                       >
-                        Your deadline note
+                        Application deadline
                       </label>
                       <Input
                         id={`deadline-${application.id}`}
-                        value={application.deadline}
+                        type="date"
+                        value={isDate(application.deadline) ? application.deadline : ""}
                         onChange={(event) =>
                           updateApplication(application.id, { deadline: event.target.value })
                         }
