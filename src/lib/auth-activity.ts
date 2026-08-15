@@ -1,4 +1,7 @@
-import { supabase } from "@/integrations/supabase/client";
+import { createServerFn } from "@tanstack/react-start";
+import { z } from "zod";
+
+import { supabaseAdmin } from "@/integrations/supabase/client.server";
 
 export type AuthEvent =
   | "verification_code_sent"
@@ -6,19 +9,35 @@ export type AuthEvent =
   | "password_reset_completed"
   | "sign_in_failed";
 
+const authActivitySchema = z.object({
+  event: z.enum([
+    "verification_code_sent",
+    "password_reset_requested",
+    "password_reset_completed",
+    "sign_in_failed",
+  ]),
+  email: z.string().trim().email().max(255),
+  detail: z.string().trim().max(500).optional(),
+});
+
+const logAuthActivityServer = createServerFn({ method: "POST" })
+  .validator((data: unknown) => authActivitySchema.parse(data))
+  .handler(async ({ data }) => {
+    try {
+      await supabaseAdmin.from("auth_activity").insert({
+        user_id: null,
+        email: data.email.trim().toLowerCase(),
+        event: data.event,
+        detail: data.detail ?? null,
+      });
+    } catch {
+      /* logging must never break sign-in */
+    }
+  });
+
 /** Best-effort audit trail entry — never blocks or fails an auth flow. */
 export async function logAuthActivity(event: AuthEvent, email: string, detail?: string) {
-  try {
-    const { data } = await supabase.auth.getSession();
-    await supabase.from("auth_activity").insert({
-      user_id: data.session?.user.id ?? null,
-      email: email.trim().toLowerCase() || null,
-      event,
-      detail: detail ?? null,
-    });
-  } catch {
-    /* logging must never break sign-in */
-  }
+  return logAuthActivityServer({ data: { event, email, ...(detail ? { detail } : {}) } });
 }
 
 const COOLDOWN_SECONDS = 60;
@@ -70,7 +89,6 @@ export function lastEmailDelivery(kind: EmailKind, email: string): EmailDelivery
 export function lastEmailSent(kind: EmailKind, email: string): number | null {
   return lastEmailDelivery(kind, email)?.at ?? null;
 }
-
 
 export function startCooldown(key: string, seconds = COOLDOWN_SECONDS) {
   if (typeof window === "undefined") return;

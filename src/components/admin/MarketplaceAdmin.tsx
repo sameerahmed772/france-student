@@ -13,6 +13,13 @@ type Report = Database["public"]["Tables"]["marketplace_reports"]["Row"];
 type Profile = Database["public"]["Tables"]["marketplace_profiles"]["Row"];
 type Message = Database["public"]["Tables"]["marketplace_messages"]["Row"];
 type Deal = Database["public"]["Tables"]["marketplace_deals"]["Row"];
+type BoostRequest = Database["public"]["Tables"]["marketplace_boost_requests"]["Row"];
+
+const BOOST_PACKAGES = {
+  standard: { label: "Standard", fee: 15, days: 3 },
+  featured: { label: "Featured", fee: 30, days: 7 },
+  premium: { label: "Premium", fee: 60, days: 14 },
+} as const;
 
 export function MarketplaceAdmin() {
   const [loading, setLoading] = useState(true);
@@ -21,6 +28,7 @@ export function MarketplaceAdmin() {
   const [profiles, setProfiles] = useState<Profile[]>([]);
   const [messages, setMessages] = useState<Message[]>([]);
   const [deals, setDeals] = useState<Deal[]>([]);
+  const [boostRequests, setBoostRequests] = useState<BoostRequest[]>([]);
   const adminAlerts = reports.filter(
     (report) =>
       report.reason.toLowerCase().includes("admin call") ||
@@ -29,18 +37,23 @@ export function MarketplaceAdmin() {
 
   async function load() {
     setLoading(true);
-    const [a, b, c, d, e] = await Promise.all([
+    const [a, b, c, d, e, f] = await Promise.all([
       supabase.from("marketplace_listings").select("*").order("created_at", { ascending: false }),
       supabase.from("marketplace_reports").select("*").order("created_at", { ascending: false }),
       supabase.from("marketplace_profiles").select("*").order("updated_at", { ascending: false }),
       supabase.from("marketplace_messages").select("*").order("created_at", { ascending: false }),
       supabase.from("marketplace_deals").select("*").order("closed_at", { ascending: false }),
+      supabase
+        .from("marketplace_boost_requests")
+        .select("*")
+        .order("created_at", { ascending: false }),
     ]);
     setListings((a.data as Listing[]) ?? []);
     setReports((b.data as Report[]) ?? []);
     setProfiles((c.data as Profile[]) ?? []);
     setMessages((d.data as Message[]) ?? []);
     setDeals((e.data as Deal[]) ?? []);
+    setBoostRequests((f.data as BoostRequest[]) ?? []);
     setLoading(false);
   }
 
@@ -117,6 +130,49 @@ export function MarketplaceAdmin() {
       .eq("id", listing.id);
     if (listingError) return toast.error(listingError.message);
     toast.success(`Deal closed. Admin earnings recorded: ${fee} EUR.`);
+    void load();
+  }
+
+  async function applyBoost(request: BoostRequest, packageKey: keyof typeof BOOST_PACKAGES) {
+    const pkg = BOOST_PACKAGES[packageKey];
+    const endsAt = new Date(Date.now() + pkg.days * 24 * 60 * 60 * 1000).toISOString();
+    const { error } = await supabase
+      .from("marketplace_boost_requests")
+      .update({
+        status: "active",
+        admin_id: null,
+        admin_note: `Applied ${pkg.label} boost`,
+        applied_package: packageKey,
+        applied_fee_eur: pkg.fee,
+        starts_at: new Date().toISOString(),
+        ends_at: endsAt,
+      })
+      .eq("id", request.id);
+    if (error) return toast.error(error.message);
+    const { error: listingError } = await supabase
+      .from("marketplace_listings")
+      .update({
+        boost_level: packageKey,
+        boost_expires_at: endsAt,
+        boost_requested_at: request.created_at,
+        boost_note: request.request_note,
+      })
+      .eq("id", request.listing_id);
+    if (listingError) return toast.error(listingError.message);
+    toast.success(`${pkg.label} boost activated`);
+    void load();
+  }
+
+  async function rejectBoost(request: BoostRequest) {
+    const { error } = await supabase
+      .from("marketplace_boost_requests")
+      .update({
+        status: "rejected",
+        admin_note: "Boost request rejected by admin",
+      })
+      .eq("id", request.id);
+    if (error) return toast.error(error.message);
+    toast.success("Boost request rejected");
     void load();
   }
 
@@ -294,6 +350,67 @@ export function MarketplaceAdmin() {
               </Badge>
             </div>
           ))}
+        </CardContent>
+      </Card>
+      <Card className="border-border bg-card shadow-card">
+        <CardHeader>
+          <CardTitle className="text-lg">Boost requests</CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-3">
+          {boostRequests.length ? (
+            boostRequests.map((request) => (
+              <div key={request.id} className="rounded-xl border border-border p-3 text-sm">
+                <div className="flex flex-wrap items-start justify-between gap-3">
+                  <div>
+                    <p className="font-medium">Listing {request.listing_id}</p>
+                    <p className="text-muted-foreground">
+                      Budget {request.budget_eur} EUR · {request.package_key}
+                    </p>
+                    <p className="text-muted-foreground">
+                      Status: {request.status}
+                      {request.request_note ? ` · ${request.request_note}` : ""}
+                    </p>
+                  </div>
+                  <div className="flex flex-wrap gap-2">
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      onClick={() => void applyBoost(request, "standard")}
+                      disabled={request.status === "active"}
+                    >
+                      Standard
+                    </Button>
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      onClick={() => void applyBoost(request, "featured")}
+                      disabled={request.status === "active"}
+                    >
+                      Featured
+                    </Button>
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      onClick={() => void applyBoost(request, "premium")}
+                      disabled={request.status === "active"}
+                    >
+                      Premium
+                    </Button>
+                    <Button
+                      size="sm"
+                      variant="destructive"
+                      onClick={() => void rejectBoost(request)}
+                      disabled={request.status === "rejected"}
+                    >
+                      Reject
+                    </Button>
+                  </div>
+                </div>
+              </div>
+            ))
+          ) : (
+            <p className="text-sm text-muted-foreground">No boost requests yet.</p>
+          )}
         </CardContent>
       </Card>
       <Card className="border-border bg-card shadow-card">

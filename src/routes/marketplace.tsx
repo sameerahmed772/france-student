@@ -667,6 +667,102 @@ function OfferBox({
   );
 }
 
+const BOOST_PACKAGES = [
+  { key: "standard", label: { en: "Standard boost", fr: "Boost standard" }, days: 3, fee: 15 },
+  { key: "featured", label: { en: "Featured boost", fr: "Boost vedette" }, days: 7, fee: 30 },
+  { key: "premium", label: { en: "Premium boost", fr: "Boost premium" }, days: 14, fee: 60 },
+] as const;
+
+function BoostRequestBox({
+  listing,
+  userId,
+  language,
+}: {
+  listing: Listing;
+  userId: string | undefined;
+  language: MarketplaceLanguage;
+}) {
+  const [packageKey, setPackageKey] = useState<(typeof BOOST_PACKAGES)[number]["key"] | "auto">(
+    "standard",
+  );
+  const [budget, setBudget] = useState("");
+  const [note, setNote] = useState("");
+  const [sending, setSending] = useState(false);
+
+  async function requestBoost() {
+    if (!userId) return toast.error("Sign in first.");
+    const budgetValue = Math.round(Number(budget || 0));
+    if (!Number.isFinite(budgetValue) || budgetValue <= 0) {
+      return toast.error("Enter a valid boost budget.");
+    }
+    setSending(true);
+    const { error } = await supabase.from("marketplace_boost_requests").insert({
+      listing_id: listing.id,
+      seller_id: userId,
+      budget_eur: budgetValue,
+      request_note: note.trim() || null,
+      package_key: packageKey,
+    });
+    setSending(false);
+    if (error) return toast.error(error.message);
+    toast.success("Boost request sent to admins");
+    setBudget("");
+    setNote("");
+  }
+
+  return (
+    <div className="space-y-2 rounded-2xl border border-brand/20 bg-brand/5 p-3">
+      <p className="text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground">
+        {language === "fr" ? "Booster l’annonce" : "Boost listing"}
+      </p>
+      <select
+        value={packageKey}
+        onChange={(e) => setPackageKey(e.target.value as typeof packageKey)}
+        className="h-10 w-full rounded-md border border-input bg-background px-3 text-sm"
+      >
+        {BOOST_PACKAGES.map((pkg) => (
+          <option key={pkg.key} value={pkg.key}>
+            {pkg.label[language]} · {pkg.days}d · {pkg.fee} EUR
+          </option>
+        ))}
+        <option value="auto">{language === "fr" ? "Auto (admin)" : "Auto (admin)"}</option>
+      </select>
+      <Input
+        type="number"
+        min="1"
+        value={budget}
+        onChange={(e) => setBudget(e.target.value)}
+        placeholder={language === "fr" ? "Budget de boost en EUR" : "Boost budget EUR"}
+      />
+      <Textarea
+        rows={2}
+        value={note}
+        onChange={(e) => setNote(e.target.value)}
+        placeholder={language === "fr" ? "Note pour l’administrateur" : "Note for admin"}
+      />
+      <Button
+        variant="default"
+        className="w-full bg-brand-gradient text-brand-foreground"
+        onClick={requestBoost}
+        disabled={sending}
+      >
+        {sending
+          ? language === "fr"
+            ? "Envoi…"
+            : "Sending…"
+          : language === "fr"
+            ? "Demander un boost"
+            : "Request boost"}
+      </Button>
+      <p className="text-xs text-muted-foreground">
+        {language === "fr"
+          ? "L’administrateur choisira l’option de boost adaptée à votre budget."
+          : "Admins choose the boost package that fits your budget."}
+      </p>
+    </div>
+  );
+}
+
 function Page() {
   const { listings } = Route.useLoaderData();
   const { user } = useAuth();
@@ -1221,11 +1317,19 @@ function Page() {
                         ) : (
                           <Badge variant="outline">Pending</Badge>
                         )}
+                        {listing.boost_level && listing.boost_level !== "none" ? (
+                          <Badge className="bg-brand/15 text-brand">
+                            {language === "fr" ? "Boost actif" : "Boosted"}
+                          </Badge>
+                        ) : null}
                       </div>
                       {user &&
                       user.id !== listing.seller_id &&
                       listing.availability_status === "available" ? (
                         <OfferBox listing={listing} userId={user.id} language={language} />
+                      ) : null}
+                      {user?.id === listing.seller_id ? (
+                        <BoostRequestBox listing={listing} userId={user.id} language={language} />
                       ) : null}
                       <div className="space-y-2">
                         <Textarea

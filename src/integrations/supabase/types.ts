@@ -118,6 +118,10 @@ export type Database = {
           images: string[];
           is_active: boolean;
           is_housing: boolean;
+          boost_expires_at: string | null;
+          boost_level: string;
+          boost_note: string | null;
+          boost_requested_at: string | null;
           listing_type: string;
           minimum_stay_months: number | null;
           price_eur: number;
@@ -146,6 +150,10 @@ export type Database = {
           images?: string[];
           is_active?: boolean;
           is_housing?: boolean;
+          boost_expires_at?: string | null;
+          boost_level?: string;
+          boost_note?: string | null;
+          boost_requested_at?: string | null;
           listing_type: string;
           minimum_stay_months?: number | null;
           price_eur: number;
@@ -174,6 +182,10 @@ export type Database = {
           images?: string[];
           is_active?: boolean;
           is_housing?: boolean;
+          boost_expires_at?: string | null;
+          boost_level?: string;
+          boost_note?: string | null;
+          boost_requested_at?: string | null;
           listing_type?: string;
           minimum_stay_months?: number | null;
           price_eur?: number;
@@ -192,6 +204,60 @@ export type Database = {
         Row: { user_id: string; listing_id: string; created_at: string };
         Insert: { user_id: string; listing_id: string; created_at?: string };
         Update: { user_id?: string; listing_id?: string; created_at?: string };
+        Relationships: [];
+      };
+      marketplace_boost_requests: {
+        Row: {
+          admin_id: string | null;
+          admin_note: string | null;
+          applied_fee_eur: number | null;
+          applied_package: string | null;
+          budget_eur: number;
+          created_at: string;
+          ends_at: string | null;
+          id: string;
+          listing_id: string;
+          package_key: string;
+          request_note: string | null;
+          seller_id: string;
+          starts_at: string | null;
+          status: string;
+          updated_at: string;
+        };
+        Insert: {
+          admin_id?: string | null;
+          admin_note?: string | null;
+          applied_fee_eur?: number | null;
+          applied_package?: string | null;
+          budget_eur: number;
+          created_at?: string;
+          ends_at?: string | null;
+          id?: string;
+          listing_id: string;
+          package_key?: string;
+          request_note?: string | null;
+          seller_id: string;
+          starts_at?: string | null;
+          status?: string;
+          updated_at?: string;
+        };
+        Update: {
+          admin_id?: string | null;
+          admin_note?: string | null;
+          applied_fee_eur?: number | null;
+          applied_package?: string | null;
+          budget_eur?: number;
+          created_at?: string;
+          ends_at?: string | null;
+          id?: string;
+          listing_id?: string;
+          package_key?: string;
+          request_note?: string | null;
+          seller_id?: string;
+          starts_at?: string | null;
+          status?: string;
+          updated_at?: string;
+        };
         Relationships: [];
       };
       marketplace_saved_searches: {

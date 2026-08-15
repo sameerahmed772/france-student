@@ -53,6 +53,7 @@ import { Route as CountryCountryRouteImport } from './routes/country.$country'
 import { Route as LovableCronMarketplaceDigestRouteImport } from './routes/lovable/cron/marketplace-digest'
 import { Route as MarketplaceCityCityRouteImport } from './routes/marketplace.city.$city'
 import { Route as MarketplaceRegionRegionRouteImport } from './routes/marketplace.region.$region'
+import { Route as AuthenticatedAdminUsersUserIdRouteImport } from './routes/_authenticated/admin.users.$userId'
 import { Route as LovableEmailAuthPreviewRouteImport } from './routes/lovable/email/auth/preview'
 import { Route as LovableEmailAuthWebhookRouteImport } from './routes/lovable/email/auth/webhook'
 
@@ -276,6 +277,12 @@ const MarketplaceRegionRegionRoute = MarketplaceRegionRegionRouteImport.update({
   path: '/region/$region',
   getParentRoute: () => MarketplaceRoute,
 } as any)
+const AuthenticatedAdminUsersUserIdRoute =
+  AuthenticatedAdminUsersUserIdRouteImport.update({
+    id: '/users/$userId',
+    path: '/users/$userId',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
 const LovableEmailAuthPreviewRoute = LovableEmailAuthPreviewRouteImport.update({
   id: '/lovable/email/auth/preview',
   path: '/lovable/email/auth/preview',
@@ -326,11 +333,12 @@ export interface FileRoutesByFullPath {
   '/visa-immigration': typeof VisaImmigrationRoute
   '/visa-renewal': typeof VisaRenewalRoute
   '/account': typeof AuthenticatedAccountRoute
-  '/admin': typeof AuthenticatedAdminRoute
+  '/admin': typeof AuthenticatedAdminRouteWithChildren
   '/country/$country': typeof CountryCountryRoute
   '/lovable/cron/marketplace-digest': typeof LovableCronMarketplaceDigestRoute
   '/marketplace/city/$city': typeof MarketplaceCityCityRoute
   '/marketplace/region/$region': typeof MarketplaceRegionRegionRoute
+  '/admin/users/$userId': typeof AuthenticatedAdminUsersUserIdRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
 }
@@ -373,11 +381,12 @@ export interface FileRoutesByTo {
   '/visa-immigration': typeof VisaImmigrationRoute
   '/visa-renewal': typeof VisaRenewalRoute
   '/account': typeof AuthenticatedAccountRoute
-  '/admin': typeof AuthenticatedAdminRoute
+  '/admin': typeof AuthenticatedAdminRouteWithChildren
   '/country/$country': typeof CountryCountryRoute
   '/lovable/cron/marketplace-digest': typeof LovableCronMarketplaceDigestRoute
   '/marketplace/city/$city': typeof MarketplaceCityCityRoute
   '/marketplace/region/$region': typeof MarketplaceRegionRegionRoute
+  '/admin/users/$userId': typeof AuthenticatedAdminUsersUserIdRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
 }
@@ -422,11 +431,12 @@ export interface FileRoutesById {
   '/visa-immigration': typeof VisaImmigrationRoute
   '/visa-renewal': typeof VisaRenewalRoute
   '/_authenticated/account': typeof AuthenticatedAccountRoute
-  '/_authenticated/admin': typeof AuthenticatedAdminRoute
+  '/_authenticated/admin': typeof AuthenticatedAdminRouteWithChildren
   '/country/$country': typeof CountryCountryRoute
   '/lovable/cron/marketplace-digest': typeof LovableCronMarketplaceDigestRoute
   '/marketplace/city/$city': typeof MarketplaceCityCityRoute
   '/marketplace/region/$region': typeof MarketplaceRegionRegionRoute
+  '/_authenticated/admin/users/$userId': typeof AuthenticatedAdminUsersUserIdRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
 }
@@ -476,6 +486,7 @@ export interface FileRouteTypes {
     | '/lovable/cron/marketplace-digest'
     | '/marketplace/city/$city'
     | '/marketplace/region/$region'
+    | '/admin/users/$userId'
     | '/lovable/email/auth/preview'
     | '/lovable/email/auth/webhook'
   fileRoutesByTo: FileRoutesByTo
@@ -523,6 +534,7 @@ export interface FileRouteTypes {
     | '/lovable/cron/marketplace-digest'
     | '/marketplace/city/$city'
     | '/marketplace/region/$region'
+    | '/admin/users/$userId'
     | '/lovable/email/auth/preview'
     | '/lovable/email/auth/webhook'
   id:
@@ -571,6 +583,7 @@ export interface FileRouteTypes {
     | '/lovable/cron/marketplace-digest'
     | '/marketplace/city/$city'
     | '/marketplace/region/$region'
+    | '/_authenticated/admin/users/$userId'
     | '/lovable/email/auth/preview'
     | '/lovable/email/auth/webhook'
   fileRoutesById: FileRoutesById
@@ -930,6 +943,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MarketplaceRegionRegionRouteImport
       parentRoute: typeof MarketplaceRoute
     }
+    '/_authenticated/admin/users/$userId': {
+      id: '/_authenticated/admin/users/$userId'
+      path: '/users/$userId'
+      fullPath: '/admin/users/$userId'
+      preLoaderRoute: typeof AuthenticatedAdminUsersUserIdRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
     '/lovable/email/auth/preview': {
       id: '/lovable/email/auth/preview'
       path: '/lovable/email/auth/preview'
@@ -947,14 +967,25 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface AuthenticatedAdminRouteChildren {
+  AuthenticatedAdminUsersUserIdRoute: typeof AuthenticatedAdminUsersUserIdRoute
+}
+
+const AuthenticatedAdminRouteChildren: AuthenticatedAdminRouteChildren = {
+  AuthenticatedAdminUsersUserIdRoute: AuthenticatedAdminUsersUserIdRoute,
+}
+
+const AuthenticatedAdminRouteWithChildren =
+  AuthenticatedAdminRoute._addFileChildren(AuthenticatedAdminRouteChildren)
+
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedAccountRoute: typeof AuthenticatedAccountRoute
-  AuthenticatedAdminRoute: typeof AuthenticatedAdminRoute
+  AuthenticatedAdminRoute: typeof AuthenticatedAdminRouteWithChildren
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAccountRoute: AuthenticatedAccountRoute,
-  AuthenticatedAdminRoute: AuthenticatedAdminRoute,
+  AuthenticatedAdminRoute: AuthenticatedAdminRouteWithChildren,
 }
 
 const AuthenticatedRouteRouteWithChildren =
