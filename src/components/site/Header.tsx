@@ -11,7 +11,6 @@ import { RoadmapDialog } from "@/components/tools/RoadmapDialog";
 import logoMark from "@/assets/logo-mark.png";
 import { SearchDialog } from "./SearchDialog";
 import { ThemeToggle } from "./ThemeToggle";
-import { CartSheet } from "./CartSheet";
 import { useAuth, useIsAdmin } from "@/hooks/useAuth";
 import {
   DropdownMenu,
@@ -145,7 +144,6 @@ export function Header() {
             </Button>
 
             <ThemeToggle />
-            <CartSheet />
             <AccountMenu />
 
             <Button asChild variant="outline" className="hidden md:inline-flex">
