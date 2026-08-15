@@ -199,11 +199,6 @@ const ITEM_CONDITIONS = [
 const HOUSING_CONDITIONS = [
   "Furnished",
   "Unfurnished",
-  "New",
-  "Recently renovated",
-  "Very good",
-  "Good",
-  "Needs renovation",
 ] as const;
 const CONDITION_LABELS: Record<string, string> = {
   Furnished: "Meublé",
