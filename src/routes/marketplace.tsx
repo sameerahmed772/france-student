@@ -197,6 +197,8 @@ const ITEM_CONDITIONS = [
   "Satisfactory",
 ] as const;
 const HOUSING_CONDITIONS = [
+  "Furnished",
+  "Unfurnished",
   "New",
   "Recently renovated",
   "Very good",
@@ -204,6 +206,8 @@ const HOUSING_CONDITIONS = [
   "Needs renovation",
 ] as const;
 const CONDITION_LABELS: Record<string, string> = {
+  Furnished: "Meublé",
+  Unfurnished: "Non meublé",
   "New with tags": "Neuf avec étiquette",
   "New without tags": "Neuf sans étiquette",
   "Very good": "Très bon état",
@@ -754,6 +758,7 @@ function Page() {
   const [favoriteIds, setFavoriteIds] = useState<string[]>([]);
   const [cityFilter, setCityFilter] = useState("");
   const [regionFilter, setRegionFilter] = useState("all");
+  const [conditionFilter, setConditionFilter] = useState("all");
   const [minPrice, setMinPrice] = useState("");
   const [maxPrice, setMaxPrice] = useState("");
   const [availability, setAvailability] = useState<"all" | "available" | "sold" | "rented">(
@@ -900,7 +905,15 @@ function Page() {
       city: cityFilter.trim() || null,
       min_price_eur: minPrice ? Number(minPrice) : null,
       max_price_eur: maxPrice ? Number(maxPrice) : null,
-      filters: { region: regionFilter, availability, cafOnly, visaleOnly, domicileOnly, sortBy },
+      filters: {
+        region: regionFilter,
+        condition: conditionFilter,
+        availability,
+        cafOnly,
+        visaleOnly,
+        domicileOnly,
+        sortBy,
+      },
     });
     if (error) return toast.error(error.message);
     toast.success("Search saved. You can manage it in My account.");
@@ -918,6 +931,7 @@ function Page() {
         const matchesCity =
           !cityFilter.trim() || l.city.toLowerCase().includes(cityFilter.trim().toLowerCase());
         const matchesRegion = regionFilter === "all" || l.region === regionFilter;
+        const matchesCondition = conditionFilter === "all" || l.condition === conditionFilter;
         const matchesMin = !minPrice || l.price_eur >= Number(minPrice);
         const matchesMax = !maxPrice || l.price_eur <= Number(maxPrice);
         const matchesAvailability =
@@ -932,6 +946,7 @@ function Page() {
           matchesCategory &&
           matchesCity &&
           matchesRegion &&
+          matchesCondition &&
           matchesMin &&
           matchesMax &&
           matchesAvailability &&
@@ -958,6 +973,7 @@ function Page() {
     availability,
     cafOnly,
     cityFilter,
+    conditionFilter,
     domicileOnly,
     listingType,
     listings,
@@ -1176,6 +1192,22 @@ function Page() {
                     onChange={(e) => setMaxPrice(e.target.value)}
                     placeholder={language === "fr" ? "Prix max. EUR" : "Max price EUR"}
                   />
+                  {listingType === "housing" ? (
+                    <select
+                      value={conditionFilter}
+                      onChange={(e) => setConditionFilter(e.target.value)}
+                      className="h-10 rounded-md border border-input bg-background px-3 text-sm"
+                    >
+                      <option value="all">
+                        {language === "fr" ? "Toutes les conditions" : "All conditions"}
+                      </option>
+                      {HOUSING_CONDITIONS.map((item) => (
+                        <option key={item} value={item}>
+                          {conditionLabel(item, language)}
+                        </option>
+                      ))}
+                    </select>
+                  ) : null}
                   <select
                     value={availability}
                     onChange={(e) => setAvailability(e.target.value as typeof availability)}
