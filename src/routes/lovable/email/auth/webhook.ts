@@ -8,6 +8,7 @@ import { MagicLinkEmail } from "@/lib/email-templates/magic-link";
 import { RecoveryEmail } from "@/lib/email-templates/recovery";
 import { EmailChangeEmail } from "@/lib/email-templates/email-change";
 import { ReauthenticationEmail } from "@/lib/email-templates/reauthentication";
+import { selectSupabaseTokenHash } from "@/lib/supabase-email-hook";
 
 // Configuration
 const SITE_NAME = "France Student Hub";
@@ -131,7 +132,7 @@ async function handleSupabaseEmailHook(request: Request): Promise<Response> {
   }
 
   const authAction = ACTION_TYPES[action];
-  const tokenHash = data.token_hash_new ?? data.token_hash;
+  const tokenHash = selectSupabaseTokenHash(data.token_hash_new, data.token_hash);
   if (!authAction || !tokenHash) {
     return Response.json({ error: "Unsupported email action" }, { status: 400 });
   }
