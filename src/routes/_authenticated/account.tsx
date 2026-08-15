@@ -15,7 +15,7 @@ export const Route = createFileRoute("/_authenticated/account")({
   head: () => ({
     meta: [
       { title: "My account | France Student Hub" },
-      { name: "description", content: "Manage your France Student Hub profile, guidance requests and orders." },
+      { name: "description", content: "Manage your France Student Hub profile and guidance requests." },
       { name: "robots", content: "noindex" },
     ],
   }),
@@ -40,16 +40,14 @@ function AccountPage() {
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [requests, setRequests] = useState<{ id: string; topic: string | null; status: string; created_at: string; message: string }[]>([]);
-  const [orders, setOrders] = useState<{ id: string; plan_name: string; amount_cents: number; currency: string; status: string; created_at: string }[]>([]);
 
   useEffect(() => {
     if (!user) return;
     let active = true;
     (async () => {
-      const [{ data: profile }, { data: reqs }, { data: ords }] = await Promise.all([
+      const [{ data: profile }, { data: reqs }] = await Promise.all([
         supabase.from("profiles").select("*").eq("id", user.id).maybeSingle(),
         supabase.from("contact_requests").select("id, topic, status, created_at, message").order("created_at", { ascending: false }),
-        supabase.from("orders").select("id, plan_name, amount_cents, currency, status, created_at").order("created_at", { ascending: false }),
       ]);
       if (!active) return;
       if (profile) {
@@ -176,28 +174,6 @@ function AccountPage() {
         </CardContent>
       </Card>
 
-      <Card className="mt-6 border-border bg-card shadow-card">
-        <CardHeader>
-          <CardTitle className="text-lg">My orders</CardTitle>
-        </CardHeader>
-        <CardContent>
-          {orders.length === 0 ? (
-            <p className="text-sm text-muted-foreground">No orders yet.</p>
-          ) : (
-            <ul className="divide-y divide-border">
-              {orders.map((o) => (
-                <li key={o.id} className="flex items-center justify-between gap-4 py-3 text-sm">
-                  <span>{o.plan_name}</span>
-                  <span className="text-muted-foreground">
-                    {(o.amount_cents / 100).toFixed(2)} {o.currency}
-                  </span>
-                  <Badge variant="secondary">{o.status}</Badge>
-                </li>
-              ))}
-            </ul>
-          )}
-        </CardContent>
-      </Card>
     </div>
   );
 }
