@@ -335,7 +335,6 @@ function CreateListing({
   const [city, setCity] = useState("");
   const [price, setPrice] = useState("");
   const [description, setDescription] = useState("");
-  const [titleFr, setTitleFr] = useState("");
   const [condition, setCondition] = useState("");
   const [cafEligible, setCafEligible] = useState(false);
   const [visaleAccepted, setVisaleAccepted] = useState(false);
@@ -355,11 +354,7 @@ function CreateListing({
     if (!title.trim() || !region || !city.trim() || !description.trim())
       return toast.error("Fill in the required fields.");
     if (city.trim().length > 20) return toast.error("City must be 20 characters or fewer.");
-    if (
-      containsContactInfo(title) ||
-      containsContactInfo(description) ||
-      containsContactInfo(titleFr)
-    )
+    if (containsContactInfo(title) || containsContactInfo(description))
       return toast.error("Descriptions and titles cannot contain links, emails, or phone numbers.");
     setPosting(true);
     const urls: string[] = [];
@@ -382,7 +377,6 @@ function CreateListing({
       seller_id: user.id,
       listing_type: listingType,
       title: title.trim(),
-      title_fr: titleFr.trim() || null,
       category: category.trim(),
       region,
       city: city.trim(),
@@ -442,12 +436,6 @@ function CreateListing({
         <div className="space-y-2">
           <Label>{language === "fr" ? "Titre" : "Title"}</Label>
           <Input value={title} onChange={(e) => setTitle(e.target.value)} />
-        </div>
-        <div className="space-y-2">
-          <Label>
-            {language === "fr" ? "Titre anglais (optionnel)" : "French title (optional)"}
-          </Label>
-          <Input value={titleFr} onChange={(e) => setTitleFr(e.target.value)} />
         </div>
         <div className="space-y-2">
           <Label>{language === "fr" ? "Catégorie" : "Category"}</Label>
@@ -1223,21 +1211,21 @@ function Page() {
                       checked={cafOnly}
                       onCheckedChange={(checked) => setCafOnly(checked === true)}
                     />{" "}
-                    CAF eligible
+                    {language === "fr" ? "CAF éligible" : "CAF eligible"}
                   </label>
                   <label className="flex items-center gap-2 text-sm">
                     <Checkbox
                       checked={visaleOnly}
                       onCheckedChange={(checked) => setVisaleOnly(checked === true)}
                     />{" "}
-                    Visale accepted
+                    {language === "fr" ? "Visale accepté" : "Visale accepted"}
                   </label>
                   <label className="flex items-center gap-2 text-sm">
                     <Checkbox
                       checked={domicileOnly}
                       onCheckedChange={(checked) => setDomicileOnly(checked === true)}
                     />{" "}
-                    Domicile provided
+                    {language === "fr" ? "Domiciliation fournie" : "Domicile provided"}
                   </label>
                   <Button variant="outline" onClick={() => void saveSearch()}>
                     {language === "fr" ? "Enregistrer la recherche" : "Save search"}
