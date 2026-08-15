@@ -451,3 +451,43 @@ src/
 │   └── help.tsx
 │
 └── ...
+```
+
+---
+
+## 🚀 GitHub Pages Deployment
+
+This repository is configured to deploy to **GitHub Pages** from the `main` branch using the workflow at:
+
+- `.github/workflows/pages.yml`
+
+Build output is generated in:
+
+- `dist/`
+
+Custom domain is set via:
+
+- `public/CNAME` → `francestudentguide.com`
+
+After the repository is public, ensure the following repository settings are enabled:
+
+1. **Settings → Pages → Build and deployment**
+2. **Source: GitHub Actions**
+3. **Custom domain: `francestudentguide.com`**
+4. Enable **Enforce HTTPS** once DNS is verified
+
+---
+
+## 🤝 Contributing
+
+Contributions are welcome.
+
+1. Fork the repository
+2. Create a feature branch
+3. Make your changes
+4. Run checks locally:
+   - `bun run lint`
+   - `bun run build`
+5. Open a pull request with a clear summary
+
+Please keep content accurate and link official French sources for administrative or legal topics when possible.
