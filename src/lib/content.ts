@@ -1906,7 +1906,6 @@ export const VISA_CARDS: VisaCard[] = [
       "Document your project or job offer",
       "File within the correct window",
     ],
-    verification: v("28 May 2026", "service-public.fr"),
     verification: v("15 July 2026", "service-public.fr", "https://www.service-public.fr"),
   },
 ];
@@ -2117,7 +2116,7 @@ function news(id: keyof typeof NEWS_BY_ID) {
   return NEWS_BY_ID[id];
 }
 
-const PAGE_RELATED_GUIDES: Record<string, NavLink[]> = {
+const PAGE_RELATED_GUIDES: Record<string, { title: string; to: string }[]> = {
   "study-in-france": [
     { title: "Country guides", to: "/country-guides" },
     { title: "Scholarships", to: "/scholarships" },
@@ -2245,7 +2244,7 @@ const PAGE_LATEST_UPDATES: Record<string, NewsItem[]> = {
   "country-guides": [news("n5")!, news("n8")!, news("n11")!],
 };
 
-export function getRelatedGuides(page: string): NavLink[] {
+export function getRelatedGuides(page: string): { title: string; to: string }[] {
   return (
     PAGE_RELATED_GUIDES[page] ?? [
       { title: "Study in France", to: "/study-in-france" },

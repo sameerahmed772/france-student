@@ -543,7 +543,7 @@ function AdminPage() {
                           </p>
                         </div>
                         <Button asChild variant="outline">
-                          <Link to="/_authenticated/admin/users/$userId" params={{ userId }}>
+                          <Link to="/admin/users/$userId" params={{ userId }}>
                             Open user page
                           </Link>
                         </Button>

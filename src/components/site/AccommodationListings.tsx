@@ -6,7 +6,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import type { Database } from "@/integrations/supabase/types";
 
 export type AccommodationRow = Database["public"]["Tables"]["accommodation_listings"]["Row"] & {
-  intake: "september" | "february";
+  intake: string;
 };
 
 function money(value: number | null | undefined) {
