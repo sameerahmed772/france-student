@@ -60,7 +60,6 @@ function AccountPage() {
         });
       }
       setRequests(reqs ?? []);
-      setOrders(ords ?? []);
       setLoading(false);
     })();
     return () => {
