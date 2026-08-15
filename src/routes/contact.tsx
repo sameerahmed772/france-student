@@ -16,6 +16,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { PageHero } from "@/components/site/PageHero";
+import { RoomViewingRequest } from "@/components/site/RoomViewingRequest";
 import { Section, SectionHeading, SourcePolicyBlock } from "@/components/site/primitives";
 import { ReviewGrid, ReviewsSummary } from "@/components/site/Reviews";
 import { CONTACT_EMAIL, GUIDANCE_PLANS } from "@/lib/tools-data";
@@ -230,6 +231,9 @@ function ContactPage() {
           title="Contact an advisor"
           description="All guidance is free. Tell us what you need and an advisor replies by email."
         />
+        <div className="mt-10">
+          <RoomViewingRequest />
+        </div>
         <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
           {GUIDANCE_PLANS.map((p) => (
             <Card
