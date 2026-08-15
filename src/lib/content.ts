@@ -5,6 +5,8 @@
  * exported constants later without touching UI components.
  */
 
+import { WORLD_COUNTRIES, type WorldCountry, type WorldRoute } from "./world-countries";
+
 export const SITE = {
   name: "France Student Hub",
   tagline: "Everything you need to study, live, work and stay in France.",
@@ -367,10 +369,10 @@ function fromWorldCountry(c: WorldCountry): Country {
     name: c.name,
     flag: c.flag,
     region: c.region,
-    campusFrance: ROUTE_LABEL[c.route],
+    campusFrance: ROUTE_LABEL[c.route]!,
     language: c.french ? "French required for some programmes" : "English-taught options common",
     students: c.french ? "Francophone pathway" : "English & French pathways",
-    summary: ROUTE_SUMMARY[c.route](c.name),
+    summary: ROUTE_SUMMARY[c.route]!(c.name),
   };
 }
 
