@@ -1,6 +1,16 @@
 import { useEffect, useState } from "react";
 import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
-import { CheckCircle2, Circle, KeyRound, Loader2, LogIn, MailCheck, ShieldCheck, UserPlus, XCircle } from "lucide-react";
+import {
+  CheckCircle2,
+  Circle,
+  KeyRound,
+  Loader2,
+  LogIn,
+  MailCheck,
+  ShieldCheck,
+  UserPlus,
+  XCircle,
+} from "lucide-react";
 import { toast } from "sonner";
 import { z } from "zod";
 
@@ -21,9 +31,6 @@ import {
   startCooldown,
   type EmailDelivery,
 } from "@/lib/auth-activity";
-
-/** Accounts created with this address receive the admin role automatically. */
-const ADMIN_EMAIL = "yafemedo@gmail.com";
 
 export const Route = createFileRoute("/auth")({
   head: () => routeSeo("/auth", { noIndex: true }),
@@ -69,7 +76,9 @@ function EmailStatusPanel({
   const rows = [
     { label: "Verification code", status: codeStatus, cooldown: codeCooldown },
     { label: "Password reset link", status: resetStatus, cooldown: resetCooldown },
-  ].filter((r): r is { label: string; status: EmailDelivery; cooldown: number } => Boolean(r.status));
+  ].filter((r): r is { label: string; status: EmailDelivery; cooldown: number } =>
+    Boolean(r.status),
+  );
 
   return (
     <div className="mt-6 rounded-lg border border-border bg-muted/40 p-4">
@@ -83,7 +92,9 @@ function EmailStatusPanel({
               <span className="text-muted-foreground">
                 {r.label} &middot; last sent {relativeTime(r.status.at)}
               </span>
-              <span className={r.cooldown > 0 ? "text-muted-foreground" : "font-medium text-primary"}>
+              <span
+                className={r.cooldown > 0 ? "text-muted-foreground" : "font-medium text-primary"}
+              >
                 {r.cooldown > 0 ? `Resend available in ${r.cooldown}s` : "Resend available now"}
               </span>
             </div>
@@ -92,8 +103,8 @@ function EmailStatusPanel({
                 <>
                   <CheckCircle2 className="mt-0.5 size-3.5 shrink-0 text-primary" />
                   <span className="text-muted-foreground">
-                    Accepted for delivery by the mail service. Delivery to your inbox can take a minute; check spam if it
-                    is missing.
+                    Accepted for delivery by the mail service. Delivery to your inbox can take a
+                    minute; check spam if it is missing.
                   </span>
                 </>
               ) : (
@@ -122,7 +133,6 @@ function EmailStatusPanel({
     </div>
   );
 }
-
 
 function SignupChecklist({ step }: { step: 1 | 2 | 3 }) {
   const steps = [
@@ -175,8 +185,6 @@ function AuthPage() {
     const id = window.setInterval(tick, 1000);
     return () => window.clearInterval(id);
   }, [email]);
-
-  const isAdminEmail = email.trim().toLowerCase() === ADMIN_EMAIL;
 
   useEffect(() => {
     if (!loading && user && stage === "form") void navigate({ to: "/account" });
@@ -247,10 +255,18 @@ function AuthPage() {
       return;
     }
     setBusy(true);
-    const { error } = await supabase.auth.verifyOtp({ email: email.trim(), token: digits, type: "signup" });
+    const { error } = await supabase.auth.verifyOtp({
+      email: email.trim(),
+      token: digits,
+      type: "signup",
+    });
     setBusy(false);
     if (error) {
-      toast.error(/expired|invalid/i.test(error.message) ? "That code is invalid or expired — request a new one." : error.message);
+      toast.error(
+        /expired|invalid/i.test(error.message)
+          ? "That code is invalid or expired — request a new one."
+          : error.message,
+      );
       return;
     }
     toast.success("Email verified");
@@ -331,15 +347,19 @@ function AuthPage() {
           <CardHeader>
             <CardTitle className="text-lg">Check your inbox</CardTitle>
             <CardDescription>
-              We sent a password reset link to {email}. Open it and you&rsquo;ll land on a page where you can choose a new
-              password. The link expires after about an hour.
+              We sent a password reset link to {email}. Open it and you&rsquo;ll land on a page
+              where you can choose a new password. The link expires after about an hour.
             </CardDescription>
           </CardHeader>
           <CardContent className="flex gap-2">
             <Button variant="outline" onClick={() => setStage("form")}>
               Back to sign in
             </Button>
-            <Button variant="ghost" onClick={() => void sendReset()} disabled={busy || resetCooldown > 0}>
+            <Button
+              variant="ghost"
+              onClick={() => void sendReset()}
+              disabled={busy || resetCooldown > 0}
+            >
               {resetCooldown > 0 ? `Resend in ${resetCooldown}s` : "Resend"}
             </Button>
           </CardContent>
@@ -351,14 +371,16 @@ function AuthPage() {
               <MailCheck className="size-5" /> Verify your email
             </CardTitle>
             <CardDescription>
-              We emailed {email} a <strong>6-digit verification code</strong>. Enter the newest code below to activate
-              your account. The email also includes a confirmation link as a fallback.
+              We emailed {email} a <strong>6-digit verification code</strong>. Enter the newest code
+              below to activate your account. The email also includes a confirmation link as a
+              fallback.
             </CardDescription>
           </CardHeader>
           <CardContent>
             <SignupChecklist step={1} />
             <p className="mb-4 rounded-md bg-muted p-3 text-xs text-muted-foreground">
-              For security, use only the newest code. Sending a new code makes any earlier one invalid.
+              For security, use only the newest code. Sending a new code makes any earlier one
+              invalid.
             </p>
             <form className="space-y-4" onSubmit={verifyCode}>
               <div className="space-y-2">
@@ -374,13 +396,26 @@ function AuthPage() {
                 />
               </div>
 
-              <Button type="submit" className="w-full bg-brand-gradient text-brand-foreground" disabled={busy}>
-                {busy ? <Loader2 className="size-4 animate-spin" /> : <ShieldCheck className="size-4" />}
+              <Button
+                type="submit"
+                className="w-full bg-brand-gradient text-brand-foreground"
+                disabled={busy}
+              >
+                {busy ? (
+                  <Loader2 className="size-4 animate-spin" />
+                ) : (
+                  <ShieldCheck className="size-4" />
+                )}
                 Verify and create account
               </Button>
             </form>
             <div className="mt-4 flex gap-2">
-              <Button variant="ghost" size="sm" onClick={() => void resendCode()} disabled={busy || codeCooldown > 0}>
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => void resendCode()}
+                disabled={busy || codeCooldown > 0}
+              >
                 {codeCooldown > 0 ? `New code in ${codeCooldown}s` : "Send a new code"}
               </Button>
               <Button variant="ghost" size="sm" asChild>
@@ -399,22 +434,16 @@ function AuthPage() {
               <ShieldCheck className="size-5" /> Account ready
             </CardTitle>
             <CardDescription>
-              {isAdminEmail
-                ? "Admin access granted — this email is the site owner address, so your account has the admin role and can open the dashboard."
-                : "Your account is verified. This is a standard student account: the admin dashboard stays restricted to the site owner email."}
+              Your account is verified. Admin access is assigned separately by an existing
+              administrator when needed.
             </CardDescription>
           </CardHeader>
           <CardContent className="flex flex-col gap-2">
             <SignupChecklist step={3} />
             <div className="flex flex-wrap gap-2">
-            {isAdminEmail ? (
-              <Button className="bg-brand-gradient text-brand-foreground" onClick={() => void navigate({ to: "/admin" })}>
-                Open admin dashboard
+              <Button variant="outline" onClick={() => void navigate({ to: "/account" })}>
+                Go to my account
               </Button>
-            ) : null}
-            <Button variant="outline" onClick={() => void navigate({ to: "/account" })}>
-              Go to my account
-            </Button>
             </div>
           </CardContent>
         </Card>
@@ -431,11 +460,23 @@ function AuthPage() {
                 <form className="space-y-4" onSubmit={signIn}>
                   <div className="space-y-2">
                     <Label htmlFor="in-email">Email</Label>
-                    <Input id="in-email" type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} />
+                    <Input
+                      id="in-email"
+                      type="email"
+                      autoComplete="email"
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                    />
                   </div>
                   <div className="space-y-2">
                     <Label htmlFor="in-pass">Password</Label>
-                    <Input id="in-pass" type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} />
+                    <Input
+                      id="in-pass"
+                      type="password"
+                      autoComplete="current-password"
+                      value={password}
+                      onChange={(e) => setPassword(e.target.value)}
+                    />
                   </div>
                   {signInHint ? (
                     <p className="rounded-md bg-muted p-3 text-xs text-muted-foreground">
@@ -446,15 +487,35 @@ function AuthPage() {
                       .
                     </p>
                   ) : null}
-                  <Button type="submit" className="w-full bg-brand-gradient text-brand-foreground" disabled={busy}>
-                    {busy ? <Loader2 className="size-4 animate-spin" /> : <LogIn className="size-4" />}
+                  <Button
+                    type="submit"
+                    className="w-full bg-brand-gradient text-brand-foreground"
+                    disabled={busy}
+                  >
+                    {busy ? (
+                      <Loader2 className="size-4 animate-spin" />
+                    ) : (
+                      <LogIn className="size-4" />
+                    )}
                     Sign in
                   </Button>
                   <div className="flex items-center justify-between">
-                    <Button type="button" variant="ghost" size="sm" onClick={() => void sendReset()} disabled={busy || resetCooldown > 0}>
-                      <KeyRound className="size-4" /> {resetCooldown > 0 ? `Forgot password (${resetCooldown}s)` : "Forgot password"}
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="sm"
+                      onClick={() => void sendReset()}
+                      disabled={busy || resetCooldown > 0}
+                    >
+                      <KeyRound className="size-4" />{" "}
+                      {resetCooldown > 0
+                        ? `Forgot password (${resetCooldown}s)`
+                        : "Forgot password"}
                     </Button>
-                    <Link to="/login-help" className="text-xs text-muted-foreground underline underline-offset-4">
+                    <Link
+                      to="/login-help"
+                      className="text-xs text-muted-foreground underline underline-offset-4"
+                    >
                       Can&rsquo;t sign in?
                     </Link>
                   </div>
@@ -469,24 +530,44 @@ function AuthPage() {
                 <form className="space-y-4" onSubmit={signUp}>
                   <div className="space-y-2">
                     <Label htmlFor="up-name">Full name</Label>
-                    <Input id="up-name" value={fullName} onChange={(e) => setFullName(e.target.value)} maxLength={100} />
+                    <Input
+                      id="up-name"
+                      value={fullName}
+                      onChange={(e) => setFullName(e.target.value)}
+                      maxLength={100}
+                    />
                   </div>
                   <div className="space-y-2">
                     <Label htmlFor="up-email">Email</Label>
-                    <Input id="up-email" type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} />
-                    {isAdminEmail ? (
-                      <p className="text-xs text-muted-foreground">
-                        This is the site owner email — the account will get admin access automatically.
-                      </p>
-                    ) : null}
+                    <Input
+                      id="up-email"
+                      type="email"
+                      autoComplete="email"
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                    />
                   </div>
                   <div className="space-y-2">
                     <Label htmlFor="up-pass">Password</Label>
-                    <Input id="up-pass" type="password" autoComplete="new-password" value={password} onChange={(e) => setPassword(e.target.value)} />
+                    <Input
+                      id="up-pass"
+                      type="password"
+                      autoComplete="new-password"
+                      value={password}
+                      onChange={(e) => setPassword(e.target.value)}
+                    />
                     <p className="text-xs text-muted-foreground">At least 8 characters.</p>
                   </div>
-                  <Button type="submit" className="w-full bg-brand-gradient text-brand-foreground" disabled={busy}>
-                    {busy ? <Loader2 className="size-4 animate-spin" /> : <UserPlus className="size-4" />}
+                  <Button
+                    type="submit"
+                    className="w-full bg-brand-gradient text-brand-foreground"
+                    disabled={busy}
+                  >
+                    {busy ? (
+                      <Loader2 className="size-4 animate-spin" />
+                    ) : (
+                      <UserPlus className="size-4" />
+                    )}
                     Create account
                   </Button>
                 </form>
@@ -497,7 +578,8 @@ function AuthPage() {
       )}
 
       <p className="mt-6 text-xs text-muted-foreground">
-        By creating an account you accept that we store the details you submit so we can answer your requests. See our{" "}
+        By creating an account you accept that we store the details you submit so we can answer your
+        requests. See our{" "}
         <Link to="/legal" className="underline underline-offset-4">
           legal page
         </Link>

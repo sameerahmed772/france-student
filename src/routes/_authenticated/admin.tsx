@@ -228,8 +228,8 @@ function AdminPage() {
           not hold the admin role, so this dashboard stays locked.
         </p>
         <p className="mt-3 text-sm text-muted-foreground">
-          Admin rights are granted automatically only to the configured site-owner account. Contact
-          support if you need help recovering admin access.
+          Admin rights are assigned by an existing administrator. Contact support if you need help
+          recovering access.
         </p>
         <div className="mt-6 flex justify-center gap-2">
           <Button asChild variant="outline">

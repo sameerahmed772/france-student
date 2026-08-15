@@ -60,7 +60,9 @@ export function RoomViewingAdmin() {
               className="grid gap-3 rounded-xl border border-border p-4 lg:grid-cols-[1fr_auto_auto_auto]"
             >
               <div>
-                <p className="font-medium">{row.room_reference}</p>
+                <p className="font-medium">
+                  Request #{row.request_number} · {row.room_reference}
+                </p>
                 <p className="mt-1 text-xs text-muted-foreground">
                   Requested {new Date(row.created_at).toLocaleString("en-GB")}
                   {row.preferred_date ? ` · Preferred ${row.preferred_date}` : ""}
@@ -77,11 +79,13 @@ export function RoomViewingAdmin() {
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  {["new", "reviewing", "scheduled", "completed", "cancelled"].map((value) => (
-                    <SelectItem key={value} value={value}>
-                      {value.replaceAll("_", " ")}
-                    </SelectItem>
-                  ))}
+                  {["new", "reviewing", "scheduled", "completed", "rejected", "cancelled"].map(
+                    (value) => (
+                      <SelectItem key={value} value={value}>
+                        {value.replaceAll("_", " ")}
+                      </SelectItem>
+                    ),
+                  )}
                 </SelectContent>
               </Select>
               <div className="flex items-center gap-2">

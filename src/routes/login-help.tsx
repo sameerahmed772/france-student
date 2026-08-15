@@ -19,11 +19,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import {
-  checkAccountStatus,
-  OWNER_EMAIL,
-  type AccountStatus,
-} from "@/lib/account-status.functions";
+import { checkAccountStatus, type AccountStatus } from "@/lib/account-status.functions";
 import { EmailPreviewPanel } from "@/components/site/EmailPreviewPanel";
 
 const DESC =
@@ -62,7 +58,7 @@ const CASES = [
   {
     icon: ShieldCheck,
     title: '"Admins only" when you open /admin',
-    body: "Your account exists but has no admin role. Admin access is granted automatically only to the configured site-owner account. Sign out, then sign in with that exact address — aliases and other inboxes will not work.",
+    body: "Your account exists but has no admin role. Admin access is assigned by an existing administrator; signing out and back in will refresh an already-assigned role.",
   },
   {
     icon: CheckCircle2,
@@ -159,7 +155,7 @@ function AccountChecker() {
             For privacy we only report detailed account status for the site owner address. For any
             other email, follow this order: create the account on the sign-in page, enter the
             verification code we email you, then sign in. If sign-in still fails, use &ldquo;Forgot
-            password&rdquo;. Admin access is never granted to addresses other than the owner one.
+            password&rdquo;. Admin access is assigned separately by an existing administrator.
           </div>
         ) : null}
 
@@ -190,7 +186,7 @@ function AccountChecker() {
                 detail={
                   result.admin
                     ? "Open the admin dashboard at /admin once signed in."
-                    : `Admin is granted automatically to ${OWNER_EMAIL} after the email is verified. Verify the address, then sign out and back in.`
+                    : "Ask an existing administrator to assign the role, then sign out and back in."
                 }
               />
             </ul>

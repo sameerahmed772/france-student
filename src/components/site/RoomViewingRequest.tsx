@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { CalendarCheck, Eye, Loader2, ShieldCheck } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { toast } from "sonner";
@@ -22,22 +22,31 @@ export function RoomViewingRequest() {
   const [busy, setBusy] = useState(false);
   const [requests, setRequests] = useState<any[]>([]);
 
-  async function loadRequests() {
+  const loadRequests = useCallback(async () => {
     if (!user) return;
     const { data } = await (supabase as any)
       .from("room_viewing_requests")
-      .select("id, room_reference, preferred_date, status, service_fee_eur, created_at")
+      .select(
+        "id, request_number, room_reference, preferred_date, status, service_fee_eur, created_at",
+      )
       .order("created_at", { ascending: false });
     setRequests(data ?? []);
-  }
+  }, [user]);
 
   useEffect(() => {
     void loadRequests();
-  }, [user]);
+  }, [loadRequests]);
+
+  const today = new Date().toISOString().slice(0, 10);
 
   async function submit() {
     if (!user) return;
     if (!room.trim()) return toast.error("Add the room address, listing link or reference.");
+    if (date && date < today) return toast.error("Preferred date cannot be in the past.");
+    if (alternate && alternate < today)
+      return toast.error("Alternative date cannot be in the past.");
+    if (date && alternate && alternate < date)
+      return toast.error("Alternative date cannot be earlier than your preferred date.");
     setBusy(true);
     const { error } = await (supabase as any).from("room_viewing_requests").insert({
       user_id: user.id,
@@ -99,6 +108,7 @@ export function RoomViewingRequest() {
                 <Input
                   id="viewing-date"
                   type="date"
+                  min={today}
                   value={date}
                   onChange={(e) => setDate(e.target.value)}
                 />
@@ -108,6 +118,7 @@ export function RoomViewingRequest() {
                 <Input
                   id="alternate-date"
                   type="date"
+                  min={date || today}
                   value={alternate}
                   onChange={(e) => setAlternate(e.target.value)}
                 />
@@ -122,7 +133,9 @@ export function RoomViewingRequest() {
                     className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border bg-card/70 p-3 text-sm"
                   >
                     <div>
-                      <p className="font-medium">{request.room_reference}</p>
+                      <p className="font-medium">
+                        Request #{request.request_number} · {request.room_reference}
+                      </p>
                       <p className="text-xs text-muted-foreground">
                         {request.preferred_date ? `Preferred ${request.preferred_date} · ` : ""}
                         {request.service_fee_eur != null

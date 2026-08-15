@@ -54,20 +54,20 @@ export function SupportTickets({ userId }: { userId: string }) {
     if (!subject.trim() || !body.trim())
       return toast.error("Add a subject and describe what you need.");
     setBusy(true);
-    const { data: ticket, error } = await supabase
-      .from("support_tickets" as never)
-      .insert({ user_id: userId, subject: subject.trim(), category, priority })
-      .select()
-      .single();
+    const { data: ticket, error } = await supabase.rpc(
+      "create_support_ticket" as never,
+      {
+        ticket_subject: subject.trim(),
+        ticket_category: category,
+        ticket_priority: priority,
+        initial_body: body.trim(),
+      } as never,
+    );
     if (error || !ticket) {
       setBusy(false);
       return toast.error(error?.message ?? "Could not open ticket");
     }
-    const { error: messageError } = await supabase
-      .from("support_ticket_messages" as never)
-      .insert({ ticket_id: (ticket as Ticket).id, author_id: userId, body: body.trim() });
     setBusy(false);
-    if (messageError) return toast.error(messageError.message);
     setSubject("");
     setCategory("general");
     setPriority("normal");
