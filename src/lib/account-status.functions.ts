@@ -20,7 +20,7 @@ const schema = z.object({ email: z.string().email() });
  * enumerate which emails have accounts here.
  */
 export const checkAccountStatus = createServerFn({ method: "POST" })
-  .inputValidator((data) => schema.parse(data))
+  .validator((data) => schema.parse(data))
   .handler(async ({ data }): Promise<AccountStatus> => {
     const email = data.email.trim().toLowerCase();
     if (email !== OWNER_EMAIL) {
