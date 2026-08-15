@@ -336,7 +336,6 @@ function CreateListing({
   const [price, setPrice] = useState("");
   const [description, setDescription] = useState("");
   const [titleFr, setTitleFr] = useState("");
-  const [descriptionFr, setDescriptionFr] = useState("");
   const [condition, setCondition] = useState("");
   const [cafEligible, setCafEligible] = useState(false);
   const [visaleAccepted, setVisaleAccepted] = useState(false);
@@ -359,8 +358,7 @@ function CreateListing({
     if (
       containsContactInfo(title) ||
       containsContactInfo(description) ||
-      containsContactInfo(titleFr) ||
-      containsContactInfo(descriptionFr)
+      containsContactInfo(titleFr)
     )
       return toast.error("Descriptions and titles cannot contain links, emails, or phone numbers.");
     setPosting(true);
@@ -390,7 +388,6 @@ function CreateListing({
       city: city.trim(),
       price_eur: Number(price || 0),
       description: description.trim(),
-      description_fr: descriptionFr.trim() || null,
       condition: condition.trim() || null,
       images: urls,
       is_housing: listingType === "housing",
@@ -519,43 +516,32 @@ function CreateListing({
           />
           <p className="text-xs text-muted-foreground">{description.length}/1000</p>
         </div>
-        <div className="space-y-2">
-          <Label>
-            {language === "fr"
-              ? "Description anglaise (optionnelle)"
-              : "French description (optional)"}
-          </Label>
-          <Textarea
-            rows={4}
-            maxLength={1000}
-            value={descriptionFr}
-            onChange={(e) => setDescriptionFr(e.target.value)}
-          />
-          <p className="text-xs text-muted-foreground">{descriptionFr.length}/1000</p>
-        </div>
         {listingType === "housing" ? (
           <div className="space-y-3 rounded-xl border border-border p-3 text-sm">
-            <div className="grid gap-2 sm:grid-cols-2">
-              <label className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+              <label className="inline-flex cursor-pointer items-center gap-2 whitespace-nowrap">
                 <Checkbox
+                  className="rounded-full"
                   checked={cafEligible}
                   onCheckedChange={(checked) => setCafEligible(checked === true)}
                 />{" "}
-                CAF eligible
+                <span>{language === "fr" ? "CAF éligible" : "CAF eligible"}</span>
               </label>
-              <label className="flex items-center gap-2">
+              <label className="inline-flex cursor-pointer items-center gap-2 whitespace-nowrap">
                 <Checkbox
+                  className="rounded-full"
                   checked={visaleAccepted}
                   onCheckedChange={(checked) => setVisaleAccepted(checked === true)}
                 />{" "}
-                Visale accepted
+                <span>{language === "fr" ? "Visale accepté" : "Visale accepted"}</span>
               </label>
-              <label className="flex items-center gap-2">
+              <label className="inline-flex cursor-pointer items-center gap-2 whitespace-nowrap">
                 <Checkbox
+                  className="rounded-full"
                   checked={domicileProvided}
                   onCheckedChange={(checked) => setDomicileProvided(checked === true)}
                 />{" "}
-                Domicile provided
+                <span>{language === "fr" ? "Domiciliation fournie" : "Domicile provided"}</span>
               </label>
             </div>
             <Input
