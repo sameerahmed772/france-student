@@ -23,7 +23,15 @@ import { ReviewGrid, ReviewsSummary } from "@/components/site/Reviews";
 import { SearchDialog } from "@/components/site/SearchDialog";
 import { RoadmapDialog } from "@/components/tools/RoadmapDialog";
 import { VerifyNotice, Eyebrow, Section, SectionHeading } from "@/components/site/primitives";
-import { COUNTRIES, JOURNEYS, NEWS, POPULAR_COUNTRIES, POPULAR_GUIDES, ROADMAP_PHASES, TRUSTED_SOURCES } from "@/lib/content";
+import {
+  COUNTRIES,
+  JOURNEYS,
+  NEWS,
+  POPULAR_COUNTRIES,
+  POPULAR_GUIDES,
+  ROADMAP_PHASES,
+  TRUSTED_SOURCES,
+} from "@/lib/content";
 
 const DESC =
   "The complete guide to studying in France as an international student — visas, housing, budget tools, roadmaps, and advice to live, work and stay.";
@@ -33,7 +41,10 @@ export const Route = createFileRoute("/")({
     meta: [
       { title: "Study in France: Visa, Housing & Tools | France Student Hub" },
       { name: "description", content: DESC },
-      { property: "og:title", content: "Study in France: Visa, Housing & Tools | France Student Hub" },
+      {
+        property: "og:title",
+        content: "Study in France: Visa, Housing & Tools | France Student Hub",
+      },
       { property: "og:description", content: DESC },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -42,7 +53,12 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-const JOURNEY_ICONS = { "graduation-cap": GraduationCap, stamp: Stamp, home: Home, compass: Compass } as const;
+const JOURNEY_ICONS = {
+  "graduation-cap": GraduationCap,
+  stamp: Stamp,
+  home: Home,
+  compass: Compass,
+} as const;
 
 function Index() {
   const [searchOpen, setSearchOpen] = useState(false);
@@ -58,11 +74,12 @@ function Index() {
           <div className="max-w-3xl space-y-6">
             <Eyebrow>France for international students</Eyebrow>
             <h1 className="text-balance text-4xl font-semibold leading-[1.05] md:text-6xl">
-              Everything you need to <span className="text-gradient-brand">study, live, work and stay</span> in France.
+              Everything you need to{" "}
+              <span className="text-gradient-brand">study, live, work and stay</span> in France.
             </h1>
             <p className="text-pretty text-lg leading-relaxed text-muted-foreground md:text-xl">
-              Clear, dated and sourced guidance across visas, housing, money, health and administration — plus tools
-              that turn it into a personal plan.
+              Clear, dated and sourced guidance across visas, housing, money, health and
+              administration — plus tools that turn it into a personal plan.
             </p>
 
             <form
@@ -85,23 +102,29 @@ function Index() {
                   className="h-14 rounded-full border-border bg-card pl-12 text-base shadow-card"
                 />
               </div>
-              <Button type="submit" size="lg" className="h-14 rounded-full bg-brand-gradient px-8 text-brand-foreground">
+              <Button
+                type="submit"
+                size="lg"
+                className="h-14 rounded-full bg-brand-gradient px-8 text-brand-foreground"
+              >
                 Search
               </Button>
             </form>
 
             <div className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
               <span>Popular:</span>
-              {["VLS-TS validation", "Visale guarantor", "Social security", "CAF housing aid"].map((t) => (
-                <button
-                  key={t}
-                  type="button"
-                  onClick={() => setSearchOpen(true)}
-                  className="rounded-full border border-border bg-card px-3 py-1 text-xs font-medium transition-colors hover:border-brand/40 hover:text-foreground"
-                >
-                  {t}
-                </button>
-              ))}
+              {["VLS-TS validation", "Visale guarantor", "Social security", "CAF housing aid"].map(
+                (t) => (
+                  <button
+                    key={t}
+                    type="button"
+                    onClick={() => setSearchOpen(true)}
+                    className="rounded-full border border-border bg-card px-3 py-1 text-xs font-medium transition-colors hover:border-brand/40 hover:text-foreground"
+                  >
+                    {t}
+                  </button>
+                ),
+              )}
             </div>
           </div>
         </div>
@@ -130,7 +153,10 @@ function Index() {
                     <p className="text-sm leading-relaxed text-muted-foreground">{j.description}</p>
                     <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-brand">
                       Explore
-                      <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                      <ArrowRight
+                        className="size-4 transition-transform group-hover:translate-x-0.5"
+                        aria-hidden="true"
+                      />
                     </span>
                   </CardContent>
                 </Card>
@@ -249,10 +275,12 @@ function Index() {
         <div className="grid gap-10 lg:grid-cols-[1fr_1.25fr] lg:items-start">
           <div className="space-y-5">
             <Eyebrow>The plan</Eyebrow>
-            <h2 className="text-3xl font-semibold leading-tight md:text-4xl">Your France Student Roadmap</h2>
+            <h2 className="text-3xl font-semibold leading-tight md:text-4xl">
+              Your France Student Roadmap
+            </h2>
             <p className="text-base leading-relaxed text-muted-foreground">
-              Six phases from first application to renewal. Answer six questions and we turn this into a personalised
-              action plan, saved on your device.
+              Six phases from first application to renewal. Answer six questions and we turn this
+              into a personalised action plan, saved on your device.
             </p>
             <RoadmapDialog>
               <Button size="lg" className="bg-brand-gradient text-brand-foreground">
@@ -260,10 +288,16 @@ function Index() {
                 Build my roadmap
               </Button>
             </RoadmapDialog>
+            <Button asChild size="lg" variant="outline" className="ml-2">
+              <Link to="/planner">Open command center</Link>
+            </Button>
           </div>
           <ol className="relative space-y-4 border-l border-border pl-6">
             {ROADMAP_PHASES.map((p) => (
-              <li key={p.phase} className="relative rounded-2xl border border-border bg-card p-5 shadow-card">
+              <li
+                key={p.phase}
+                className="relative rounded-2xl border border-border bg-card p-5 shadow-card"
+              >
                 <span className="absolute -left-[2.15rem] top-6 flex size-7 items-center justify-center rounded-full bg-brand-gradient text-xs font-bold text-brand-foreground">
                   {p.phase}
                 </span>
@@ -294,10 +328,26 @@ function Index() {
         />
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {[
-            { icon: Calculator, title: "Budget calculator", desc: "Estimate monthly costs by city and housing type." },
-            { icon: RouteIcon, title: "Roadmap builder", desc: "A personalised action plan in six questions." },
-            { icon: CalendarClock, title: "Application timeline", desc: "Map deadlines from application to arrival." },
-            { icon: FileCheck, title: "Document checker", desc: "Check your file against what's usually requested." },
+            {
+              icon: Calculator,
+              title: "Budget calculator",
+              desc: "Estimate monthly costs by city and housing type.",
+            },
+            {
+              icon: RouteIcon,
+              title: "Roadmap builder",
+              desc: "A personalised action plan in six questions.",
+            },
+            {
+              icon: CalendarClock,
+              title: "Application timeline",
+              desc: "Map deadlines from application to arrival.",
+            },
+            {
+              icon: FileCheck,
+              title: "Document checker",
+              desc: "Check your file against what's usually requested.",
+            },
           ].map((t) => (
             <Link key={t.title} to="/tools">
               <Card className="card-hover h-full border-border bg-card shadow-card">

@@ -1,10 +1,15 @@
 import { useEffect, useState } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
-import { ChevronDown, Menu, Search, Sparkles } from "lucide-react";
+import { ChevronDown, LayoutDashboard, Menu, Search, Sparkles } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
 import { NAV_GROUPS, SITE } from "@/lib/content";
 import { cn } from "@/lib/utils";
 import { RoadmapDialog } from "@/components/tools/RoadmapDialog";
@@ -64,7 +69,14 @@ function AccountMenu() {
 function Logo() {
   return (
     <Link to="/" className="flex items-center gap-2.5" aria-label={`${SITE.name} home`}>
-      <img src={logoMark} alt="" width={36} height={36} className="size-9 shrink-0 object-contain" aria-hidden="true" />
+      <img
+        src={logoMark}
+        alt=""
+        width={36}
+        height={36}
+        className="size-9 shrink-0 object-contain"
+        aria-hidden="true"
+      />
       <span className="leading-tight">
         <span className="block text-sm font-semibold tracking-tight">France Student</span>
         <span className="block text-sm font-semibold tracking-tight text-brand">Hub</span>
@@ -110,7 +122,10 @@ export function Header() {
                 >
                   {group.label}
                   <ChevronDown
-                    className={cn("size-3.5 transition-transform", openGroup === group.label && "rotate-180")}
+                    className={cn(
+                      "size-3.5 transition-transform",
+                      openGroup === group.label && "rotate-180",
+                    )}
                     aria-hidden="true"
                   />
                 </button>
@@ -123,7 +138,9 @@ export function Header() {
                         className="block rounded-xl px-3 py-2.5 transition-colors hover:bg-secondary"
                       >
                         <span className="block text-sm font-semibold">{item.label}</span>
-                        <span className="block text-xs text-muted-foreground">{item.description}</span>
+                        <span className="block text-xs text-muted-foreground">
+                          {item.description}
+                        </span>
                       </Link>
                     ))}
                   </div>
@@ -146,6 +163,13 @@ export function Header() {
             <ThemeToggle />
             <AccountMenu />
 
+            <Button asChild variant="outline" className="hidden xl:inline-flex">
+              <Link to="/planner">
+                <LayoutDashboard className="size-4" aria-hidden="true" />
+                My plan
+              </Link>
+            </Button>
+
             <Button asChild variant="outline" className="hidden md:inline-flex">
               <Link to="/contact">Get guidance</Link>
             </Button>
@@ -159,7 +183,12 @@ export function Header() {
 
             <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
               <SheetTrigger asChild>
-                <Button variant="outline" size="icon" aria-label="Open menu" className="min-h-11 min-w-11 lg:hidden">
+                <Button
+                  variant="outline"
+                  size="icon"
+                  aria-label="Open menu"
+                  className="min-h-11 min-w-11 lg:hidden"
+                >
                   <Menu className="size-5" aria-hidden="true" />
                 </Button>
               </SheetTrigger>
@@ -171,7 +200,9 @@ export function Header() {
                   <Accordion type="multiple" className="w-full">
                     {NAV_GROUPS.map((group) => (
                       <AccordionItem key={group.label} value={group.label}>
-                        <AccordionTrigger className="text-sm font-semibold">{group.label}</AccordionTrigger>
+                        <AccordionTrigger className="text-sm font-semibold">
+                          {group.label}
+                        </AccordionTrigger>
                         <AccordionContent>
                           <ul className="space-y-1">
                             {group.items.map((item) => (
@@ -190,6 +221,12 @@ export function Header() {
                     ))}
                   </Accordion>
                   <Button asChild variant="outline" className="mt-6 w-full">
+                    <Link to="/planner">
+                      <LayoutDashboard className="size-4" aria-hidden="true" />
+                      My student command center
+                    </Link>
+                  </Button>
+                  <Button asChild variant="outline" className="mt-3 w-full">
                     <Link to="/contact">Contact & get guidance</Link>
                   </Button>
                   <Button asChild variant="outline" className="mt-3 w-full">

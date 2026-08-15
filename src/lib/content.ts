@@ -102,9 +102,22 @@ export const NAV_GROUPS: NavGroup[] = [
   {
     label: "Stay updated & get help",
     items: [
-      { label: "Student News & Updates", to: "/news", description: "What changed and who it affects" },
+      {
+        label: "My Student Command Center",
+        to: "/planner",
+        description: "Track applications, priorities and your readiness",
+      },
+      {
+        label: "Student News & Updates",
+        to: "/news",
+        description: "What changed and who it affects",
+      },
       { label: "Tools & Calculators", to: "/tools", description: "Budget, checklist, roadmap" },
-      { label: "I Have a Problem", to: "/help", description: "Scenario help and service directory" },
+      {
+        label: "I Have a Problem",
+        to: "/help",
+        description: "Scenario help and service directory",
+      },
     ],
   },
 ];
@@ -120,10 +133,7 @@ export type Country = {
   name: string;
   flag: string;
   region: "Asia" | "Africa" | "Americas" | "Europe" | "Oceania";
-  campusFrance:
-    | "Études en France procedure"
-    | "Direct application"
-    | "EU / EEA / Swiss — no visa";
+  campusFrance: "Études en France procedure" | "Direct application" | "EU / EEA / Swiss — no visa";
   language: "French required for some programmes" | "English-taught options common";
   students: string;
   summary: string;
@@ -131,7 +141,6 @@ export type Country = {
 
 /** Hand-written entries; every other country is generated from WORLD_COUNTRIES below. */
 const CURATED_COUNTRIES: Country[] = [
-
   {
     slug: "bangladesh",
     name: "Bangladesh",
@@ -140,7 +149,8 @@ const CURATED_COUNTRIES: Country[] = [
     campusFrance: "Études en France procedure",
     language: "English-taught options common",
     students: "~1,200 students",
-    summary: "Études en France file, financial proof and interview at the Campus France space in Dhaka.",
+    summary:
+      "Études en France file, financial proof and interview at the Campus France space in Dhaka.",
   },
   {
     slug: "india",
@@ -471,7 +481,11 @@ export type CategoryPageData = {
   faqs: { q: string; a: string }[];
 };
 
-const v = (lastVerified: string, sourceLabel: string, sourceUrl = "https://www.service-public.fr"): Verification => ({
+const v = (
+  lastVerified: string,
+  sourceLabel: string,
+  sourceUrl = "https://www.service-public.fr",
+): Verification => ({
   lastVerified,
   sourceLabel,
   sourceUrl,
@@ -489,32 +503,41 @@ export const CATEGORY_PAGES: Record<string, CategoryPageData> = {
         description:
           "How public universities, engineering and business schools, IUT and BTS differ in selection, cost and teaching style.",
         badge: "Foundations",
-        verification: v("12 May 2026", "enseignementsup-recherche.gouv.fr", "https://www.enseignementsup-recherche.gouv.fr"),
+        verification: v(
+          "12 May 2026",
+          "enseignementsup-recherche.gouv.fr",
+          "https://www.enseignementsup-recherche.gouv.fr",
+        ),
       },
       {
         title: "Choosing a programme",
-        description: "Licence, master, doctorate and professional tracks — with the language of instruction clearly checked.",
+        description:
+          "Licence, master, doctorate and professional tracks — with the language of instruction clearly checked.",
         badge: "Planning",
       },
       {
         title: "Application calendar",
-        description: "Typical windows for Études en France, Parcoursup, Mon Master and direct school applications.",
+        description:
+          "Typical windows for Études en France, Parcoursup, Mon Master and direct school applications.",
         badge: "Timing",
         verification: v("2 June 2026", "Campus France", "https://www.campusfrance.org"),
       },
       {
         title: "Tuition and registration fees",
-        description: "Public tuition, differentiated fees, CVEC contribution and what fee exemptions can look like.",
+        description:
+          "Public tuition, differentiated fees, CVEC contribution and what fee exemptions can look like.",
         badge: "Costs",
         verification: v("2 June 2026", "cvec.etudiant.gouv.fr", "https://cvec.etudiant.gouv.fr"),
       },
       {
         title: "Recognition of prior diplomas",
-        description: "Equivalence, ENIC-NARIC attestations and how schools read international transcripts.",
+        description:
+          "Equivalence, ENIC-NARIC attestations and how schools read international transcripts.",
       },
       {
         title: "Writing a convincing motivation letter",
-        description: "Structure, tone and the project coherence that admissions committees look for.",
+        description:
+          "Structure, tone and the project coherence that admissions committees look for.",
       },
     ],
     checklist: [
@@ -543,7 +566,8 @@ export const CATEGORY_PAGES: Record<string, CategoryPageData> = {
     topics: [
       {
         title: "Government scholarship programmes",
-        description: "National excellence programmes for international masters and doctoral candidates.",
+        description:
+          "National excellence programmes for international masters and doctoral candidates.",
         badge: "National",
         verification: v("28 April 2026", "Campus France", "https://www.campusfrance.org"),
       },
@@ -559,16 +583,19 @@ export const CATEGORY_PAGES: Record<string, CategoryPageData> = {
       },
       {
         title: "Home-country funding",
-        description: "Ministry, foundation and employer sponsorship — and how to document it for your visa file.",
+        description:
+          "Ministry, foundation and employer sponsorship — and how to document it for your visa file.",
       },
       {
         title: "Fee exemptions",
-        description: "How partial or full exemption from differentiated fees is typically handled by institutions.",
+        description:
+          "How partial or full exemption from differentiated fees is typically handled by institutions.",
         badge: "Fees",
       },
       {
         title: "Application dossier tips",
-        description: "Reference letters, budget justification and a project statement that matches your academic record.",
+        description:
+          "Reference letters, budget justification and a project statement that matches your academic record.",
       },
     ],
     checklist: [
@@ -589,7 +616,7 @@ export const CATEGORY_PAGES: Record<string, CategoryPageData> = {
       },
     ],
   },
-  "housing": {
+  housing: {
     eyebrow: "Housing",
     title: "Housing & Domiciliation",
     summary:
@@ -597,9 +624,14 @@ export const CATEGORY_PAGES: Record<string, CategoryPageData> = {
     topics: [
       {
         title: "CROUS student residences",
-        description: "Application windows, room types, rent ranges and what the allocation process looks like.",
+        description:
+          "Application windows, room types, rent ranges and what the allocation process looks like.",
         badge: "Public",
-        verification: v("18 May 2026", "trouverunlogement.lescrous.fr", "https://trouverunlogement.lescrous.fr"),
+        verification: v(
+          "18 May 2026",
+          "trouverunlogement.lescrous.fr",
+          "https://trouverunlogement.lescrous.fr",
+        ),
       },
       {
         title: "Private student residences",
@@ -608,7 +640,8 @@ export const CATEGORY_PAGES: Record<string, CategoryPageData> = {
       },
       {
         title: "Visale guarantor scheme",
-        description: "The free guarantor solution many students use when they have no guarantor in France.",
+        description:
+          "The free guarantor solution many students use when they have no guarantor in France.",
         badge: "Guarantor",
         verification: v("18 May 2026", "visale.fr", "https://www.visale.fr"),
       },
@@ -616,7 +649,11 @@ export const CATEGORY_PAGES: Record<string, CategoryPageData> = {
         title: "DossierFacile",
         description: "Building a verified, well-presented rental file that landlords trust.",
         badge: "Rental file",
-        verification: v("18 May 2026", "dossierfacile.logement.gouv.fr", "https://www.dossierfacile.logement.gouv.fr"),
+        verification: v(
+          "18 May 2026",
+          "dossierfacile.logement.gouv.fr",
+          "https://www.dossierfacile.logement.gouv.fr",
+        ),
       },
       {
         title: "The rental process step by step",
@@ -624,7 +661,8 @@ export const CATEGORY_PAGES: Record<string, CategoryPageData> = {
       },
       {
         title: "Avoiding housing scams",
-        description: "Red flags: payment before visit, no lease, pressure tactics, and off-platform transfers.",
+        description:
+          "Red flags: payment before visit, no lease, pressure tactics, and off-platform transfers.",
         badge: "Safety",
       },
       {
@@ -669,12 +707,14 @@ export const CATEGORY_PAGES: Record<string, CategoryPageData> = {
     topics: [
       {
         title: "Opening a French bank account",
-        description: "Documents usually requested, online vs branch banks, and the RIB you will need everywhere.",
+        description:
+          "Documents usually requested, online vs branch banks, and the RIB you will need everywhere.",
         badge: "Banking",
       },
       {
         title: "CAF housing aid (APL/ALS)",
-        description: "Who can claim, what the file contains and why the first payment usually takes time.",
+        description:
+          "Who can claim, what the file contains and why the first payment usually takes time.",
         badge: "Aid",
         verification: v("20 May 2026", "caf.fr", "https://www.caf.fr"),
       },
@@ -717,7 +757,8 @@ export const CATEGORY_PAGES: Record<string, CategoryPageData> = {
   "crous-student-life": {
     eyebrow: "Campus",
     title: "CROUS & Student Life",
-    summary: "What CROUS actually covers, plus the everyday parts of student life that make settling in easier.",
+    summary:
+      "What CROUS actually covers, plus the everyday parts of student life that make settling in easier.",
     topics: [
       {
         title: "What CROUS does",
@@ -732,7 +773,8 @@ export const CATEGORY_PAGES: Record<string, CategoryPageData> = {
       },
       {
         title: "Social support and emergency aid",
-        description: "Meeting a social worker and the specific-aid route for students in difficulty.",
+        description:
+          "Meeting a social worker and the specific-aid route for students in difficulty.",
         badge: "Support",
       },
       {
@@ -760,19 +802,28 @@ export const CATEGORY_PAGES: Record<string, CategoryPageData> = {
         q: "Is CROUS only about housing?",
         a: "No — catering, social aid, culture and student support are also part of its role.",
       },
-      { q: "Can international students use CROUS services?", a: "Enrolled students generally have access to campus services." },
+      {
+        q: "Can international students use CROUS services?",
+        a: "Enrolled students generally have access to campus services.",
+      },
     ],
   },
   healthcare: {
     eyebrow: "Health",
     title: "Healthcare & Social Security",
-    summary: "Registering for social security, understanding reimbursements, and knowing where to go when you are ill.",
+    summary:
+      "Registering for social security, understanding reimbursements, and knowing where to go when you are ill.",
     topics: [
       {
         title: "Student social security registration",
-        description: "The online registration route for international students and the documents usually needed.",
+        description:
+          "The online registration route for international students and the documents usually needed.",
         badge: "Registration",
-        verification: v("22 May 2026", "etudiant-etranger.ameli.fr", "https://etudiant-etranger.ameli.fr"),
+        verification: v(
+          "22 May 2026",
+          "etudiant-etranger.ameli.fr",
+          "https://etudiant-etranger.ameli.fr",
+        ),
       },
       {
         title: "Carte Vitale",
@@ -818,16 +869,19 @@ export const CATEGORY_PAGES: Record<string, CategoryPageData> = {
   documents: {
     eyebrow: "Admin",
     title: "Documents & Administration",
-    summary: "The French paperwork logic: which document proves what, how to request it, and how to keep your file clean.",
+    summary:
+      "The French paperwork logic: which document proves what, how to request it, and how to keep your file clean.",
     topics: [
       {
         title: "Your core document folder",
-        description: "Passport, visa, birth certificate, diplomas, attestations, lease and insurance — organised once, used constantly.",
+        description:
+          "Passport, visa, birth certificate, diplomas, attestations, lease and insurance — organised once, used constantly.",
         badge: "Essentials",
       },
       {
         title: "Certified translations",
-        description: "When a sworn translation is requested and how to find a certified translator.",
+        description:
+          "When a sworn translation is requested and how to find a certified translator.",
       },
       {
         title: "Apostille and legalisation",
@@ -845,7 +899,8 @@ export const CATEGORY_PAGES: Record<string, CategoryPageData> = {
       },
       {
         title: "Keeping proof of everything",
-        description: "Confirmation emails, receipts and screenshots — the habit that resolves most disputes.",
+        description:
+          "Confirmation emails, receipts and screenshots — the habit that resolves most disputes.",
         badge: "Habit",
       },
     ],
@@ -860,13 +915,17 @@ export const CATEGORY_PAGES: Record<string, CategoryPageData> = {
         q: "Do I need to translate every document?",
         a: "Not always. Translation is usually requested for civil-status and academic documents not issued in French.",
       },
-      { q: "How long should I keep old documents?", a: "Keep all residence, housing and tax documents for the full length of your stay." },
+      {
+        q: "How long should I keep old documents?",
+        a: "Keep all residence, housing and tax documents for the full length of your stay.",
+      },
     ],
   },
   jobs: {
     eyebrow: "Work",
     title: "Jobs & Apprenticeships",
-    summary: "Working alongside your studies, the contract types you will meet, and the apprenticeship route.",
+    summary:
+      "Working alongside your studies, the contract types you will meet, and the apprenticeship route.",
     topics: [
       {
         title: "Work rights for student residence permits",
@@ -885,7 +944,8 @@ export const CATEGORY_PAGES: Record<string, CategoryPageData> = {
       },
       {
         title: "Apprenticeship / alternance",
-        description: "How work-study contracts function and what they require from an international student.",
+        description:
+          "How work-study contracts function and what they require from an international student.",
         badge: "Alternance",
       },
       {
@@ -894,7 +954,8 @@ export const CATEGORY_PAGES: Record<string, CategoryPageData> = {
       },
       {
         title: "After graduation",
-        description: "Job-search and professional routes typically available after a French diploma.",
+        description:
+          "Job-search and professional routes typically available after a French diploma.",
         badge: "Post-study",
       },
     ],
@@ -910,23 +971,32 @@ export const CATEGORY_PAGES: Record<string, CategoryPageData> = {
         q: "Can I work full time as a student?",
         a: "Student status includes a limited annual working-time allowance. Studies must remain your main activity.",
       },
-      { q: "Is alternance open to international students?", a: "It can be, but conditions apply and employers must be ready for the process." },
+      {
+        q: "Is alternance open to international students?",
+        a: "It can be, but conditions apply and employers must be ready for the process.",
+      },
     ],
   },
   "french-language": {
     eyebrow: "Language",
     title: "French Language",
-    summary: "Certifications, free and low-cost courses, and a realistic plan to reach a usable level.",
+    summary:
+      "Certifications, free and low-cost courses, and a realistic plan to reach a usable level.",
     topics: [
       {
         title: "DELF and DALF",
         description: "The official diplomas, levels and what each is typically used for.",
         badge: "Diploma",
-        verification: v("10 May 2026", "France Éducation international", "https://www.france-education-international.fr"),
+        verification: v(
+          "10 May 2026",
+          "France Éducation international",
+          "https://www.france-education-international.fr",
+        ),
       },
       {
         title: "TCF and TEF",
-        description: "Level-assessment tests often requested for admissions or administrative procedures.",
+        description:
+          "Level-assessment tests often requested for admissions or administrative procedures.",
         badge: "Test",
       },
       {
@@ -955,14 +1025,21 @@ export const CATEGORY_PAGES: Record<string, CategoryPageData> = {
       "Learn 30 administrative terms before your first appointment",
     ],
     faqs: [
-      { q: "Which certificate should I take?", a: "It depends on what your institution or procedure accepts — check before booking." },
-      { q: "Can I improve while studying in English?", a: "Yes, and it strongly improves housing, jobs and daily administration." },
+      {
+        q: "Which certificate should I take?",
+        a: "It depends on what your institution or procedure accepts — check before booking.",
+      },
+      {
+        q: "Can I improve while studying in English?",
+        a: "Yes, and it strongly improves housing, jobs and daily administration.",
+      },
     ],
   },
   "city-guides": {
     eyebrow: "Cities",
     title: "City Guides",
-    summary: "Cost of living, housing pressure, transport and student atmosphere across major French student cities.",
+    summary:
+      "Cost of living, housing pressure, transport and student atmosphere across major French student cities.",
     topics: [],
     checklist: [
       "Compare rent and transport, not rent alone",
@@ -971,8 +1048,14 @@ export const CATEGORY_PAGES: Record<string, CategoryPageData> = {
       "Visit or virtually tour neighbourhoods before signing",
     ],
     faqs: [
-      { q: "Is Paris always more expensive?", a: "Rent generally is, but transport and campus catering can offset part of the gap." },
-      { q: "Are smaller cities harder for jobs?", a: "The market is smaller but competition is often lower. It depends on your field." },
+      {
+        q: "Is Paris always more expensive?",
+        a: "Rent generally is, but transport and campus catering can offset part of the gap.",
+      },
+      {
+        q: "Are smaller cities harder for jobs?",
+        a: "The market is smaller but competition is often lower. It depends on your field.",
+      },
     ],
   },
 };
@@ -988,16 +1071,96 @@ export type City = {
 };
 
 export const CITIES: City[] = [
-  { name: "Paris", region: "Île-de-France", rent: "€750–1,100", monthlyBudget: "€1,300–1,700", students: "~700,000", housingPressure: "Very high", note: "Unmatched opportunities, hardest housing market." },
-  { name: "Lyon", region: "Auvergne-Rhône-Alpes", rent: "€500–700", monthlyBudget: "€950–1,250", students: "~170,000", housingPressure: "High", note: "Big student city with strong industry links." },
-  { name: "Toulouse", region: "Occitanie", rent: "€420–620", monthlyBudget: "€850–1,150", students: "~130,000", housingPressure: "High", note: "Aerospace hub with a young, lively campus culture." },
-  { name: "Lille", region: "Hauts-de-France", rent: "€420–600", monthlyBudget: "€850–1,100", students: "~120,000", housingPressure: "High", note: "Dense student life and quick links to Belgium." },
-  { name: "Bordeaux", region: "Nouvelle-Aquitaine", rent: "€480–680", monthlyBudget: "€900–1,200", students: "~100,000", housingPressure: "High", note: "Attractive quality of life, tight rental market." },
-  { name: "Montpellier", region: "Occitanie", rent: "€430–620", monthlyBudget: "€850–1,120", students: "~90,000", housingPressure: "High", note: "Sunny, very student-heavy, strong health sciences." },
-  { name: "Strasbourg", region: "Grand Est", rent: "€430–600", monthlyBudget: "€850–1,100", students: "~65,000", housingPressure: "Moderate", note: "European institutions and international programmes." },
-  { name: "Nantes", region: "Pays de la Loire", rent: "€450–620", monthlyBudget: "€880–1,150", students: "~65,000", housingPressure: "High", note: "Creative, coastal-adjacent and fast growing." },
-  { name: "Rennes", region: "Bretagne", rent: "€400–560", monthlyBudget: "€820–1,050", students: "~70,000", housingPressure: "Moderate", note: "Compact campus city with good digital sector." },
-  { name: "Grenoble", region: "Auvergne-Rhône-Alpes", rent: "€400–560", monthlyBudget: "€820–1,050", students: "~60,000", housingPressure: "Moderate", note: "Research and engineering, mountains at the door." },
+  {
+    name: "Paris",
+    region: "Île-de-France",
+    rent: "€750–1,100",
+    monthlyBudget: "€1,300–1,700",
+    students: "~700,000",
+    housingPressure: "Very high",
+    note: "Unmatched opportunities, hardest housing market.",
+  },
+  {
+    name: "Lyon",
+    region: "Auvergne-Rhône-Alpes",
+    rent: "€500–700",
+    monthlyBudget: "€950–1,250",
+    students: "~170,000",
+    housingPressure: "High",
+    note: "Big student city with strong industry links.",
+  },
+  {
+    name: "Toulouse",
+    region: "Occitanie",
+    rent: "€420–620",
+    monthlyBudget: "€850–1,150",
+    students: "~130,000",
+    housingPressure: "High",
+    note: "Aerospace hub with a young, lively campus culture.",
+  },
+  {
+    name: "Lille",
+    region: "Hauts-de-France",
+    rent: "€420–600",
+    monthlyBudget: "€850–1,100",
+    students: "~120,000",
+    housingPressure: "High",
+    note: "Dense student life and quick links to Belgium.",
+  },
+  {
+    name: "Bordeaux",
+    region: "Nouvelle-Aquitaine",
+    rent: "€480–680",
+    monthlyBudget: "€900–1,200",
+    students: "~100,000",
+    housingPressure: "High",
+    note: "Attractive quality of life, tight rental market.",
+  },
+  {
+    name: "Montpellier",
+    region: "Occitanie",
+    rent: "€430–620",
+    monthlyBudget: "€850–1,120",
+    students: "~90,000",
+    housingPressure: "High",
+    note: "Sunny, very student-heavy, strong health sciences.",
+  },
+  {
+    name: "Strasbourg",
+    region: "Grand Est",
+    rent: "€430–600",
+    monthlyBudget: "€850–1,100",
+    students: "~65,000",
+    housingPressure: "Moderate",
+    note: "European institutions and international programmes.",
+  },
+  {
+    name: "Nantes",
+    region: "Pays de la Loire",
+    rent: "€450–620",
+    monthlyBudget: "€880–1,150",
+    students: "~65,000",
+    housingPressure: "High",
+    note: "Creative, coastal-adjacent and fast growing.",
+  },
+  {
+    name: "Rennes",
+    region: "Bretagne",
+    rent: "€400–560",
+    monthlyBudget: "€820–1,050",
+    students: "~70,000",
+    housingPressure: "Moderate",
+    note: "Compact campus city with good digital sector.",
+  },
+  {
+    name: "Grenoble",
+    region: "Auvergne-Rhône-Alpes",
+    rent: "€400–560",
+    monthlyBudget: "€820–1,050",
+    students: "~60,000",
+    housingPressure: "Moderate",
+    note: "Research and engineering, mountains at the door.",
+  },
 ];
 
 /* ------------------------------------------------------------------ */
@@ -1018,32 +1181,68 @@ export const VISA_CARDS: VisaCard[] = [
     slug: "student-visa",
     title: "Long-stay student visa",
     kind: "Procedure",
-    summary: "The standard route for programmes longer than 90 days, usually following an admission decision.",
-    steps: ["Secure admission", "Complete the pre-consular procedure", "Book the consular appointment", "Submit biometrics and file", "Collect the visa and plan arrival"],
+    summary:
+      "The standard route for programmes longer than 90 days, usually following an admission decision.",
+    steps: [
+      "Secure admission",
+      "Complete the pre-consular procedure",
+      "Book the consular appointment",
+      "Submit biometrics and file",
+      "Collect the visa and plan arrival",
+    ],
     verification: v("2 June 2026", "france-visas.gouv.fr", "https://france-visas.gouv.fr"),
   },
   {
     slug: "vls-ts-validation",
     title: "VLS-TS validation after arrival",
     kind: "Procedure",
-    summary: "A long-stay visa acting as a residence permit generally has to be validated online shortly after arrival.",
-    steps: ["Create your account online", "Enter visa details", "Declare your arrival date and address", "Pay the applicable tax", "Save the confirmation"],
-    verification: v("2 June 2026", "administration-etrangers-en-france.interieur.gouv.fr", "https://administration-etrangers-en-france.interieur.gouv.fr"),
+    summary:
+      "A long-stay visa acting as a residence permit generally has to be validated online shortly after arrival.",
+    steps: [
+      "Create your account online",
+      "Enter visa details",
+      "Declare your arrival date and address",
+      "Pay the applicable tax",
+      "Save the confirmation",
+    ],
+    verification: v(
+      "2 June 2026",
+      "administration-etrangers-en-france.interieur.gouv.fr",
+      "https://administration-etrangers-en-france.interieur.gouv.fr",
+    ),
   },
   {
     slug: "anef",
     title: "Using the ANEF platform",
     kind: "Procedure",
-    summary: "The online portal used for many residence-permit procedures, including renewals and document updates.",
-    steps: ["Create or recover your account", "Choose the correct procedure", "Upload readable PDFs", "Track the status", "Download the receipt (attestation)"],
-    verification: v("28 May 2026", "administration-etrangers-en-france.interieur.gouv.fr", "https://administration-etrangers-en-france.interieur.gouv.fr"),
+    summary:
+      "The online portal used for many residence-permit procedures, including renewals and document updates.",
+    steps: [
+      "Create or recover your account",
+      "Choose the correct procedure",
+      "Upload readable PDFs",
+      "Track the status",
+      "Download the receipt (attestation)",
+    ],
+    verification: v(
+      "28 May 2026",
+      "administration-etrangers-en-france.interieur.gouv.fr",
+      "https://administration-etrangers-en-france.interieur.gouv.fr",
+    ),
   },
   {
     slug: "renewal",
     title: "Residence permit renewal",
     kind: "Renewal",
-    summary: "Renewal files typically open a defined period before expiry — starting late is the most common problem.",
-    steps: ["Check your expiry date now", "Gather proof of enrolment, resources and address", "Submit within the renewal window", "Keep the receipt", "Respond quickly to any request for documents"],
+    summary:
+      "Renewal files typically open a defined period before expiry — starting late is the most common problem.",
+    steps: [
+      "Check your expiry date now",
+      "Gather proof of enrolment, resources and address",
+      "Submit within the renewal window",
+      "Keep the receipt",
+      "Respond quickly to any request for documents",
+    ],
     verification: v("28 May 2026", "service-public.fr"),
   },
   {
@@ -1051,31 +1250,57 @@ export const VISA_CARDS: VisaCard[] = [
     title: "Change of address",
     kind: "Procedure",
     summary: "Moving affects your residence file, housing aid, social security and bank records.",
-    steps: ["Update your residence-permit file", "Update social security", "Update CAF", "Update your bank and school", "Set up mail forwarding"],
+    steps: [
+      "Update your residence-permit file",
+      "Update social security",
+      "Update CAF",
+      "Update your bank and school",
+      "Set up mail forwarding",
+    ],
     verification: v("20 May 2026", "service-public.fr"),
   },
   {
     slug: "lost-permit",
     title: "Lost or stolen residence permit",
     kind: "Problem",
-    summary: "A loss declaration and a replacement request are normally required, with a receipt covering the interim.",
-    steps: ["Declare the loss or theft", "Prepare identity and photo documents", "File the replacement request", "Keep the receipt with you", "Inform your institution"],
+    summary:
+      "A loss declaration and a replacement request are normally required, with a receipt covering the interim.",
+    steps: [
+      "Declare the loss or theft",
+      "Prepare identity and photo documents",
+      "File the replacement request",
+      "Keep the receipt with you",
+      "Inform your institution",
+    ],
     verification: v("20 May 2026", "service-public.fr"),
   },
   {
     slug: "refusal",
     title: "Refusal or blocked file",
     kind: "Problem",
-    summary: "Refusals usually come with a stated reason and a deadline. Deadlines are short — act immediately.",
-    steps: ["Read the decision and note every date", "Identify the exact stated reason", "Collect corrective evidence", "Seek qualified legal support", "Respect all deadlines"],
+    summary:
+      "Refusals usually come with a stated reason and a deadline. Deadlines are short — act immediately.",
+    steps: [
+      "Read the decision and note every date",
+      "Identify the exact stated reason",
+      "Collect corrective evidence",
+      "Seek qualified legal support",
+      "Respect all deadlines",
+    ],
     verification: v("20 May 2026", "service-public.fr"),
   },
   {
     slug: "post-study",
     title: "Staying after graduation",
     kind: "After studies",
-    summary: "Several routes exist for job search, employment or entrepreneurship after a French diploma.",
-    steps: ["Check eligibility linked to your diploma", "Prepare before your current permit expires", "Document your project or job offer", "File within the correct window"],
+    summary:
+      "Several routes exist for job search, employment or entrepreneurship after a French diploma.",
+    steps: [
+      "Check eligibility linked to your diploma",
+      "Prepare before your current permit expires",
+      "Document your project or job offer",
+      "File within the correct window",
+    ],
     verification: v("28 May 2026", "service-public.fr"),
   },
 ];
@@ -1348,12 +1573,14 @@ const PAGE_LATEST_UPDATES: Record<string, NewsItem[]> = {
 };
 
 export function getRelatedGuides(page: string): NavLink[] {
-  return PAGE_RELATED_GUIDES[page] ?? [
-    { title: "Study in France", to: "/study-in-france" },
-    { title: "Country guides", to: "/country-guides" },
-    { title: "Visa & immigration", to: "/visa-immigration" },
-    { title: "Housing & domiciliation", to: "/housing" },
-  ];
+  return (
+    PAGE_RELATED_GUIDES[page] ?? [
+      { title: "Study in France", to: "/study-in-france" },
+      { title: "Country guides", to: "/country-guides" },
+      { title: "Visa & immigration", to: "/visa-immigration" },
+      { title: "Housing & domiciliation", to: "/housing" },
+    ]
+  );
 }
 
 export function getLatestUpdates(page: string): NewsItem[] {
@@ -1373,13 +1600,55 @@ export type ToolCard = {
 };
 
 export const TOOLS: ToolCard[] = [
-  { slug: "budget", title: "Budget calculator", description: "Estimate your monthly cost of living by city, housing type and lifestyle.", status: "Available", icon: "calculator" },
-  { slug: "roadmap", title: "Student roadmap builder", description: "Answer six questions and get a personalised, saved action plan.", status: "Available", icon: "route" },
-  { slug: "checklist", title: "Personalised checklist", description: "A living checklist of arrival and administrative tasks.", status: "Available", icon: "list-checks" },
-  { slug: "timeline", title: "Application timeline", description: "Map your deadlines from application to arrival.", status: "Available", icon: "calendar-clock" },
-  { slug: "documents", title: "Document checker", description: "Check your file against the documents usually requested.", status: "Available", icon: "file-check" },
-  { slug: "universities", title: "University finder", description: "Filter institutions by level, language and city.", status: "Available", icon: "graduation-cap" },
-  { slug: "scholarships", title: "Scholarship finder", description: "Match funding options to your profile and level.", status: "Available", icon: "award" },
+  {
+    slug: "budget",
+    title: "Budget calculator",
+    description: "Estimate your monthly cost of living by city, housing type and lifestyle.",
+    status: "Available",
+    icon: "calculator",
+  },
+  {
+    slug: "roadmap",
+    title: "Student roadmap builder",
+    description: "Answer six questions and get a personalised, saved action plan.",
+    status: "Available",
+    icon: "route",
+  },
+  {
+    slug: "checklist",
+    title: "Personalised checklist",
+    description: "A living checklist of arrival and administrative tasks.",
+    status: "Available",
+    icon: "list-checks",
+  },
+  {
+    slug: "timeline",
+    title: "Application timeline",
+    description: "Map your deadlines from application to arrival.",
+    status: "Available",
+    icon: "calendar-clock",
+  },
+  {
+    slug: "documents",
+    title: "Document checker",
+    description: "Check your file against the documents usually requested.",
+    status: "Available",
+    icon: "file-check",
+  },
+  {
+    slug: "universities",
+    title: "University finder",
+    description: "Filter institutions by level, language and city.",
+    status: "Available",
+    icon: "graduation-cap",
+  },
+  {
+    slug: "scholarships",
+    title: "Scholarship finder",
+    description: "Match funding options to your profile and level.",
+    status: "Available",
+    icon: "award",
+  },
 ];
 
 /* ------------------------------------------------------------------ */
@@ -1394,38 +1663,170 @@ export type Problem = {
 };
 
 export const PROBLEMS: Problem[] = [
-  { slug: "visa-refused", title: "My visa was refused", description: "Understand the stated reason, the deadlines involved and where to get qualified help.", urgency: "Urgent" },
-  { slug: "no-housing", title: "I have no housing", description: "Emergency and short-term options, plus how to keep a valid administrative address.", urgency: "Urgent" },
-  { slug: "no-guarantor", title: "I have no guarantor", description: "Guarantee schemes and alternatives accepted by many landlords.", urgency: "Important" },
-  { slug: "caf-issue", title: "My CAF file is blocked", description: "Missing documents, mismatched details and how to follow up effectively.", urgency: "Important" },
-  { slug: "social-security", title: "Social security problem", description: "Registration stuck, no number yet, or reimbursements not arriving.", urgency: "Important" },
-  { slug: "lost-permit", title: "I lost my residence permit", description: "Declaration, replacement request and staying covered in the meantime.", urgency: "Urgent" },
-  { slug: "no-money", title: "I ran out of money", description: "Emergency student aid, food assistance and social-worker appointments.", urgency: "Urgent" },
-  { slug: "scam", title: "I think I was scammed", description: "Stop payments, gather evidence and report through the right channel.", urgency: "Urgent" },
+  {
+    slug: "visa-refused",
+    title: "My visa was refused",
+    description:
+      "Understand the stated reason, the deadlines involved and where to get qualified help.",
+    urgency: "Urgent",
+  },
+  {
+    slug: "no-housing",
+    title: "I have no housing",
+    description:
+      "Emergency and short-term options, plus how to keep a valid administrative address.",
+    urgency: "Urgent",
+  },
+  {
+    slug: "no-guarantor",
+    title: "I have no guarantor",
+    description: "Guarantee schemes and alternatives accepted by many landlords.",
+    urgency: "Important",
+  },
+  {
+    slug: "caf-issue",
+    title: "My CAF file is blocked",
+    description: "Missing documents, mismatched details and how to follow up effectively.",
+    urgency: "Important",
+  },
+  {
+    slug: "social-security",
+    title: "Social security problem",
+    description: "Registration stuck, no number yet, or reimbursements not arriving.",
+    urgency: "Important",
+  },
+  {
+    slug: "lost-permit",
+    title: "I lost my residence permit",
+    description: "Declaration, replacement request and staying covered in the meantime.",
+    urgency: "Urgent",
+  },
+  {
+    slug: "no-money",
+    title: "I ran out of money",
+    description: "Emergency student aid, food assistance and social-worker appointments.",
+    urgency: "Urgent",
+  },
+  {
+    slug: "scam",
+    title: "I think I was scammed",
+    description: "Stop payments, gather evidence and report through the right channel.",
+    urgency: "Urgent",
+  },
 ];
 
 export type Service = {
   id: string;
   name: string;
-  type: "Association" | "Food assistance" | "Domiciliation" | "Legal help" | "Healthcare" | "Student support";
+  type:
+    | "Association"
+    | "Food assistance"
+    | "Domiciliation"
+    | "Legal help"
+    | "Healthcare"
+    | "Student support";
   city: string;
   description: string;
   cost: "Free" | "Free / low cost";
 };
 
 export const SERVICES: Service[] = [
-  { id: "s1", name: "Campus Welcome Desk", type: "Student support", city: "Paris", description: "Multilingual help with enrolment, housing files and administrative appointments.", cost: "Free" },
-  { id: "s2", name: "Solidarité Étudiante", type: "Food assistance", city: "Lyon", description: "Weekly food distribution and low-cost grocery baskets for students.", cost: "Free" },
-  { id: "s3", name: "Adresse Solidaire", type: "Domiciliation", city: "Marseille", description: "Administrative address for students without a stable housing situation.", cost: "Free" },
-  { id: "s4", name: "Droit & Étudiants", type: "Legal help", city: "Paris", description: "Free legal information sessions on residence and housing questions.", cost: "Free" },
-  { id: "s5", name: "Santé Campus", type: "Healthcare", city: "Toulouse", description: "Consultations, vaccination and psychological support for enrolled students.", cost: "Free / low cost" },
-  { id: "s6", name: "Accueil International", type: "Association", city: "Lille", description: "Buddy programme, French conversation and arrival support.", cost: "Free" },
-  { id: "s7", name: "Épicerie Solidaire Campus", type: "Food assistance", city: "Bordeaux", description: "Solidarity grocery with heavily reduced prices for students.", cost: "Free / low cost" },
-  { id: "s8", name: "Point Info Logement", type: "Student support", city: "Montpellier", description: "Housing file review, guarantor guidance and scam prevention advice.", cost: "Free" },
-  { id: "s9", name: "Permanence Juridique Campus", type: "Legal help", city: "Strasbourg", description: "Appointment-based legal guidance for administrative procedures.", cost: "Free" },
-  { id: "s10", name: "Réseau Étudiants du Monde", type: "Association", city: "Nantes", description: "Community events, mentoring and integration workshops.", cost: "Free" },
-  { id: "s11", name: "Domicilia Campus", type: "Domiciliation", city: "Lyon", description: "Mail reception and administrative domiciliation for students in transition.", cost: "Free" },
-  { id: "s12", name: "Écoute Étudiante", type: "Healthcare", city: "Rennes", description: "Confidential listening line and short-term counselling.", cost: "Free" },
+  {
+    id: "s1",
+    name: "Campus Welcome Desk",
+    type: "Student support",
+    city: "Paris",
+    description: "Multilingual help with enrolment, housing files and administrative appointments.",
+    cost: "Free",
+  },
+  {
+    id: "s2",
+    name: "Solidarité Étudiante",
+    type: "Food assistance",
+    city: "Lyon",
+    description: "Weekly food distribution and low-cost grocery baskets for students.",
+    cost: "Free",
+  },
+  {
+    id: "s3",
+    name: "Adresse Solidaire",
+    type: "Domiciliation",
+    city: "Marseille",
+    description: "Administrative address for students without a stable housing situation.",
+    cost: "Free",
+  },
+  {
+    id: "s4",
+    name: "Droit & Étudiants",
+    type: "Legal help",
+    city: "Paris",
+    description: "Free legal information sessions on residence and housing questions.",
+    cost: "Free",
+  },
+  {
+    id: "s5",
+    name: "Santé Campus",
+    type: "Healthcare",
+    city: "Toulouse",
+    description: "Consultations, vaccination and psychological support for enrolled students.",
+    cost: "Free / low cost",
+  },
+  {
+    id: "s6",
+    name: "Accueil International",
+    type: "Association",
+    city: "Lille",
+    description: "Buddy programme, French conversation and arrival support.",
+    cost: "Free",
+  },
+  {
+    id: "s7",
+    name: "Épicerie Solidaire Campus",
+    type: "Food assistance",
+    city: "Bordeaux",
+    description: "Solidarity grocery with heavily reduced prices for students.",
+    cost: "Free / low cost",
+  },
+  {
+    id: "s8",
+    name: "Point Info Logement",
+    type: "Student support",
+    city: "Montpellier",
+    description: "Housing file review, guarantor guidance and scam prevention advice.",
+    cost: "Free",
+  },
+  {
+    id: "s9",
+    name: "Permanence Juridique Campus",
+    type: "Legal help",
+    city: "Strasbourg",
+    description: "Appointment-based legal guidance for administrative procedures.",
+    cost: "Free",
+  },
+  {
+    id: "s10",
+    name: "Réseau Étudiants du Monde",
+    type: "Association",
+    city: "Nantes",
+    description: "Community events, mentoring and integration workshops.",
+    cost: "Free",
+  },
+  {
+    id: "s11",
+    name: "Domicilia Campus",
+    type: "Domiciliation",
+    city: "Lyon",
+    description: "Mail reception and administrative domiciliation for students in transition.",
+    cost: "Free",
+  },
+  {
+    id: "s12",
+    name: "Écoute Étudiante",
+    type: "Healthcare",
+    city: "Rennes",
+    description: "Confidential listening line and short-term counselling.",
+    cost: "Free",
+  },
 ];
 
 /* ------------------------------------------------------------------ */
@@ -1435,7 +1836,8 @@ export const SERVICES: Service[] = [
 export const JOURNEYS = [
   {
     title: "I want to study in France",
-    description: "Choose a programme, understand the system and build an application file that works.",
+    description:
+      "Choose a programme, understand the system and build an application file that works.",
     to: "/study-in-france",
     icon: "graduation-cap",
   },
@@ -1460,21 +1862,76 @@ export const JOURNEYS = [
 ] as const;
 
 export const POPULAR_GUIDES = [
-  { title: "Validating your VLS-TS after arrival", to: "/visa-immigration", category: "Visa", read: "6 min" },
-  { title: "Getting a guarantor with no family in France", to: "/housing", category: "Housing", read: "8 min" },
-  { title: "Registering for social security as a student", to: "/healthcare", category: "Health", read: "7 min" },
-  { title: "Your first 30 days in France", to: "/country-guides", category: "Arrival", read: "10 min" },
-  { title: "Opening a bank account and applying for CAF", to: "/money", category: "Money", read: "6 min" },
+  {
+    title: "Validating your VLS-TS after arrival",
+    to: "/visa-immigration",
+    category: "Visa",
+    read: "6 min",
+  },
+  {
+    title: "Getting a guarantor with no family in France",
+    to: "/housing",
+    category: "Housing",
+    read: "8 min",
+  },
+  {
+    title: "Registering for social security as a student",
+    to: "/healthcare",
+    category: "Health",
+    read: "7 min",
+  },
+  {
+    title: "Your first 30 days in France",
+    to: "/country-guides",
+    category: "Arrival",
+    read: "10 min",
+  },
+  {
+    title: "Opening a bank account and applying for CAF",
+    to: "/money",
+    category: "Money",
+    read: "6 min",
+  },
   { title: "Working legally while studying", to: "/jobs", category: "Jobs", read: "5 min" },
 ];
 
 export const ROADMAP_PHASES = [
-  { phase: "1", title: "Choose & apply", description: "Programme shortlist, language proof, application file and deadlines.", months: "12–8 months before" },
-  { phase: "2", title: "Visa & funding", description: "Admission, financial proof, consular appointment and travel planning.", months: "7–3 months before" },
-  { phase: "3", title: "Arrival & first week", description: "Accommodation, SIM, transport, enrolment and initial paperwork.", months: "Arrival week" },
-  { phase: "4", title: "First 30 days", description: "Visa validation, bank account, social security, CAF and insurance.", months: "First month" },
-  { phase: "5", title: "Settled student life", description: "Work, budget, health, associations and academic rhythm.", months: "Months 2–9" },
-  { phase: "6", title: "Renew or move on", description: "Permit renewal, internships, graduation and post-study routes.", months: "Year end" },
+  {
+    phase: "1",
+    title: "Choose & apply",
+    description: "Programme shortlist, language proof, application file and deadlines.",
+    months: "12–8 months before",
+  },
+  {
+    phase: "2",
+    title: "Visa & funding",
+    description: "Admission, financial proof, consular appointment and travel planning.",
+    months: "7–3 months before",
+  },
+  {
+    phase: "3",
+    title: "Arrival & first week",
+    description: "Accommodation, SIM, transport, enrolment and initial paperwork.",
+    months: "Arrival week",
+  },
+  {
+    phase: "4",
+    title: "First 30 days",
+    description: "Visa validation, bank account, social security, CAF and insurance.",
+    months: "First month",
+  },
+  {
+    phase: "5",
+    title: "Settled student life",
+    description: "Work, budget, health, associations and academic rhythm.",
+    months: "Months 2–9",
+  },
+  {
+    phase: "6",
+    title: "Renew or move on",
+    description: "Permit renewal, internships, graduation and post-study routes.",
+    months: "Year end",
+  },
 ];
 
 export const TRUSTED_SOURCES = [

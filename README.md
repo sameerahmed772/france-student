@@ -11,11 +11,9 @@
 
 🌐 **Live website:** https://francestudentguide.com
 
-### GitHub Pages hosting
+### Lovable deployment
 
-The repo now includes a GitHub Pages workflow and a base-path-aware build so it can be hosted from a project site such as `https://<owner>.github.io/<repo>/`.
-
-Set `VITE_BASE_PATH` to the project subpath and `VITE_SITE_URL` to the final public URL when building outside GitHub Actions. The default workflow uses the repository name as the subpath and leaves the Lovable/Supabase bot environment untouched.
+This is a server-enabled TanStack Start application intended to run through Lovable. Set `VITE_SITE_URL` to the final public URL in Lovable so generated authentication links and search metadata use the correct domain.
 
 ---
 
@@ -359,28 +357,28 @@ The directory can eventually include:
 
 # 🧭 Main Sections
 
-| Section | Route |
-|---|---|
-| Home | `/` |
-| Study in France | `/study-in-france` |
-| Country Guides | `/country-guides` |
-| Visa & Immigration | `/visa-immigration` |
-| Housing | `/housing` |
-| Money | `/money` |
-| Scholarships | `/scholarships` |
-| Jobs | `/jobs` |
-| Healthcare | `/healthcare` |
-| Documents | `/documents` |
-| French Language | `/french-language` |
+| Section              | Route                 |
+| -------------------- | --------------------- |
+| Home                 | `/`                   |
+| Study in France      | `/study-in-france`    |
+| Country Guides       | `/country-guides`     |
+| Visa & Immigration   | `/visa-immigration`   |
+| Housing              | `/housing`            |
+| Money                | `/money`              |
+| Scholarships         | `/scholarships`       |
+| Jobs                 | `/jobs`               |
+| Healthcare           | `/healthcare`         |
+| Documents            | `/documents`          |
+| French Language      | `/french-language`    |
 | CROUS & Student Life | `/crous-student-life` |
-| City Guides | `/city-guides` |
-| Student News | `/news` |
-| Tools | `/tools` |
-| Help | `/help` |
-| Contact | `/contact` |
-| Legal | `/legal` |
-| Privacy | `/privacy` |
-| Terms | `/terms` |
+| City Guides          | `/city-guides`        |
+| Student News         | `/news`               |
+| Tools                | `/tools`              |
+| Help                 | `/help`               |
+| Contact              | `/contact`            |
+| Legal                | `/legal`              |
+| Privacy              | `/privacy`            |
+| Terms                | `/terms`              |
 
 ---
 
@@ -457,3 +455,4 @@ src/
 │   └── help.tsx
 │
 └── ...
+```

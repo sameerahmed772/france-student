@@ -15,7 +15,13 @@ import { Label } from "@/components/ui/label";
 import { Progress } from "@/components/ui/progress";
 import { Badge } from "@/components/ui/badge";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { COUNTRIES, CITIES } from "@/lib/content";
 import { cn } from "@/lib/utils";
 
@@ -39,9 +45,25 @@ const EMPTY: RoadmapAnswers = {
   visa: "",
 };
 
-const DEGREES = ["Licence (Bachelor)", "Master", "PhD / Doctorate", "Exchange semester", "Language year"];
-const ACCOMMODATION = ["Not started", "Applied to CROUS", "Searching privately", "Housing confirmed"];
-const VISA_STATUS = ["Not applied yet", "Application in progress", "Visa obtained", "Already in France"];
+const DEGREES = [
+  "Licence (Bachelor)",
+  "Master",
+  "PhD / Doctorate",
+  "Exchange semester",
+  "Language year",
+];
+const ACCOMMODATION = [
+  "Not started",
+  "Applied to CROUS",
+  "Searching privately",
+  "Housing confirmed",
+];
+const VISA_STATUS = [
+  "Not applied yet",
+  "Application in progress",
+  "Visa obtained",
+  "Already in France",
+];
 
 export function loadRoadmap(): RoadmapAnswers | null {
   if (typeof window === "undefined") return null;
@@ -78,7 +100,10 @@ export function buildPlan(a: RoadmapAnswers) {
             : "Completed",
       tasks:
         a.visa === "Visa obtained"
-          ? ["Save a digital copy of your visa", "Plan validation within the required period after arrival"]
+          ? [
+              "Save a digital copy of your visa",
+              "Plan validation within the required period after arrival",
+            ]
           : [
               "Complete the pre-consular procedure",
               "Prepare financial proof and accommodation evidence",
@@ -89,10 +114,15 @@ export function buildPlan(a: RoadmapAnswers) {
 
   plan.push({
     phase: "Housing",
-    when: a.accommodation === "Housing confirmed" ? "Confirmed — finalise paperwork" : "High priority",
+    when:
+      a.accommodation === "Housing confirmed" ? "Confirmed — finalise paperwork" : "High priority",
     tasks:
       a.accommodation === "Housing confirmed"
-        ? ["Sign the lease and keep a copy", "Take home insurance before moving in", "Prepare the état des lieux checklist"]
+        ? [
+            "Sign the lease and keep a copy",
+            "Take home insurance before moving in",
+            "Prepare the état des lieux checklist",
+          ]
         : [
             "Apply to CROUS if the window is open",
             "Create a free guarantor file (Visale) and a DossierFacile dossier",
@@ -172,13 +202,15 @@ export function RoadmapDialog({
     [],
   );
 
-  const set = (key: keyof RoadmapAnswers, value: string) => setAnswers((p) => ({ ...p, [key]: value }));
+  const set = (key: keyof RoadmapAnswers, value: string) =>
+    setAnswers((p) => ({ ...p, [key]: value }));
   const current = steps[step] ?? steps[0]!;
   const currentValue = answers[current.key as keyof RoadmapAnswers];
 
   const finish = () => {
     try {
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify(answers));
+      window.dispatchEvent(new Event("fsh:roadmap-updated"));
     } catch {
       /* storage unavailable */
     }
@@ -191,6 +223,7 @@ export function RoadmapDialog({
     setStep(0);
     try {
       window.localStorage.removeItem(STORAGE_KEY);
+      window.dispatchEvent(new Event("fsh:roadmap-updated"));
     } catch {
       /* storage unavailable */
     }
@@ -243,7 +276,11 @@ export function RoadmapDialog({
               ) : null}
 
               {current.key === "degree" ? (
-                <RadioGroup value={answers.degree} onValueChange={(v) => set("degree", v)} className="gap-2">
+                <RadioGroup
+                  value={answers.degree}
+                  onValueChange={(v) => set("degree", v)}
+                  className="gap-2"
+                >
                   {DEGREES.map((d) => (
                     <Label
                       key={d}
@@ -288,7 +325,11 @@ export function RoadmapDialog({
               ) : null}
 
               {current.key === "accommodation" ? (
-                <RadioGroup value={answers.accommodation} onValueChange={(v) => set("accommodation", v)} className="gap-2">
+                <RadioGroup
+                  value={answers.accommodation}
+                  onValueChange={(v) => set("accommodation", v)}
+                  className="gap-2"
+                >
                   {ACCOMMODATION.map((d) => (
                     <Label
                       key={d}
@@ -305,7 +346,11 @@ export function RoadmapDialog({
               ) : null}
 
               {current.key === "visa" ? (
-                <RadioGroup value={answers.visa} onValueChange={(v) => set("visa", v)} className="gap-2">
+                <RadioGroup
+                  value={answers.visa}
+                  onValueChange={(v) => set("visa", v)}
+                  className="gap-2"
+                >
                   {VISA_STATUS.map((d) => (
                     <Label
                       key={d}
@@ -323,7 +368,11 @@ export function RoadmapDialog({
             </fieldset>
 
             <div className="flex items-center justify-between gap-3">
-              <Button variant="ghost" onClick={() => setStep((s) => Math.max(0, s - 1))} disabled={step === 0}>
+              <Button
+                variant="ghost"
+                onClick={() => setStep((s) => Math.max(0, s - 1))}
+                disabled={step === 0}
+              >
                 <ChevronLeft className="size-4" aria-hidden="true" />
                 Back
               </Button>
@@ -354,7 +403,10 @@ export function RoadmapDialog({
 
             <ol className="space-y-4">
               {plan.map((block, i) => (
-                <li key={block.phase} className="rounded-2xl border border-border bg-card p-5 shadow-card">
+                <li
+                  key={block.phase}
+                  className="rounded-2xl border border-border bg-card p-5 shadow-card"
+                >
                   <div className="flex items-center justify-between gap-3">
                     <h3 className="flex items-center gap-3 text-base font-semibold">
                       <span className="flex size-7 items-center justify-center rounded-full bg-brand-gradient text-xs font-bold text-brand-foreground">
@@ -367,7 +419,10 @@ export function RoadmapDialog({
                   <ul className="mt-3 space-y-2">
                     {block.tasks.map((t) => (
                       <li key={t} className="flex items-start gap-2 text-sm text-muted-foreground">
-                        <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-success" aria-hidden="true" />
+                        <CheckCircle2
+                          className="mt-0.5 size-4 shrink-0 text-success"
+                          aria-hidden="true"
+                        />
                         {t}
                       </li>
                     ))}
@@ -377,7 +432,8 @@ export function RoadmapDialog({
             </ol>
 
             <p className="text-xs text-muted-foreground">
-              Sample plan generated from your answers for design purposes. Confirm every step with the official source.
+              Sample plan generated from your answers for design purposes. Confirm every step with
+              the official source.
             </p>
 
             <Button variant="outline" onClick={restart} className="w-full">
