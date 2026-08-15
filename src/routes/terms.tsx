@@ -32,14 +32,14 @@ const BLOCKS: { title: string; body: string; list?: string[] }[] = [
     body: "We provide information, tools and personalised guidance on studying, living and working in France. We are an independent private service: we are not a government body, a university, a consulate, a law firm or a registered immigration adviser, and we cannot influence any official decision. Nothing we provide is legal advice.",
   },
   {
-    title: "Prices and payment",
-    body: "Prices are shown in euros, inclusive of any applicable tax, before you confirm your order. Payment is processed by our payment provider; we never see or store your card details. Accepted methods include Visa, Mastercard, Apple Pay, Google Pay, PayPal and SEPA bank transfer where offered at checkout. Your order is confirmed by email once payment is authorised.",
+    title: "Free of charge",
+    body: "All content, tools and advisor guidance on this site are provided free of charge. We do not sell products or services, we take no payments, and we never ask for card or bank details. If anyone asks you to pay for access to this site, it is not us.",
   },
   {
     title: "Right of withdrawal (14 days)",
-    body: "As a consumer you have 14 days from the conclusion of the contract to withdraw without giving a reason and without penalty (Articles L221-18 et seq. of the French Consumer Code). To withdraw, send an unambiguous statement to " +
+    body: "The service is free, so no payment or refund can arise. You may stop using it, or ask us to stop replying, at any time by writing to " +
       CONTACT +
-      "; we refund all payments received within 14 days of being informed, using the same payment method.",
+      ". Consumer rights under Articles L221-18 et seq. of the French Consumer Code are unaffected.",
     list: [
       "If you ask us to start the service during the withdrawal period, you must confirm that request expressly on a durable medium.",
       "If the service is fully performed during that period with your prior express consent and your acknowledgement that you lose the right of withdrawal, the right is lost once performance is complete.",

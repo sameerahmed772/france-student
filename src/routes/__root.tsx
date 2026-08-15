@@ -14,7 +14,6 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { AIChat } from "@/components/site/AIChat";
-import { CartProvider } from "@/lib/cart";
 import { Toaster } from "@/components/ui/sonner";
 import { themeInitScript } from "@/components/site/ThemeToggle";
 
@@ -155,7 +154,6 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <CartProvider>
         <div className="flex min-h-screen flex-col">
           <Header />
           <main id="main" className="flex-1">
@@ -166,7 +164,6 @@ function RootComponent() {
         </div>
         <AIChat />
         <Toaster />
-      </CartProvider>
     </QueryClientProvider>
   );
 }

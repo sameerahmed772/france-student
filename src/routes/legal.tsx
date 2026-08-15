@@ -51,7 +51,7 @@ const BLOCKS = [
   },
   {
     title: "Selling services online",
-    body: "Paid guidance is sold under our terms and conditions of sale, which set out prices, delivery, the 14-day right of withdrawal for consumers, legal guarantees and access to consumer mediation, in line with the French Consumer Code and Directive 2011/83/EU.",
+    body: "All guidance offered here is free of charge: there is no sale, no price and no payment. Our terms of use set out how the service works and how to reach us, in line with the French Consumer Code and Directive 2011/83/EU.",
   },
   {
     title: "Accessibility",

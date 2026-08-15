@@ -35,7 +35,7 @@ const BLOCKS: Block[] = [
     list: [
       "Account data (email, and optionally name, nationality, study level, target city and intake) — to create and operate your account. Legal basis: performance of a contract, Article 6(1)(b).",
       "Guidance and contact requests (name, email, nationality, topic, plan, message) — to answer you and deliver a requested service. Legal basis: contract or pre-contractual steps, Article 6(1)(b).",
-      "Orders and payments (plan, amount, currency, status, payment reference) — to process a purchase and meet accounting obligations. Legal basis: contract, Article 6(1)(b), and legal obligation, Article 6(1)(c). Card details are never received or stored by us; they are handled by our payment provider.",
+      "No payment data at all — the service is free, we take no payments and we never collect card, wallet or bank details.",
       "AI assistant questions — to answer you and to identify gaps in our guides. Legal basis: legitimate interest in improving the service, Article 6(1)(f). Please do not enter identity-document numbers or health data in the chat.",
       "Content feedback (helpful / not helpful and an optional comment) — to improve our content. Legal basis: legitimate interest, Article 6(1)(f).",
       "Newsletter address — sent only if you subscribe. Legal basis: consent, Article 6(1)(a); you may withdraw it at any time.",
@@ -51,7 +51,7 @@ const BLOCKS: Block[] = [
     body: "Your data is not sold or rented. It is shared only with processors acting on our documented instructions under Article 28 GDPR:",
     list: [
       "Our hosting, database and authentication provider, which stores the application data.",
-      "Our payment provider, which processes card, wallet and bank payments and is an independent controller for fraud prevention and regulatory purposes.",
+      
       "Our AI model provider, which processes the text of a question in order to generate an answer.",
       "Public authorities, only where we are legally required to disclose data.",
     ],

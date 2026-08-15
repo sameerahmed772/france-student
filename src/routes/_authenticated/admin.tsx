@@ -19,7 +19,7 @@ export const Route = createFileRoute("/_authenticated/admin")({
   head: () => ({
     meta: [
       { title: "Admin | France Student Hub" },
-      { name: "description", content: "Internal dashboard for guidance requests, orders, feedback and subscribers." },
+      { name: "description", content: "Internal dashboard for guidance requests, feedback and subscribers." },
       { name: "robots", content: "noindex" },
     ],
   }),
@@ -69,9 +69,6 @@ function AdminPage() {
     { id: string; content_label: string | null; page_path: string | null; helpful: boolean; comment: string | null; created_at: string }[]
   >([]);
   const [questions, setQuestions] = useState<{ id: string; question: string; answered: boolean; created_at: string }[]>([]);
-  const [orders, setOrders] = useState<
-    { id: string; email: string | null; plan_name: string; amount_cents: number; currency: string; status: string; provider: string; created_at: string }[]
-  >([]);
   const [loading, setLoading] = useState(true);
   const [query, setQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState("all");
@@ -79,18 +76,16 @@ function AdminPage() {
 
   const load = useCallback(async () => {
     setLoading(true);
-    const [r, s, f, q, o] = await Promise.all([
+    const [r, s, f, q] = await Promise.all([
       supabase.from("contact_requests").select("*").order("created_at", { ascending: false }),
       supabase.from("newsletter_subscribers").select("*").order("created_at", { ascending: false }),
       supabase.from("content_feedback").select("*").order("created_at", { ascending: false }),
       supabase.from("ai_questions").select("*").order("created_at", { ascending: false }).limit(200),
-      supabase.from("orders").select("*").order("created_at", { ascending: false }),
     ]);
     setRequests((r.data as Request[]) ?? []);
     setSubscribers(s.data ?? []);
     setFeedback(f.data ?? []);
     setQuestions(q.data ?? []);
-    setOrders(o.data ?? []);
     setLoading(false);
   }, []);
 
@@ -157,14 +152,12 @@ function AdminPage() {
   const helpfulPct = feedback.length
     ? Math.round((feedback.filter((f) => f.helpful).length / feedback.length) * 100)
     : 0;
-  const revenue = orders.filter((o) => o.status === "paid").reduce((sum, o) => sum + o.amount_cents, 0) / 100;
 
   const stats = [
     { label: "Guidance requests", value: requests.length },
     { label: "New / unhandled", value: requests.filter((r) => r.status === "new").length },
     { label: "Subscribers", value: subscribers.length },
     { label: "Helpful votes", value: `${helpfulPct}%` },
-    { label: "Paid revenue", value: `€${revenue.toFixed(2)}` },
   ];
 
   return (
@@ -183,7 +176,7 @@ function AdminPage() {
       </div>
 
 
-      <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+      <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {stats.map((s) => (
           <Card key={s.label} className="border-border bg-card shadow-card">
             <CardContent className="pt-6">
@@ -199,7 +192,6 @@ function AdminPage() {
       <Tabs defaultValue="requests" className="mt-8">
         <TabsList className="flex flex-wrap">
           <TabsTrigger value="requests">Requests ({requests.length})</TabsTrigger>
-          <TabsTrigger value="orders">Orders ({orders.length})</TabsTrigger>
           <TabsTrigger value="feedback">Feedback ({feedback.length})</TabsTrigger>
           <TabsTrigger value="questions">AI questions ({questions.length})</TabsTrigger>
           <TabsTrigger value="subscribers">Subscribers ({subscribers.length})</TabsTrigger>
@@ -278,34 +270,6 @@ function AdminPage() {
                   <p className="mt-3 whitespace-pre-wrap text-sm text-foreground/80">{r.message}</p>
                 </div>
               ))}
-            </CardContent>
-          </Card>
-        </TabsContent>
-
-        <TabsContent value="orders">
-          <Card className="border-border bg-card shadow-card">
-            <CardHeader>
-              <CardTitle className="text-lg">Orders</CardTitle>
-              <CardDescription>Card, wallet and bank-transfer payments for guidance plans.</CardDescription>
-            </CardHeader>
-            <CardContent>
-              {orders.length === 0 ? (
-                <p className="text-sm text-muted-foreground">No orders yet.</p>
-              ) : (
-                <ul className="divide-y divide-border">
-                  {orders.map((o) => (
-                    <li key={o.id} className="flex flex-wrap items-center justify-between gap-3 py-3 text-sm">
-                      <span className="font-medium">{o.plan_name}</span>
-                      <span className="text-muted-foreground">{o.email ?? "—"}</span>
-                      <span>
-                        {(o.amount_cents / 100).toFixed(2)} {o.currency} · {o.provider}
-                      </span>
-                      <Badge variant={o.status === "paid" ? "default" : "secondary"}>{o.status}</Badge>
-                      <span className="text-xs text-muted-foreground">{fmt(o.created_at)}</span>
-                    </li>
-                  ))}
-                </ul>
-              )}
             </CardContent>
           </Card>
         </TabsContent>

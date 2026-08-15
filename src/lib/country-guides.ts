@@ -1,4 +1,5 @@
 import type { Country } from "./content";
+import { WORLD_COUNTRIES, type WorldCountry } from "./world-countries";
 
 /* ------------------------------------------------------------------ */
 /* Official platforms (single source of truth for links)               */
@@ -379,13 +380,85 @@ export type GuideSection = {
 
 const P = OFFICIAL_PLATFORMS;
 
+
+/* ------------------------------------------------------------------ */
+/* Generated profile for every country without a hand-written one      */
+/* ------------------------------------------------------------------ */
+
+const WORLD_BY_SLUG: Record<string, WorldCountry> = Object.fromEntries(
+  WORLD_COUNTRIES.map((c) => [c.slug, c]),
+);
+
+function generateProfile(country: Country): Profile {
+  const w = WORLD_BY_SLUG[country.slug];
+  const route: ApplicationRoute =
+    country.campusFrance === "EU / EEA / Swiss — no visa"
+      ? "eu"
+      : country.campusFrance === "Direct application"
+        ? "direct"
+        : "eef";
+  const name = country.name;
+  const french = w?.french ?? country.language === "French required for some programmes";
+
+  if (route === "eu") {
+    return {
+      route,
+      spaces: `No Campus France procedure applies to ${name} — apply straight to French institutions.`,
+      calendar:
+        "Parcoursup runs January–March for undergraduate entry; Mon Master opens in late February for M1. Grandes écoles keep their own calendars.",
+      diploma: `Secondary and higher-education diplomas from ${name} are read against the European framework (ECTS), usually without an equivalence procedure.`,
+      languageNote:
+        "French-taught programmes normally ask for B2 French (DELF/TCF); English-taught masters accept IELTS/TOEFL or a prior degree in English.",
+      documents:
+        "Valid national ID or passport, diplomas and transcripts, European Health Insurance Card, and a translation only when the school asks for one.",
+      funding:
+        "No visa financial proof is required, but budget roughly {{visa.proof_of_resources_monthly}} €/month for living costs; CAF housing aid is open to you.",
+      visaNote: "Free movement: no visa, no residence permit, no ANEF validation. Register with your school only.",
+      arrival: `Direct travel from ${name}; open a French bank account and request your carte Vitale in the first weeks.`,
+      mistakes: [
+        "Missing the Parcoursup or Mon Master deadline because no visa pressure forced an early start",
+        "Assuming the EHIC replaces French social security registration for a full degree",
+        "Signing a lease without Visale or a guarantor",
+      ],
+      scholarships: [ERASMUS, CROUS_GRANT, EIFFEL],
+    };
+  }
+
+  const eef = route === "eef";
+  return {
+    route,
+    spaces: eef
+      ? `Campus France ${name} — the Études en France (EEF) platform and interview apply to your file.`
+      : `${name} is not connected to Études en France: apply directly to institutions, then to the consulate for the visa.`,
+    calendar: eef
+      ? "Open the EEF file from October; interviews usually run January–May for a September intake."
+      : "Apply from October to April depending on the institution, then book the visa appointment as soon as you have the acceptance letter.",
+    diploma: `Secondary-school and university diplomas from ${name} are assessed by the institution; an ENIC-NARIC statement of comparability is often useful.`,
+    languageNote: french
+      ? "French is widely used in your country — DELF/TCF B2 opens French-taught programmes, while English-taught masters ask for IELTS/TOEFL."
+      : "English-taught masters usually ask for IELTS 6.5 / TOEFL 90; French-taught programmes ask for DELF/TCF B2.",
+    documents: `Passport, diplomas and transcripts with sworn French or English translations, birth certificate, and legalisation or apostille as required for documents issued in ${name}.`,
+    funding:
+      "Proof of roughly €{{visa.proof_of_resources_annual}}/year ({{visa.proof_of_resources_monthly}} €/month) through personal or sponsor bank statements, a scholarship letter, or a blocked account.",
+    visaNote: eef
+      ? "VLS-TS étudiant filed after the EEF attestation; validate it on ANEF within 3 months of arrival."
+      : "VLS-TS étudiant filed on France-Visas and at the consulate or its outsourcing partner; validate on ANEF within 3 months of arrival.",
+    arrival: `Plan your arrival a week before enrolment: accommodation, a French SIM, a bank account and proof of address come first.`,
+    mistakes: [
+      "Booking a visa appointment before the acceptance or attestation is issued",
+      "Names spelled differently across passport, diplomas and bank documents",
+      "Forgetting to validate the VLS-TS on ANEF within 3 months",
+    ],
+    scholarships: [EIFFEL, EMBASSY(name), ERASMUS],
+  };
+}
+
 export function getCountryProfile(slug: string): Profile | undefined {
   return COUNTRY_PROFILES[slug];
 }
 
 export function getCountryGuide(country: Country): GuideSection[] {
-  const p = COUNTRY_PROFILES[country.slug];
-  if (!p) return [];
+  const p = COUNTRY_PROFILES[country.slug] ?? generateProfile(country);
   const isEu = p.route === "eu";
   const isEef = p.route === "eef";
 

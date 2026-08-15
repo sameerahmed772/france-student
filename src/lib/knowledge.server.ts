@@ -64,8 +64,8 @@ export function buildKnowledgeBase(): string {
   parts.push("## Student services directory\n" + SERVICES.map((s) => `- ${s.name}: ${s.description}`).join("\n"));
 
   parts.push(
-    "## Paid guidance plans\n" +
-      GUIDANCE_PLANS.map((g) => `- ${g.name} (${g.price}): ${g.tagline}`).join("\n") +
+    "## Free advisor guidance\n" +
+      GUIDANCE_PLANS.map((g) => `- ${g.name} (free): ${g.tagline}`).join("\n") +
       `\nContact email: ${CONTACT_EMAIL}`,
   );
 
