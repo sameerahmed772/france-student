@@ -4,11 +4,10 @@ import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { supabase } from "@/integrations/supabase/client";
-import { absoluteUrl } from "@/lib/deployment";
 import { useAuth } from "@/hooks/useAuth";
 import { OWNER_EMAIL } from "@/lib/account-status.functions";
 import { canUseEmailTest } from "@/lib/auth-safety";
+import { sendEmailTest } from "@/lib/email-test.functions";
 import {
   cooldownRemaining,
   logAuthActivity,
@@ -70,12 +69,13 @@ function SendTestEmail() {
     }
 
     setBusy(kind);
-    const { error } =
-      kind === "code"
-        ? await supabase.auth.resend({ type: "signup", email: address })
-        : await supabase.auth.resetPasswordForEmail(address, {
-            redirectTo: absoluteUrl("/reset-password"),
-          });
+    const { error } = await sendEmailTest({
+      data: { kind: kind === "code" ? "verification" : "recovery" },
+    })
+      .then(() => ({ error: null as { message: string } | null }))
+      .catch((caught: unknown) => ({
+        error: caught instanceof Error ? caught : new Error("Email test failed"),
+      }));
     setBusy(null);
 
     const label = kind === "code" ? "verification" : "password reset";

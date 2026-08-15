@@ -1364,6 +1364,18 @@ export const GUIDANCE_PLANS: GuidancePlan[] = [
     cta: "Ask about transport",
   },
   {
+    id: "airport_pickup",
+    name: "Airport pickup service",
+    tagline: "Arrange a smoother arrival from the airport to your accommodation in France.",
+    features: [
+      "Arrival planning",
+      "Airport-to-accommodation coordination",
+      "Practical first-day guidance",
+      "Charges may apply",
+    ],
+    cta: "Ask about airport pickup",
+  },
+  {
     id: "renewal",
     name: "Visa renewal help",
     tagline: "Stay on track with renewal timing, ANEF steps and missing document fixes.",

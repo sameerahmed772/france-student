@@ -29,12 +29,23 @@ test("recovery context must match the current user and remain fresh", () => {
   );
 });
 
-test("email test controls only request delivery emails", () => {
+test("email test controls only request non-destructive delivery tests", () => {
   const source = readFileSync(
     new URL("../components/site/EmailPreviewPanel.tsx", import.meta.url),
     "utf8",
   );
-  assert.match(source, /supabase\.auth\.resend\(\{ type: "signup"/);
-  assert.match(source, /supabase\.auth\.resetPasswordForEmail\(/);
-  assert.doesNotMatch(source, /supabase\.auth\.(verifyOtp|signIn|setSession|updateUser)\(/);
+  const endpoint = readFileSync(new URL("./email-test.functions.ts", import.meta.url), "utf8");
+  assert.match(source, /sendEmailTest\(\{\s*data:/);
+  assert.doesNotMatch(
+    source,
+    /supabase\.auth\.(resend|resetPasswordForEmail|verifyOtp|signIn|setSession|updateUser)\(/,
+  );
+  assert.match(endpoint, /OWNER_EMAIL/);
+  assert.match(endpoint, /login-help\?test=/);
+  assert.match(endpoint, /confirmationUrl/);
+  assert.doesNotMatch(endpoint, /data\.email|recipient:.*data\./);
+  assert.doesNotMatch(
+    endpoint,
+    /supabase\.auth\.(resend|resetPasswordForEmail|verifyOtp|signIn|setSession|updateUser)\(/,
+  );
 });

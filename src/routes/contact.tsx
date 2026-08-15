@@ -229,7 +229,7 @@ function ContactPage() {
         <SectionHeading
           eyebrow="Free help"
           title="Contact an advisor"
-          description="All guidance is free. Tell us what you need and an advisor replies by email."
+          description="Tell us what you need and an advisor replies by email. Charges may apply for some services."
         />
         <div className="mt-10">
           <RoomViewingRequest />
