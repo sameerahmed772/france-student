@@ -1,7 +1,8 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
+import { OWNER_EMAIL } from "./auth-safety";
 
-export const OWNER_EMAIL = "yafemedo@gmail.com";
+export { OWNER_EMAIL } from "./auth-safety";
 
 export type AccountStatus = {
   disclosed: boolean;

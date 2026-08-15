@@ -8,6 +8,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { absoluteUrl } from "@/lib/deployment";
 import { useAuth } from "@/hooks/useAuth";
 import { OWNER_EMAIL } from "@/lib/account-status.functions";
+import { canUseEmailTest } from "@/lib/auth-safety";
 import {
   cooldownRemaining,
   logAuthActivity,
@@ -53,7 +54,7 @@ function SendTestEmail() {
   const [busy, setBusy] = useState<TestKind | null>(null);
   const [result, setResult] = useState<{ ok: boolean; message: string } | null>(null);
 
-  const isOwner = user?.email?.trim().toLowerCase() === OWNER_EMAIL;
+  const isOwner = canUseEmailTest(user?.email);
 
   async function sendTest(kind: TestKind) {
     if (!isOwner) {

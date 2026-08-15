@@ -21,8 +21,8 @@ const LABELS: Record<string, string> = {
   password_reset_requested: "Password reset requested",
   password_reset_completed: "Password reset completed",
   sign_in_failed: "Sign-in failed",
-  role_granted: "Admin role granted",
-  role_revoked: "Admin role removed",
+  role_granted: "Admin role granted by authorized admin",
+  role_revoked: "Admin role removed by authorized admin",
 };
 
 export function AuthActivityLog() {

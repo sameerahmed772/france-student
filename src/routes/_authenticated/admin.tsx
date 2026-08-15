@@ -16,6 +16,7 @@ import {
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { SettingsEditor } from "@/components/admin/SettingsEditor";
 import { AdminAccess } from "@/components/admin/AdminAccess";
+import { AdminUsers } from "@/components/admin/AdminUsers";
 import { AccommodationManager } from "@/components/admin/AccommodationManager";
 import { MarketplaceAdmin } from "@/components/admin/MarketplaceAdmin";
 import { AuthActivityLog } from "@/components/admin/AuthActivityLog";
@@ -25,7 +26,6 @@ import { RoomViewingAdmin } from "@/components/admin/RoomViewingAdmin";
 import { Input } from "@/components/ui/input";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth, useIsAdmin } from "@/hooks/useAuth";
-import type { Database } from "@/integrations/supabase/types";
 
 export const Route = createFileRoute("/_authenticated/admin")({
   head: () => ({
@@ -52,9 +52,6 @@ type Request = {
   status: string;
   created_at: string;
 };
-
-type MarketplaceProfile = Database["public"]["Tables"]["marketplace_profiles"]["Row"];
-type StudentProfile = Database["public"]["Tables"]["profiles"]["Row"];
 
 const STATUSES = ["new", "in_progress", "answered", "closed"];
 
@@ -98,13 +95,6 @@ function AdminPage() {
   const [questions, setQuestions] = useState<
     { id: string; question: string; answered: boolean; created_at: string }[]
   >([]);
-  const [userSearch, setUserSearch] = useState("");
-  const [userMatches, setUserMatches] = useState<
-    {
-      profile: StudentProfile | null;
-      marketplace: MarketplaceProfile | null;
-    }[]
-  >([]);
   const [loading, setLoading] = useState(true);
   const [query, setQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState("all");
@@ -128,61 +118,6 @@ function AdminPage() {
     setQuestions(q.data ?? []);
     setLoading(false);
   }, []);
-
-  const searchUsers = useCallback(async (term: string) => {
-    const q = term.trim();
-    if (q.length < 2) {
-      setUserMatches([]);
-      return;
-    }
-
-    const [profilesResult, marketplaceResult] = await Promise.all([
-      supabase
-        .from("profiles")
-        .select(
-          "id, email, full_name, nationality, study_level, target_city, target_intake, created_at, updated_at",
-        )
-        .or(
-          `email.ilike.%${q}%,full_name.ilike.%${q}%,nationality.ilike.%${q}%,target_city.ilike.%${q}%`,
-        )
-        .order("updated_at", { ascending: false })
-        .limit(20),
-      supabase
-        .from("marketplace_profiles")
-        .select("*")
-        .or(`display_name.ilike.%${q}%,phone.ilike.%${q}%`)
-        .order("updated_at", { ascending: false })
-        .limit(20),
-    ]);
-
-    const studentProfiles = (profilesResult.data ?? []) as StudentProfile[];
-    const marketplaceProfiles = (marketplaceResult.data ?? []) as MarketplaceProfile[];
-    const paired = new Map<
-      string,
-      { profile: StudentProfile | null; marketplace: MarketplaceProfile | null }
-    >();
-
-    studentProfiles.forEach((profile) => {
-      paired.set(profile.id, { profile, marketplace: null });
-    });
-    marketplaceProfiles.forEach((profile) => {
-      const existing = paired.get(profile.user_id);
-      if (existing) {
-        existing.marketplace = profile;
-      } else {
-        paired.set(profile.user_id, { profile: null, marketplace: profile });
-      }
-    });
-
-    setUserMatches([...paired.values()]);
-  }, []);
-
-  useEffect(() => {
-    const handle = window.setTimeout(() => {
-      void searchUsers(userSearch);
-    }, 250);
-    return () => window.clearTimeout(handle);
-  }, [searchUsers, userSearch]);
 
   useEffect(() => {
     if (!isAdmin) return;
@@ -498,61 +433,7 @@ function AdminPage() {
           </TabsContent>
 
           <TabsContent value="users">
-            <Card className="border-border bg-card shadow-card">
-              <CardHeader className="flex-row items-center justify-between space-y-0">
-                <div>
-                  <CardTitle className="text-lg">User lookup</CardTitle>
-                  <CardDescription>
-                    Search by name, email, city or marketplace profile to open a full user page.
-                  </CardDescription>
-                </div>
-                <Input
-                  value={userSearch}
-                  onChange={(e) => setUserSearch(e.target.value)}
-                  placeholder="Search a user"
-                  className="max-w-xs"
-                />
-              </CardHeader>
-              <CardContent className="space-y-3">
-                {userSearch.trim().length < 2 ? (
-                  <p className="text-sm text-muted-foreground">Type at least 2 characters.</p>
-                ) : userMatches.length === 0 ? (
-                  <p className="text-sm text-muted-foreground">No users found.</p>
-                ) : (
-                  userMatches.map(({ profile, marketplace }) => {
-                    const userId = profile?.id ?? marketplace?.user_id;
-                    if (!userId) return null;
-                    return (
-                      <div
-                        key={userId}
-                        className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border p-3"
-                      >
-                        <div className="min-w-0">
-                          <p className="font-medium">
-                            {profile?.full_name ?? marketplace?.display_name ?? "Unknown user"}
-                          </p>
-                          <p className="truncate text-sm text-muted-foreground">
-                            {profile?.email ?? "No email"}
-                            {marketplace?.phone ? ` · ${marketplace.phone}` : ""}
-                          </p>
-                          <p className="text-xs text-muted-foreground">
-                            {profile?.nationality ?? "No nationality"}{" "}
-                            {profile?.target_city ? `· ${profile.target_city}` : ""}
-                            {marketplace?.verified ? " · Verified seller" : ""}
-                            {marketplace?.banned ? " · Banned" : ""}
-                          </p>
-                        </div>
-                        <Button asChild variant="outline">
-                          <Link to="/admin/users/$userId" params={{ userId }}>
-                            Open user page
-                          </Link>
-                        </Button>
-                      </div>
-                    );
-                  })
-                )}
-              </CardContent>
-            </Card>
+            <AdminUsers />
           </TabsContent>
 
           <TabsContent value="housing">

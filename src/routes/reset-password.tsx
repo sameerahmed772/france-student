@@ -9,6 +9,11 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { supabase } from "@/integrations/supabase/client";
+import {
+  RECOVERY_CONTEXT_KEY,
+  isValidRecoveryContext,
+  type RecoveryContext,
+} from "@/lib/auth-safety";
 
 const DESC = "Choose a new password for your France Student Hub account.";
 
@@ -36,14 +41,30 @@ function ResetPasswordPage() {
   const [busy, setBusy] = useState(false);
   const [ready, setReady] = useState(false);
 
+  function rememberRecoveryContext(userId: string) {
+    if (typeof window === "undefined") return;
+    window.sessionStorage.setItem(
+      RECOVERY_CONTEXT_KEY,
+      JSON.stringify({ userId, createdAt: Date.now() } satisfies RecoveryContext),
+    );
+    setReady(true);
+  }
+
   useEffect(() => {
-    const hash = typeof window !== "undefined" ? window.location.hash : "";
-    if (hash.includes("type=recovery")) setReady(true);
     const { data: sub } = supabase.auth.onAuthStateChange((event, session) => {
-      if (event === "PASSWORD_RECOVERY" || session) setReady(true);
+      if (event === "PASSWORD_RECOVERY" && session) rememberRecoveryContext(session.user.id);
+      if (event === "SIGNED_OUT") setReady(false);
     });
     void supabase.auth.getSession().then(({ data }) => {
-      if (data.session) setReady(true);
+      const raw =
+        typeof window !== "undefined" ? window.sessionStorage.getItem(RECOVERY_CONTEXT_KEY) : null;
+      if (!raw || !data.session) return;
+      try {
+        const context = JSON.parse(raw) as RecoveryContext;
+        setReady(isValidRecoveryContext(context, data.session.user.id));
+      } catch {
+        setReady(false);
+      }
     });
     return () => sub.subscription.unsubscribe();
   }, []);
@@ -57,6 +78,24 @@ function ResetPasswordPage() {
     }
     if (password !== confirm) {
       toast.error("Both passwords must match");
+      return;
+    }
+    const { data: sessionData } = await supabase.auth.getSession();
+    const rawContext =
+      typeof window !== "undefined" ? window.sessionStorage.getItem(RECOVERY_CONTEXT_KEY) : null;
+    let hasValidContext = false;
+    if (rawContext && sessionData.session) {
+      try {
+        hasValidContext = isValidRecoveryContext(
+          JSON.parse(rawContext) as RecoveryContext,
+          sessionData.session.user.id,
+        );
+      } catch {
+        hasValidContext = false;
+      }
+    }
+    if (!ready || !hasValidContext) {
+      toast.error("Open this page from a valid password-reset email first.");
       return;
     }
     setBusy(true);
@@ -107,7 +146,7 @@ function ResetPasswordPage() {
             <Button
               type="submit"
               className="w-full bg-brand-gradient text-brand-foreground"
-              disabled={busy}
+              disabled={busy || !ready}
             >
               {busy ? <Loader2 className="size-4 animate-spin" /> : <KeyRound className="size-4" />}
               Update password

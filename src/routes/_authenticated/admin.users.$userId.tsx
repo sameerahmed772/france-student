@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { supabase } from "@/integrations/supabase/client";
-import { useMemo } from "react";
+import { getAdminUser } from "@/lib/admin-users.functions";
 import { routeSeo } from "@/lib/seo";
 
 type Profile = {
@@ -118,6 +118,24 @@ export const Route = createFileRoute("/_authenticated/admin/users/$userId")({
   }),
   loader: async ({ params }) => {
     const userId = params.userId;
+    const identity = await getAdminUser({ data: { userId } });
+    if (!identity.found) {
+      return {
+        identity,
+        userId,
+        profile: null,
+        marketplace: null,
+        listings: [] as Listing[],
+        offers: [] as Offer[],
+        messages: [] as Message[],
+        deadlines: [] as Deadline[],
+        cases: [] as GuidanceCase[],
+        searches: [] as SavedSearch[],
+        favorites: [] as Favorite[],
+        activity: [] as AuthActivity[],
+        requests: [],
+      };
+    }
     const [profileResult, marketplaceResult] = await Promise.all([
       supabase.from("profiles").select("*").eq("id", userId).maybeSingle(),
       supabase.from("marketplace_profiles").select("*").eq("user_id", userId).maybeSingle(),
@@ -162,6 +180,7 @@ export const Route = createFileRoute("/_authenticated/admin/users/$userId")({
       ]);
 
     return {
+      identity,
       userId,
       profile: profileResult.data as Profile | null,
       marketplace: marketplaceResult.data as MarketplaceProfile | null,
@@ -185,14 +204,24 @@ function fmt(date: string) {
 
 function AdminUserPage() {
   const data = Route.useLoaderData();
-  const allOfferStats = useMemo(
-    () => ({
-      total: data.offers.length,
-      received: data.offers.filter((offer) => offer.seller_id === data.userId).length,
-      sent: data.offers.filter((offer) => offer.buyer_id === data.userId).length,
-    }),
-    [data.offers, data.userId],
-  );
+  if (!data.identity.found) {
+    return (
+      <div className="mx-auto max-w-lg px-4 py-24 text-center">
+        <h1 className="text-2xl font-semibold">User not found</h1>
+        <p className="mt-2 text-sm text-muted-foreground">
+          This Auth user does not exist or has been deleted.
+        </p>
+        <Link to="/admin" className="mt-6 inline-block underline underline-offset-4">
+          Return to Admin
+        </Link>
+      </div>
+    );
+  }
+  const allOfferStats = {
+    total: data.offers.length,
+    received: data.offers.filter((offer) => offer.seller_id === data.userId).length,
+    sent: data.offers.filter((offer) => offer.buyer_id === data.userId).length,
+  };
 
   return (
     <div className="mx-auto w-full max-w-6xl px-4 py-14">
@@ -205,10 +234,13 @@ function AdminUserPage() {
             / User profile
           </p>
           <h1 className="text-3xl font-semibold tracking-tight">
-            {data.profile?.full_name ?? data.marketplace?.display_name ?? "User"}
+            {data.profile?.full_name ??
+              data.marketplace?.display_name ??
+              data.identity.user.email ??
+              "User"}
           </h1>
           <p className="mt-1 text-sm text-muted-foreground">
-            {data.profile?.email ?? "No email"} · {data.userId}
+            {data.identity.user.email ?? "No email"} · {data.userId}
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -222,10 +254,23 @@ function AdminUserPage() {
       <div className="mt-8 grid gap-4 md:grid-cols-3">
         <Card className="border-border bg-card shadow-card">
           <CardHeader>
+            <CardTitle className="text-base">Account</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-1 text-sm">
+            <p>{data.identity.user.email ?? "No email"}</p>
+            <p>Created {fmt(data.identity.user.createdAt)}</p>
+            <p>Email {data.identity.user.emailConfirmedAt ? "verified" : "not verified"}</p>
+            <p>Role {data.identity.user.roles.join(", ") || "member"}</p>
+          </CardContent>
+        </Card>
+        <Card className="border-border bg-card shadow-card">
+          <CardHeader>
             <CardTitle className="text-base">Profile</CardTitle>
           </CardHeader>
           <CardContent className="space-y-1 text-sm">
-            <p>{data.profile?.nationality ?? "No nationality"}</p>
+            <p>
+              {data.profile ? (data.profile.nationality ?? "No nationality") : "Profile not found"}
+            </p>
             <p>{data.profile?.study_level ?? "No study level"}</p>
             <p>{data.profile?.target_city ?? "No target city"}</p>
             <p>{data.profile?.target_intake ?? "No intake"}</p>
