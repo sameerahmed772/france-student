@@ -6,6 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
+import { supabase } from "@/integrations/supabase/client";
 import { useServerFn } from "@tanstack/react-start";
 import { listAdminUsers } from "@/lib/admin-users.functions";
 import { AdminPagination } from "./AdminPagination";
@@ -22,15 +23,26 @@ export function AdminUsers() {
     let active = true;
     setLoading(true);
     setError(null);
-    void load({ data: { page, search } })
+    void supabase.auth
+      .getSession()
+      .then(({ data: sessionData, error: sessionError }) => {
+        if (sessionError || !sessionData.session) throw new Error("Your session has expired");
+        return load({ data: { page, search, accessToken: sessionData.session.access_token } });
+      })
       .then((result) => {
         if (!active) return;
         setData(result);
         if (result.page !== page) setPage(result.page);
       })
-      .catch(
-        () => active && setError("Unable to load users. Check your admin access and try again."),
-      )
+      .catch((caught: unknown) => {
+        if (!active) return;
+        const message = caught instanceof Error ? caught.message : "Request failed";
+        setError(
+          message === "Unauthorized" || message === "Forbidden"
+            ? "You are not authorized to view users."
+            : `Unable to load users: ${message}`,
+        );
+      })
       .finally(() => active && setLoading(false));
     return () => {
       active = false;

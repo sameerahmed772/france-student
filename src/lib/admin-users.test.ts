@@ -7,6 +7,7 @@ import {
   sortAdminUsers,
   type AdminUserListRecord,
 } from "./admin-users.shared.ts";
+import { readFileSync } from "node:fs";
 
 const user = (id: string, email: string | null, fullName = ""): AdminUserListRecord => ({
   id,
@@ -51,4 +52,32 @@ test("search filters before pagination and preserves deterministic ordering", ()
     result.users.map((item) => item.id),
     ["1", "2"],
   );
+});
+
+test("the users endpoint requires a caller token and keeps admin authorization server-side", () => {
+  const source = readFileSync(new URL("./admin-users.functions.ts", import.meta.url), "utf8");
+  assert.match(source, /accessToken: z\.string\(\)\.min\(1\)/);
+  assert.match(source, /supabaseAdmin\.auth\.getUser\(token\)/);
+  assert.match(source, /\.eq\("role", "admin"\)/);
+  assert.match(source, /profilesError|rolesError/);
+  assert.doesNotMatch(source, /SUPABASE_SERVICE_ROLE_KEY/);
+});
+
+test("authentication activity uses a server-side counted range query", () => {
+  const source = readFileSync(new URL("./admin-activity.functions.ts", import.meta.url), "utf8");
+  assert.match(source, /\.from\("auth_activity"\)/);
+  assert.match(source, /count: "exact"/);
+  assert.match(source, /\.range\(from, to\)/);
+  assert.match(source, /created_at.*ascending: false/);
+  assert.match(source, /\.eq\("role", "admin"\)/);
+});
+
+test("requests use server-side filtering, sorting, counts, and ranges", () => {
+  const source = readFileSync(new URL("./admin-requests.functions.ts", import.meta.url), "utf8");
+  assert.match(source, /\.from\("contact_requests"\)/);
+  assert.match(source, /count: "exact"/);
+  assert.match(source, /\.range\(from, to\)/);
+  assert.match(source, /\.eq\("status", data\.status\)/);
+  assert.match(source, /created_at.*ascending: false/);
+  assert.match(source, /\.eq\("role", "admin"\)/);
 });

@@ -318,15 +318,19 @@ function containsContactInfo(text: string) {
   return /(@|https?:\/\/|www\.|[0-9][0-9 .()/-]{7,}[0-9])/i.test(text);
 }
 
-function CreateListing({
+export function CreateListing({
   profile,
   language,
+  fixedListingType,
+  adminMode = false,
 }: {
   profile: Profile | null;
   language: MarketplaceLanguage;
+  fixedListingType?: "sell" | "housing";
+  adminMode?: boolean;
 }) {
   const { user } = useAuth();
-  const [listingType, setListingType] = useState<"sell" | "housing">("sell");
+  const [listingType, setListingType] = useState<"sell" | "housing">(fixedListingType ?? "sell");
   const [title, setTitle] = useState("");
   const [category, setCategory] = useState("Furniture");
   const [region, setRegion] = useState("");
@@ -341,6 +345,13 @@ function CreateListing({
   const [files, setFiles] = useState<FileList | null>(null);
   const [posting, setPosting] = useState(false);
 
+  useEffect(() => {
+    if (fixedListingType) {
+      setListingType(fixedListingType);
+      setCategory(fixedListingType === "housing" ? "Studio" : "Furniture");
+    }
+  }, [fixedListingType]);
+
   const verified = profile?.verified ?? false;
   const imageNotice = "Images must be 10MB max each.";
 
@@ -349,11 +360,11 @@ function CreateListing({
       toast.error("Sign in first.");
       return;
     }
-    if (!verified) {
+    if (!adminMode && !verified) {
       toast.error("Your marketplace account must be verified by an admin before posting.");
       return;
     }
-    if (profile?.banned) {
+    if (!adminMode && profile?.banned) {
       toast.error("Your marketplace account is banned.");
       return;
     }
@@ -404,7 +415,7 @@ function CreateListing({
       visale_accepted: visaleAccepted,
       domicile_provided: domicileProvided,
       minimum_stay_months: listingType === "housing" && minimumStay ? Number(minimumStay) : null,
-      approved: false,
+      approved: adminMode,
     });
     setPosting(false);
     if (error) {
@@ -430,26 +441,28 @@ function CreateListing({
             You need admin verification before posting. Once approved, your listings can go live.
           </p>
         ) : null}
-        <div className="grid gap-3 sm:grid-cols-2">
-          <Button
-            variant={listingType === "sell" ? "default" : "outline"}
-            onClick={() => {
-              setListingType("sell");
-              setCategory("Furniture");
-            }}
-          >
-            {COPY[language].buySell}
-          </Button>
-          <Button
-            variant={listingType === "housing" ? "default" : "outline"}
-            onClick={() => {
-              setListingType("housing");
-              setCategory("Studio");
-            }}
-          >
-            {COPY[language].housing}
-          </Button>
-        </div>
+        {!fixedListingType ? (
+          <div className="grid gap-3 sm:grid-cols-2">
+            <Button
+              variant={listingType === "sell" ? "default" : "outline"}
+              onClick={() => {
+                setListingType("sell");
+                setCategory("Furniture");
+              }}
+            >
+              {COPY[language].buySell}
+            </Button>
+            <Button
+              variant={listingType === "housing" ? "default" : "outline"}
+              onClick={() => {
+                setListingType("housing");
+                setCategory("Studio");
+              }}
+            >
+              {COPY[language].housing}
+            </Button>
+          </div>
+        ) : null}
         <MoneyNotice type={listingType} language={language} />
         <div className="space-y-2">
           <Label>{language === "fr" ? "Titre" : "Title"}</Label>

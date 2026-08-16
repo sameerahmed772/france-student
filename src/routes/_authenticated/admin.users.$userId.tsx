@@ -118,7 +118,11 @@ export const Route = createFileRoute("/_authenticated/admin/users/$userId")({
   }),
   loader: async ({ params }) => {
     const userId = params.userId;
-    const identity = await getAdminUser({ data: { userId } });
+    const { data: sessionData } = await supabase.auth.getSession();
+    if (!sessionData.session) throw new Error("Unauthorized");
+    const identity = await getAdminUser({
+      data: { userId, accessToken: sessionData.session.access_token },
+    });
     if (!identity.found) {
       return {
         identity,

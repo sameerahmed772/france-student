@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Download, Loader2, RefreshCw, Search, ShieldAlert } from "lucide-react";
 import { toast } from "sonner";
@@ -18,6 +18,7 @@ import { SettingsEditor } from "@/components/admin/SettingsEditor";
 import { AdminAccess } from "@/components/admin/AdminAccess";
 import { AdminUsers } from "@/components/admin/AdminUsers";
 import { AccommodationManager } from "@/components/admin/AccommodationManager";
+import { AdminAccommodationPosting } from "@/components/admin/AdminAccommodationPosting";
 import { MarketplaceAdmin } from "@/components/admin/MarketplaceAdmin";
 import { AuthActivityLog } from "@/components/admin/AuthActivityLog";
 import { PlatformOperations } from "@/components/admin/PlatformOperations";
@@ -27,6 +28,8 @@ import { Input } from "@/components/ui/input";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth, useIsAdmin } from "@/hooks/useAuth";
 import { AdminPagination } from "@/components/admin/AdminPagination";
+import { useServerFn } from "@tanstack/react-start";
+import { listAdminRequests } from "@/lib/admin-requests.functions";
 
 export const Route = createFileRoute("/_authenticated/admin")({
   head: () => ({
@@ -103,12 +106,16 @@ function AdminPage() {
   const [feedbackPage, setFeedbackPage] = useState(1);
   const [subscribersPage, setSubscribersPage] = useState(1);
   const [questionsPage, setQuestionsPage] = useState(1);
+  const loadRequests = useServerFn(listAdminRequests);
+  const [requestsTotal, setRequestsTotal] = useState(0);
+  const [requestsPageCount, setRequestsPageCount] = useState(1);
+  const [requestsError, setRequestsError] = useState<string | null>(null);
   const { user } = useAuth();
 
   const load = useCallback(async () => {
     setLoading(true);
-    const [r, s, f, q] = await Promise.all([
-      supabase.from("contact_requests").select("*").order("created_at", { ascending: false }),
+    const [, s, f, q] = await Promise.all([
+      Promise.resolve({ data: null }),
       supabase.from("newsletter_subscribers").select("*").order("created_at", { ascending: false }),
       supabase.from("content_feedback").select("*").order("created_at", { ascending: false }),
       supabase
@@ -117,7 +124,6 @@ function AdminPage() {
         .order("created_at", { ascending: false })
         .limit(200),
     ]);
-    setRequests((r.data as Request[]) ?? []);
     setSubscribers(s.data ?? []);
     setFeedback(f.data ?? []);
     setQuestions(q.data ?? []);
@@ -126,20 +132,42 @@ function AdminPage() {
 
   useEffect(() => {
     if (!isAdmin) return;
+    let active = true;
+    setRequestsError(null);
+    void supabase.auth
+      .getSession()
+      .then(({ data: sessionData, error }) => {
+        if (error || !sessionData.session) throw new Error("Unauthorized");
+        return loadRequests({
+          data: {
+            page: requestsPage,
+            search: query,
+            status: statusFilter,
+            accessToken: sessionData.session.access_token,
+          },
+        });
+      })
+      .then((result) => {
+        if (!active) return;
+        setRequests(result.requests as Request[]);
+        setRequestsTotal(result.total);
+        setRequestsPageCount(result.pageCount);
+      })
+      .catch((caught: unknown) => {
+        if (active)
+          setRequestsError(caught instanceof Error ? caught.message : "Unable to load requests");
+      });
+    return () => {
+      active = false;
+    };
+  }, [isAdmin, loadRequests, query, requestsPage, statusFilter]);
+
+  useEffect(() => {
+    if (!isAdmin) return;
     void load();
   }, [isAdmin, load]);
 
-  const filteredRequests = useMemo(() => {
-    const term = query.trim().toLowerCase();
-    return requests.filter((r) => {
-      if (statusFilter !== "all" && r.status !== statusFilter) return false;
-      if (!term) return true;
-      return [r.full_name, r.email, r.topic, r.plan, r.nationality, r.message]
-        .filter(Boolean)
-        .some((v) => String(v).toLowerCase().includes(term));
-    });
-  }, [requests, query, statusFilter]);
-  const requestRows = filteredRequests.slice((requestsPage - 1) * 15, requestsPage * 15);
+  const requestRows = requests;
   const feedbackRows = feedback.slice((feedbackPage - 1) * 25, feedbackPage * 25);
   const subscriberRows = subscribers.slice((subscribersPage - 1) * 25, subscribersPage * 25);
   const questionRows = questions.slice((questionsPage - 1) * 25, questionsPage * 25);
@@ -235,7 +263,7 @@ function AdminPage() {
       <div className="mt-8 overflow-x-auto pb-2">
         <Tabs defaultValue="requests" className="mt-0">
           <TabsList className="flex w-max flex-nowrap">
-            <TabsTrigger value="requests">Requests ({requests.length})</TabsTrigger>
+            <TabsTrigger value="requests">Requests ({requestsTotal})</TabsTrigger>
             <TabsTrigger value="feedback">Feedback ({feedback.length})</TabsTrigger>
             <TabsTrigger value="questions">AI questions ({questions.length})</TabsTrigger>
             <TabsTrigger value="subscribers">Subscribers ({subscribers.length})</TabsTrigger>
@@ -299,9 +327,10 @@ function AdminPage() {
                     </SelectContent>
                   </Select>
                 </div>
-                {filteredRequests.length === 0 ? (
+                {requestsError ? <p className="text-sm text-destructive">{requestsError}</p> : null}
+                {!requestsError && requests.length === 0 ? (
                   <p className="text-sm text-muted-foreground">
-                    {requests.length === 0 ? "No requests yet." : "No requests match this filter."}
+                    {requestsTotal === 0 ? "No requests yet." : "No requests match this filter."}
                   </p>
                 ) : null}
                 {requestRows.map((r) => (
@@ -340,8 +369,8 @@ function AdminPage() {
                 ))}
                 <AdminPagination
                   page={requestsPage}
-                  pageCount={Math.max(1, Math.ceil(filteredRequests.length / 15))}
-                  total={filteredRequests.length}
+                  pageCount={requestsPageCount}
+                  total={requestsTotal}
                   pageSize={15}
                   onPageChange={setRequestsPage}
                 />
@@ -483,7 +512,7 @@ function AdminPage() {
           </TabsContent>
 
           <TabsContent value="housing">
-            <AccommodationManager />
+            <AdminAccommodationPosting />
           </TabsContent>
 
           <TabsContent value="marketplace">
