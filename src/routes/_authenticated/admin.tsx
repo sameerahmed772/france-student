@@ -26,6 +26,7 @@ import { RoomViewingAdmin } from "@/components/admin/RoomViewingAdmin";
 import { Input } from "@/components/ui/input";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth, useIsAdmin } from "@/hooks/useAuth";
+import { AdminPagination } from "@/components/admin/AdminPagination";
 
 export const Route = createFileRoute("/_authenticated/admin")({
   head: () => ({
@@ -98,6 +99,10 @@ function AdminPage() {
   const [loading, setLoading] = useState(true);
   const [query, setQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState("all");
+  const [requestsPage, setRequestsPage] = useState(1);
+  const [feedbackPage, setFeedbackPage] = useState(1);
+  const [subscribersPage, setSubscribersPage] = useState(1);
+  const [questionsPage, setQuestionsPage] = useState(1);
   const { user } = useAuth();
 
   const load = useCallback(async () => {
@@ -134,6 +139,10 @@ function AdminPage() {
         .some((v) => String(v).toLowerCase().includes(term));
     });
   }, [requests, query, statusFilter]);
+  const requestRows = filteredRequests.slice((requestsPage - 1) * 15, requestsPage * 15);
+  const feedbackRows = feedback.slice((feedbackPage - 1) * 25, feedbackPage * 25);
+  const subscriberRows = subscribers.slice((subscribersPage - 1) * 25, subscribersPage * 25);
+  const questionRows = questions.slice((questionsPage - 1) * 25, questionsPage * 25);
 
   async function setStatus(id: string, status: string) {
     const { error } = await supabase.from("contact_requests").update({ status }).eq("id", id);
@@ -262,12 +271,21 @@ function AdminPage() {
                     <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
                     <Input
                       value={query}
-                      onChange={(e) => setQuery(e.target.value)}
+                      onChange={(e) => {
+                        setQuery(e.target.value);
+                        setRequestsPage(1);
+                      }}
                       placeholder="Search name, email, topic or message"
                       className="pl-9"
                     />
                   </div>
-                  <Select value={statusFilter} onValueChange={setStatusFilter}>
+                  <Select
+                    value={statusFilter}
+                    onValueChange={(value) => {
+                      setStatusFilter(value);
+                      setRequestsPage(1);
+                    }}
+                  >
                     <SelectTrigger className="w-44">
                       <SelectValue />
                     </SelectTrigger>
@@ -286,7 +304,7 @@ function AdminPage() {
                     {requests.length === 0 ? "No requests yet." : "No requests match this filter."}
                   </p>
                 ) : null}
-                {filteredRequests.map((r) => (
+                {requestRows.map((r) => (
                   <div key={r.id} className="rounded-xl border border-border p-4">
                     <div className="flex flex-wrap items-center justify-between gap-3">
                       <div>
@@ -320,6 +338,13 @@ function AdminPage() {
                     </p>
                   </div>
                 ))}
+                <AdminPagination
+                  page={requestsPage}
+                  pageCount={Math.max(1, Math.ceil(filteredRequests.length / 15))}
+                  total={filteredRequests.length}
+                  pageSize={15}
+                  onPageChange={setRequestsPage}
+                />
               </CardContent>
             </Card>
           </TabsContent>
@@ -337,7 +362,7 @@ function AdminPage() {
                   <p className="text-sm text-muted-foreground">No feedback yet.</p>
                 ) : (
                   <ul className="divide-y divide-border">
-                    {feedback.map((f) => (
+                    {feedbackRows.map((f) => (
                       <li key={f.id} className="py-3">
                         <div className="flex items-center gap-3 text-sm">
                           <Badge variant={f.helpful ? "default" : "destructive"}>
@@ -355,6 +380,13 @@ function AdminPage() {
                     ))}
                   </ul>
                 )}
+                <AdminPagination
+                  page={feedbackPage}
+                  pageCount={Math.max(1, Math.ceil(feedback.length / 25))}
+                  total={feedback.length}
+                  pageSize={25}
+                  onPageChange={setFeedbackPage}
+                />
               </CardContent>
             </Card>
           </TabsContent>
@@ -372,7 +404,7 @@ function AdminPage() {
                   <p className="text-sm text-muted-foreground">No questions logged yet.</p>
                 ) : (
                   <ul className="divide-y divide-border">
-                    {questions.map((q) => (
+                    {questionRows.map((q) => (
                       <li
                         key={q.id}
                         className="flex items-start justify-between gap-4 py-3 text-sm"
@@ -385,6 +417,13 @@ function AdminPage() {
                     ))}
                   </ul>
                 )}
+                <AdminPagination
+                  page={questionsPage}
+                  pageCount={Math.max(1, Math.ceil(questions.length / 25))}
+                  total={questions.length}
+                  pageSize={25}
+                  onPageChange={setQuestionsPage}
+                />
               </CardContent>
             </Card>
           </TabsContent>
@@ -406,7 +445,7 @@ function AdminPage() {
                   <p className="text-sm text-muted-foreground">No subscribers yet.</p>
                 ) : (
                   <ul className="divide-y divide-border">
-                    {subscribers.map((s) => (
+                    {subscriberRows.map((s) => (
                       <li key={s.id} className="flex items-center justify-between py-2 text-sm">
                         <span>{s.email}</span>
                         <span className="text-xs text-muted-foreground">
@@ -416,6 +455,13 @@ function AdminPage() {
                     ))}
                   </ul>
                 )}
+                <AdminPagination
+                  page={subscribersPage}
+                  pageCount={Math.max(1, Math.ceil(subscribers.length / 25))}
+                  total={subscribers.length}
+                  pageSize={25}
+                  onPageChange={setSubscribersPage}
+                />
               </CardContent>
             </Card>
           </TabsContent>

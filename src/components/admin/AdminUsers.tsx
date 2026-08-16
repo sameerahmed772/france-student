@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { Loader2, Search } from "lucide-react";
 
@@ -8,12 +8,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/input";
 import { useServerFn } from "@tanstack/react-start";
 import { listAdminUsers } from "@/lib/admin-users.functions";
-
-function pageNumbers(current: number, total: number) {
-  if (total <= 7) return Array.from({ length: total }, (_, index) => index + 1);
-  const pages = new Set([1, total, current, current - 1, current + 1]);
-  return [...pages].filter((page) => page > 0 && page <= total).sort((a, b) => a - b);
-}
+import { AdminPagination } from "./AdminPagination";
 
 export function AdminUsers() {
   const load = useServerFn(listAdminUsers);
@@ -41,11 +36,6 @@ export function AdminUsers() {
       active = false;
     };
   }, [load, page, search]);
-
-  const numbers = useMemo(
-    () => pageNumbers(data?.page ?? page, data?.pageCount ?? 1),
-    [data, page],
-  );
 
   return (
     <Card className="border-border bg-card shadow-card">
@@ -107,40 +97,13 @@ export function AdminUsers() {
                 </div>
               ))}
             </div>
-            {data.pageCount > 1 ? (
-              <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
-                <Button
-                  variant="outline"
-                  size="sm"
-                  disabled={data.page === 1}
-                  onClick={() => setPage(data.page - 1)}
-                >
-                  Previous
-                </Button>
-                {numbers.map((number, index) => (
-                  <span key={number} className="flex items-center gap-2">
-                    {index > 0 && number - numbers[index - 1]! > 1 ? (
-                      <span className="text-muted-foreground">…</span>
-                    ) : null}
-                    <Button
-                      variant={number === data.page ? "default" : "outline"}
-                      size="sm"
-                      onClick={() => setPage(number)}
-                    >
-                      {number}
-                    </Button>
-                  </span>
-                ))}
-                <Button
-                  variant="outline"
-                  size="sm"
-                  disabled={data.page === data.pageCount}
-                  onClick={() => setPage(data.page + 1)}
-                >
-                  Next
-                </Button>
-              </div>
-            ) : null}
+            <AdminPagination
+              page={data.page}
+              pageCount={data.pageCount}
+              total={data.total}
+              pageSize={data.pageSize}
+              onPageChange={setPage}
+            />
           </>
         ) : null}
       </CardContent>
