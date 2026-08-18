@@ -14,6 +14,78 @@ export type Database = {
   }
   public: {
     Tables: {
+      accommodation_listings: {
+        Row: {
+          address: string
+          agency_fee_eur: number | null
+          amenities: string[]
+          caf_eligible: boolean
+          city: string
+          contact_email: string | null
+          contact_name: string | null
+          created_at: string
+          description: string
+          domicile_provided: boolean
+          id: string
+          image_urls: string[]
+          intake: string
+          is_active: boolean
+          minimum_stay_months: number
+          price_eur: number
+          region: string
+          title: string
+          updated_at: string
+          visale_accepted: boolean
+          website_url: string | null
+        }
+        Insert: {
+          address: string
+          agency_fee_eur?: number | null
+          amenities?: string[]
+          caf_eligible?: boolean
+          city: string
+          contact_email?: string | null
+          contact_name?: string | null
+          created_at?: string
+          description: string
+          domicile_provided?: boolean
+          id?: string
+          image_urls?: string[]
+          intake?: string
+          is_active?: boolean
+          minimum_stay_months?: number
+          price_eur: number
+          region: string
+          title: string
+          updated_at?: string
+          visale_accepted?: boolean
+          website_url?: string | null
+        }
+        Update: {
+          address?: string
+          agency_fee_eur?: number | null
+          amenities?: string[]
+          caf_eligible?: boolean
+          city?: string
+          contact_email?: string | null
+          contact_name?: string | null
+          created_at?: string
+          description?: string
+          domicile_provided?: boolean
+          id?: string
+          image_urls?: string[]
+          intake?: string
+          is_active?: boolean
+          minimum_stay_months?: number
+          price_eur?: number
+          region?: string
+          title?: string
+          updated_at?: string
+          visale_accepted?: boolean
+          website_url?: string | null
+        }
+        Relationships: []
+      }
       ai_questions: {
         Row: {
           answered: boolean
@@ -143,6 +215,571 @@ export type Database = {
         }
         Relationships: []
       }
+      guidance_cases: {
+        Row: {
+          admin_response: string | null
+          category: string
+          created_at: string
+          details: string
+          id: string
+          status: string
+          subject: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          admin_response?: string | null
+          category?: string
+          created_at?: string
+          details: string
+          id?: string
+          status?: string
+          subject: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          admin_response?: string | null
+          category?: string
+          created_at?: string
+          details?: string
+          id?: string
+          status?: string
+          subject?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      marketplace_boost_requests: {
+        Row: {
+          admin_id: string | null
+          admin_note: string | null
+          applied_fee_eur: number | null
+          applied_package: string | null
+          budget_eur: number
+          created_at: string
+          ends_at: string | null
+          id: string
+          listing_id: string
+          package_key: string
+          request_note: string | null
+          seller_id: string
+          starts_at: string | null
+          status: string
+          updated_at: string
+        }
+        Insert: {
+          admin_id?: string | null
+          admin_note?: string | null
+          applied_fee_eur?: number | null
+          applied_package?: string | null
+          budget_eur: number
+          created_at?: string
+          ends_at?: string | null
+          id?: string
+          listing_id: string
+          package_key?: string
+          request_note?: string | null
+          seller_id: string
+          starts_at?: string | null
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          admin_id?: string | null
+          admin_note?: string | null
+          applied_fee_eur?: number | null
+          applied_package?: string | null
+          budget_eur?: number
+          created_at?: string
+          ends_at?: string | null
+          id?: string
+          listing_id?: string
+          package_key?: string
+          request_note?: string | null
+          seller_id?: string
+          starts_at?: string | null
+          status?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "marketplace_boost_requests_listing_id_fkey"
+            columns: ["listing_id"]
+            isOneToOne: false
+            referencedRelation: "marketplace_listings"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      marketplace_deals: {
+        Row: {
+          buyer_id: string | null
+          closed_at: string
+          created_at: string
+          deal_type: string
+          final_price_eur: number
+          id: string
+          listing_id: string
+          notes: string | null
+          seller_id: string
+          service_fee_eur: number
+          status: string
+        }
+        Insert: {
+          buyer_id?: string | null
+          closed_at?: string
+          created_at?: string
+          deal_type: string
+          final_price_eur: number
+          id?: string
+          listing_id: string
+          notes?: string | null
+          seller_id: string
+          service_fee_eur: number
+          status?: string
+        }
+        Update: {
+          buyer_id?: string | null
+          closed_at?: string
+          created_at?: string
+          deal_type?: string
+          final_price_eur?: number
+          id?: string
+          listing_id?: string
+          notes?: string | null
+          seller_id?: string
+          service_fee_eur?: number
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "marketplace_deals_listing_id_fkey"
+            columns: ["listing_id"]
+            isOneToOne: false
+            referencedRelation: "marketplace_listings"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      marketplace_digest_runs: {
+        Row: {
+          created_at: string
+          error: string | null
+          id: string
+          status: string
+          total_matches: number
+          total_recipients: number
+          total_searches: number
+          window_end: string
+          window_start: string
+        }
+        Insert: {
+          created_at?: string
+          error?: string | null
+          id?: string
+          status?: string
+          total_matches?: number
+          total_recipients?: number
+          total_searches?: number
+          window_end: string
+          window_start: string
+        }
+        Update: {
+          created_at?: string
+          error?: string | null
+          id?: string
+          status?: string
+          total_matches?: number
+          total_recipients?: number
+          total_searches?: number
+          window_end?: string
+          window_start?: string
+        }
+        Relationships: []
+      }
+      marketplace_favorites: {
+        Row: {
+          created_at: string
+          listing_id: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          listing_id: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          listing_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "marketplace_favorites_listing_id_fkey"
+            columns: ["listing_id"]
+            isOneToOne: false
+            referencedRelation: "marketplace_listings"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      marketplace_listings: {
+        Row: {
+          admin_notes: string | null
+          agency_fee_eur: number | null
+          approved: boolean
+          availability_status: string
+          boost_expires_at: string | null
+          boost_level: string
+          boost_note: string | null
+          boost_requested_at: string | null
+          caf_eligible: boolean
+          category: string
+          city: string
+          condition: string | null
+          created_at: string
+          description: string
+          description_fr: string | null
+          domicile_provided: boolean
+          id: string
+          images: string[]
+          is_active: boolean
+          is_housing: boolean
+          listing_type: string
+          minimum_stay_months: number | null
+          price_eur: number
+          region: string | null
+          seller_id: string
+          title: string
+          title_fr: string | null
+          updated_at: string
+          view_count: number
+          visale_accepted: boolean
+        }
+        Insert: {
+          admin_notes?: string | null
+          agency_fee_eur?: number | null
+          approved?: boolean
+          availability_status?: string
+          boost_expires_at?: string | null
+          boost_level?: string
+          boost_note?: string | null
+          boost_requested_at?: string | null
+          caf_eligible?: boolean
+          category: string
+          city: string
+          condition?: string | null
+          created_at?: string
+          description: string
+          description_fr?: string | null
+          domicile_provided?: boolean
+          id?: string
+          images?: string[]
+          is_active?: boolean
+          is_housing?: boolean
+          listing_type: string
+          minimum_stay_months?: number | null
+          price_eur: number
+          region?: string | null
+          seller_id: string
+          title: string
+          title_fr?: string | null
+          updated_at?: string
+          view_count?: number
+          visale_accepted?: boolean
+        }
+        Update: {
+          admin_notes?: string | null
+          agency_fee_eur?: number | null
+          approved?: boolean
+          availability_status?: string
+          boost_expires_at?: string | null
+          boost_level?: string
+          boost_note?: string | null
+          boost_requested_at?: string | null
+          caf_eligible?: boolean
+          category?: string
+          city?: string
+          condition?: string | null
+          created_at?: string
+          description?: string
+          description_fr?: string | null
+          domicile_provided?: boolean
+          id?: string
+          images?: string[]
+          is_active?: boolean
+          is_housing?: boolean
+          listing_type?: string
+          minimum_stay_months?: number | null
+          price_eur?: number
+          region?: string | null
+          seller_id?: string
+          title?: string
+          title_fr?: string | null
+          updated_at?: string
+          view_count?: number
+          visale_accepted?: boolean
+        }
+        Relationships: []
+      }
+      marketplace_messages: {
+        Row: {
+          body: string
+          created_at: string
+          hidden: boolean
+          id: string
+          listing_id: string
+          read_at: string | null
+          recipient_id: string
+          sender_id: string
+        }
+        Insert: {
+          body: string
+          created_at?: string
+          hidden?: boolean
+          id?: string
+          listing_id: string
+          read_at?: string | null
+          recipient_id: string
+          sender_id: string
+        }
+        Update: {
+          body?: string
+          created_at?: string
+          hidden?: boolean
+          id?: string
+          listing_id?: string
+          read_at?: string | null
+          recipient_id?: string
+          sender_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "marketplace_messages_listing_id_fkey"
+            columns: ["listing_id"]
+            isOneToOne: false
+            referencedRelation: "marketplace_listings"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      marketplace_notifications: {
+        Row: {
+          body: string | null
+          created_at: string
+          id: string
+          link: string | null
+          read_at: string | null
+          title: string
+          type: string
+          user_id: string
+        }
+        Insert: {
+          body?: string | null
+          created_at?: string
+          id?: string
+          link?: string | null
+          read_at?: string | null
+          title: string
+          type: string
+          user_id: string
+        }
+        Update: {
+          body?: string | null
+          created_at?: string
+          id?: string
+          link?: string | null
+          read_at?: string | null
+          title?: string
+          type?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      marketplace_offers: {
+        Row: {
+          amount_eur: number
+          buyer_id: string
+          counter_amount_eur: number | null
+          created_at: string
+          expires_at: string
+          id: string
+          listing_id: string
+          message: string | null
+          seller_id: string
+          status: string
+          updated_at: string
+        }
+        Insert: {
+          amount_eur: number
+          buyer_id: string
+          counter_amount_eur?: number | null
+          created_at?: string
+          expires_at?: string
+          id?: string
+          listing_id: string
+          message?: string | null
+          seller_id: string
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          amount_eur?: number
+          buyer_id?: string
+          counter_amount_eur?: number | null
+          created_at?: string
+          expires_at?: string
+          id?: string
+          listing_id?: string
+          message?: string | null
+          seller_id?: string
+          status?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "marketplace_offers_listing_id_fkey"
+            columns: ["listing_id"]
+            isOneToOne: false
+            referencedRelation: "marketplace_listings"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      marketplace_profiles: {
+        Row: {
+          admin_notes: string | null
+          banned: boolean
+          bio: string | null
+          created_at: string
+          display_name: string
+          phone: string | null
+          updated_at: string
+          user_id: string
+          verification_status: string
+          verified: boolean
+        }
+        Insert: {
+          admin_notes?: string | null
+          banned?: boolean
+          bio?: string | null
+          created_at?: string
+          display_name: string
+          phone?: string | null
+          updated_at?: string
+          user_id: string
+          verification_status?: string
+          verified?: boolean
+        }
+        Update: {
+          admin_notes?: string | null
+          banned?: boolean
+          bio?: string | null
+          created_at?: string
+          display_name?: string
+          phone?: string | null
+          updated_at?: string
+          user_id?: string
+          verification_status?: string
+          verified?: boolean
+        }
+        Relationships: []
+      }
+      marketplace_reports: {
+        Row: {
+          admin_notes: string | null
+          created_at: string
+          details: string | null
+          id: string
+          listing_id: string | null
+          message_id: string | null
+          reason: string
+          reporter_id: string
+          status: string
+        }
+        Insert: {
+          admin_notes?: string | null
+          created_at?: string
+          details?: string | null
+          id?: string
+          listing_id?: string | null
+          message_id?: string | null
+          reason: string
+          reporter_id: string
+          status?: string
+        }
+        Update: {
+          admin_notes?: string | null
+          created_at?: string
+          details?: string | null
+          id?: string
+          listing_id?: string | null
+          message_id?: string | null
+          reason?: string
+          reporter_id?: string
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "marketplace_reports_listing_id_fkey"
+            columns: ["listing_id"]
+            isOneToOne: false
+            referencedRelation: "marketplace_listings"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "marketplace_reports_message_id_fkey"
+            columns: ["message_id"]
+            isOneToOne: false
+            referencedRelation: "marketplace_messages"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      marketplace_saved_searches: {
+        Row: {
+          alerts_enabled: boolean
+          city: string | null
+          created_at: string
+          filters: Json
+          id: string
+          listing_type: string
+          max_price_eur: number | null
+          min_price_eur: number | null
+          name: string
+          query: string
+          user_id: string
+        }
+        Insert: {
+          alerts_enabled?: boolean
+          city?: string | null
+          created_at?: string
+          filters?: Json
+          id?: string
+          listing_type?: string
+          max_price_eur?: number | null
+          min_price_eur?: number | null
+          name: string
+          query?: string
+          user_id: string
+        }
+        Update: {
+          alerts_enabled?: boolean
+          city?: string | null
+          created_at?: string
+          filters?: Json
+          id?: string
+          listing_type?: string
+          max_price_eur?: number | null
+          min_price_eur?: number | null
+          name?: string
+          query?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       newsletter_subscribers: {
         Row: {
           created_at: string
@@ -248,6 +885,62 @@ export type Database = {
         }
         Relationships: []
       }
+      room_viewing_requests: {
+        Row: {
+          admin_notes: string | null
+          alternate_date: string | null
+          created_at: string
+          id: string
+          listing_id: string | null
+          notes: string | null
+          preferred_date: string | null
+          request_number: number
+          room_reference: string
+          service_fee_eur: number | null
+          status: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          admin_notes?: string | null
+          alternate_date?: string | null
+          created_at?: string
+          id?: string
+          listing_id?: string | null
+          notes?: string | null
+          preferred_date?: string | null
+          request_number?: number
+          room_reference: string
+          service_fee_eur?: number | null
+          status?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          admin_notes?: string | null
+          alternate_date?: string | null
+          created_at?: string
+          id?: string
+          listing_id?: string | null
+          notes?: string | null
+          preferred_date?: string | null
+          request_number?: number
+          room_reference?: string
+          service_fee_eur?: number | null
+          status?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "room_viewing_requests_listing_id_fkey"
+            columns: ["listing_id"]
+            isOneToOne: false
+            referencedRelation: "accommodation_listings"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       site_settings: {
         Row: {
           category: string
@@ -281,6 +974,110 @@ export type Database = {
           source_url?: string | null
           updated_at?: string
           value?: string
+        }
+        Relationships: []
+      }
+      student_deadlines: {
+        Row: {
+          category: string
+          completed: boolean
+          created_at: string
+          due_date: string
+          id: string
+          notes: string | null
+          title: string
+          user_id: string
+        }
+        Insert: {
+          category?: string
+          completed?: boolean
+          created_at?: string
+          due_date: string
+          id?: string
+          notes?: string | null
+          title: string
+          user_id: string
+        }
+        Update: {
+          category?: string
+          completed?: boolean
+          created_at?: string
+          due_date?: string
+          id?: string
+          notes?: string | null
+          title?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      support_ticket_messages: {
+        Row: {
+          author_id: string
+          body: string
+          created_at: string
+          id: string
+          ticket_id: string
+        }
+        Insert: {
+          author_id: string
+          body: string
+          created_at?: string
+          id?: string
+          ticket_id: string
+        }
+        Update: {
+          author_id?: string
+          body?: string
+          created_at?: string
+          id?: string
+          ticket_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "support_ticket_messages_ticket_id_fkey"
+            columns: ["ticket_id"]
+            isOneToOne: false
+            referencedRelation: "support_tickets"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      support_tickets: {
+        Row: {
+          category: string
+          created_at: string
+          id: string
+          last_message_at: string
+          priority: string
+          status: string
+          subject: string
+          ticket_number: number
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          category?: string
+          created_at?: string
+          id?: string
+          last_message_at?: string
+          priority?: string
+          status?: string
+          subject: string
+          ticket_number?: number
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          category?: string
+          created_at?: string
+          id?: string
+          last_message_at?: string
+          priority?: string
+          status?: string
+          subject?: string
+          ticket_number?: number
+          updated_at?: string
+          user_id?: string
         }
         Relationships: []
       }
@@ -337,12 +1134,47 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      create_support_ticket: {
+        Args: {
+          initial_body: string
+          ticket_category: string
+          ticket_priority: string
+          ticket_subject: string
+        }
+        Returns: {
+          category: string
+          created_at: string
+          id: string
+          last_message_at: string
+          priority: string
+          status: string
+          subject: string
+          ticket_number: number
+          updated_at: string
+          user_id: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "support_tickets"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
           _user_id: string
         }
         Returns: boolean
+      }
+      marketplace_contact_text: {
+        Args: { text_value: string }
+        Returns: boolean
+      }
+      marketplace_is_admin: { Args: never; Returns: boolean }
+      record_marketplace_listing_view: {
+        Args: { target_listing_id: string }
+        Returns: undefined
       }
     }
     Enums: {

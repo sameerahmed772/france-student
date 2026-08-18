@@ -3,6 +3,8 @@
  * Titles stay under ~60 characters, descriptions under ~160.
  */
 
+import { absoluteUrl } from "./deployment";
+
 export type PageSeo = { title: string; description: string };
 
 export const SITE_NAME = "France Student Hub";
@@ -183,15 +185,18 @@ export function pageMeta(path: SeoPath) {
     { property: "og:title", content: title },
     { property: "og:description", content: description },
     { property: "og:type", content: "website" },
+    { property: "og:url", content: absoluteUrl(path) },
     { name: "twitter:card", content: "summary_large_image" },
   ];
 }
 
 export function routeSeo(path: SeoPath, opts?: { noIndex?: boolean }) {
   const meta = pageMeta(path);
-  if (!opts?.noIndex) return { meta };
+  const links = [{ rel: "canonical", href: absoluteUrl(path) }];
+  if (!opts?.noIndex) return { meta, links };
   return {
     meta: [...meta, { name: "robots", content: "noindex,follow" }],
+    links,
   };
 }
 
@@ -204,6 +209,7 @@ export function countrySeo(country: {
 }) {
   const title = `France student guide for ${country.name} | France Student Hub`;
   const description = `Thinking about studying in France from ${country.name}? Start with the application route, visa paperwork, funding proof and documents that are likely to matter.`;
+  const url = absoluteUrl(`/country/${country.slug}`);
 
   return {
     meta: [
@@ -212,10 +218,12 @@ export function countrySeo(country: {
       { property: "og:title", content: title },
       { property: "og:description", content: description },
       { property: "og:type", content: "article" },
+      { property: "og:url", content: url },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "robots", content: "index,follow" },
       { name: "language", content: "en" },
     ],
-    links: [{ rel: "canonical", href: `/country/${country.slug}` }],
+    links: [{ rel: "canonical", href: url }],
   };
 }
+

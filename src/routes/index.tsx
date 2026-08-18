@@ -21,6 +21,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
+import { absoluteUrl } from "@/lib/deployment";
 import { NewsletterForm } from "@/components/site/Footer";
 import { ReviewGrid, ReviewsSummary } from "@/components/site/Reviews";
 import { SearchDialog } from "@/components/site/SearchDialog";
@@ -50,8 +51,10 @@ export const Route = createFileRoute("/")({
       },
       { property: "og:description", content: DESC },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: absoluteUrl("/") },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    links: [{ rel: "canonical", href: absoluteUrl("/") }],
   }),
   component: Index,
 });
