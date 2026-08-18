@@ -259,7 +259,8 @@ export const Route = createFileRoute("/marketplace")({
         "id, created_at, updated_at, seller_id, listing_type, title, title_fr, description, description_fr, category, condition, city, region, price_eur, agency_fee_eur, is_housing, caf_eligible, visale_accepted, domicile_provided, minimum_stay_months, images, is_active, approved, availability_status, boost_level, boost_expires_at, boost_requested_at, view_count",
       )
       .eq("approved", true)
-      .order("created_at", { ascending: false });
+      .order("created_at", { ascending: false })
+      .limit(60);
     return { listings: (data as Listing[]) ?? [] };
   },
   component: Page,
@@ -797,6 +798,8 @@ function Page() {
   const [reportDrafts, setReportDrafts] = useState<Record<string, string>>({});
   const [rulesOpen, setRulesOpen] = useState(false);
   const [pendingListing, setPendingListing] = useState<Listing | null>(null);
+  const [galleryListing, setGalleryListing] = useState<Listing | null>(null);
+  const [galleryIndex, setGalleryIndex] = useState(0);
   const [agreed, setAgreed] = useState(false);
   const [acceptedRules, setAcceptedRules] = useState(false);
   const [favoriteIds, setFavoriteIds] = useState<string[]>([]);
@@ -1350,16 +1353,29 @@ function Page() {
                 {filtered.map((listing) => (
                   <Card
                     key={listing.id}
-                    className="overflow-hidden border-border bg-card shadow-card"
+                    className="group overflow-hidden border-border bg-card shadow-card card-hover"
                   >
                     <div className="aspect-[16/10] bg-muted">
                       {listing.images[0] ? (
-                        <img
-                          src={listing.images[0]}
-                          alt={listing.title}
-                          className="h-full w-full object-cover"
-                          loading="lazy"
-                        />
+                        <button
+                          type="button"
+                          className="block h-full w-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
+                          aria-label={`View photos for ${listing.title}`}
+                          onClick={() => {
+                            setGalleryListing(listing);
+                            setGalleryIndex(0);
+                          }}
+                        >
+                          <img
+                            src={listing.images[0]}
+                            alt={listing.title}
+                            width={640}
+                            height={400}
+                            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                            loading="lazy"
+                            decoding="async"
+                          />
+                        </button>
                       ) : (
                         <div className="flex h-full items-center justify-center text-sm text-muted-foreground">
                           {COPY[language].noPhoto}
@@ -1544,6 +1560,55 @@ function Page() {
               Continue
             </Button>
           </DialogFooter>
+        </DialogContent>
+      </Dialog>
+      <Dialog
+        open={Boolean(galleryListing)}
+        onOpenChange={(open) => !open && setGalleryListing(null)}
+      >
+        <DialogContent className="max-w-3xl">
+          <DialogHeader>
+            <DialogTitle>{galleryListing?.title}</DialogTitle>
+            <DialogDescription>
+              {galleryListing ? `${galleryIndex + 1} / ${galleryListing.images.length}` : ""}
+            </DialogDescription>
+          </DialogHeader>
+          {galleryListing ? (
+            <div className="space-y-3">
+              <div className="overflow-hidden rounded-xl bg-muted">
+                <img
+                  src={galleryListing.images[galleryIndex] ?? galleryListing.images[0]}
+                  alt={galleryListing.title}
+                  width={1200}
+                  height={750}
+                  className="max-h-[65vh] w-full object-contain"
+                />
+              </div>
+              {galleryListing.images.length > 1 ? (
+                <div className="flex gap-2 overflow-x-auto pb-1" aria-label="Photo thumbnails">
+                  {galleryListing.images.map((image, index) => (
+                    <button
+                      key={image}
+                      type="button"
+                      aria-label={`View photo ${index + 1}`}
+                      aria-current={index === galleryIndex}
+                      className={`size-16 shrink-0 overflow-hidden rounded-md border-2 ${index === galleryIndex ? "border-brand" : "border-transparent"}`}
+                      onClick={() => setGalleryIndex(index)}
+                    >
+                      <img
+                        src={image}
+                        alt=""
+                        width={96}
+                        height={60}
+                        className="h-full w-full object-cover"
+                        loading="lazy"
+                      />
+                    </button>
+                  ))}
+                </div>
+              ) : null}
+            </div>
+          ) : null}
         </DialogContent>
       </Dialog>
     </>

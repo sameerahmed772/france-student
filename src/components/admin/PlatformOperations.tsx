@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { BarChart3, BellRing, ClipboardCheck, Handshake } from "lucide-react";
 import { toast } from "sonner";
 
@@ -8,6 +8,8 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Textarea } from "@/components/ui/textarea";
 import { supabase } from "@/integrations/supabase/client";
 import type { Database } from "@/integrations/supabase/types";
+import { useServerFn } from "@tanstack/react-start";
+import { loadPlatformOperations, updatePlatformCase } from "@/lib/platform-ops.functions";
 
 type GuidanceCase = Database["public"]["Tables"]["guidance_cases"]["Row"];
 type Offer = Database["public"]["Tables"]["marketplace_offers"]["Row"];
@@ -19,38 +21,48 @@ export function PlatformOperations() {
   const [searches, setSearches] = useState<SavedSearch[]>([]);
   const [loading, setLoading] = useState(true);
   const [reply, setReply] = useState<Record<string, string>>({});
+  const loadOperations = useServerFn(loadPlatformOperations);
+  const updateCaseServer = useServerFn(updatePlatformCase);
 
-  async function load() {
+  const load = useCallback(async () => {
     setLoading(true);
-    const [a, b, c] = await Promise.all([
-      supabase.from("guidance_cases").select("*").order("updated_at", { ascending: false }),
-      supabase.from("marketplace_offers").select("*").order("created_at", { ascending: false }),
-      supabase
-        .from("marketplace_saved_searches")
-        .select("*")
-        .order("created_at", { ascending: false }),
-    ]);
-    setCases(a.data ?? []);
-    setOffers(b.data ?? []);
-    setSearches(c.data ?? []);
-    setLoading(false);
-  }
+    try {
+      const { data: sessionData, error: sessionError } = await supabase.auth.getSession();
+      if (sessionError || !sessionData.session) throw new Error("Your admin session has expired.");
+      const result = await loadOperations({
+        data: { accessToken: sessionData.session.access_token },
+      });
+      setCases(result.cases as GuidanceCase[]);
+      setOffers(result.offers as Offer[]);
+      setSearches(result.searches as SavedSearch[]);
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : "Unable to load operations data");
+    } finally {
+      setLoading(false);
+    }
+  }, [loadOperations]);
 
   useEffect(() => {
     void load();
-  }, []);
+  }, [load]);
 
   async function updateCase(item: GuidanceCase, status: string) {
-    const { error } = await supabase
-      .from("guidance_cases")
-      .update({ status, admin_response: reply[item.id] || item.admin_response || null })
-      .eq("id", item.id);
-    if (error) {
-      toast.error(error.message);
-      return;
+    try {
+      const { data: sessionData, error: sessionError } = await supabase.auth.getSession();
+      if (sessionError || !sessionData.session) throw new Error("Your admin session has expired.");
+      await updateCaseServer({
+        data: {
+          id: item.id,
+          status,
+          adminResponse: reply[item.id] || item.admin_response || null,
+          accessToken: sessionData.session.access_token,
+        },
+      });
+      toast.success("Guidance case updated");
+      await load();
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : "Unable to update guidance case");
     }
-    toast.success("Guidance case updated");
-    await load();
   }
 
   const pendingOffers = offers.filter((item) => item.status === "pending");

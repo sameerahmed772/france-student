@@ -4,6 +4,7 @@ import { z } from "zod";
 
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
 import { ADMIN_USERS_PAGE_SIZE, filterAndPaginateAdminUsers } from "@/lib/admin-users.shared";
+import { requireAdmin } from "@/lib/auth.server";
 
 const listSchema = z.object({
   page: z.number().int().min(1).default(1),
@@ -11,29 +12,6 @@ const listSchema = z.object({
   accessToken: z.string().min(1),
 });
 const userIdSchema = z.object({ userId: z.string().uuid(), accessToken: z.string().min(1) });
-
-async function requireAdmin(accessToken?: string) {
-  const request = getRequest();
-  const authorization = request?.headers.get("authorization");
-  const token = authorization?.startsWith("Bearer ")
-    ? authorization.slice("Bearer ".length)
-    : accessToken;
-  if (!token) throw new Error("Unauthorized");
-  const { data, error } = await supabaseAdmin.auth.getUser(token);
-  if (error || !data.user) throw new Error("Unauthorized");
-  const { data: role, error: roleError } = await supabaseAdmin
-    .from("user_roles")
-    .select("role")
-    .eq("user_id", data.user.id)
-    .eq("role", "admin")
-    .maybeSingle();
-  if (roleError) {
-    console.error("[admin-users] admin role lookup failed", roleError.message);
-    throw new Error("Unable to verify admin access");
-  }
-  if (!role) throw new Error("Forbidden");
-  return data.user;
-}
 
 async function listAuthUsers() {
   const users = [];

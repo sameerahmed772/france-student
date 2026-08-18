@@ -76,8 +76,12 @@ function Index() {
     <>
       {/* Hero */}
       <section className="relative overflow-hidden border-b border-border bg-hero-gradient">
-        <div className="container-page grid gap-12 py-16 md:py-24 lg:grid-cols-[minmax(0,1.05fr)_minmax(20rem,0.75fr)] lg:items-center">
-          <div className="max-w-3xl space-y-6">
+        <div
+          className="pointer-events-none absolute inset-0 surface-grid opacity-35"
+          aria-hidden="true"
+        />
+        <div className="container-page relative grid gap-12 py-16 md:py-28 lg:grid-cols-[minmax(0,1.05fr)_minmax(20rem,0.75fr)] lg:items-center">
+          <div className="max-w-3xl space-y-6 animate-enter">
             <Eyebrow>France for international students</Eyebrow>
             <h1 className="text-balance text-4xl font-semibold leading-[1.05] md:text-6xl">
               A clearer way to{" "}
@@ -156,7 +160,7 @@ function Index() {
               ))}
             </div>
           </div>
-          <div className="relative hidden lg:block">
+          <div className="relative hidden lg:block animate-enter [animation-delay:120ms]">
             <div
               className="absolute -inset-6 rounded-[2rem] bg-brand/10 blur-3xl"
               aria-hidden="true"

@@ -16,7 +16,8 @@ export const Route = createFileRoute("/find-accommodation")({
       .from("accommodation_listings")
       .select("*")
       .eq("is_active", true)
-      .order("created_at", { ascending: false });
+      .order("created_at", { ascending: false })
+      .limit(60);
     return { listings: data ?? [] };
   },
   component: Page,

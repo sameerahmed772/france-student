@@ -179,13 +179,15 @@ export type SeoPath = keyof typeof PAGE_SEO;
 /** Build the meta array for a route's head(). */
 export function pageMeta(path: SeoPath) {
   const { title, description } = PAGE_SEO[path];
+  const url = absoluteUrl(path);
+
   return [
     { title },
     { name: "description", content: description },
     { property: "og:title", content: title },
     { property: "og:description", content: description },
+    { property: "og:url", content: url },
     { property: "og:type", content: "website" },
-    { property: "og:url", content: absoluteUrl(path) },
     { name: "twitter:card", content: "summary_large_image" },
   ];
 }
@@ -217,8 +219,8 @@ export function countrySeo(country: {
       { name: "description", content: description },
       { property: "og:title", content: title },
       { property: "og:description", content: description },
-      { property: "og:type", content: "article" },
       { property: "og:url", content: url },
+      { property: "og:type", content: "article" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "robots", content: "index,follow" },
       { name: "language", content: "en" },
@@ -226,4 +228,3 @@ export function countrySeo(country: {
     links: [{ rel: "canonical", href: url }],
   };
 }
-

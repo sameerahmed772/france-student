@@ -16,6 +16,7 @@ import { SUPPORT_EMAIL } from "../lib/contact";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { AIChat } from "@/components/site/AIChat";
+import { AmbientExperience } from "@/components/site/AmbientExperience";
 import { Toaster } from "@/components/ui/sonner";
 import { themeInitScript } from "@/components/site/ThemeToggle";
 
@@ -159,20 +160,21 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       <div className="relative flex min-h-screen flex-col overflow-hidden">
+        <AmbientExperience />
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[32rem] bg-hero-gradient"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute left-[8%] top-24 -z-10 size-[28rem] rounded-full bg-brand/10 blur-3xl"
+          className="pointer-events-none absolute left-[8%] top-24 -z-10 size-[28rem] rounded-full bg-brand/10 blur-3xl animate-float"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute right-[-8rem] top-40 -z-10 size-[24rem] rounded-full bg-warning/10 blur-3xl"
+          className="pointer-events-none absolute right-[-8rem] top-40 -z-10 size-[24rem] rounded-full bg-warning/10 blur-3xl animate-float [animation-delay:-3s]"
         />
         <Header />
-        <main id="main" className="relative z-10 flex-1">
+        <main id="main" className="relative z-10 flex-1 animate-enter">
           {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
           <Outlet />
         </main>

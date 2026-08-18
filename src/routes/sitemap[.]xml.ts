@@ -4,10 +4,12 @@ import { SITEMAP_PATHS, absoluteUrl } from "@/lib/deployment";
 interface SitemapEntry {
   path: string;
   priority?: string;
+  lastmod: string;
 }
 
 const entries: SitemapEntry[] = SITEMAP_PATHS.map((path) => ({
   path,
+  lastmod: new Date().toISOString().slice(0, 10),
   priority:
     path === "/"
       ? "1.0"
@@ -32,8 +34,9 @@ export const Route = createFileRoute("/sitemap.xml")({
       GET: async () => {
         const urls = entries
           .map(
-            ({ path, priority }) => `  <url>
+            ({ path, priority, lastmod }) => `  <url>
     <loc>${absoluteUrl(path)}</loc>
+    <lastmod>${lastmod}</lastmod>
     <priority>${priority}</priority>
   </url>`,
           )
@@ -48,6 +51,7 @@ ${urls}
           status: 200,
           headers: {
             "Content-Type": "application/xml; charset=utf-8",
+            "X-Robots-Tag": "noindex",
             "Cache-Control": "public, max-age=3600",
           },
         });

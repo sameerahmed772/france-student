@@ -29,7 +29,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useAuth, useIsAdmin } from "@/hooks/useAuth";
 import { AdminPagination } from "@/components/admin/AdminPagination";
 import { useServerFn } from "@tanstack/react-start";
-import { listAdminRequests } from "@/lib/admin-requests.functions";
+import { listAdminRequests, updateAdminRequest } from "@/lib/admin-requests.functions";
 
 export const Route = createFileRoute("/_authenticated/admin")({
   head: () => ({
@@ -107,6 +107,7 @@ function AdminPage() {
   const [subscribersPage, setSubscribersPage] = useState(1);
   const [questionsPage, setQuestionsPage] = useState(1);
   const loadRequests = useServerFn(listAdminRequests);
+  const saveRequest = useServerFn(updateAdminRequest);
   const [requestsTotal, setRequestsTotal] = useState(0);
   const [requestsPageCount, setRequestsPageCount] = useState(1);
   const [requestsError, setRequestsError] = useState<string | null>(null);
@@ -173,13 +174,20 @@ function AdminPage() {
   const questionRows = questions.slice((questionsPage - 1) * 25, questionsPage * 25);
 
   async function setStatus(id: string, status: string) {
-    const { error } = await supabase.from("contact_requests").update({ status }).eq("id", id);
-    if (error) {
-      toast.error(error.message);
+    const { data: sessionData, error: sessionError } = await supabase.auth.getSession();
+    if (sessionError || !sessionData.session) {
+      toast.error("Your admin session has expired. Please sign in again.");
       return;
     }
-    setRequests((rows) => rows.map((r) => (r.id === id ? { ...r, status } : r)));
-    toast.success("Status updated");
+    try {
+      await saveRequest({
+        data: { id, status, accessToken: sessionData.session.access_token },
+      });
+      setRequests((rows) => rows.map((r) => (r.id === id ? { ...r, status } : r)));
+      toast.success("Status updated");
+    } catch (caught: unknown) {
+      toast.error(caught instanceof Error ? caught.message : "Unable to update request status");
+    }
   }
 
   if (checking) {

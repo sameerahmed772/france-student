@@ -3,6 +3,7 @@ import { getRequest } from "@tanstack/react-start/server";
 import { z } from "zod";
 
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
+import { requireAdmin } from "@/lib/auth.server";
 
 const schema = z.object({
   page: z.number().int().min(1).default(1),
@@ -11,26 +12,11 @@ const schema = z.object({
   accessToken: z.string().min(1),
 });
 const PAGE_SIZE = 15;
-
-async function requireAdmin(accessToken: string) {
-  const authorization = getRequest()?.headers.get("authorization");
-  const token = authorization?.startsWith("Bearer ")
-    ? authorization.slice("Bearer ".length)
-    : accessToken;
-  const { data, error } = await supabaseAdmin.auth.getUser(token);
-  if (error || !data.user) throw new Error("Unauthorized");
-  const { data: role, error: roleError } = await supabaseAdmin
-    .from("user_roles")
-    .select("role")
-    .eq("user_id", data.user.id)
-    .eq("role", "admin")
-    .maybeSingle();
-  if (roleError) {
-    console.error("[admin-requests] role lookup failed", roleError.message);
-    throw new Error("Unable to verify admin access");
-  }
-  if (!role) throw new Error("Forbidden");
-}
+const updateSchema = z.object({
+  id: z.string().uuid(),
+  status: z.string().max(30),
+  accessToken: z.string().min(1),
+});
 
 export const listAdminRequests = createServerFn({ method: "POST" })
   .validator((input: unknown) => schema.parse(input))
@@ -67,4 +53,19 @@ export const listAdminRequests = createServerFn({ method: "POST" })
       total,
       pageCount: Math.max(1, Math.ceil(total / PAGE_SIZE)),
     };
+  });
+
+export const updateAdminRequest = createServerFn({ method: "POST" })
+  .validator((input: unknown) => updateSchema.parse(input))
+  .handler(async ({ data }) => {
+    await requireAdmin(data.accessToken);
+    const { error } = await supabaseAdmin
+      .from("contact_requests")
+      .update({ status: data.status })
+      .eq("id", data.id);
+    if (error) {
+      console.error("[admin-requests] update failed", error.message);
+      throw new Error("Unable to update request status");
+    }
+    return { success: true };
   });

@@ -48,17 +48,21 @@ export function PageHero({
   return (
     <header className="relative overflow-hidden border-b border-border bg-hero-gradient">
       <div
+        className="pointer-events-none absolute inset-0 surface-grid opacity-30"
+        aria-hidden="true"
+      />
+      <div
         className="pointer-events-none absolute -right-24 -top-28 size-80 rounded-full bg-brand/10 blur-3xl"
         aria-hidden="true"
       />
-      <div className="container-page relative py-10 md:py-16">
+      <div className="container-page relative py-12 md:py-20">
         <div className="flex items-center justify-between gap-4">
           <Breadcrumbs items={crumbs} />
           <span className="hidden items-center gap-1.5 text-xs font-medium text-muted-foreground sm:inline-flex">
             <Sparkles className="size-3.5 text-brand" /> France Student Hub
           </span>
         </div>
-        <div className="mt-7 max-w-3xl space-y-5">
+        <div className="mt-8 max-w-3xl space-y-5 animate-enter">
           <Eyebrow>{eyebrow}</Eyebrow>
           <h1 className="text-balance text-4xl font-semibold leading-[1.02] md:text-6xl">
             {title}

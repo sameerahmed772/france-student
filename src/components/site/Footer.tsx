@@ -69,8 +69,12 @@ export function NewsletterForm({ compact = false }: { compact?: boolean }) {
 
 export function Footer() {
   return (
-    <footer className="relative border-t border-border/70 bg-secondary/40">
-      <div className="container-page py-14">
+    <footer className="relative overflow-hidden border-t border-border/70 bg-secondary/40">
+      <div
+        className="pointer-events-none absolute inset-0 surface-grid opacity-20"
+        aria-hidden="true"
+      />
+      <div className="container-page relative py-16">
         <div className="grid gap-10 lg:grid-cols-[1.15fr_1.85fr]">
           <div className="space-y-5">
             <div className="flex items-center gap-2.5">

@@ -103,8 +103,8 @@ export function Header() {
       >
         Skip to content
       </a>
-      <header className="sticky top-0 z-40 border-b border-border/70 bg-background/85 shadow-[0_1px_0_color-mix(in_oklab,var(--brand)_8%,transparent)] backdrop-blur-xl">
-        <div className="container-page flex h-16 items-center justify-between gap-4">
+      <header className="sticky top-0 z-40 border-b border-border/60 bg-background/75 shadow-[0_1px_0_color-mix(in_oklab,var(--brand)_10%,transparent),0_12px_32px_-24px_color-mix(in_oklab,var(--primary)_65%,transparent)] backdrop-blur-2xl">
+        <div className="container-page flex h-[4.5rem] items-center justify-between gap-4">
           <Logo />
 
           <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
@@ -129,7 +129,7 @@ export function Header() {
                   />
                 </button>
                 {openGroup === group.label ? (
-                  <div className="absolute left-0 top-full z-50 mt-2 w-[26rem] rounded-2xl border border-border bg-popover p-2 shadow-lift">
+                  <div className="absolute left-0 top-full z-50 mt-2 w-[26rem] animate-enter rounded-2xl border border-border bg-popover/95 p-2 shadow-lift backdrop-blur-xl">
                     {group.items.map((item) => (
                       <Link
                         key={item.to}

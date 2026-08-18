@@ -56,14 +56,20 @@ export function AccommodationListings({ listings }: { listings: AccommodationRow
       ) : (
         <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
           {filteredListings.map((listing) => (
-            <Card key={listing.id} className="overflow-hidden border-border bg-card shadow-card">
+            <Card
+              key={listing.id}
+              className="group overflow-hidden border-border bg-card shadow-card card-hover"
+            >
               <div className="aspect-[16/10] bg-muted">
                 {listing.image_urls[0] ? (
                   <img
                     src={listing.image_urls[0]}
                     alt={listing.title}
-                    className="h-full w-full object-cover"
+                    width={640}
+                    height={400}
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
                     loading="lazy"
+                    decoding="async"
                   />
                 ) : (
                   <div className="flex h-full items-center justify-center text-muted-foreground">
