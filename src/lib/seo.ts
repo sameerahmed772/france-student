@@ -3,6 +3,8 @@
  * Titles stay under ~60 characters, descriptions under ~160.
  */
 
+import { absoluteUrl } from "./deployment";
+
 export type PageSeo = { title: string; description: string };
 
 export const SITE_NAME = "France Student Hub";
