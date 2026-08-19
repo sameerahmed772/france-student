@@ -134,11 +134,10 @@ export const ListingCard = memo(function ListingCard({
         <button
           type="button"
           onClick={(e) => { e.stopPropagation(); onToggleFavorite(); }}
-          className={`absolute left-2.5 top-2.5 flex size-8 items-center justify-center rounded-full transition-all duration-200 ${
-            isFavorite
+          className={`absolute left-2.5 top-2.5 flex size-8 items-center justify-center rounded-full transition-all duration-200 ${isFavorite
               ? "bg-destructive/90 text-white shadow-lg"
               : "glass text-foreground opacity-0 group-hover:opacity-100"
-          }`}
+            }`}
           aria-label={isFavorite ? "Remove from saved" : "Save listing"}
         >
           <Heart className={`size-4 ${isFavorite ? "fill-current" : ""}`} />
