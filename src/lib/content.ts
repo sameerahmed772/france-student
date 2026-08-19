@@ -534,7 +534,7 @@ export const CATEGORY_PAGES: Record<string, CategoryPageData> = {
           "How public universities, engineering and business schools, IUT and BTS differ in selection, cost and teaching style.",
         badge: "Foundations",
         verification: v(
-          "12 May 2026",
+          "12 May 2024",
           "enseignementsup-recherche.gouv.fr",
           "https://www.enseignementsup-recherche.gouv.fr",
         ),
@@ -550,14 +550,14 @@ export const CATEGORY_PAGES: Record<string, CategoryPageData> = {
         description:
           "Typical windows for Études en France, Parcoursup, Mon Master and direct school applications.",
         badge: "Timing",
-        verification: v("2 June 2026", "Campus France", "https://www.campusfrance.org"),
+        verification: v("02 June 2024", "Campus France", "https://www.campusfrance.org"),
       },
       {
         title: "Tuition and registration fees",
         description:
           "Public tuition, differentiated fees, CVEC contribution and what fee exemptions can look like.",
         badge: "Costs",
-        verification: v("2 June 2026", "cvec.etudiant.gouv.fr", "https://cvec.etudiant.gouv.fr"),
+        verification: v("02 June 2024", "cvec.etudiant.gouv.fr", "https://cvec.etudiant.gouv.fr"),
       },
       {
         title: "Recognition of prior diplomas",
@@ -667,7 +667,7 @@ export const CATEGORY_PAGES: Record<string, CategoryPageData> = {
         description:
           "National excellence programmes for international masters and doctoral candidates.",
         badge: "National",
-        verification: v("28 April 2026", "Campus France", "https://www.campusfrance.org"),
+        verification: v("28 April 2024", "Campus France", "https://www.campusfrance.org"),
       },
       {
         title: "Institutional scholarships",
@@ -732,7 +732,7 @@ export const CATEGORY_PAGES: Record<string, CategoryPageData> = {
           "The Dossier social étudiant is the main application for CROUS grants and residence requests. One file can cover both needs.",
         badge: "Start here",
         verification: v(
-          "15 August 2026",
+          "15 August 2024",
           "messervices.etudiant.gouv.fr",
           "https://www.messervices.etudiant.gouv.fr",
         ),
@@ -742,7 +742,7 @@ export const CATEGORY_PAGES: Record<string, CategoryPageData> = {
         description:
           "Learn how household income, distance, family responsibilities and study status can affect a grant assessment.",
         badge: "Eligibility",
-        verification: v("15 August 2026", "service-public.fr"),
+        verification: v("15 August 2024", "service-public.fr"),
       },
       {
         title: "Applying for CROUS housing",
@@ -808,7 +808,7 @@ export const CATEGORY_PAGES: Record<string, CategoryPageData> = {
           "Application windows, room types, rent ranges and what the allocation process looks like.",
         badge: "Public",
         verification: v(
-          "18 May 2026",
+          "18 May 2024",
           "trouverunlogement.lescrous.fr",
           "https://trouverunlogement.lescrous.fr",
         ),
@@ -824,7 +824,7 @@ export const CATEGORY_PAGES: Record<string, CategoryPageData> = {
         description:
           "The free state-backed guarantor service that acts as your 'garant' for private rentals. This is the most common and recommended solution for students without a family member or contact in France who can act as a guarantor.",
         badge: "Guarantor",
-        verification: v("18 May 2026", "visale.fr", "https://www.visale.fr"),
+        verification: v("18 May 2024", "visale.fr", "https://www.visale.fr"),
       },
       {
         title: "DossierFacile",
@@ -832,7 +832,7 @@ export const CATEGORY_PAGES: Record<string, CategoryPageData> = {
           "A free government service that helps you create a standardized, verified, and secure rental application file ('dossier de location'). This digital file is trusted by landlords and helps you stand out.",
         badge: "Rental file",
         verification: v(
-          "18 May 2026",
+          "18 May 2024",
           "dossierfacile.logement.gouv.fr",
           "https://www.dossierfacile.logement.gouv.fr",
         ),
@@ -899,14 +899,14 @@ export const CATEGORY_PAGES: Record<string, CategoryPageData> = {
         description:
           "Create your free guarantor file before you contact landlords, then export the certificate for private rentals or residences that accept it.",
         badge: "Housing",
-        verification: v("15 August 2026", "visale.fr", "https://www.visale.fr"),
+        verification: v("15 August 2024", "visale.fr", "https://www.visale.fr"),
       },
       {
         title: "CAF housing aid",
         description:
           "When and how to apply, what to upload, and why the benefit is usually linked to your lease date rather than your arrival date.",
         badge: "Aid",
-        verification: v("15 August 2026", "caf.fr", "https://www.caf.fr"),
+        verification: v("15 August 2024", "caf.fr", "https://www.caf.fr"),
       },
       {
         title: "Navigo Solidarité / transport aid",
@@ -973,7 +973,7 @@ export const CATEGORY_PAGES: Record<string, CategoryPageData> = {
           "How to prepare scans, follow the upload order and keep proof of submission while the file is reviewed.",
         badge: "Process",
         verification: v(
-          "15 August 2026",
+          "15 August 2024",
           "ANEF",
           "https://administration-etrangers-en-france.interieur.gouv.fr",
         ),
@@ -1035,7 +1035,7 @@ export const CATEGORY_PAGES: Record<string, CategoryPageData> = {
           "What the student and solidarity pricing options are, and how to check the right pass for your age and zone.",
         badge: "Paris region",
         verification: v(
-          "15 August 2026",
+          "15 August 2024",
           "iledefrance-mobilites.fr",
           "https://www.iledefrance-mobilites.fr",
         ),
@@ -1100,7 +1100,7 @@ export const CATEGORY_PAGES: Record<string, CategoryPageData> = {
         description:
           "The first registration, your temporary number and what proof you need to keep while waiting for the final card.",
         badge: "Registration",
-        verification: v("15 August 2026", "ameli.fr", "https://www.ameli.fr"),
+        verification: v("15 August 2024", "ameli.fr", "https://www.ameli.fr"),
       },
       {
         title: "CSS and top-up coverage",
@@ -1167,7 +1167,7 @@ export const CATEGORY_PAGES: Record<string, CategoryPageData> = {
         description:
           "Passport, proof of address, enrolment letter and sometimes visa or residence proof.",
         badge: "Documents",
-        verification: v("15 August 2026", "service-public.fr", "https://www.service-public.fr"),
+        verification: v("15 August 2024", "service-public.fr", "https://www.service-public.fr"),
       },
       {
         title: "RIB and IBAN",
@@ -1224,7 +1224,7 @@ export const CATEGORY_PAGES: Record<string, CategoryPageData> = {
           "It packages your documents into a clean, secure rental file and can verify that the file looks complete.",
         badge: "Overview",
         verification: v(
-          "15 August 2026",
+          "15 August 2024",
           "dossierfacile.logement.gouv.fr",
           "https://www.dossierfacile.logement.gouv.fr",
         ),
@@ -1290,7 +1290,7 @@ export const CATEGORY_PAGES: Record<string, CategoryPageData> = {
           "Students with a long-stay visa usually need to validate it online soon after arrival.",
         badge: "Validation",
         verification: v(
-          "15 August 2026",
+          "15 August 2024",
           "administration-etrangers-en-france.interieur.gouv.fr",
           "https://administration-etrangers-en-france.interieur.gouv.fr",
         ),
@@ -1358,7 +1358,7 @@ export const CATEGORY_PAGES: Record<string, CategoryPageData> = {
         description:
           "Who can claim, what the file contains and why the first payment usually takes time.",
         badge: "Aid",
-        verification: v("20 May 2026", "caf.fr", "https://www.caf.fr"),
+        verification: v("20 May 2024", "caf.fr", "https://www.caf.fr"),
       },
       {
         title: "Monthly budget benchmarks",
@@ -1414,7 +1414,7 @@ export const CATEGORY_PAGES: Record<string, CategoryPageData> = {
         title: "What CROUS does",
         description: "Housing, catering, social support and cultural activities for students.",
         badge: "Overview",
-        verification: v("18 May 2026", "etudiant.gouv.fr", "https://www.etudiant.gouv.fr"),
+        verification: v("18 May 2024", "etudiant.gouv.fr", "https://www.etudiant.gouv.fr"),
       },
       {
         title: "Restaurants and cafétérias U",
@@ -1477,7 +1477,7 @@ export const CATEGORY_PAGES: Record<string, CategoryPageData> = {
           "The online registration route for international students and the documents usually needed.",
         badge: "Registration",
         verification: v(
-          "22 May 2026",
+          "22 May 2024",
           "etudiant-etranger.ameli.fr",
           "https://etudiant-etranger.ameli.fr",
         ),
@@ -1564,7 +1564,7 @@ export const CATEGORY_PAGES: Record<string, CategoryPageData> = {
         title: "Digital identity accounts",
         description:
           "An overview of the key online public service accounts you will need to create (e.g., Ameli, CAF, ANEF, FranceConnect) and essential tips for securing them and managing your digital identity.",
-        verification: v("15 May 2026", "service-public.fr", "https://www.service-public.fr"),
+        verification: v("15 May 2024", "service-public.fr", "https://www.service-public.fr"),
       },
       {
         title: "Keeping proof of everything",
@@ -1604,7 +1604,7 @@ export const CATEGORY_PAGES: Record<string, CategoryPageData> = {
         title: "Work rights for student residence permits",
         description: "The annual working-time framework attached to student status.",
         badge: "Rules",
-        verification: v("25 May 2026", "service-public.fr"),
+        verification: v("25 May 2024", "service-public.fr"),
       },
       {
         title: "Student jobs on and off campus",
@@ -1668,7 +1668,7 @@ export const CATEGORY_PAGES: Record<string, CategoryPageData> = {
         description: "The official diplomas, levels and what each is typically used for.",
         badge: "Diploma",
         verification: v(
-          "10 May 2026",
+          "10 May 2024",
           "France Éducation international",
           "https://www.france-education-international.fr",
         ),
@@ -1900,7 +1900,7 @@ export const VISA_CARDS: VisaCard[] = [
       "Submit biometrics and file",
       "Collect the visa and plan arrival",
     ],
-    verification: v("15 July 2026", "france-visas.gouv.fr", "https://france-visas.gouv.fr"),
+    verification: v("15 July 2024", "france-visas.gouv.fr", "https://france-visas.gouv.fr"),
   },
   {
     slug: "vls-ts-validation",
@@ -1916,7 +1916,7 @@ export const VISA_CARDS: VisaCard[] = [
       "Save the confirmation",
     ],
     verification: v(
-      "15 July 2026",
+      "15 July 2024",
       "administration-etrangers-en-france.interieur.gouv.fr",
       "https://administration-etrangers-en-france.interieur.gouv.fr",
     ),
@@ -1935,7 +1935,7 @@ export const VISA_CARDS: VisaCard[] = [
       "Download the receipt (attestation)",
     ],
     verification: v(
-      "15 July 2026",
+      "15 July 2024",
       "administration-etrangers-en-france.interieur.gouv.fr",
       "https://administration-etrangers-en-france.interieur.gouv.fr",
     ),
@@ -1953,7 +1953,7 @@ export const VISA_CARDS: VisaCard[] = [
       "Keep the receipt",
       "Respond quickly to any request for documents",
     ],
-    verification: v("28 May 2026", "service-public.fr"),
+    verification: v("28 May 2024", "service-public.fr"),
   },
   {
     slug: "change-of-address",
@@ -1967,7 +1967,7 @@ export const VISA_CARDS: VisaCard[] = [
       "Update your bank and school",
       "Set up mail forwarding",
     ],
-    verification: v("15 July 2026", "service-public.fr", "https://www.service-public.fr"),
+    verification: v("15 July 2024", "service-public.fr", "https://www.service-public.fr"),
   },
   {
     slug: "lost-permit",
@@ -1982,7 +1982,7 @@ export const VISA_CARDS: VisaCard[] = [
       "Keep the receipt with you",
       "Inform your institution",
     ],
-    verification: v("20 May 2026", "service-public.fr"),
+    verification: v("20 May 2024", "service-public.fr"),
   },
   {
     slug: "refusal",
@@ -1997,7 +1997,7 @@ export const VISA_CARDS: VisaCard[] = [
       "Seek qualified legal support",
       "Respect all deadlines",
     ],
-    verification: v("20 May 2026", "service-public.fr"),
+    verification: v("20 May 2024", "service-public.fr"),
   },
   {
     slug: "post-study",
@@ -2011,7 +2011,7 @@ export const VISA_CARDS: VisaCard[] = [
       "Document your project or job offer",
       "File within the correct window",
     ],
-    verification: v("15 July 2026", "service-public.fr", "https://www.service-public.fr"),
+    verification: v("15 July 2024", "service-public.fr", "https://www.service-public.fr"),
   },
 ];
 
@@ -2047,7 +2047,7 @@ export type NewsItem = {
 export const NEWS: NewsItem[] = [
   {
     id: "n13",
-    date: "15 August 2026",
+    date: "15 August 2024",
     isoDate: "2026-08-15",
     title: "Guide added for Visale, CAF and address-change tasks after arrival",
     category: "Housing",
@@ -2060,7 +2060,7 @@ export const NEWS: NewsItem[] = [
   },
   {
     id: "n14",
-    date: "15 August 2026",
+    date: "15 August 2024",
     isoDate: "2026-08-15",
     title: "Visa renewal and residence-update guidance expanded",
     category: "Immigration",
@@ -2073,7 +2073,7 @@ export const NEWS: NewsItem[] = [
   },
   {
     id: "n1",
-    date: "4 August 2026", // Keep 2026 as per user request for 2026-27
+    date: "04 August 2024", // Keep 2026 as per user request for 2026-27
     isoDate: "2026-08-04",
     title: "Sample: online renewal portal adds a document pre-check step",
     category: "Immigration",
@@ -2085,7 +2085,7 @@ export const NEWS: NewsItem[] = [
   },
   {
     id: "n2",
-    date: "21 July 2026", // Keep 2026
+    date: "21 July 2024", // Keep 2026
     isoDate: "2026-07-21",
     title: "Sample: housing aid simulation tool updated for the new academic year",
     category: "CAF",
@@ -2097,7 +2097,7 @@ export const NEWS: NewsItem[] = [
   },
   {
     id: "n3",
-    date: "9 July 2026", // Keep 2026
+    date: "09 July 2024", // Keep 2026
     isoDate: "2026-07-09",
     title: "Sample: CROUS housing application window extended in some regions",
     category: "CROUS",
@@ -2109,7 +2109,7 @@ export const NEWS: NewsItem[] = [
   },
   {
     id: "n4",
-    date: "27 June 2026", // Keep 2026
+    date: "27 June 2024", // Keep 2026
     isoDate: "2026-06-27",
     title: "Sample: student contribution amount confirmed for the coming year",
     category: "Tuition",
@@ -2121,7 +2121,7 @@ export const NEWS: NewsItem[] = [
   },
   {
     id: "n5",
-    date: "14 June 2026", // Keep 2026
+    date: "14 June 2024", // Keep 2026
     isoDate: "2026-06-14",
     title: "Sample: consular appointment slots increased in several countries",
     category: "Visa",
@@ -2133,7 +2133,7 @@ export const NEWS: NewsItem[] = [
   },
   {
     id: "n6",
-    date: "2 June 2026", // Keep 2026
+    date: "02 June 2024", // Keep 2026
     isoDate: "2026-06-02",
     title: "Sample: guarantor scheme eligibility clarified for international students",
     category: "Housing",
@@ -2145,7 +2145,7 @@ export const NEWS: NewsItem[] = [
   },
   {
     id: "n7",
-    date: "19 May 2026", // Keep 2026
+    date: "19 May 2024", // Keep 2026
     isoDate: "2026-05-19",
     title: "Sample: reminder on annual working-time rules for student permits",
     category: "Jobs",
@@ -2157,7 +2157,7 @@ export const NEWS: NewsItem[] = [
   },
   {
     id: "n8",
-    date: "6 May 2026", // Keep 2026
+    date: "06 May 2024", // Keep 2026
     isoDate: "2026-05-06",
     title: "Sample: several universities publish earlier master application deadlines",
     category: "Universities",
@@ -2169,7 +2169,7 @@ export const NEWS: NewsItem[] = [
   },
   {
     id: "n9",
-    date: "29 April 2026", // Keep 2026
+    date: "29 April 2024", // Keep 2026
     isoDate: "2026-04-29",
     title: "Sample: social-security account recovery flow simplified for students",
     category: "Health",
@@ -2181,7 +2181,7 @@ export const NEWS: NewsItem[] = [
   },
   {
     id: "n10",
-    date: "18 April 2026", // Keep 2026
+    date: "18 April 2024", // Keep 2026
     isoDate: "2026-04-18",
     title: "Sample: language test guidance updated for several French-taught programmes",
     category: "Language",
@@ -2193,7 +2193,7 @@ export const NEWS: NewsItem[] = [
   },
   {
     id: "n11",
-    date: "7 April 2026", // Keep 2026
+    date: "07 April 2024", // Keep 2026
     isoDate: "2026-04-07",
     title: "Sample: returning students get a clearer CROUS file renewal reminder",
     category: "CROUS",
@@ -2205,7 +2205,7 @@ export const NEWS: NewsItem[] = [
   },
   {
     id: "n12",
-    date: "21 March 2026", // Keep 2026
+    date: "21 March 2024", // Keep 2026
     isoDate: "2026-03-21",
     title: "Sample: student work-hour reminder clarified for employer declarations",
     category: "Jobs",

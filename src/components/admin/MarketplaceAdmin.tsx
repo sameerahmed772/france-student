@@ -1,10 +1,24 @@
 import { useEffect, useState } from "react";
-import { CheckCircle2, Loader2, RefreshCw, ShieldCheck, Trash2 } from "lucide-react";
+import {
+  CheckCircle2,
+  RefreshCw,
+  ShieldCheck,
+  Trash2,
+  AlertTriangle,
+  Zap,
+  TrendingUp,
+  FileText,
+  MessageSquare,
+  Search,
+} from "lucide-react";
 import { toast } from "sonner";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { supabase } from "@/integrations/supabase/client";
 import type { Database } from "@/integrations/supabase/types";
 
@@ -14,6 +28,14 @@ type Profile = Database["public"]["Tables"]["marketplace_profiles"]["Row"];
 type Message = Database["public"]["Tables"]["marketplace_messages"]["Row"];
 type Deal = Database["public"]["Tables"]["marketplace_deals"]["Row"];
 type BoostRequest = Database["public"]["Tables"]["marketplace_boost_requests"]["Row"];
+
+interface AdminNote {
+  id: string;
+  entity_type: string;
+  entity_id: string;
+  note: string;
+  created_at: string;
+}
 
 const BOOST_PACKAGES = {
   standard: { label: "Standard", fee: 15, days: 3 },
@@ -29,6 +51,11 @@ export function MarketplaceAdmin() {
   const [messages, setMessages] = useState<Message[]>([]);
   const [deals, setDeals] = useState<Deal[]>([]);
   const [boostRequests, setBoostRequests] = useState<BoostRequest[]>([]);
+  const [adminNotes, setAdminNotes] = useState<Record<string, string>>({});
+  const [editingNote, setEditingNote] = useState<string | null>(null);
+  const [noteDraft, setNoteDraft] = useState("");
+  const [searchQuery, setSearchQuery] = useState("");
+
   const adminAlerts = reports.filter(
     (report) =>
       report.reason.toLowerCase().includes("admin call") ||
@@ -37,7 +64,7 @@ export function MarketplaceAdmin() {
 
   async function load() {
     setLoading(true);
-    const [a, b, c, d, e, f] = await Promise.all([
+    const [a, b, c, d, e, f, notesRes] = await Promise.all([
       supabase.from("marketplace_listings").select("*").order("created_at", { ascending: false }),
       supabase.from("marketplace_reports").select("*").order("created_at", { ascending: false }),
       supabase.from("marketplace_profiles").select("*").order("updated_at", { ascending: false }),
@@ -47,19 +74,47 @@ export function MarketplaceAdmin() {
         .from("marketplace_boost_requests")
         .select("*")
         .order("created_at", { ascending: false }),
+      supabase.from("internal_admin_notes" as any).select("*").order("created_at", { ascending: false }),
     ]);
+
     setListings((a.data as Listing[]) ?? []);
     setReports((b.data as Report[]) ?? []);
     setProfiles((c.data as Profile[]) ?? []);
     setMessages((d.data as Message[]) ?? []);
     setDeals((e.data as Deal[]) ?? []);
     setBoostRequests((f.data as BoostRequest[]) ?? []);
+
+    if (notesRes.data) {
+      const noteMap: Record<string, string> = {};
+      (notesRes.data as AdminNote[]).forEach((n) => {
+        noteMap[`${n.entity_type}:${n.entity_id}`] = n.note;
+      });
+      setAdminNotes(noteMap);
+    }
+
     setLoading(false);
   }
 
   useEffect(() => {
     void load();
   }, []);
+
+  async function saveNote(entityType: string, entityId: string) {
+    if (!noteDraft.trim()) return;
+    const { error } = await (supabase.rpc as any)("upsert_admin_note", {
+      p_entity_type: entityType,
+      p_entity_id: entityId,
+      p_note: noteDraft.trim(),
+    });
+    if (error) {
+      toast.error(error.message);
+      return;
+    }
+    toast.success("Admin note saved");
+    setAdminNotes((prev) => ({ ...prev, [`${entityType}:${entityId}`]: noteDraft.trim() }));
+    setEditingNote(null);
+    setNoteDraft("");
+  }
 
   async function approve(id: string) {
     const { error } = await supabase
@@ -75,6 +130,7 @@ export function MarketplaceAdmin() {
   }
 
   async function removeListing(id: string) {
+    if (!window.confirm("Are you sure you want to delete this listing?")) return;
     const { error } = await supabase.from("marketplace_listings").delete().eq("id", id);
     if (error) {
       toast.error(error.message);
@@ -212,228 +268,316 @@ export function MarketplaceAdmin() {
   const earnings = closedDeals.reduce((sum, deal) => sum + deal.service_fee_eur, 0);
   const closedSales = closedDeals.reduce((sum, deal) => sum + deal.final_price_eur, 0);
 
+  const filteredListings = listings.filter(
+    (l) =>
+      !searchQuery ||
+      l.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      l.city.toLowerCase().includes(searchQuery.toLowerCase()),
+  );
+
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between gap-3">
+      {/* Header */}
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="text-xl font-semibold">Marketplace operations</h2>
+          <h2 className="text-xl font-semibold text-foreground">Marketplace Moderation</h2>
           <p className="text-sm text-muted-foreground">
-            Moderate listings, verify sellers and record completed deals.
+            Manage listings, verify sellers, record deals, and audit secure admin notes.
           </p>
         </div>
-        <Button variant="outline" size="sm" onClick={() => void load()} disabled={loading}>
-          <RefreshCw className={loading ? "size-4 animate-spin" : "size-4"} /> Refresh
+        <Button variant="outline" size="sm" onClick={() => void load()} disabled={loading} className="gap-2">
+          <RefreshCw className={loading ? "size-4 animate-spin" : "size-4"} />
+          Refresh
         </Button>
       </div>
-      <div className="grid gap-4 md:grid-cols-5">
+
+      {/* KPI Cards */}
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
         <Card className="border-border bg-card shadow-card">
           <CardContent className="pt-6">
-            <p className="text-sm text-muted-foreground">Listings</p>
-            <p className="mt-1 text-2xl font-semibold">{listings.length}</p>
+            <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">Listings</p>
+            <p className="mt-1 text-2xl font-bold">{listings.length}</p>
+            <p className="text-xs text-muted-foreground mt-0.5">
+              {listings.filter((l) => !l.approved).length} pending review
+            </p>
           </CardContent>
         </Card>
         <Card className="border-border bg-card shadow-card">
           <CardContent className="pt-6">
-            <p className="text-sm text-muted-foreground">Reports</p>
-            <p className="mt-1 text-2xl font-semibold">{reports.length}</p>
+            <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">Reports</p>
+            <p className="mt-1 text-2xl font-bold">{reports.length}</p>
+            <p className="text-xs text-muted-foreground mt-0.5">
+              {reports.filter((r) => r.status === "open").length} open
+            </p>
           </CardContent>
         </Card>
         <Card className="border-border bg-card shadow-card">
           <CardContent className="pt-6">
-            <p className="text-sm text-muted-foreground">Pending sellers</p>
-            <p className="mt-1 text-2xl font-semibold">
-              {profiles.filter((p) => !p.verified).length}
+            <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">Pending Sellers</p>
+            <p className="mt-1 text-2xl font-bold">
+              {profiles.filter((p) => !p.verified && !p.banned).length}
+            </p>
+            <p className="text-xs text-muted-foreground mt-0.5">
+              {profiles.filter((p) => p.banned).length} banned
             </p>
           </CardContent>
         </Card>
         <Card className="border-emerald-500/30 bg-emerald-500/5 shadow-card">
           <CardContent className="pt-6">
-            <p className="text-sm text-muted-foreground">Closed deals</p>
-            <p className="mt-1 text-2xl font-semibold">{closedDeals.length}</p>
+            <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">Closed Deals</p>
+            <p className="mt-1 text-2xl font-bold text-emerald-600 dark:text-emerald-400">{closedDeals.length}</p>
+            <p className="text-xs text-muted-foreground mt-0.5">Sales: {closedSales} €</p>
           </CardContent>
         </Card>
-        <Card className="border-amber-500/30 bg-amber-500/5 shadow-card">
+        <Card className="border-brand/30 bg-brand/5 shadow-card">
           <CardContent className="pt-6">
-            <p className="text-sm text-muted-foreground">Admin earnings</p>
-            <p className="mt-1 text-2xl font-semibold">{earnings} EUR</p>
-            <p className="mt-1 text-xs text-muted-foreground">Sales recorded: {closedSales} EUR</p>
+            <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">Platform Earnings</p>
+            <p className="mt-1 text-2xl font-bold text-brand">{earnings} €</p>
+            <p className="text-xs text-muted-foreground mt-0.5">From service fees</p>
           </CardContent>
         </Card>
       </div>
-      {loading ? (
-        <p className="text-sm text-muted-foreground">Loading marketplace moderation…</p>
-      ) : null}
-      <Card className="border-border bg-card shadow-card">
-        <CardHeader>
-          <CardTitle className="text-lg">Seller verification</CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-3">
-          {profiles.map((profile) => (
-            <div
-              key={profile.user_id}
-              className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border p-3"
-            >
-              <div>
-                <p className="font-medium">{profile.display_name}</p>
-                <p className="text-xs text-muted-foreground">
-                  {profile.banned ? "Banned" : profile.verification_status}
-                  {profile.phone ? ` · ${profile.phone}` : ""}
-                </p>
-              </div>
-              <div className="flex flex-wrap gap-2">
-                <Button
-                  size="sm"
-                  variant="outline"
-                  onClick={() => verify(profile.user_id)}
-                  disabled={profile.verified || profile.banned}
-                >
-                  <ShieldCheck className="size-4" /> {profile.verified ? "Verified" : "Verify"}
-                </Button>
-                <Button
-                  size="sm"
-                  variant={profile.banned ? "default" : "destructive"}
-                  onClick={() => void setBanned(profile, !profile.banned)}
-                >
-                  {profile.banned ? "Unban" : "Ban user"}
-                </Button>
-              </div>
-            </div>
-          ))}
-        </CardContent>
-      </Card>
-      <Card className="border-border bg-card shadow-card">
-        <CardHeader>
-          <CardTitle className="text-lg">Pending listings</CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-3">
-          {listings.map((listing) => (
-            <div key={listing.id} className="rounded-xl border border-border p-3">
-              <div className="flex flex-wrap items-start justify-between gap-3">
-                <div>
-                  <p className="font-medium">{listing.title}</p>
-                  <p className="text-xs text-muted-foreground">
-                    {listing.category} · {listing.city} · {listing.price_eur} EUR
-                  </p>
+
+      {/* Tabs */}
+      <Tabs defaultValue="listings" className="w-full">
+        <TabsList className="grid w-full grid-cols-2 md:grid-cols-6 h-auto p-1 bg-secondary/50">
+          <TabsTrigger value="listings" className="gap-1.5 py-2">
+            <FileText className="size-3.5" /> Listings ({listings.length})
+          </TabsTrigger>
+          <TabsTrigger value="sellers" className="gap-1.5 py-2">
+            <ShieldCheck className="size-3.5" /> Sellers ({profiles.length})
+          </TabsTrigger>
+          <TabsTrigger value="boosts" className="gap-1.5 py-2">
+            <Zap className="size-3.5" /> Boosts ({boostRequests.length})
+          </TabsTrigger>
+          <TabsTrigger value="reports" className="gap-1.5 py-2">
+            <AlertTriangle className="size-3.5" /> Reports ({reports.length})
+          </TabsTrigger>
+          <TabsTrigger value="deals" className="gap-1.5 py-2">
+            <TrendingUp className="size-3.5" /> Deals ({deals.length})
+          </TabsTrigger>
+          <TabsTrigger value="messages" className="gap-1.5 py-2">
+            <MessageSquare className="size-3.5" /> Messages ({messages.length})
+          </TabsTrigger>
+        </TabsList>
+
+        {/* Listings Tab */}
+        <TabsContent value="listings" className="space-y-4 mt-4">
+          <div className="flex items-center gap-2">
+            <Search className="size-4 text-muted-foreground" />
+            <Input
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Search listings by title or city…"
+              className="max-w-sm h-9"
+            />
+          </div>
+
+          <div className="space-y-3">
+            {filteredListings.map((listing) => {
+              const noteKey = `listing:${listing.id}`;
+              const currentNote = adminNotes[noteKey];
+              const isEditing = editingNote === noteKey;
+
+              return (
+                <div key={listing.id} className="rounded-xl border border-border bg-card p-4 space-y-3 shadow-card">
+                  <div className="flex flex-wrap items-start justify-between gap-3">
+                    <div>
+                      <div className="flex items-center gap-2">
+                        <p className="font-semibold">{listing.title}</p>
+                        {listing.approved ? (
+                          <Badge className="bg-emerald-500/15 text-emerald-600 text-[10px]">Approved</Badge>
+                        ) : (
+                          <Badge variant="outline" className="text-amber-600 border-amber-500/40 text-[10px]">
+                            Pending
+                          </Badge>
+                        )}
+                        {listing.boost_level && listing.boost_level !== "none" ? (
+                          <Badge className="bg-brand/15 text-brand text-[10px]">{listing.boost_level}</Badge>
+                        ) : null}
+                      </div>
+                      <p className="text-xs text-muted-foreground mt-1">
+                        {listing.category} · {listing.city} ({listing.region ?? "No region"}) · {listing.price_eur} EUR · Views: {listing.view_count ?? 0}
+                      </p>
+                    </div>
+                    <div className="flex flex-wrap gap-2">
+                      {!listing.approved && (
+                        <Button size="sm" variant="default" onClick={() => approve(listing.id)} className="bg-emerald-600 hover:bg-emerald-700 text-white">
+                          Approve
+                        </Button>
+                      )}
+                      <Button size="sm" variant="outline" onClick={() => void closeDeal(listing)}>
+                        <CheckCircle2 className="size-3.5 mr-1" /> Close deal
+                      </Button>
+                      <Button size="sm" variant="ghost" onClick={() => removeListing(listing.id)} className="text-destructive hover:bg-destructive/10">
+                        <Trash2 className="size-3.5" />
+                      </Button>
+                    </div>
+                  </div>
+
+                  {/* Internal Admin Note */}
+                  <div className="rounded-lg bg-secondary/30 p-2.5 text-xs space-y-1.5">
+                    <div className="flex items-center justify-between">
+                      <span className="font-medium text-muted-foreground">Internal Note (Admin only)</span>
+                      {!isEditing ? (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setEditingNote(noteKey);
+                            setNoteDraft(currentNote ?? "");
+                          }}
+                          className="text-brand hover:underline"
+                        >
+                          {currentNote ? "Edit" : "+ Add note"}
+                        </button>
+                      ) : null}
+                    </div>
+                    {isEditing ? (
+                      <div className="flex gap-2 pt-1">
+                        <Input
+                          value={noteDraft}
+                          onChange={(e) => setNoteDraft(e.target.value)}
+                          placeholder="Private admin note..."
+                          className="h-8 text-xs bg-background"
+                        />
+                        <Button size="sm" className="h-8 px-2.5 text-xs" onClick={() => void saveNote("listing", listing.id)}>
+                          Save
+                        </Button>
+                        <Button size="sm" variant="outline" className="h-8 px-2 text-xs" onClick={() => setEditingNote(null)}>
+                          Cancel
+                        </Button>
+                      </div>
+                    ) : (
+                      <p className="text-muted-foreground italic">
+                        {currentNote || "No internal notes recorded."}
+                      </p>
+                    )}
+                  </div>
                 </div>
-                <div className="flex gap-2">
-                  <Button
-                    size="sm"
-                    variant="outline"
-                    onClick={() => approve(listing.id)}
-                    disabled={listing.approved}
-                  >
-                    Approve
-                  </Button>
-                  <Button size="sm" variant="outline" onClick={() => void closeDeal(listing)}>
-                    <CheckCircle2 className="size-4" /> Close deal
-                  </Button>
-                  <Button size="sm" variant="outline" onClick={() => removeListing(listing.id)}>
-                    <Trash2 className="size-4" />
-                  </Button>
-                </div>
-              </div>
-            </div>
-          ))}
-        </CardContent>
-      </Card>
-      <Card className="border-border bg-card shadow-card">
-        <CardHeader>
-          <CardTitle className="text-lg">Closed deal ledger</CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-3">
-          {closedDeals.length ? (
-            closedDeals.map((deal) => (
+              );
+            })}
+          </div>
+        </TabsContent>
+
+        {/* Sellers Tab */}
+        <TabsContent value="sellers" className="space-y-3 mt-4">
+          {profiles.map((profile) => {
+            const noteKey = `marketplace_profile:${profile.user_id}`;
+            const currentNote = adminNotes[noteKey];
+            const isEditing = editingNote === noteKey;
+
+            return (
               <div
-                key={deal.id}
-                className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border p-3 text-sm"
+                key={profile.user_id}
+                className="rounded-xl border border-border bg-card p-4 space-y-3 shadow-card"
               >
-                <div>
-                  <p className="font-medium">
-                    {deal.deal_type === "housing" ? "Housing rental" : "Item sale"}
-                  </p>
-                  <p className="text-xs text-muted-foreground">
-                    {new Date(deal.closed_at).toLocaleString("en-GB")} · Listing {deal.listing_id}
-                  </p>
-                </div>
-                <div className="text-right">
-                  <p>{deal.final_price_eur} EUR final price</p>
-                  <p className="font-semibold text-emerald-700">
-                    + {deal.service_fee_eur} EUR earnings
-                  </p>
-                </div>
-              </div>
-            ))
-          ) : (
-            <p className="text-sm text-muted-foreground">No closed deals recorded yet.</p>
-          )}
-        </CardContent>
-      </Card>
-      <Card className="border-border bg-card shadow-card">
-        <CardHeader>
-          <CardTitle className="text-lg">Reports</CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-3">
-          {reports.map((report) => (
-            <div key={report.id} className="rounded-xl border border-border p-3 text-sm">
-              <p className="font-medium">{report.reason}</p>
-              <p className="text-muted-foreground">{report.details ?? "No details provided"}</p>
-              <Badge variant="secondary" className="mt-2">
-                {report.status}
-              </Badge>
-            </div>
-          ))}
-        </CardContent>
-      </Card>
-      <Card className="border-border bg-card shadow-card">
-        <CardHeader>
-          <CardTitle className="text-lg">Boost requests</CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-3">
-          {boostRequests.length ? (
-            boostRequests.map((request) => (
-              <div key={request.id} className="rounded-xl border border-border p-3 text-sm">
-                <div className="flex flex-wrap items-start justify-between gap-3">
+                <div className="flex flex-wrap items-center justify-between gap-3">
                   <div>
-                    <p className="font-medium">Listing {request.listing_id}</p>
-                    <p className="text-muted-foreground">
-                      Budget {request.budget_eur} EUR · {request.package_key}
-                    </p>
-                    <p className="text-muted-foreground">
-                      Status: {request.status}
-                      {request.request_note ? ` · ${request.request_note}` : ""}
+                    <div className="flex items-center gap-2">
+                      <p className="font-semibold">{profile.display_name ?? "Anonymous Seller"}</p>
+                      {profile.verified ? (
+                        <Badge className="bg-emerald-500/15 text-emerald-600 text-[10px]">Verified</Badge>
+                      ) : (
+                        <Badge variant="outline" className="text-amber-600 text-[10px]">Unverified</Badge>
+                      )}
+                      {profile.banned ? (
+                        <Badge variant="destructive" className="text-[10px]">Banned</Badge>
+                      ) : null}
+                    </div>
+                    <p className="text-xs text-muted-foreground mt-0.5">
+                      User ID: {profile.user_id} {profile.phone ? `· ${profile.phone}` : ""}
                     </p>
                   </div>
                   <div className="flex flex-wrap gap-2">
                     <Button
                       size="sm"
                       variant="outline"
-                      onClick={() => void applyBoost(request, "standard")}
-                      disabled={request.status === "active"}
+                      onClick={() => verify(profile.user_id)}
+                      disabled={profile.verified || profile.banned}
                     >
-                      Standard
+                      <ShieldCheck className="size-3.5 mr-1" /> {profile.verified ? "Verified" : "Verify Seller"}
                     </Button>
                     <Button
                       size="sm"
-                      variant="outline"
-                      onClick={() => void applyBoost(request, "featured")}
-                      disabled={request.status === "active"}
+                      variant={profile.banned ? "default" : "destructive"}
+                      onClick={() => void setBanned(profile, !profile.banned)}
                     >
-                      Featured
+                      {profile.banned ? "Unban" : "Ban User"}
                     </Button>
-                    <Button
-                      size="sm"
-                      variant="outline"
-                      onClick={() => void applyBoost(request, "premium")}
-                      disabled={request.status === "active"}
-                    >
-                      Premium
+                  </div>
+                </div>
+
+                {/* Internal Admin Note */}
+                <div className="rounded-lg bg-secondary/30 p-2.5 text-xs space-y-1.5">
+                  <div className="flex items-center justify-between">
+                    <span className="font-medium text-muted-foreground">Internal Note</span>
+                    {!isEditing ? (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setEditingNote(noteKey);
+                          setNoteDraft(currentNote ?? "");
+                        }}
+                        className="text-brand hover:underline"
+                      >
+                        {currentNote ? "Edit" : "+ Add note"}
+                      </button>
+                    ) : null}
+                  </div>
+                  {isEditing ? (
+                    <div className="flex gap-2 pt-1">
+                      <Input
+                        value={noteDraft}
+                        onChange={(e) => setNoteDraft(e.target.value)}
+                        placeholder="Private note about seller..."
+                        className="h-8 text-xs bg-background"
+                      />
+                      <Button size="sm" className="h-8 px-2.5 text-xs" onClick={() => void saveNote("marketplace_profile", profile.user_id)}>
+                        Save
+                      </Button>
+                      <Button size="sm" variant="outline" className="h-8 px-2 text-xs" onClick={() => setEditingNote(null)}>
+                        Cancel
+                      </Button>
+                    </div>
+                  ) : (
+                    <p className="text-muted-foreground italic">{currentNote || "No internal notes."}</p>
+                  )}
+                </div>
+              </div>
+            );
+          })}
+        </TabsContent>
+
+        {/* Boost Requests Tab */}
+        <TabsContent value="boosts" className="space-y-3 mt-4">
+          {boostRequests.length ? (
+            boostRequests.map((request) => (
+              <div key={request.id} className="rounded-xl border border-border bg-card p-4 space-y-2 shadow-card">
+                <div className="flex flex-wrap items-start justify-between gap-3">
+                  <div>
+                    <div className="flex items-center gap-2">
+                      <p className="font-semibold">Listing: {request.listing_id}</p>
+                      <Badge variant="outline">{request.status}</Badge>
+                      <Badge className="bg-brand/15 text-brand">{request.package_key}</Badge>
+                    </div>
+                    <p className="text-xs text-muted-foreground mt-1">
+                      Budget: {request.budget_eur} EUR · Requested: {new Date(request.created_at).toLocaleDateString()}
+                    </p>
+                    {request.request_note ? (
+                      <p className="text-xs text-muted-foreground mt-0.5">Note: {request.request_note}</p>
+                    ) : null}
+                  </div>
+                  <div className="flex flex-wrap gap-2">
+                    <Button size="sm" variant="outline" onClick={() => void applyBoost(request, "standard")} disabled={request.status === "active"}>
+                      Standard (3d)
                     </Button>
-                    <Button
-                      size="sm"
-                      variant="destructive"
-                      onClick={() => void rejectBoost(request)}
-                      disabled={request.status === "rejected"}
-                    >
+                    <Button size="sm" variant="outline" onClick={() => void applyBoost(request, "featured")} disabled={request.status === "active"}>
+                      Featured (7d)
+                    </Button>
+                    <Button size="sm" variant="outline" onClick={() => void applyBoost(request, "premium")} disabled={request.status === "active"}>
+                      Premium (14d)
+                    </Button>
+                    <Button size="sm" variant="destructive" onClick={() => void rejectBoost(request)} disabled={request.status === "rejected"}>
                       Reject
                     </Button>
                   </div>
@@ -441,43 +585,123 @@ export function MarketplaceAdmin() {
               </div>
             ))
           ) : (
-            <p className="text-sm text-muted-foreground">No boost requests yet.</p>
+            <p className="text-sm text-muted-foreground py-6 text-center">No boost requests submitted yet.</p>
           )}
-        </CardContent>
-      </Card>
-      <Card className="border-border bg-card shadow-card">
-        <CardHeader>
-          <CardTitle className="text-lg">Admin alerts</CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-3">
-          {adminAlerts.length ? (
-            adminAlerts.map((alert) => (
+        </TabsContent>
+
+        {/* Reports Tab */}
+        <TabsContent value="reports" className="space-y-3 mt-4">
+          {reports.length ? (
+            reports.map((report) => {
+              const noteKey = `marketplace_report:${report.id}`;
+              const currentNote = adminNotes[noteKey];
+              const isEditing = editingNote === noteKey;
+
+              return (
+                <div key={report.id} className="rounded-xl border border-border bg-card p-4 space-y-2 shadow-card">
+                  <div className="flex items-start justify-between">
+                    <div>
+                      <p className="font-semibold">{report.reason}</p>
+                      <p className="text-xs text-muted-foreground mt-1">{report.details ?? "No details provided"}</p>
+                      <p className="text-[11px] text-muted-foreground mt-0.5">
+                        Listing: {report.listing_id} · Reported by: {report.reporter_id}
+                      </p>
+                    </div>
+                    <Badge variant={report.status === "open" ? "destructive" : "secondary"}>
+                      {report.status}
+                    </Badge>
+                  </div>
+
+                  {/* Internal Admin Note */}
+                  <div className="rounded-lg bg-secondary/30 p-2.5 text-xs space-y-1.5">
+                    <div className="flex items-center justify-between">
+                      <span className="font-medium text-muted-foreground">Internal Investigation Note</span>
+                      {!isEditing ? (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setEditingNote(noteKey);
+                            setNoteDraft(currentNote ?? "");
+                          }}
+                          className="text-brand hover:underline"
+                        >
+                          {currentNote ? "Edit" : "+ Add note"}
+                        </button>
+                      ) : null}
+                    </div>
+                    {isEditing ? (
+                      <div className="flex gap-2 pt-1">
+                        <Input
+                          value={noteDraft}
+                          onChange={(e) => setNoteDraft(e.target.value)}
+                          placeholder="Investigation findings..."
+                          className="h-8 text-xs bg-background"
+                        />
+                        <Button size="sm" className="h-8 px-2.5 text-xs" onClick={() => void saveNote("marketplace_report", report.id)}>
+                          Save
+                        </Button>
+                        <Button size="sm" variant="outline" className="h-8 px-2 text-xs" onClick={() => setEditingNote(null)}>
+                          Cancel
+                        </Button>
+                      </div>
+                    ) : (
+                      <p className="text-muted-foreground italic">{currentNote || "No notes."}</p>
+                    )}
+                  </div>
+                </div>
+              );
+            })
+          ) : (
+            <p className="text-sm text-muted-foreground py-6 text-center">No reports filed.</p>
+          )}
+        </TabsContent>
+
+        {/* Deals Tab */}
+        <TabsContent value="deals" className="space-y-3 mt-4">
+          {closedDeals.length ? (
+            closedDeals.map((deal) => (
               <div
-                key={alert.id}
-                className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 text-sm"
+                key={deal.id}
+                className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-card p-4 text-sm shadow-card"
               >
-                <p className="font-medium">Finalize deal request</p>
-                <p className="text-muted-foreground">{alert.details ?? alert.reason}</p>
+                <div>
+                  <p className="font-semibold">
+                    {deal.deal_type === "housing" ? "Housing Rental" : "Item Sale"}
+                  </p>
+                  <p className="text-xs text-muted-foreground">
+                    Closed: {new Date(deal.closed_at).toLocaleDateString()} · Listing ID: {deal.listing_id}
+                  </p>
+                </div>
+                <div className="text-right">
+                  <p className="font-medium">{deal.final_price_eur} EUR deal volume</p>
+                  <p className="font-bold text-emerald-600 dark:text-emerald-400">
+                    +{deal.service_fee_eur} EUR earnings
+                  </p>
+                </div>
               </div>
             ))
           ) : (
-            <p className="text-sm text-muted-foreground">No finalization requests yet.</p>
+            <p className="text-sm text-muted-foreground py-6 text-center">No closed deals recorded yet.</p>
           )}
-        </CardContent>
-      </Card>
-      <Card className="border-border bg-card shadow-card">
-        <CardHeader>
-          <CardTitle className="text-lg">Messages</CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-3">
-          {messages.map((message) => (
-            <div key={message.id} className="rounded-xl border border-border p-3 text-sm">
-              <p className="font-medium">Listing {message.listing_id}</p>
-              <p className="text-muted-foreground">{message.body}</p>
-            </div>
-          ))}
-        </CardContent>
-      </Card>
+        </TabsContent>
+
+        {/* Messages Tab */}
+        <TabsContent value="messages" className="space-y-3 mt-4">
+          {messages.length ? (
+            messages.slice(0, 30).map((msg) => (
+              <div key={msg.id} className="rounded-xl border border-border bg-card p-3 text-sm shadow-card">
+                <div className="flex items-center justify-between text-xs text-muted-foreground mb-1">
+                  <span>From: {msg.sender_id.slice(0, 8)}... → To: {msg.recipient_id.slice(0, 8)}...</span>
+                  <span>{new Date(msg.created_at).toLocaleTimeString()}</span>
+                </div>
+                <p className="text-foreground">{msg.body}</p>
+              </div>
+            ))
+          ) : (
+            <p className="text-sm text-muted-foreground py-6 text-center">No messages logged.</p>
+          )}
+        </TabsContent>
+      </Tabs>
     </div>
   );
 }

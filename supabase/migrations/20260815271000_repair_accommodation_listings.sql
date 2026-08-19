@@ -62,9 +62,9 @@ BEGIN
   END IF;
 END $$;
 
-INSERT INTO storage.buckets (id, name, public)
-VALUES ('accommodation-photos', 'accommodation-photos', true)
-ON CONFLICT (id) DO UPDATE SET public = EXCLUDED.public, name = EXCLUDED.name;
+-- NOTE: The 'accommodation-photos' Storage bucket is created and managed via the
+-- Supabase Storage API/dashboard, not via migration SQL.
+
 
 DO $$
 BEGIN

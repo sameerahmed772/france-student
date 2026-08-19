@@ -36,9 +36,9 @@ CREATE TRIGGER accommodation_listings_updated_at
   BEFORE UPDATE ON public.accommodation_listings
   FOR EACH ROW EXECUTE FUNCTION public.set_updated_at();
 
-INSERT INTO storage.buckets (id, name, public)
-VALUES ('accommodation-photos', 'accommodation-photos', true)
-ON CONFLICT (id) DO UPDATE SET public = EXCLUDED.public, name = EXCLUDED.name;
+-- NOTE: The 'accommodation-photos' Storage bucket is created and managed via the
+-- Supabase Storage API/dashboard, not via migration SQL. See docs/storage for setup.
+
 
 CREATE POLICY "Anyone can view accommodation photos"
   ON storage.objects FOR SELECT

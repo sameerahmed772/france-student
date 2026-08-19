@@ -163,18 +163,9 @@ CREATE INDEX IF NOT EXISTS marketplace_messages_conversation_idx
 CREATE INDEX IF NOT EXISTS marketplace_reports_status_idx
   ON public.marketplace_reports (status, created_at DESC);
 
-INSERT INTO storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
-VALUES (
-  'marketplace-photos',
-  'marketplace-photos',
-  true,
-  10485760,
-  ARRAY['image/jpeg', 'image/png', 'image/webp']
-)
-ON CONFLICT (id) DO UPDATE SET
-  public = EXCLUDED.public,
-  file_size_limit = EXCLUDED.file_size_limit,
-  allowed_mime_types = EXCLUDED.allowed_mime_types;
+-- NOTE: The 'marketplace-photos' Storage bucket is created and managed via the
+-- Supabase Storage API/dashboard, not via migration SQL. See docs/storage for setup.
+
 
 CREATE POLICY "Anyone can view marketplace photos"
   ON storage.objects FOR SELECT

@@ -374,3 +374,168 @@
     padding-inline: 2rem;
   }
 }
+
+/* ── Marketplace UI Enhancement ─────────────────────────────────────────── */
+
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slide-down {
+  from { opacity: 0; transform: translateY(-12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scale-in {
+  from { opacity: 0; transform: scale(0.92); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes badge-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+@keyframes shimmer-bar {
+  from { transform: translateX(-100%); }
+  to   { transform: translateX(100%); }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@utility animate-slide-up {
+  animation: slide-up var(--transition-spring) both;
+}
+
+@utility animate-slide-down {
+  animation: slide-down var(--transition-spring) both;
+}
+
+@utility animate-scale-in {
+  animation: scale-in var(--transition-spring) both;
+}
+
+@utility animate-fade-in {
+  animation: fade-in 300ms ease both;
+}
+
+@utility animate-badge-pulse {
+  animation: badge-pulse 2.4s ease-in-out infinite;
+}
+
+/* Stagger delays for grid items */
+@utility stagger-1 { animation-delay: 50ms; }
+@utility stagger-2 { animation-delay: 100ms; }
+@utility stagger-3 { animation-delay: 150ms; }
+@utility stagger-4 { animation-delay: 200ms; }
+@utility stagger-5 { animation-delay: 250ms; }
+@utility stagger-6 { animation-delay: 300ms; }
+
+/* Glassmorphism */
+@utility glass {
+  background: color-mix(in oklab, var(--card) 75%, transparent);
+  backdrop-filter: blur(12px) saturate(1.4);
+  -webkit-backdrop-filter: blur(12px) saturate(1.4);
+  border: 1px solid color-mix(in oklab, var(--border) 50%, transparent);
+}
+
+@utility glass-strong {
+  background: color-mix(in oklab, var(--card) 88%, transparent);
+  backdrop-filter: blur(24px) saturate(1.6);
+  -webkit-backdrop-filter: blur(24px) saturate(1.6);
+  border: 1px solid color-mix(in oklab, var(--border) 65%, transparent);
+}
+
+/* Enhanced listing card with image overlay */
+@utility listing-card {
+  transition:
+    transform var(--transition-smooth),
+    box-shadow var(--transition-smooth),
+    border-color var(--transition-smooth);
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lift);
+    border-color: color-mix(in oklab, var(--brand) 40%, var(--border));
+  }
+  &:hover .listing-card-overlay {
+    opacity: 1;
+  }
+  &:hover .listing-card-image {
+    transform: scale(1.06);
+  }
+}
+
+/* Status badge styles */
+@utility badge-verified {
+  background: color-mix(in oklab, var(--success) 15%, transparent);
+  color: var(--success);
+  border-color: color-mix(in oklab, var(--success) 30%, transparent);
+}
+
+@utility badge-boosted {
+  background: color-mix(in oklab, var(--brand) 15%, transparent);
+  color: var(--brand);
+  border-color: color-mix(in oklab, var(--brand) 30%, transparent);
+  animation: badge-pulse 2.4s ease-in-out infinite;
+}
+
+@utility badge-featured {
+  background: color-mix(in oklab, var(--warning) 15%, transparent);
+  color: var(--warning-foreground);
+  border-color: color-mix(in oklab, var(--warning) 30%, transparent);
+}
+
+@utility badge-sold {
+  background: color-mix(in oklab, var(--destructive) 12%, transparent);
+  color: var(--destructive);
+  border-color: color-mix(in oklab, var(--destructive) 25%, transparent);
+}
+
+/* Skeleton card variant */
+@utility skeleton-card {
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  & > * {
+    background: var(--muted);
+    border-radius: var(--radius-sm);
+    position: relative;
+    overflow: hidden;
+  }
+  & > *::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      color-mix(in oklab, var(--card) 50%, transparent) 50%,
+      transparent 100%
+    );
+    animation: shimmer-bar 1.6s ease-in-out infinite;
+  }
+}
+
+/* Filter panel styles */
+@utility filter-chip {
+  transition: all var(--transition-smooth);
+  &:hover {
+    background: color-mix(in oklab, var(--brand) 12%, var(--secondary));
+    border-color: color-mix(in oklab, var(--brand) 30%, var(--border));
+  }
+  &[data-active="true"] {
+    background: var(--brand);
+    color: var(--brand-foreground);
+    border-color: var(--brand);
+  }
+}
+
+/* Image lightbox overlay */
+@utility lightbox-backdrop {
+  background: color-mix(in oklab, var(--background) 92%, transparent);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
