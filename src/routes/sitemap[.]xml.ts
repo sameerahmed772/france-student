@@ -4,12 +4,10 @@ import { SITEMAP_PATHS, absoluteUrl } from "@/lib/deployment";
 interface SitemapEntry {
   path: string;
   priority?: string;
-  lastmod: string;
 }
 
 const entries: SitemapEntry[] = SITEMAP_PATHS.map((path) => ({
   path,
-  lastmod: new Date().toISOString().slice(0, 10),
   priority:
     path === "/"
       ? "1.0"
@@ -27,6 +25,7 @@ const entries: SitemapEntry[] = SITEMAP_PATHS.map((path) => ({
                   ? "0.7"
                   : "0.8",
 }));
+
 
 export const Route = createFileRoute("/sitemap.xml")({
   server: {
