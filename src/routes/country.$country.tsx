@@ -19,6 +19,7 @@ import { COUNTRIES } from "@/lib/content";
 import { getCountryGuide } from "@/lib/country-guides";
 import { getCountryProfile, OFFICIAL_PLATFORMS } from "@/lib/country-guides";
 import { countrySeo } from "@/lib/seo";
+import { applyFigures, useSiteFigures } from "@/lib/site-settings";
 
 export const Route = createFileRoute("/country/$country")({
   head: ({ params }) => {
@@ -35,6 +36,7 @@ function CountryPage() {
   if (!country) throw notFound();
   const guide = getCountryGuide(country);
   const profile = getCountryProfile(country.slug);
+  const { figures } = useSiteFigures();
 
   return (
     <>
@@ -86,9 +88,14 @@ function CountryPage() {
                 <CardTitle className="text-lg">{section.title}</CardTitle>
               </CardHeader>
               <CardContent className="space-y-4">
-                <p className="text-sm leading-relaxed text-muted-foreground">{section.body}</p>
+                <p className="text-sm leading-relaxed text-muted-foreground">
+                  {applyFigures(section.body, figures)}
+                </p>
                 {section.bullets.length > 0 ? (
-                  <ChecklistCard title="Key checks" items={section.bullets} />
+                  <ChecklistCard
+                    title="Key checks"
+                    items={section.bullets.map((bullet) => applyFigures(bullet, figures))}
+                  />
                 ) : null}
                 {section.links.length > 0 ? (
                   <div className="flex flex-wrap gap-2">
