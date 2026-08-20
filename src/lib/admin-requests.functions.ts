@@ -66,13 +66,14 @@ export const listAdminRequests = createServerFn({ method: "POST" })
     let query = supabaseAdmin
       .from("contact_requests")
       .select(
-        "id, full_name, email, nationality, topic, plan, message, status, priority, tags, admin_notes, assigned_to, created_at, last_activity_at",
+        "id, full_name, email, nationality, topic, plan, message, status, priority, tags, admin_notes, assigned_to, created_at, last_activity_at, sla_deadline, is_escalated, escalation_reason",
         {
           count: "exact",
         },
       )
+      .order("is_escalated", { ascending: false })
+      .order("sla_deadline", { ascending: true, nullsFirst: false })
       .order("last_activity_at", { ascending: false })
-      .order("id", { ascending: false })
       .range(from, to);
 
     if (data.status !== "all") query = query.eq("status", data.status);
