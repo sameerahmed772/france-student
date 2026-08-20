@@ -92,28 +92,29 @@ const asia = (name: string) => EMBASSY(name);
 
 export const COUNTRY_PROFILES: Record<string, Profile> = {
   bangladesh: {
-    route: "eef",
-    spaces: "Campus France Bangladesh — Dhaka (interview held on site)",
+    route: "eef", // Verify: CF Bangladesh is part of EEF as of 2024/2025 campaign.
+    spaces: "Campus France Bangladesh — Dhaka (Alliance Française de Dhaka)",
     calendar:
-      "The Études en France (EEF) platform opens from October for the following September intake. The application submission deadline is typically in March, with interviews usually scheduled between January and May. It is highly recommended to start your application process at least 10 months before your intended arrival.",
+      "The Études en France (EEF) procedure for Bangladesh usually follows the standard timeline: platform opens in October, with a mid-February deadline for Licence 1 (DAP) and early March for Master 1 and other Licence levels. Pre-consular interviews are mandatory for all EEF applicants.",
     diploma:
-      "HSC plus a bachelor's from a UGC-recognised university; expect an academic evaluation of grading scales.",
+      "For Master applications, a 4-year Bachelor degree from a UGC-recognized university is typically required. HSC/A-Level results are used for undergraduate applications. Expect rigorous verification of original certificates.",
     languageNote:
-      "An IELTS score of 6.5+ or equivalent is standard for English-taught master's. For French programmes, a DELF B2 is the minimum, with a TCF often required for the DAP procedure.",
+      "English-taught programs require IELTS (usually 6.0-7.0). French-taught programs require DELF/DALF B2 minimum. The interview may assess basic French even for English tracks.",
     documents:
-      "Key documents include HSC/bachelor transcripts, an attestation from the Education Board, a valid passport, and certified English translations of all non-French/English documents.",
+      "Originals and photocopies of all academic certificates/transcripts, Passport (valid for at least 6 months), and HEC/Education Board verification where applicable. All Bengali documents must have sworn English/French translations.",
     funding:
-      "Financial proof of approx. €{{visa.proof_of_resources_annual}}/year is critical. This is usually shown via a sponsor's affidavit of support, their professional documents, and the last six months of their bank statements.",
+      "Proof of €{{visa.proof_of_resources_annual}} annual resources. Strong evidence includes a blocked account (optional but recommended), sponsor's bank statements for 6 months, and an affidavit of support. The relationship to the sponsor must be biological or strictly documented.",
     visaNote:
-      "The VLS-TS (long-stay student visa) application is filed at VFS Global in Dhaka after receiving the 'attestation' from the EEF platform. Ensure all documents match your Campus France file. The visa must be validated on the ANEF website within 3 months of arriving in France.",
+      "Apply through VFS Global Dhaka after receiving the 'Accord de la commission' or attestation from EEF. The visa is a VLS-TS (Long Stay Student Visa) which must be validated on the ANEF portal after arrival.",
     arrival:
-      "Most students land at CDG via a Gulf hub — plan an overnight buffer before enrolment appointments.",
+      "Most students arrive at CDG (Paris). Registration at the host institution and CROUS check-in are priorities. Bangladesh student associations in cities like Paris and Lyon offer integration support.",
     mistakes: [
-      "Sponsor bank statements with unexplained large deposits",
-      "Board attestation requested too late",
-      "Name order differing between passport and transcripts",
+      "Incomplete EEF file submission before the deadline",
+      "Sponsor's bank statements lacking 'fresh funds' or traceable history",
+      "Not accounting for the delay in Education Board document verification",
+      "Confusing the general Campus France inquiry with the EEF application portal",
     ],
-    scholarships: [EIFFEL, asia("Bangladesh"), ERASMUS],
+    scholarships: [EIFFEL, asia("Bangladesh"), ERASMUS, { name: "France Excellence Scholarship", who: "Bangladeshi students for Master/PhD", url: "https://www.bangladesh.campusfrance.org" }],
   },
   india: {
     route: "eef",
