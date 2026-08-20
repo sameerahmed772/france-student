@@ -147,15 +147,6 @@ export function SupportInbox() {
     setPage(1);
   };
 
-  const fetchRequests = useServerFn(listAdminRequests);
-  const updateRequest = useServerFn(updateAdminRequest);
-
-  const load = useCallback(async () => {
-    setLoading(true);
-    try {
-      const { data: session } = await supabase.auth.getSession();
-      if (!session.session) throw new Error("Unauthorized");
-
   const [admins, setAdmins] = useState<{ id: string; email: string; full_name: string }[]>([]);
   const [timeline, setTimeline] = useState<{ id: string; description: string; created_at: string; actor_id: string }[]>([]);
   const [loadingTimeline, setLoadingTimeline] = useState(false);
