@@ -6,4 +6,5 @@ export { ListingDetail } from "./ListingDetail";
 export { ListingGrid } from "./ListingGrid";
 export { MessageThread } from "./MessageThread";
 export { SearchBar } from "./SearchBar";
-export { SkeletonCard, SkeletonGrid } from "./SkeletonCard";
+export { SkeletonGrid } from "./SkeletonGrid";
+export { SkeletonCard } from "./SkeletonCard";
