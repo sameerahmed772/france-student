@@ -292,7 +292,7 @@ Disclaimer: This calculator is for estimation purposes. The final decision rests
           '''Do not make any visual modifications. The phrases I write are commands to understand what I want, not to be written down. Understand their content well, then execute what is required.'''
                                         
                                             
-                                            Add SLA tracking and automatic escalation rules for support inbox tickets so unanswered messages get reassigned and prioritized.
+                                            Create per-agent notification preferences for support assignments and mentions so I can control email and in-app alerts.
         </CardDescription>
       </CardHeader>
       <CardContent className="grid gap-8 lg:grid-cols-2">
