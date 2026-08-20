@@ -89,3 +89,57 @@ Additional Notes:
 Looking forward to hearing from you.`,
   },
 } as const;
+
+export const ADMIN_REPLY_TEMPLATES = {
+  GENERAL_ACKNOWLEDGMENT: {
+    subject: "Re: Inquiry regarding {{topic}} - France Student Hub",
+    body: `Hello {{name}},
+
+Thank you for reaching out to France Student Hub regarding {{topic}}.
+
+We have received your message and an advisor will review your request shortly. In the meantime, you might find these resources helpful:
+- Visa Guide: https://francestudentguide.com/visa
+- Housing Guide: https://francestudentguide.com/housing
+
+Best regards,
+France Student Hub Team`,
+  },
+  DOCUMENT_REQUEST: {
+    subject: "Additional documents needed: {{topic}} - France Student Hub",
+    body: `Hello {{name}},
+
+To better assist you with your inquiry regarding {{topic}}, could you please provide the following documents?
+
+1. Current CV/Resume
+2. Latest academic transcripts
+3. Language proficiency certificates (if any)
+
+You can reply directly to this email with the attachments.
+
+Best regards,
+France Student Hub Team`,
+  },
+  MEETING_INVITATION: {
+    subject: "Invitation: Consultation for {{topic}} - France Student Hub",
+    body: `Hello {{name}},
+
+Your inquiry regarding {{topic}} requires a more detailed discussion. We would like to invite you to a short consultation call.
+
+Please let us know your availability for the coming week, or use this link to book a slot:
+[Insert Booking Link]
+
+Best regards,
+France Student Hub Team`,
+  },
+  CASE_CLOSED: {
+    subject: "Update: Inquiry resolved - France Student Hub",
+    body: `Hello {{name}},
+
+We are following up to ensure your questions regarding {{topic}} have been fully answered. 
+
+We have marked this inquiry as resolved, but if you need further assistance, please don't hesitate to reach out again.
+
+Best regards,
+France Student Hub Team`,
+  },
+} as const;

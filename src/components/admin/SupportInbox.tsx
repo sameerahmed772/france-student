@@ -19,6 +19,9 @@ import {
   Save,
   Trash2,
   Plus,
+  Send,
+  MessageSquare,
+  Zap,
 } from "lucide-react";
 import { format } from "date-fns";
 import { toast } from "sonner";
@@ -46,6 +49,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { listAdminRequests, updateAdminRequest, listAdmins, getRequestTimeline } from "@/lib/admin-requests.functions";
 import { supabase } from "@/integrations/supabase/client";
+import { ADMIN_REPLY_TEMPLATES, getMailtoLink } from "@/lib/email-templates";
 
 type ContactRequest = {
   id: string;
@@ -529,6 +533,87 @@ export function SupportInbox() {
 
                   <div className="space-y-3">
                     <h3 className="flex items-center gap-2 font-medium">
+                      <Zap className="size-4 text-brand" />
+                      Quick Responses
+                    </h3>
+                    <div className="grid grid-cols-2 gap-2">
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        className="justify-start text-left text-xs h-auto py-2 px-3"
+                        onClick={() => handleUpdate({ status: "answered" })}
+                      >
+                        <CheckCircle2 className="mr-2 size-3 text-green-500" />
+                        Mark as Answered
+                      </Button>
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        className="justify-start text-left text-xs h-auto py-2 px-3"
+                        onClick={() => handleUpdate({ status: "in_progress" })}
+                      >
+                        <Clock className="mr-2 size-3 text-amber-500" />
+                        Mark In Progress
+                      </Button>
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        className="justify-start text-left text-xs h-auto py-2 px-3"
+                        onClick={() => handleUpdate({ priority: "urgent" })}
+                      >
+                        <AlertCircle className="mr-2 size-3 text-red-500" />
+                        Escalate to Urgent
+                      </Button>
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        className="justify-start text-left text-xs h-auto py-2 px-3"
+                        onClick={() => handleUpdate({ status: "closed" })}
+                      >
+                        <Trash2 className="mr-2 size-3 text-slate-500" />
+                        Close Case
+                      </Button>
+                    </div>
+                  </div>
+
+                  <div className="space-y-3">
+                    <h3 className="flex items-center gap-2 font-medium">
+                      <MessageSquare className="size-4 text-brand" />
+                      Reply Templates
+                    </h3>
+                    <div className="flex flex-col gap-2">
+                      {Object.entries(ADMIN_REPLY_TEMPLATES).map(([key, template]) => (
+                        <Button
+                          key={key}
+                          variant="outline"
+                          size="sm"
+                          className="justify-start text-left text-xs h-auto py-3 px-4 border-dashed hover:border-brand hover:bg-brand/5"
+                          asChild
+                        >
+                          <a
+                            href={getMailtoLink(selectedRequest.email, template, {
+                              name: selectedRequest.full_name,
+                              topic: selectedRequest.topic || "your inquiry",
+                            })}
+                            onClick={() => handleUpdate({ status: "answered" })}
+                          >
+                            <div className="flex flex-col gap-1 w-full">
+                              <span className="font-semibold text-foreground">
+                                {key.replace(/_/g, " ").toLowerCase().replace(/\b\w/g, (l) => l.toUpperCase())}
+                              </span>
+                              <span className="line-clamp-1 text-[10px] text-muted-foreground">
+                                {template.subject}
+                              </span>
+                            </div>
+                            <Send className="ml-auto size-3 text-muted-foreground" />
+                          </a>
+                        </Button>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="space-y-3">
+                    <h3 className="flex items-center gap-2 font-medium">
                       <StickyNote className="size-4 text-brand" />
                       Internal Admin Notes
                     </h3>
@@ -617,7 +702,12 @@ export function SupportInbox() {
                       Reply to this user directly via email or use the pre-filled templates in the contact handler.
                     </p>
                     <Button variant="link" asChild className="mt-1 h-auto p-0 text-brand">
-                      <a href={`mailto:${selectedRequest.email}`}>Send Email Response</a>
+                      <a 
+                        href={`mailto:${selectedRequest.email}`}
+                        onClick={() => handleUpdate({ status: "answered" })}
+                      >
+                        Send Direct Email Response
+                      </a>
                     </Button>
                   </div>
                   <div className="space-y-4">
