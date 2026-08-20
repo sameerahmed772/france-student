@@ -19,6 +19,7 @@ import { Input } from "@/components/ui/input";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { askAssistant } from "@/lib/chat.functions";
 import { CONTACT_EMAIL } from "@/lib/tools-data";
+import { CONTACT_TEMPLATES, getMailtoLink } from "@/lib/email-templates";
 import { cn } from "@/lib/utils";
 
 type Message = {
@@ -284,7 +285,14 @@ export function AIChat() {
             </form>
             <p className="text-[11px] leading-relaxed text-muted-foreground">
               Informational only. Not covered here?{" "}
-              <a href={`mailto:${CONTACT_EMAIL}`} className="underline">
+              <a 
+                href={getMailtoLink(CONTACT_EMAIL, CONTACT_TEMPLATES.AI_HANDOFF, {
+                  topic: "Assistant Inquiry",
+                  question: messages[messages.length - 1]?.content || "N/A",
+                  context: "Inquiry via AI Hub Assistant"
+                })} 
+                className="underline"
+              >
                 Email us
               </a>
               .
