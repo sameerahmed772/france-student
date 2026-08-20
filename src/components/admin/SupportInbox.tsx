@@ -147,7 +147,7 @@ export function SupportInbox() {
     setPage(1);
   };
 
-  const [admins, setAdmins] = useState<{ id: string; email: string; full_name: string }[]>([]);
+  const [admins, setAdmins] = useState<{ id: string; email: string | null; full_name: string | null }[]>([]);
   const [timeline, setTimeline] = useState<{ id: string; description: string; created_at: string; actor_id: string }[]>([]);
   const [loadingTimeline, setLoadingTimeline] = useState(false);
 
