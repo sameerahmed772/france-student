@@ -72,10 +72,18 @@ const EMBASSY = (country: string): Scholarship => ({
 /* Per-country profile                                                 */
 /* ------------------------------------------------------------------ */
 
-export type ApplicationRoute = "eef" | "direct" | "eu";
+export type ApplicationRoute = "eef" | "direct" | "eu" | "eef-direct" | "special";
+
+export type ProfileClassification =
+  | "Category A"
+  | "Category B"
+  | "Category C"
+  | "Category D"
+  | "Category E";
 
 type Profile = {
   route: ApplicationRoute;
+  classification: ProfileClassification;
   spaces: string;
   calendar: string;
   diploma: string;
@@ -86,6 +94,7 @@ type Profile = {
   arrival: string;
   mistakes: string[];
   scholarships: Scholarship[];
+  lastVerified: string;
 };
 
 const asia = (name: string) => EMBASSY(name);
