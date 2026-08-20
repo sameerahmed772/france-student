@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { Check, Mail, MessageSquare, Star, ShieldCheck, AlertCircle } from "lucide-react";
+import { Check, Mail, MessageSquare, Star, ShieldCheck, AlertCircle, Paperclip, X, FileIcon, Loader2 } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
