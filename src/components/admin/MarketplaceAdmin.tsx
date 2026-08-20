@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Link } from "@tanstack/react-router";
 import {
   CheckCircle2,
   RefreshCw,
@@ -17,7 +18,10 @@ import {
   ArrowUpRight,
   MoreVertical,
   Layers,
-  Info
+  Info,
+  ExternalLink,
+  MapPin,
+  Home
 } from "lucide-react";
 import { toast } from "sonner";
 
@@ -530,99 +534,210 @@ export function MarketplaceAdmin() {
 
         {/* Listings Tab */}
         <TabsContent value="listings" className="space-y-4 mt-4">
-          <div className="flex items-center gap-2">
-            <Search className="size-4 text-muted-foreground" />
-            <Input
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search listings by title or city…"
-              className="max-w-sm h-9"
-            />
+          <div className="flex items-center gap-4 bg-card/50 p-4 rounded-2xl border border-border/50">
+            <div className="relative flex-1">
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
+              <Input
+                placeholder="Search listings..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="pl-9 bg-background/50 border-none focus-visible:ring-1 focus-visible:ring-brand/30"
+              />
+            </div>
+            <div className="flex items-center gap-2">
+              <Button variant="outline" size="sm" className="h-9 gap-2">
+                <Filter className="size-3.5" />
+                Filter
+              </Button>
+            </div>
           </div>
 
-          <div className="space-y-3">
-            {filteredListings.map((listing) => {
-              const noteKey = `listing:${listing.id}`;
-              const currentNote = adminNotes[noteKey];
-              const isEditing = editingNote === noteKey;
-
-              return (
-                <div key={listing.id} className="rounded-xl border border-border bg-card p-4 space-y-3 shadow-card">
-                  <div className="flex flex-wrap items-start justify-between gap-3">
-                    <div>
-                      <div className="flex items-center gap-2">
-                        <p className="font-semibold">{listing.title}</p>
-                        {listing.approved ? (
-                          <Badge className="bg-emerald-500/15 text-emerald-600 text-[10px]">Approved</Badge>
+          <div className="grid gap-4">
+            {filteredListings.length ? (
+              filteredListings.map((l) => (
+                <Card key={l.id} className="overflow-hidden border-border/40 bg-card/40 transition-all hover:bg-card/60 group">
+                  <CardContent className="p-0">
+                    <div className="flex flex-col sm:flex-row">
+                      <div className="w-full sm:w-48 aspect-video sm:aspect-square bg-muted relative overflow-hidden shrink-0">
+                        {l.images[0] ? (
+                          <img src={l.images[0]} alt="" className="size-full object-cover transition-transform group-hover:scale-105" />
                         ) : (
-                          <Badge variant="outline" className="text-amber-600 border-amber-500/40 text-[10px]">
-                            Pending
-                          </Badge>
+                          <div className="flex size-full items-center justify-center text-xs text-muted-foreground">No image</div>
                         )}
-                        {listing.boost_level && listing.boost_level !== "none" ? (
-                          <Badge className="bg-brand/15 text-brand text-[10px]">{listing.boost_level}</Badge>
-                        ) : null}
+                        <div className="absolute top-2 left-2">
+                          <Badge className={l.approved ? "bg-emerald-500/10 text-emerald-500 border-emerald-500/20" : "bg-amber-500/10 text-amber-500 border-amber-500/20"}>
+                            {l.approved ? "Active" : "Pending"}
+                          </Badge>
+                        </div>
                       </div>
-                      <p className="text-xs text-muted-foreground mt-1">
-                        {listing.category} · {listing.city} ({listing.region ?? "No region"}) · {listing.price_eur} EUR · Views: {listing.view_count ?? 0}
-                      </p>
-                    </div>
-                    <div className="flex flex-wrap gap-2">
-                      {!listing.approved && (
-                        <Button size="sm" variant="default" onClick={() => approve(listing.id)} className="bg-emerald-600 hover:bg-emerald-700 text-white">
-                          Approve
-                        </Button>
-                      )}
-                      <Button size="sm" variant="outline" onClick={() => void closeDeal(listing)}>
-                        <CheckCircle2 className="size-3.5 mr-1" /> Close deal
-                      </Button>
-                      <Button size="sm" variant="ghost" onClick={() => removeListing(listing.id)} className="text-destructive hover:bg-destructive/10">
-                        <Trash2 className="size-3.5" />
-                      </Button>
-                    </div>
-                  </div>
+                      
+                      <div className="flex-1 p-5 flex flex-col justify-between">
+                        <div>
+                          <div className="flex items-start justify-between gap-4">
+                            <div>
+                              <h3 className="font-bold text-lg leading-tight group-hover:text-brand transition-colors">{l.title}</h3>
+                              <p className="text-sm text-muted-foreground flex items-center gap-1 mt-1">
+                                <MapPin className="size-3" /> {l.city} · {l.category}
+                              </p>
+                            </div>
+                            <div className="text-right">
+                              <p className="text-xl font-black text-brand">{l.price_eur} €</p>
+                              <p className="text-[10px] text-muted-foreground uppercase font-bold tracking-tighter">Listed {new Date(l.created_at).toLocaleDateString()}</p>
+                            </div>
+                          </div>
+                          
+                          <div className="mt-4 flex flex-wrap gap-2">
+                            {l.boost_level && l.boost_level !== 'none' && (
+                              <Badge variant="outline" className="gap-1 border-brand/20 bg-brand/5 text-brand">
+                                <Zap className="size-3" /> {l.boost_level}
+                              </Badge>
+                            )}
+                            {l.is_housing && (
+                              <Badge variant="outline" className="gap-1 border-info/20 bg-info/5 text-info">
+                                <Home className="size-3" /> Housing
+                              </Badge>
+                            )}
+                          </div>
+                        </div>
 
-                  {/* Internal Admin Note */}
-                  <div className="rounded-lg bg-secondary/30 p-2.5 text-xs space-y-1.5">
-                    <div className="flex items-center justify-between">
-                      <span className="font-medium text-muted-foreground">Internal Note (Admin only)</span>
-                      {!isEditing ? (
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setEditingNote(noteKey);
-                            setNoteDraft(currentNote ?? "");
-                          }}
-                          className="text-brand hover:underline"
-                        >
-                          {currentNote ? "Edit" : "+ Add note"}
-                        </button>
-                      ) : null}
-                    </div>
-                    {isEditing ? (
-                      <div className="flex gap-2 pt-1">
-                        <Input
-                          value={noteDraft}
-                          onChange={(e) => setNoteDraft(e.target.value)}
-                          placeholder="Private admin note..."
-                          className="h-8 text-xs bg-background"
-                        />
-                        <Button size="sm" className="h-8 px-2.5 text-xs" onClick={() => void saveNote("listing", listing.id)}>
-                          Save
-                        </Button>
-                        <Button size="sm" variant="outline" className="h-8 px-2 text-xs" onClick={() => setEditingNote(null)}>
-                          Cancel
-                        </Button>
+                        <div className="mt-6 flex items-center justify-between gap-3 border-t border-border/40 pt-4">
+                          <div className="flex items-center gap-2">
+                            {!l.approved && (
+                              <Button size="sm" onClick={() => approve(l.id)} className="bg-emerald-600 hover:bg-emerald-700 text-white h-8">
+                                Approve
+                              </Button>
+                            )}
+                            <Button size="sm" variant="ghost" onClick={() => removeListing(l.id)} className="text-destructive hover:bg-destructive/10 h-8">
+                              Delete
+                            </Button>
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <Button size="sm" variant="outline" className="h-8 gap-1.5" asChild>
+                              <a href={`/marketplace?detail=${l.id}`} target="_blank" rel="noreferrer" className="flex items-center gap-1.5 px-3 py-1">
+                                <ExternalLink className="size-3.5" /> View
+                              </a>
+                            </Button>
+                          </div>
+                        </div>
                       </div>
-                    ) : (
-                      <p className="text-muted-foreground italic">
-                        {currentNote || "No internal notes recorded."}
-                      </p>
-                    )}
+                    </div>
+                  </CardContent>
+                </Card>
+              ))
+            ) : (
+              <div className="py-20 text-center border-2 border-dashed border-border/40 rounded-3xl">
+                <FileText className="size-12 text-muted-foreground/20 mx-auto mb-4" />
+                <p className="text-muted-foreground">No listings match your criteria.</p>
+              </div>
+            )}
+          </div>
+        </TabsContent>
+
+        {/* Sellers Tab */}
+        <TabsContent value="sellers" className="space-y-4 mt-4">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {profiles.map((p) => (
+              <Card key={p.user_id} className="border-border/40 bg-card/40 transition-all hover:bg-card/60">
+                <CardHeader className="pb-2">
+                  <div className="flex items-start justify-between">
+                    <div className="size-12 rounded-2xl bg-brand/10 text-brand flex items-center justify-center font-black text-xl">
+                      {p.display_name?.[0] || '?'}
+                    </div>
+                    <Badge className={p.verified ? "bg-emerald-500/10 text-emerald-500" : "bg-amber-500/10 text-amber-500"}>
+                      {p.verified ? "Verified" : "Unverified"}
+                    </Badge>
                   </div>
-                </div>
-              );
-            })}
+                  <CardTitle className="mt-4 text-base">{p.display_name || 'Anonymous User'}</CardTitle>
+                  <CardDescription className="text-xs truncate">{p.user_id}</CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <div className="flex items-center gap-4 py-2 border-y border-border/40 my-4 text-xs">
+                    <div className="flex-1">
+                      <p className="text-muted-foreground mb-0.5">Joined</p>
+                      <p className="font-bold">{new Date(p.created_at).toLocaleDateString()}</p>
+                    </div>
+                    <div className="flex-1 text-right">
+                      <p className="text-muted-foreground mb-0.5">Status</p>
+                      <p className={`font-bold ${p.banned ? 'text-destructive' : 'text-emerald-500'}`}>
+                        {p.banned ? 'Banned' : 'Active'}
+                      </p>
+                    </div>
+                  </div>
+                  <div className="flex gap-2">
+                    {!p.verified && !p.banned && (
+                      <Button size="sm" className="flex-1 bg-brand" onClick={() => verify(p.user_id)}>Verify</Button>
+                    )}
+                    <Button 
+                      size="sm" 
+                      variant={p.banned ? "outline" : "ghost"} 
+                      className={`flex-1 ${!p.banned ? 'text-destructive hover:bg-destructive/10' : ''}`}
+                      onClick={() => setBanned(p, !p.banned)}
+                    >
+                      {p.banned ? 'Unban' : 'Ban'}
+                    </Button>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </TabsContent>
+
+        {/* Boosts Tab */}
+        <TabsContent value="boosts" className="space-y-4 mt-4">
+          <div className="grid gap-4">
+            {boostRequests.length ? (
+              boostRequests.map((req) => (
+                <Card key={req.id} className="border-border/40 bg-card/40 overflow-hidden">
+                  <div className="flex flex-col md:flex-row">
+                    <div className="p-6 flex-1">
+                      <div className="flex items-center gap-3 mb-4">
+                        <div className="rounded-full bg-brand/10 p-2 text-brand">
+                          <Zap className="size-5" />
+                        </div>
+                        <div>
+                          <h3 className="font-bold">Boost Request</h3>
+                          <p className="text-xs text-muted-foreground">Requested {new Date(req.created_at).toLocaleString()}</p>
+                        </div>
+                      </div>
+                      <div className="space-y-3">
+                        <div className="rounded-xl bg-secondary/30 p-4">
+                          <p className="text-xs font-bold text-muted-foreground uppercase mb-1">Seller Message</p>
+                          <p className="text-sm italic">{req.request_note || "No note provided."}</p>
+                        </div>
+                        <p className="text-xs text-muted-foreground">Listing ID: <span className="font-mono">{req.listing_id}</span></p>
+                      </div>
+                    </div>
+                    <div className="bg-secondary/20 p-6 w-full md:w-72 flex flex-col justify-between gap-4 border-l border-border/40">
+                      <div>
+                        <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground mb-3">Apply Package</p>
+                        <div className="grid gap-2">
+                          {Object.entries(BOOST_PACKAGES).map(([key, pkg]) => (
+                            <Button 
+                              key={key} 
+                              size="sm" 
+                              variant="outline" 
+                              className="justify-between h-9 text-xs"
+                              onClick={() => applyBoost(req, key as any)}
+                            >
+                              <span>{pkg.label}</span>
+                              <span className="font-bold text-brand">{pkg.fee}€</span>
+                            </Button>
+                          ))}
+                        </div>
+                      </div>
+                      <Button variant="ghost" size="sm" className="text-destructive hover:bg-destructive/10" onClick={() => rejectBoost(req)}>
+                        Reject Request
+                      </Button>
+                    </div>
+                  </div>
+                </Card>
+              ))
+            ) : (
+              <div className="py-20 text-center border-2 border-dashed border-border/40 rounded-3xl">
+                <Zap className="size-12 text-muted-foreground/20 mx-auto mb-4" />
+                <p className="text-muted-foreground">No active boost requests.</p>
+              </div>
+            )}
           </div>
         </TabsContent>
 

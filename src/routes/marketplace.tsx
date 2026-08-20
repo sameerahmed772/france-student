@@ -361,7 +361,8 @@ function Page() {
     setFilters,
     filteredListings: filtered,
     toggleFavorite,
-    saveSearch
+    saveSearch,
+    loading: loadingListings
   } = useMarketplace(listings, user?.id);
 
   const [detailListing, setDetailListing] = useState<Listing | null>(null);
@@ -511,6 +512,7 @@ function Page() {
               {/* Listing grid */}
               <ListingGrid
                 listings={filtered}
+                loading={loadingListings}
                 language={language}
                 query={query}
                 userId={user?.id || ""}

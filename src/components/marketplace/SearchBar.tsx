@@ -42,39 +42,43 @@ export function SearchBar({
   }
 
   return (
-    <div className="relative">
-      <Search className="absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
-      <Input
-        ref={inputRef}
-        value={local}
-        onChange={(e) => handleChange(e.target.value)}
-        placeholder={
-          language === "fr"
-            ? "Rechercher par titre, ville, catégorie…"
-            : "Search by title, city, category…"
-        }
-        className="h-12 rounded-xl border-border bg-card pl-10 pr-24 text-sm shadow-card transition-all focus:ring-2 focus:ring-brand/20 focus:shadow-lift"
-      />
-      <div className="absolute right-3.5 top-1/2 flex -translate-y-1/2 items-center gap-2">
-        <kbd className="pointer-events-none hidden h-5 select-none items-center gap-1 rounded border border-border bg-muted px-1.5 font-mono text-[10px] font-medium text-muted-foreground opacity-100 sm:flex">
-          <span className="text-xs">⌘</span>K
-        </kbd>
+    <div className="relative group w-full">
+      <div className="relative flex items-center">
+        <div className="absolute left-4 text-muted-foreground transition-colors group-focus-within:text-brand">
+          <Search className="size-5" />
+        </div>
+        <Input
+          ref={inputRef}
+          type="text"
+          value={local}
+          onChange={(e) => handleChange(e.target.value)}
+          placeholder={
+            language === "fr"
+              ? "Rechercher par titre, ville, catégorie…"
+              : "Search by title, city, category…"
+          }
+          className="h-14 w-full rounded-2xl border-border/50 bg-card/50 pl-12 pr-32 text-base backdrop-blur-xl transition-all focus:border-brand/50 focus:ring-brand/20 shadow-lift group-hover:bg-card/80"
+        />
+        <div className="absolute right-4 flex items-center gap-2">
+          {local && (
+            <button
+              onClick={() => handleChange("")}
+              className="rounded-full p-1 text-muted-foreground hover:bg-secondary transition-colors"
+            >
+              <X className="size-4" />
+            </button>
+          )}
+          <div className="hidden sm:flex items-center gap-1 rounded-md border border-border/50 bg-secondary/50 px-1.5 py-0.5 text-[10px] font-medium text-muted-foreground select-none pointer-events-none">
+            <Command className="size-3" />
+            <span>K</span>
+          </div>
+          {resultCount !== undefined && (
+            <div className="rounded-full bg-brand/10 px-2 py-0.5 text-[10px] font-bold text-brand tabular-nums">
+              {resultCount}
+            </div>
+          )}
+        </div>
       </div>
-      {local ? (
-        <button
-          type="button"
-          onClick={() => handleChange("")}
-          className="absolute right-[4.5rem] top-1/2 flex size-6 -translate-y-1/2 items-center justify-center rounded-full bg-muted/50 text-muted-foreground transition-colors hover:bg-destructive/10 hover:text-destructive"
-          aria-label="Clear search"
-        >
-          <X className="size-3.5" />
-        </button>
-      ) : null}
-      {resultCount !== undefined ? (
-        <span className="absolute right-3.5 top-1/2 -translate-y-1/2 rounded-full bg-secondary px-2.5 py-0.5 text-xs font-medium text-muted-foreground">
-          {resultCount}
-        </span>
-      ) : null}
     </div>
   );
 }

@@ -251,6 +251,36 @@ export type Database = {
         }
         Relationships: []
       }
+      internal_admin_notes: {
+        Row: {
+          admin_id: string | null
+          created_at: string | null
+          entity_id: string
+          entity_type: string
+          id: string
+          note: string
+          updated_at: string | null
+        }
+        Insert: {
+          admin_id?: string | null
+          created_at?: string | null
+          entity_id: string
+          entity_type: string
+          id?: string
+          note: string
+          updated_at?: string | null
+        }
+        Update: {
+          admin_id?: string | null
+          created_at?: string | null
+          entity_id?: string
+          entity_type?: string
+          id?: string
+          note?: string
+          updated_at?: string | null
+        }
+        Relationships: []
+      }
       marketplace_boost_requests: {
         Row: {
           admin_id: string | null

@@ -1,5 +1,6 @@
 import { ListingCard } from "./ListingCard";
 import { EmptyState } from "./EmptyState";
+import { SkeletonGrid } from "./SkeletonGrid";
 import type { Database } from "@/integrations/supabase/types";
 
 type Listing = Database["public"]["Tables"]["marketplace_listings"]["Row"];
@@ -7,6 +8,7 @@ type MarketplaceLanguage = "en" | "fr";
 
 export function ListingGrid({
   listings,
+  loading = false,
   language,
   query,
   userId,
@@ -17,6 +19,7 @@ export function ListingGrid({
   onOpenDetail,
 }: {
   listings: Listing[];
+  loading?: boolean;
   language: MarketplaceLanguage;
   query: string;
   userId?: string;
@@ -26,6 +29,10 @@ export function ListingGrid({
   onOpenGallery: (listing: Listing, index: number) => void;
   onOpenDetail: (listing: Listing) => void;
 }) {
+  if (loading) {
+    return <SkeletonGrid />;
+  }
+
   if (!listings.length) {
     return <EmptyState language={language} query={query} />;
   }
