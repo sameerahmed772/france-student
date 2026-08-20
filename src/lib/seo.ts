@@ -3,7 +3,7 @@
  * Titles stay under ~60 characters, descriptions under ~160.
  */
 
-import { absoluteUrl } from "./deployment";
+import { absoluteUrl, getCanonicalUrl } from "./deployment";
 
 export type PageSeo = { title: string; description: string };
 

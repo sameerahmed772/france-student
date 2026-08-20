@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { PageHero } from "@/components/site/PageHero";
 import { Section } from "@/components/site/primitives";
-import { absoluteUrl } from "@/lib/deployment";
+import { absoluteUrl, getCanonicalUrl } from "@/lib/deployment";
 import { CITIES } from "@/lib/content";
 import { routeSeo } from "@/lib/seo";
 import { supabase } from "@/integrations/supabase/client";
@@ -23,7 +23,7 @@ export const Route = createFileRoute("/marketplace/city/$city")({
         content: `Find student items and housing listings in ${params.city} with region, price and availability filters.`,
       },
     ],
-    links: [{ rel: "canonical", href: absoluteUrl(`/marketplace/city/${params.city}`) }],
+    links: [{ rel: "canonical", href: getCanonicalUrl(`/marketplace/city/${params.city}`) }],
   }),
   loader: async ({ params }): Promise<{ city: string; listings: Listing[] }> => {
     const city = decodeURIComponent(params.city);

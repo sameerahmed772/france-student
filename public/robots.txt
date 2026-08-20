@@ -1,4 +1,10 @@
 User-agent: *
 Allow: /
+Disallow: /_authenticated/
+Disallow: /admin/
+Disallow: /lovable/
+Disallow: /auth
+Disallow: /reset-password
+Disallow: /verify
 
 Sitemap: https://francestudentguide.com/sitemap.xml

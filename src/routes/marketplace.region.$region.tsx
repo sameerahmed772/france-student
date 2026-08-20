@@ -5,7 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { PageHero } from "@/components/site/PageHero";
 import { Section } from "@/components/site/primitives";
-import { absoluteUrl } from "@/lib/deployment";
+import { absoluteUrl, getCanonicalUrl } from "@/lib/deployment";
 import { CITIES } from "@/lib/content";
 import { routeSeo } from "@/lib/seo";
 import { supabase } from "@/integrations/supabase/client";
@@ -27,7 +27,7 @@ export const Route = createFileRoute("/marketplace/region/$region")({
       },
       { property: "og:type", content: "article" },
     ],
-    links: [{ rel: "canonical", href: absoluteUrl(`/marketplace/region/${params.region}`) }],
+    links: [{ rel: "canonical", href: getCanonicalUrl(`/marketplace/region/${params.region}`) }],
   }),
   loader: async ({ params }): Promise<{ region: string; listings: Listing[] }> => {
     const region = decodeURIComponent(params.region);

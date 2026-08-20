@@ -1,3 +1,4 @@
+import { absoluteUrl } from "./deployment";
 import { COUNTRIES } from "./content";
 
 const DEFAULT_SITE_URL = "https://francestudentguide.com";
@@ -42,6 +43,13 @@ export const SITEMAP_PATHS = [
   "/privacy",
   "/terms",
 ] as const;
+
+export function getCanonicalUrl(path: string): string {
+  // Ensure we use the primary domain for canonicals
+  const base = "https://francestudentguide.com";
+  const p = path.startsWith("/") ? path : `/${path}`;
+  return `${base}${p}`;
+}
 
 export function absoluteUrl(path = "/"): string {
   return new URL(path.startsWith("/") ? path : `/${path}`, PUBLIC_SITE_URL).toString();

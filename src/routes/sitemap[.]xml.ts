@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { SITEMAP_PATHS, absoluteUrl } from "@/lib/deployment";
+import { SITEMAP_PATHS, getCanonicalUrl } from "@/lib/deployment";
 
 interface SitemapEntry {
   path: string;
@@ -35,7 +35,7 @@ export const Route = createFileRoute("/sitemap.xml")({
         const urls = entries
           .map(
             ({ path, priority }) => `  <url>
-    <loc>${absoluteUrl(path)}</loc>
+    <loc>${getCanonicalUrl(path)}</loc>
     <lastmod>${lastmod}</lastmod>
     <priority>${priority}</priority>
   </url>`,
