@@ -80,7 +80,7 @@ export const ListingCard = memo(function ListingCard({
     language === "fr" && listing.description_fr ? listing.description_fr : listing.description,
   );
   const isSold = listing.availability_status !== "available";
-  const staggerClass = staggerIndex <= 5 ? `stagger-${staggerIndex + 1}` : "";
+  const staggerClass = staggerIndex <= 8 ? `stagger-${staggerIndex + 1}` : "";
 
   return (
     <article

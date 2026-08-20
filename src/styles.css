@@ -391,12 +391,15 @@
 }
 
 /* Stagger delays for grid items */
-@utility stagger-1 { animation-delay: 50ms; }
-@utility stagger-2 { animation-delay: 100ms; }
-@utility stagger-3 { animation-delay: 150ms; }
-@utility stagger-4 { animation-delay: 200ms; }
-@utility stagger-5 { animation-delay: 250ms; }
-@utility stagger-6 { animation-delay: 300ms; }
+@utility stagger-1 { animation-delay: 40ms; }
+@utility stagger-2 { animation-delay: 80ms; }
+@utility stagger-3 { animation-delay: 120ms; }
+@utility stagger-4 { animation-delay: 160ms; }
+@utility stagger-5 { animation-delay: 200ms; }
+@utility stagger-6 { animation-delay: 240ms; }
+@utility stagger-7 { animation-delay: 280ms; }
+@utility stagger-8 { animation-delay: 320ms; }
+@utility stagger-9 { animation-delay: 360ms; }
 
 /* Glassmorphism */
 @utility glass {

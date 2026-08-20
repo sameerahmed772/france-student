@@ -14,6 +14,7 @@ import { NAV_GROUPS, SITE } from "@/lib/content";
 import { cn } from "@/lib/utils";
 import logoMark from "@/assets/logo-mark.png";
 import { SearchDialog } from "./SearchDialog";
+import { GlobalSearchTrigger } from "./GlobalSearchTrigger";
 import { ThemeToggle } from "./ThemeToggle";
 import { useAuth, useIsAdmin } from "@/hooks/useAuth";
 import {
@@ -149,12 +150,15 @@ export function Header() {
           </nav>
 
           <div className="flex items-center gap-2">
+            <div className="hidden sm:block">
+              <GlobalSearchTrigger />
+            </div>
             <Button
               variant="ghost"
               size="icon"
               aria-label="Search the hub"
               onClick={() => setSearchOpen(true)}
-              className="min-h-11 min-w-11"
+              className="sm:hidden min-h-11 min-w-11"
             >
               <Search className="size-5" aria-hidden="true" />
             </Button>

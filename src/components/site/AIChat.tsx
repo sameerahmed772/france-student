@@ -109,7 +109,7 @@ export function AIChat() {
     <div className="fixed bottom-5 right-5 z-50 flex flex-col items-end print:hidden">
       {open ? (
         <Card className="animate-in fade-in zoom-in-95 slide-in-from-bottom-4 mb-3 flex w-[min(420px,calc(100vw-2.5rem))] flex-col glass-strong shadow-lift duration-300">
-          <CardHeader className="flex flex-row items-center justify-between gap-2 border-b border-border/70 px-4 py-3">
+          <CardHeader className="flex flex-row items-center justify-between gap-2 border-b border-border/20 px-4 py-3 bg-brand/5">
             <div className="flex items-center gap-2.5">
               <span className="flex size-9 items-center justify-center rounded-xl bg-brand-gradient text-brand-foreground">
                 <Bot className="size-4" aria-hidden="true" />
@@ -254,7 +254,7 @@ export function AIChat() {
             </ScrollArea>
           </CardContent>
 
-          <CardFooter className="flex-col items-stretch gap-2 border-t border-border/70 p-3">
+          <CardFooter className="flex-col items-stretch gap-2 border-t border-border/20 p-3 bg-muted/30">
             <form
               className="flex gap-2"
               onSubmit={(e) => {

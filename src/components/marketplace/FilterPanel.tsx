@@ -234,7 +234,7 @@ export function FilterPanel({
     <>
       {/* Desktop: inline panel */}
       <div className="hidden lg:block">
-        <div className="sticky top-24 space-y-4 rounded-2xl border border-border bg-card p-5 shadow-card">
+        <div className="sticky top-24 space-y-4 rounded-[1.5rem] border border-border bg-card p-5 shadow-card overflow-hidden">
           <div className="flex items-center justify-between">
             <h3 className="text-sm font-semibold">
               {language === "fr" ? "Filtres" : "Filters"}
@@ -267,7 +267,7 @@ export function FilterPanel({
               ) : null}
             </Button>
           </SheetTrigger>
-          <SheetContent side="bottom" className="max-h-[85vh] overflow-y-auto rounded-t-3xl">
+          <SheetContent side="bottom" className="max-h-[85vh] overflow-y-auto rounded-t-[2rem] border-t-0 glass-strong">
             <SheetHeader>
               <SheetTitle>{language === "fr" ? "Filtres" : "Filters"}</SheetTitle>
             </SheetHeader>
