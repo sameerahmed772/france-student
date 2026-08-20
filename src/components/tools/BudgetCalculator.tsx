@@ -14,6 +14,8 @@ import { Slider } from "@/components/ui/slider";
 import { Switch } from "@/components/ui/switch";
 import { Separator } from "@/components/ui/separator";
 import { figureNumber, useSiteFigures } from "@/lib/site-settings";
+import { Share2, FileText, Download } from "lucide-react";
+import { toast } from "sonner";
 
 const CITY_FACTOR: Record<string, number> = {
   Paris: 1.45,
@@ -144,10 +146,36 @@ export function BudgetCalculator() {
           <Wallet className="size-5 text-brand" aria-hidden="true" />
           Monthly budget calculator
         </CardTitle>
-        <CardDescription>
-          Front-end estimate based on typical student ranges. Indicative only — your real costs will
-          vary.
-        </CardDescription>
+        <div className="flex items-center gap-2">
+          <CardDescription className="flex-1">
+            Front-end estimate based on typical student ranges. Indicative only — your real costs will
+            vary.
+          </CardDescription>
+          <div className="flex gap-2">
+            <Button
+              variant="ghost"
+              size="icon"
+              className="size-8"
+              onClick={() => {
+                const text = `Student Budget Estimate for ${state.city}: ${euro(total)}/mo (${euro(total * 12)}/yr). Calculated via France Student Hub.`;
+                void navigator.clipboard.writeText(text);
+                toast.success("Budget summary copied to clipboard");
+              }}
+              aria-label="Share budget"
+            >
+              <Share2 className="size-3.5" />
+            </Button>
+            <Button
+              variant="ghost"
+              size="icon"
+              className="size-8"
+              onClick={() => window.print()}
+              aria-label="Download budget"
+            >
+              <Download className="size-3.5" />
+            </Button>
+          </div>
+        </div>
       </CardHeader>
       <CardContent className="grid gap-8 lg:grid-cols-2">
         <div className="space-y-6">

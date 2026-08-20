@@ -197,18 +197,21 @@ export function AIChat() {
                           ) : null}
 
                           {m.uncertain ? (
-                            <p className="flex items-start gap-1.5 rounded-lg border border-warning/40 bg-warning/10 px-2.5 py-2 text-[11px] leading-relaxed text-foreground/80">
+                            <div className="flex items-start gap-2 rounded-xl border border-warning/30 bg-warning/5 p-3 text-[11px] leading-relaxed text-foreground/90">
                               <AlertTriangle
-                                className="mt-0.5 size-3 shrink-0 text-warning"
+                                className="mt-0.5 size-3.5 shrink-0 text-warning"
                                 aria-hidden="true"
                               />
-                              <span>
-                                This is general information, not legal, immigration or medical
-                                advice. Requirements can change, so check the official source or{" "}
-                                <a href={`mailto:${CONTACT_EMAIL}`}>email us</a> for personal
-                                guidance.
-                              </span>
-                            </p>
+                              <div className="space-y-1">
+                                <p className="font-bold uppercase tracking-tight text-warning-foreground">Disclaimer</p>
+                                <p>
+                                  This is general information, not legal, immigration or medical
+                                  advice. Requirements can change, so check the official source or{" "}
+                                  <a href={`mailto:${CONTACT_EMAIL}`} className="font-semibold text-brand underline hover:text-brand/80">email us</a> for personal
+                                  guidance.
+                                </p>
+                              </div>
+                            </div>
                           ) : null}
                         </div>
                       ) : (
