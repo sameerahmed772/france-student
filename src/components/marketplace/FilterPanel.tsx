@@ -55,7 +55,7 @@ export function FilterPanel({
   onChange: (filters: FilterState) => void;
   language: MarketplaceLanguage;
   listingType: "all" | "sell" | "housing";
-  onSaveSearch?: () => void;
+  onSaveSearch?: () => void | Promise<void>;
 }) {
   const [open, setOpen] = useState(false);
 
