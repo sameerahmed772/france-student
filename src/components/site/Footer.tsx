@@ -55,7 +55,7 @@ export function NewsletterForm({ compact = false }: { compact?: boolean }) {
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           placeholder="you@university.edu"
-          className="bg-card"
+          className="bg-card text-foreground"
         />
         <Button type="submit" className="bg-brand-gradient text-brand-foreground">
           <Mail className="size-4" aria-hidden="true" />
