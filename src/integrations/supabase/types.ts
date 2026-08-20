@@ -141,6 +141,7 @@ export type Database = {
         Row: {
           admin_notes: string | null
           assigned_to: string | null
+          attachments: Json | null
           bot_score: number | null
           consent_marketing: boolean
           consent_privacy: boolean
@@ -162,6 +163,7 @@ export type Database = {
         Insert: {
           admin_notes?: string | null
           assigned_to?: string | null
+          attachments?: Json | null
           bot_score?: number | null
           consent_marketing?: boolean
           consent_privacy?: boolean
@@ -183,6 +185,7 @@ export type Database = {
         Update: {
           admin_notes?: string | null
           assigned_to?: string | null
+          attachments?: Json | null
           bot_score?: number | null
           consent_marketing?: boolean
           consent_privacy?: boolean
