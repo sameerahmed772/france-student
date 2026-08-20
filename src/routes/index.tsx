@@ -371,18 +371,18 @@ function Index() {
                 <Badge variant="secondary" className="bg-brand-soft text-brand">
                   {n.category}
                 </Badge>
-                <Badge
-                  variant="outline"
+                <span
                   className={
-                    n.impact === "High"
+                    "inline-flex items-center rounded-md border px-2.5 py-0.5 text-xs font-semibold " +
+                    (n.impact === "High"
                       ? "border-destructive/60 text-destructive-foreground bg-destructive/90"
                       : n.impact === "Medium"
                         ? "border-warning/70 text-warning-foreground bg-warning/30"
-                        : "border-border"
+                        : "border-border text-foreground")
                   }
                 >
                   {n.impact} impact
-                </Badge>
+                </span>
               </div>
               <h3 className="mt-2 text-base font-semibold">{n.title}</h3>
               <p className="mt-1 text-sm text-muted-foreground">{n.summary}</p>
