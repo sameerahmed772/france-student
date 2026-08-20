@@ -19,6 +19,8 @@ const updateSchema = z.object({
   admin_notes: z.string().optional(),
   tags: z.array(z.string()).optional(),
   assigned_to: z.string().uuid().nullable().optional(),
+  is_escalated: z.boolean().optional(),
+  escalation_reason: z.string().optional(),
   accessToken: z.string().min(1),
 });
 
@@ -111,6 +113,8 @@ export const updateAdminRequest = createServerFn({ method: "POST" })
     if (data.admin_notes !== undefined) updateData.admin_notes = data.admin_notes;
     if (data.tags !== undefined) updateData.tags = data.tags;
     if (data.assigned_to !== undefined) updateData.assigned_to = data.assigned_to;
+    if (data.is_escalated !== undefined) updateData.is_escalated = data.is_escalated;
+    if (data.escalation_reason !== undefined) updateData.escalation_reason = data.escalation_reason;
 
     const { error } = await supabaseAdmin
       .from("contact_requests")
