@@ -533,6 +533,51 @@ export function SupportInbox() {
                     <p className="whitespace-pre-wrap text-sm leading-relaxed text-foreground/90">
                       {selectedRequest.message}
                     </p>
+
+                    {selectedRequest.attachments && selectedRequest.attachments.length > 0 && (
+                      <div className="mt-6 space-y-3">
+                        <h4 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                          Attachments ({selectedRequest.attachments.length})
+                        </h4>
+                        <div className="grid gap-2 sm:grid-cols-2">
+                          {selectedRequest.attachments.map((file, i) => (
+                            <div
+                              key={i}
+                              className="group flex items-center justify-between gap-3 rounded-xl border border-border bg-background p-3 transition hover:border-brand/40"
+                            >
+                              <div className="flex items-center gap-3 overflow-hidden">
+                                <div className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-muted text-muted-foreground group-hover:bg-brand/10 group-hover:text-brand">
+                                  <Paperclip className="size-4" />
+                                </div>
+                                <div className="overflow-hidden">
+                                  <p className="truncate text-xs font-medium">
+                                    {file.name}
+                                  </p>
+                                  <p className="text-[10px] text-muted-foreground">
+                                    {(file.size / 1024 / 1024).toFixed(2)} MB
+                                  </p>
+                                </div>
+                              </div>
+                              <Button
+                                variant="ghost"
+                                size="icon"
+                                className="size-8 shrink-0 rounded-lg"
+                                asChild
+                              >
+                                <a
+                                  href={supabase.storage.from("support-attachments").getPublicUrl(file.url).data.publicUrl}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  download={file.name}
+                                >
+                                  <Download className="size-4" />
+                                </a>
+                              </Button>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    )}
                   </div>
 
                   <div className="space-y-3">
