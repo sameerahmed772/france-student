@@ -292,7 +292,7 @@ Disclaimer: This calculator is for estimation purposes. The final decision rests
           '''Do not make any visual modifications. The phrases I write are commands to understand what I want, not to be written down. Understand their content well, then execute what is required.'''
                                         
                                             
-                                            Enhance the calculator to help me automatically select my visa type and update the checklist accordingly with clearer questions.
+                                            Generate a step-by-step timeline and allow me to export it as a shareable summary with my current calculator results.
         </CardDescription>
       </CardHeader>
       <CardContent className="grid gap-8 lg:grid-cols-2">
