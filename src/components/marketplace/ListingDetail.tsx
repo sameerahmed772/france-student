@@ -5,6 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
+import { Card, CardContent } from "@/components/ui/card";
 import {
   Dialog,
   DialogContent,
@@ -26,6 +27,10 @@ import {
   Zap,
   Calendar,
   Home,
+  CheckCircle2,
+  Clock,
+  Maximize2,
+  Info
 } from "lucide-react";
 import { BoostBadge } from "./BoostBadge";
 import { toast } from "sonner";
@@ -34,6 +39,24 @@ import type { Database } from "@/integrations/supabase/types";
 
 type Listing = Database["public"]["Tables"]["marketplace_listings"]["Row"];
 type MarketplaceLanguage = "en" | "fr";
+
+const CATEGORY_LABELS: Record<string, string> = {
+  Furniture: "Meubles", Electronics: "Électronique", Books: "Livres",
+  "Phones & Tablets": "Téléphones et tablettes", Computers: "Ordinateurs",
+  "Bikes & Scooters": "Vélos et trottinettes", Fashion: "Mode",
+  "Sports & Fitness": "Sport et fitness", "Home & Kitchen": "Maison et cuisine",
+  "Beauty & Accessories": "Beauté et accessoires", "Music & Audio": "Musique et audio",
+  Gaming: "Jeux vidéo", Tickets: "Billets", Services: "Services",
+  Studio: "Studio", "Shared Room": "Chambre partagée",
+  "Room in Flatshare": "Chambre en colocation", Apartment: "Appartement",
+  House: "Maison", "Student Residence": "Résidence étudiante",
+  "Short Stay": "Court séjour", Sublet: "Sous-location", Colocation: "Colocation",
+  Furnished: "Meublé", Unfurnished: "Non meublé", Other: "Autre",
+};
+
+function categoryLabel(cat: string, lang: MarketplaceLanguage) {
+  return lang === "fr" ? (CATEGORY_LABELS[cat] ?? cat) : cat;
+}
 
 function sanitizeContactInfo(text: string) {
   return text
@@ -162,24 +185,31 @@ export function ListingDetail({
   return (
     <>
       <Dialog open onOpenChange={(open) => !open && onClose()}>
-        <DialogContent className="max-w-4xl overflow-y-auto max-h-[90vh] p-0">
-          {/* Gallery */}
-          <div className="relative aspect-[16/9] overflow-hidden bg-muted">
+        <DialogContent className="max-w-4xl overflow-y-auto max-h-[90vh] p-0 border-none shadow-2xl">
+          {/* Enhanced Gallery */}
+          <div className="group relative aspect-[16/10] overflow-hidden bg-background">
             {images.length > 0 ? (
-              <button
-                type="button"
-                onClick={() => setLightboxOpen(true)}
-                className="block size-full"
-              >
+              <div className="relative size-full">
                 <img
                   src={images[galleryIndex] ?? images[0]}
                   alt={title}
-                  className="size-full object-contain"
+                  className="size-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
                 />
-              </button>
+                <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+                
+                <button
+                  type="button"
+                  onClick={() => setLightboxOpen(true)}
+                  className="absolute bottom-4 right-4 flex size-10 items-center justify-center rounded-full glass opacity-0 transition-all duration-300 hover:scale-110 group-hover:opacity-100"
+                  aria-label="View fullscreen"
+                >
+                  <Maximize2 className="size-4" />
+                </button>
+              </div>
             ) : (
-              <div className="flex size-full items-center justify-center text-muted-foreground">
-                {language === "fr" ? "Aucune photo" : "No photo"}
+              <div className="flex size-full flex-col items-center justify-center space-y-2 text-muted-foreground">
+                <Home className="size-10 opacity-20" />
+                <span className="text-sm">{language === "fr" ? "Aucune photo disponible" : "No photos available"}</span>
               </div>
             )}
 
@@ -188,7 +218,7 @@ export function ListingDetail({
                 <button
                   type="button"
                   onClick={() => navigateGallery(-1)}
-                  className="absolute left-3 top-1/2 flex size-10 -translate-y-1/2 items-center justify-center rounded-full glass text-foreground transition-transform hover:scale-110"
+                  className="absolute left-4 top-1/2 flex size-10 -translate-y-1/2 items-center justify-center rounded-full glass opacity-0 transition-all hover:scale-110 hover:bg-white/20 group-hover:opacity-100"
                   aria-label="Previous"
                 >
                   <ChevronLeft className="size-5" />
@@ -196,29 +226,26 @@ export function ListingDetail({
                 <button
                   type="button"
                   onClick={() => navigateGallery(1)}
-                  className="absolute right-3 top-1/2 flex size-10 -translate-y-1/2 items-center justify-center rounded-full glass text-foreground transition-transform hover:scale-110"
+                  className="absolute right-4 top-1/2 flex size-10 -translate-y-1/2 items-center justify-center rounded-full glass opacity-0 transition-all hover:scale-110 hover:bg-white/20 group-hover:opacity-100"
                   aria-label="Next"
                 >
                   <ChevronRight className="size-5" />
                 </button>
-                <div className="absolute bottom-3 left-1/2 flex -translate-x-1/2 gap-1.5">
-                  {images.map((_, i) => (
-                    <button
-                      key={i}
-                      type="button"
-                      onClick={() => setGalleryIndex(i)}
-                      className={`size-2 rounded-full transition-all ${i === galleryIndex ? "scale-125 bg-white" : "bg-white/50"}`}
-                    />
-                  ))}
+                
+                {/* Modern Indicator */}
+                <div className="absolute bottom-4 left-1/2 flex -translate-x-1/2 items-center gap-1 rounded-full glass px-2 py-1">
+                  <span className="text-[10px] font-medium tabular-nums">
+                    {galleryIndex + 1} / {images.length}
+                  </span>
                 </div>
               </>
             ) : null}
 
-            {/* Close button */}
+            {/* Close button - refined */}
             <button
               type="button"
               onClick={onClose}
-              className="absolute right-3 top-3 flex size-9 items-center justify-center rounded-full glass"
+              className="absolute right-4 top-4 z-10 flex size-9 items-center justify-center rounded-full glass transition-transform hover:scale-110 hover:bg-destructive/20 hover:text-destructive"
               aria-label="Close"
             >
               <X className="size-4" />
@@ -241,89 +268,131 @@ export function ListingDetail({
             </div>
           ) : null}
 
-          {/* Details */}
-          <div className="space-y-6 px-6 pb-8 pt-4">
-            {/* Header */}
-            <div className="flex items-start justify-between gap-4">
-              <div>
-                <h2 className="text-2xl font-bold leading-tight">{title}</h2>
-                <div className="mt-2 flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
-                  <MapPin className="size-4 shrink-0" />
-                  <span>{listing.city}</span>
-                  {listing.region ? <><span>·</span><span>{listing.region}</span></> : null}
-                  <span>·</span>
-                  <Calendar className="size-3.5" />
-                  <span>{parisDateTime(listing.created_at, language)}</span>
+          {/* Details Section */}
+          <div className="space-y-8 px-6 pb-8 pt-4">
+            <div className="grid gap-8 lg:grid-cols-3">
+              <div className="lg:col-span-2 space-y-8">
+                {/* Main Info */}
+                <div>
+                  <div className="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-wider text-brand mb-2">
+                    {listing.is_housing ? (
+                      <span className="flex items-center gap-1">
+                        <Home className="size-3" />
+                        {language === "fr" ? "Logement" : "Housing"}
+                      </span>
+                    ) : (
+                      <span>{categoryLabel(listing.category, language)}</span>
+                    )}
+                    <span>·</span>
+                    <span className="flex items-center gap-1">
+                      <Clock className="size-3" />
+                      {parisDateTime(listing.created_at, language)}
+                    </span>
+                  </div>
+                  <h2 className="text-3xl font-bold tracking-tight">{title}</h2>
+                  <div className="mt-3 flex items-center gap-2 text-muted-foreground">
+                    <MapPin className="size-4" />
+                    <span className="text-sm font-medium">{listing.city}{listing.region ? `, ${listing.region}` : ""}</span>
+                  </div>
+                </div>
+
+                {/* Badges refined */}
+                <div className="flex flex-wrap gap-2">
+                  {sellerVerified && (
+                    <Badge variant="outline" className="h-7 gap-1 border-success/30 bg-success/5 text-success">
+                      <ShieldCheck className="size-3.5" />
+                      {language === "fr" ? "Vendeur vérifié" : "Verified seller"}
+                    </Badge>
+                  )}
+                  <BoostBadge boostLevel={listing.boost_level} boostExpiresAt={listing.boost_expires_at} language={language} />
+                  {listing.condition && (
+                    <Badge variant="secondary" className="h-7">
+                      {listing.condition}
+                    </Badge>
+                  )}
+                  {listing.view_count !== undefined && (
+                    <Badge variant="outline" className="h-7 gap-1 text-muted-foreground">
+                      <Eye className="size-3.5" />
+                      {listing.view_count}
+                    </Badge>
+                  )}
+                </div>
+
+                {/* Description - Luxury Glassmorphism */}
+                <div className="relative overflow-hidden rounded-2xl border border-border/50 bg-secondary/10 p-6">
+                  <h3 className="mb-4 text-sm font-bold uppercase tracking-widest text-muted-foreground">
+                    {language === "fr" ? "Description" : "Description"}
+                  </h3>
+                  <p className="whitespace-pre-wrap text-base leading-relaxed text-foreground/90">{description}</p>
                 </div>
               </div>
-              <div className="text-right">
-                <p className="text-3xl font-bold text-brand tabular-nums">{listing.price_eur.toLocaleString()} €</p>
-                {listing.agency_fee_eur ? (
-                  <p className="mt-1 text-xs text-muted-foreground">
-                    + {listing.agency_fee_eur} € {language === "fr" ? "frais" : "fees"}
-                  </p>
-                ) : null}
+
+              {/* Sidebar Actions */}
+              <div className="space-y-6">
+                <Card className="border-none bg-secondary/10 shadow-none">
+                  <CardContent className="p-6">
+                    <div className="mb-6">
+                      <div className="text-xs font-semibold uppercase tracking-widest text-muted-foreground mb-1">
+                        {language === "fr" ? "Prix" : "Price"}
+                      </div>
+                      <div className="text-4xl font-black text-brand tabular-nums">
+                        {listing.price_eur.toLocaleString()} €
+                      </div>
+                      {listing.agency_fee_eur && (
+                        <div className="mt-1 text-sm text-muted-foreground">
+                          + {listing.agency_fee_eur} € {language === "fr" ? "frais d'agence" : "agency fees"}
+                        </div>
+                      )}
+                    </div>
+
+                    <div className="space-y-3">
+                      {userId && !isOwner && isAvailable ? (
+                        <>
+                          <Button className="w-full h-12 gap-2 bg-brand text-brand-foreground shadow-lift transition-transform hover:scale-[1.02]" onClick={() => { document.getElementById("detail-message-input")?.focus(); }}>
+                            <MessageCircle className="size-5" />
+                            {language === "fr" ? "Contacter" : "Contact seller"}
+                          </Button>
+                          <Button variant="outline" className="w-full h-12 gap-2 border-border/50 bg-card/50 backdrop-blur-sm transition-transform hover:scale-[1.02]" onClick={() => setShowOffer(true)}>
+                            <Zap className="size-4 text-brand" />
+                            {language === "fr" ? "Faire une offre" : "Make offer"}
+                          </Button>
+                          <Button 
+                            variant="ghost" 
+                            className="w-full gap-2 text-muted-foreground hover:text-destructive" 
+                            onClick={onToggleFavorite}
+                          >
+                            <Heart className={`size-4 ${isFavorite ? "fill-current text-destructive" : ""}`} />
+                            {isFavorite ? (language === "fr" ? "Retirer des favoris" : "Remove from favorites") : (language === "fr" ? "Sauvegarder" : "Save for later")}
+                          </Button>
+                        </>
+                      ) : isOwner ? (
+                        <div className="rounded-xl bg-brand/5 p-4 text-center text-sm font-medium text-brand border border-brand/10">
+                          {language === "fr" ? "Ceci est votre annonce" : "This is your listing"}
+                        </div>
+                      ) : !userId ? (
+                        <Button className="w-full h-12 bg-muted text-muted-foreground cursor-not-allowed" disabled>
+                          {language === "fr" ? "Connectez-vous pour contacter" : "Sign in to contact"}
+                        </Button>
+                      ) : null}
+                    </div>
+                  </CardContent>
+                </Card>
+
+                {/* Safety Tips Card */}
+                <Card className="border border-warning/20 bg-warning/5">
+                  <CardContent className="p-4 flex gap-3">
+                    <ShieldCheck className="size-5 text-warning shrink-0" />
+                    <div className="text-xs leading-relaxed text-warning-foreground">
+                      <p className="font-bold mb-1">{language === "fr" ? "Conseils de sécurité" : "Safety Tips"}</p>
+                      <p>{language === "fr" 
+                        ? "Ne payez jamais en avance sans avoir vu l'objet ou le logement. Privilégiez les lieux publics."
+                        : "Never pay in advance without seeing the item or housing. Meet in public places."}
+                      </p>
+                    </div>
+                  </CardContent>
+                </Card>
               </div>
             </div>
-
-            {/* Badges */}
-            <div className="flex flex-wrap gap-2">
-              {sellerVerified ? (
-                <Badge className="badge-verified border gap-1">
-                  <ShieldCheck className="size-3.5" />
-                  {language === "fr" ? "Vendeur vérifié" : "Verified seller"}
-                </Badge>
-              ) : null}
-              <BoostBadge boostLevel={listing.boost_level} boostExpiresAt={listing.boost_expires_at} language={language} />
-              {listing.availability_status !== "available" ? (
-                <Badge className="badge-sold border">
-                  {listing.availability_status === "sold" ? (language === "fr" ? "Vendu" : "Sold") : (language === "fr" ? "Loué" : "Rented")}
-                </Badge>
-              ) : null}
-              {listing.is_housing ? (
-                <Badge variant="outline" className="gap-1"><Home className="size-3" />{language === "fr" ? "Logement" : "Housing"}</Badge>
-              ) : null}
-              {listing.caf_eligible ? <Badge variant="secondary">CAF</Badge> : null}
-              {listing.visale_accepted ? <Badge variant="secondary">Visale</Badge> : null}
-              {listing.domicile_provided ? <Badge variant="secondary">{language === "fr" ? "Domiciliation" : "Domicile"}</Badge> : null}
-              {listing.condition ? <Badge variant="outline">{listing.condition}</Badge> : null}
-              {listing.view_count ? (
-                <Badge variant="outline" className="gap-1 text-muted-foreground">
-                  <Eye className="size-3" /> {listing.view_count} {language === "fr" ? "vues" : "views"}
-                </Badge>
-              ) : null}
-            </div>
-
-            {/* Description */}
-            <div className="rounded-2xl border border-border bg-secondary/20 p-5">
-              <p className="whitespace-pre-wrap text-sm leading-relaxed">{description}</p>
-            </div>
-
-            {/* Housing details */}
-            {listing.is_housing && listing.minimum_stay_months ? (
-              <div className="rounded-xl border border-border bg-secondary/10 p-4 text-sm">
-                <span className="font-medium">{language === "fr" ? "Séjour minimum" : "Minimum stay"}:</span>{" "}
-                {listing.minimum_stay_months} {language === "fr" ? "mois" : "months"}
-              </div>
-            ) : null}
-
-            {/* Action buttons */}
-            {userId && !isOwner && isAvailable ? (
-              <div className="grid gap-3 sm:grid-cols-3">
-                <Button className="gap-2 bg-brand-gradient text-brand-foreground" onClick={() => { document.getElementById("detail-message-input")?.focus(); }}>
-                  <MessageCircle className="size-4" />
-                  {language === "fr" ? "Contacter" : "Contact seller"}
-                </Button>
-                <Button variant="outline" className="gap-2" onClick={() => setShowOffer(true)}>
-                  <Zap className="size-4" />
-                  {language === "fr" ? "Faire une offre" : "Make offer"}
-                </Button>
-                <Button variant="outline" className="gap-2" onClick={onToggleFavorite}>
-                  <Heart className={`size-4 ${isFavorite ? "fill-current text-destructive" : ""}`} />
-                  {isFavorite ? (language === "fr" ? "Retiré" : "Saved") : (language === "fr" ? "Sauvegarder" : "Save")}
-                </Button>
-              </div>
-            ) : null}
 
             {/* Message form */}
             {userId && !isOwner && isAvailable ? (

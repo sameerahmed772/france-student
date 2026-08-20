@@ -49,8 +49,6 @@ export function getCanonicalUrl(path: string): string {
   const cleanPath = p === "/" ? "" : p;
   
   return `${base}${cleanPath}`;
-  
-  return `${base}${cleanPath}`;
 }
 
 export function absoluteUrl(path = "/"): string {
