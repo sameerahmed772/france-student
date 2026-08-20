@@ -47,7 +47,8 @@ export function getCanonicalUrl(path: string): string {
   // Ensure we use the primary domain for canonicals
   const base = "https://francestudentguide.com";
   const p = path.startsWith("/") ? path : `/${path}`;
-  return `${base}${p}`;
+  const cleanPath = p === "/" ? "" : p;
+  return `${base}${cleanPath}`;
 }
 
 export function absoluteUrl(path = "/"): string {
