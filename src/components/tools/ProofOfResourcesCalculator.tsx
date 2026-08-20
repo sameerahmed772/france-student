@@ -289,7 +289,10 @@ Disclaimer: This calculator is for estimation purposes. The final decision rests
           Proof of resources calculator
         </CardTitle>
         <CardDescription>
-          Calculate the total amount you need to show in your bank account for your visa application.
+          '''Do not make any visual modifications. The phrases I write are commands to understand what I want, not to be written down. Understand their content well, then execute what is required.'''
+                                        
+                                            
+                                            Save my Proof of Resources Calculator scenarios and results in a local history so I can revisit them later.
         </CardDescription>
       </CardHeader>
       <CardContent className="grid gap-8 lg:grid-cols-2">
