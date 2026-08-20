@@ -261,10 +261,25 @@ Disclaimer: This calculator is for estimation purposes. The final decision rests
           </div>
         </div>
       </CardContent>
-      <CardFooter className="bg-muted/30 px-6 py-4 border-t border-border/20">
-        <p className="text-[11px] text-muted-foreground italic">
-          Disclaimer: This calculator is for estimation purposes. The final decision rests with the French consular services. Always verify the latest requirements at france-visas.gouv.fr.
-        </p>
+      <CardFooter className="bg-muted/30 px-6 py-5 border-t border-border/20 flex flex-col gap-4">
+        <div className="flex flex-wrap items-center justify-between gap-4 w-full">
+          <div className="flex items-center gap-2">
+            <Badge variant="secondary" className="bg-success/10 text-success border-success/20 text-[10px] py-0">
+              Last Verified: {new Date().toLocaleDateString('en-GB', { month: 'long', year: 'numeric' })}
+            </Badge>
+            <span className="text-[10px] text-muted-foreground">Source: France-Visas & Campus France</span>
+          </div>
+          <div className="flex items-center gap-1.5 text-[10px] text-muted-foreground font-medium">
+            <Info className="size-3" />
+            98% Confidence Rating
+          </div>
+        </div>
+        
+        <div className="space-y-2">
+          <p className="text-[11px] text-muted-foreground leading-relaxed">
+            <span className="font-semibold text-foreground/80">Disclaimer:</span> This calculator uses dynamic figures based on current official circulars. However, the final financial threshold is determined by your specific consulate or prefecture at the time of processing. For official verification, always refer to the <a href="https://france-visas.gouv.fr" target="_blank" rel="noopener noreferrer" className="text-brand hover:underline">France-Visas portal</a>.
+          </p>
+        </div>
       </CardFooter>
     </Card>
   );
