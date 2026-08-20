@@ -23,9 +23,10 @@ import {
   MessageSquare,
   Zap,
   Paperclip,
-  Download,
-  ExternalLink,
-} from "lucide-react";
+   Download,
+   ExternalLink,
+   Sparkles,
+ } from "lucide-react";
 import { format } from "date-fns";
 import { toast } from "sonner";
 import { useServerFn } from "@tanstack/react-start";
@@ -51,6 +52,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { listAdminRequests, updateAdminRequest, listAdmins, getRequestTimeline } from "@/lib/admin-requests.functions";
+import { analyzeSupportRequest } from "@/lib/support-ai.functions";
 import { supabase } from "@/integrations/supabase/client";
 import { ADMIN_REPLY_TEMPLATES, getMailtoLink } from "@/lib/email-templates";
 
@@ -160,12 +162,15 @@ export function SupportInbox() {
 
   const [admins, setAdmins] = useState<{ id: string; email: string | null; full_name: string | null }[]>([]);
   const [timeline, setTimeline] = useState<{ id: string; description: string; created_at: string; actor_id: string }[]>([]);
-  const [loadingTimeline, setLoadingTimeline] = useState(false);
-
-  const fetchRequests = useServerFn(listAdminRequests);
-  const updateRequest = useServerFn(updateAdminRequest);
-  const fetchAdmins = useServerFn(listAdmins);
-  const fetchTimeline = useServerFn(getRequestTimeline);
+   const [loadingTimeline, setLoadingTimeline] = useState(false);
+   const [isAnalyzing, setIsAnalyzing] = useState(false);
+   const [aiSuggestion, setAiSuggestion] = useState<{ tags: string[]; reply: string } | null>(null);
+ 
+   const fetchRequests = useServerFn(listAdminRequests);
+   const updateRequest = useServerFn(updateAdminRequest);
+   const fetchAdmins = useServerFn(listAdmins);
+   const fetchTimeline = useServerFn(getRequestTimeline);
+   const analyzeRequest = useServerFn(analyzeSupportRequest);
 
   useEffect(() => {
     const loadAdmins = async () => {
@@ -199,7 +204,41 @@ export function SupportInbox() {
       }
     };
     loadTimeline();
-  }, [selectedId, fetchTimeline]);
+   }, [selectedId, fetchTimeline]);
+ 
+   const handleAIAnalyze = async () => {
+     if (!selectedRequest) return;
+     setIsAnalyzing(true);
+     try {
+       const { data: session } = await supabase.auth.getSession();
+       if (!session.session) return;
+ 
+       const result = await analyzeRequest({
+         data: {
+           requestId: selectedRequest.id,
+           message: selectedRequest.message,
+           accessToken: session.session.access_token,
+         },
+       });
+ 
+       setAiSuggestion({ tags: result.tags, reply: result.suggestedReply });
+       
+       // Auto-apply tags if none exist
+       if (selectedRequest.tags.length === 0 && result.tags.length > 0) {
+         await handleUpdate({ tags: result.tags });
+       }
+ 
+       toast.success("AI Analysis complete");
+     } catch (e) {
+       toast.error("AI Analysis failed");
+     } finally {
+       setIsAnalyzing(false);
+     }
+   };
+ 
+   useEffect(() => {
+     setAiSuggestion(null);
+   }, [selectedId]);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -639,14 +678,73 @@ export function SupportInbox() {
                         <Trash2 className="mr-2 size-3 text-slate-500" />
                         Close Case
                       </Button>
-                    </div>
-                  </div>
-
-                  <div className="space-y-3">
-                    <h3 className="flex items-center gap-2 font-medium">
-                      <MessageSquare className="size-4 text-brand" />
-                      Reply Templates
-                    </h3>
+                     </div>
+                   </div>
+ 
+                   <div className="space-y-3">
+                     <div className="flex items-center justify-between">
+                       <h3 className="flex items-center gap-2 font-medium">
+                         <Sparkles className="size-4 text-brand" />
+                         AI Assistant
+                       </h3>
+                       <Button 
+                         variant="ghost" 
+                         size="sm" 
+                         className="h-7 text-[10px]" 
+                         onClick={handleAIAnalyze}
+                         disabled={isAnalyzing}
+                       >
+                         {isAnalyzing ? <Loader2 className="mr-1 size-3 animate-spin" /> : <Sparkles className="mr-1 size-3" />}
+                         Analyze Inquiry
+                       </Button>
+                     </div>
+ 
+                     {aiSuggestion && (
+                       <div className="rounded-xl border border-brand/20 bg-brand/5 p-4 space-y-4">
+                         <div className="space-y-2">
+                           <p className="text-[10px] font-bold uppercase tracking-wider text-brand">Suggested Tags</p>
+                           <div className="flex flex-wrap gap-1">
+                             {aiSuggestion.tags.map(tag => (
+                               <Badge key={tag} variant="outline" className="bg-background text-brand border-brand/20">
+                                 {tag}
+                               </Badge>
+                             ))}
+                           </div>
+                         </div>
+                         <div className="space-y-2">
+                           <p className="text-[10px] font-bold uppercase tracking-wider text-brand">Suggested Reply Draft</p>
+                           <div className="rounded-lg bg-background p-3 text-xs leading-relaxed text-foreground/80 border border-border">
+                             {aiSuggestion.reply}
+                           </div>
+                           <Button 
+                             variant="outline" 
+                             size="sm" 
+                             className="w-full text-[10px]"
+                             asChild
+                           >
+                             <a
+                               href={getMailtoLink(selectedRequest.email, {
+                                 subject: `Re: ${selectedRequest.topic || 'Your inquiry'}`,
+                                 body: aiSuggestion.reply
+                               }, {
+                                 name: selectedRequest.full_name,
+                                 topic: selectedRequest.topic || "your inquiry",
+                               })}
+                               onClick={() => handleUpdate({ status: "answered" })}
+                             >
+                               Use this draft
+                             </a>
+                           </Button>
+                         </div>
+                       </div>
+                     )}
+                   </div>
+ 
+                   <div className="space-y-3">
+                     <h3 className="flex items-center gap-2 font-medium">
+                       <MessageSquare className="size-4 text-brand" />
+                       Reply Templates
+                     </h3>
                     <div className="flex flex-col gap-2">
                       {Object.entries(ADMIN_REPLY_TEMPLATES).map(([key, template]) => (
                         <Button
