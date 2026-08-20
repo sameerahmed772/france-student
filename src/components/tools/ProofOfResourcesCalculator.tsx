@@ -48,6 +48,54 @@ export function ProofOfResourcesCalculator() {
     toast.success("Summary copied to clipboard");
   };
 
+  const handleShare = async () => {
+    const text = `Financial Proof Estimate: ${euro(totalRequired)} required for ${months} months (${visaType}). Monthly base: ${euro(monthlyRequirement)}. Calculated via France Student Hub.`;
+    const shareUrl = window.location.href;
+    
+    if (navigator.share) {
+      try {
+        await navigator.share({
+          title: 'Proof of Resources Estimate',
+          text: text,
+          url: shareUrl,
+        });
+      } catch (err) {
+        handleCopy();
+      }
+    } else {
+      handleCopy();
+    }
+  };
+
+  const handleDownload = () => {
+    const summary = `
+FRANCE STUDENT HUB
+Proof of Resources Calculation Summary
+--------------------------------------
+Date: ${new Date().toLocaleDateString()}
+Visa Type: ${VISA_TYPES.find(v => v.id === visaType)?.label}
+Duration: ${months} months
+Monthly Requirement: ${euro(hasAccommodation ? monthlyRequirement / 2 : monthlyRequirement)}
+Free Accommodation: ${hasAccommodation ? 'Yes' : 'No'}
+Scholarship/Grants: ${euro(scholarshipAmount)}
+
+TOTAL ESTIMATED PROOF REQUIRED: ${euro(totalRequired)}
+--------------------------------------
+Disclaimer: This calculator is for estimation purposes. The final decision rests with the French consular services. Always verify the latest requirements at france-visas.gouv.fr.
+    `.trim();
+
+    const blob = new Blob([summary], { type: 'text/plain' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `proof-of-resources-summary.txt`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+    toast.success("Summary downloaded");
+  };
+
   return (
     <Card className="rounded-[2rem] overflow-hidden border-border bg-card shadow-card animate-enter" id="resources-calculator">
       <CardHeader>
@@ -161,11 +209,11 @@ export function ProofOfResourcesCalculator() {
           </div>
 
           <div className="mt-8 flex gap-2">
-            <Button className="flex-1 bg-brand-gradient text-brand-foreground" onClick={handleCopy}>
+            <Button className="flex-1 bg-brand-gradient text-brand-foreground" onClick={handleShare}>
               <Share2 className="mr-2 size-4" />
-              Copy summary
+              Share summary
             </Button>
-            <Button variant="outline" size="icon" onClick={() => window.print()}>
+            <Button variant="outline" size="icon" onClick={handleDownload} title="Download Summary">
               <Download className="size-4" />
             </Button>
           </div>
