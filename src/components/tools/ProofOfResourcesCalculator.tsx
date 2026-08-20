@@ -1,4 +1,4 @@
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import { Calculator, CheckCircle2, Info, AlertTriangle, FileText, Download, Share2 } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
@@ -52,10 +52,54 @@ export function ProofOfResourcesCalculator() {
   const { figures } = useSiteFigures();
   const monthlyRequirement = figureNumber(figures, "visa.proof_of_resources_monthly", 877.5);
   
+  const STORAGE_KEY = "fsh.resources.v1";
+  const SCENARIOS_KEY = "fsh.resources.scenarios.v1";
+
   const [visaType, setVisaType] = useState(VISA_TYPES[0]!.id);
   const [customMonths, setCustomMonths] = useState(10);
   const [hasAccommodation, setHasAccommodation] = useState(false);
   const [scholarshipAmount, setScholarshipAmount] = useState(0);
+  const [savedScenarios, setSavedScenarios] = useState<{ id: string, name: string, total: number, date: string }[]>([]);
+
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        setVisaType(parsed.visaType);
+        setCustomMonths(parsed.customMonths);
+        setHasAccommodation(parsed.hasAccommodation);
+        setScholarshipAmount(parsed.scholarshipAmount);
+      }
+      const scenarios = localStorage.getItem(SCENARIOS_KEY);
+      if (scenarios) setSavedScenarios(JSON.parse(scenarios));
+    } catch (e) { console.error(e); }
+  }, []);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ visaType, customMonths, hasAccommodation, scholarshipAmount }));
+    } catch (e) { console.error(e); }
+  }, [visaType, customMonths, hasAccommodation, scholarshipAmount]);
+
+  const saveCurrentScenario = () => {
+    const newScenario = {
+      id: Math.random().toString(36).substr(2, 9),
+      name: `${VISA_TYPES.find(v => v.id === visaType)?.label} (${months}m)`,
+      total: totalRequired,
+      date: new Date().toLocaleDateString()
+    };
+    const updated = [newScenario, ...savedScenarios].slice(0, 5);
+    setSavedScenarios(updated);
+    localStorage.setItem(SCENARIOS_KEY, JSON.stringify(updated));
+    toast.success("Scenario saved for comparison");
+  };
+
+  const deleteScenario = (id: string) => {
+    const updated = savedScenarios.filter(s => s.id !== id);
+    setSavedScenarios(updated);
+    localStorage.setItem(SCENARIOS_KEY, JSON.stringify(updated));
+  };
 
   const months = useMemo(() => {
     if (visaType === "custom") return customMonths;
@@ -255,10 +299,35 @@ Disclaimer: This calculator is for estimation purposes. The final decision rests
               <Share2 className="mr-2 size-4" />
               Share summary
             </Button>
+            <Button variant="outline" size="icon" onClick={saveCurrentScenario} title="Save Scenario">
+              <CheckCircle2 className="size-4" />
+            </Button>
             <Button variant="outline" size="icon" onClick={handleDownload} title="Download Summary">
               <Download className="size-4" />
             </Button>
           </div>
+
+          {savedScenarios.length > 0 && (
+            <div className="mt-8 space-y-3">
+              <h4 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Saved Scenarios</h4>
+              <div className="space-y-2">
+                {savedScenarios.map((s) => (
+                  <div key={s.id} className="flex items-center justify-between p-2 rounded-lg bg-secondary/40 border border-border/50 text-[11px]">
+                    <div>
+                      <p className="font-medium">{s.name}</p>
+                      <p className="text-muted-foreground">{s.date}</p>
+                    </div>
+                    <div className="flex items-center gap-3">
+                      <span className="font-bold text-brand">{euro(s.total)}</span>
+                      <button onClick={() => deleteScenario(s.id)} className="text-muted-foreground hover:text-destructive transition-colors">
+                        <AlertTriangle className="size-3" />
+                      </button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
       </CardContent>
       <CardFooter className="bg-muted/30 px-6 py-5 border-t border-border/20 flex flex-col gap-4">
