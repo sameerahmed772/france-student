@@ -292,7 +292,7 @@ Disclaimer: This calculator is for estimation purposes. The final decision rests
           '''Do not make any visual modifications. The phrases I write are commands to understand what I want, not to be written down. Understand their content well, then execute what is required.'''
                                         
                                             
-                                            Implement a ticket workflow with clear statuses (New, In Progress, Waiting on Student, Resolved) and required next-step prompts for each stage.
+                                            Add bulk triage actions to the support inbox so I can apply templates, set statuses, and assign agents to multiple messages at once.
         </CardDescription>
       </CardHeader>
       <CardContent className="grid gap-8 lg:grid-cols-2">
