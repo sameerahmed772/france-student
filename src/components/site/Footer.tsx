@@ -55,7 +55,7 @@ export function NewsletterForm({ compact = false }: { compact?: boolean }) {
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           placeholder="you@university.edu"
-          className="flex h-11 w-full rounded-xl border border-input bg-card px-3.5 py-1 text-base text-foreground shadow-sm placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring md:text-sm"
+          className="flex h-11 w-full rounded-xl border border-input bg-background px-3.5 py-1 text-base text-foreground shadow-sm placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring md:text-sm"
         />
         <Button type="submit" className="bg-brand-gradient text-brand-foreground">
           <Mail className="size-4" aria-hidden="true" />
