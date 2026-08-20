@@ -584,7 +584,7 @@ export const CATEGORY_PAGES: Record<string, CategoryPageData> = {
       },
       {
         q: "Is public university cheaper than a private school?",
-        a: "Generally, yes. Public university tuition for non-EU students is set by the state (e.g., €2,770/year for Licence, €3,770/year for Master's), while private schools (écoles de commerce, etc.) can range from €10,000 to €25,000+. However, living costs are your biggest expense. A cheaper tuition in Paris may still be more expensive overall than a private school in a smaller city.",
+        a: "Generally, yes. Public university tuition for non-EU students is set by the state (e.g., €2,770/year for Licence, €3,770/year for Master's), while private schools (écoles de commerce, etc.) can range from €10,000 to €25,000+. However, living costs are your biggest expense. You must prove at least €{{visa.proof_of_resources_monthly}} monthly (€{{visa.proof_of_resources_annual}} per year) to obtain a student visa.",
       },
       {
         q: "What is the difference between a university and a 'grande école'?",
@@ -1461,7 +1461,7 @@ export const CATEGORY_PAGES: Record<string, CategoryPageData> = {
       },
       {
         q: "What is the CVEC and what does it pay for?",
-        a: "The 'Contribution de Vie Étudiante et de Campus' (CVEC), costing €100-€105/year, is a mandatory contribution that funds CROUS social, health, cultural, and sports services for students. You must pay it online before you can complete your university enrolment each year. Scholarship students are exempt but must still get an exemption certificate online.",
+        a: "The 'Contribution de Vie Étudiante et de Campus' (CVEC), costing €{{visa.cvec_eur}}/year, is a mandatory contribution that funds CROUS social, health, cultural, and sports services for students. You must pay it online before you can complete your university enrolment each year. Scholarship students are exempt but must still get an exemption certificate online.",
       },
     ],
   },
@@ -1520,7 +1520,7 @@ export const CATEGORY_PAGES: Record<string, CategoryPageData> = {
     faqs: [
       {
         q: "Is healthcare free for students?",
-        a: "It's not entirely free, but the cost is low. Registration with social security is free for students. It then reimburses about 70% of most standard medical costs (like a doctor's visit). A 'mutuelle' (top-up insurance), which costs €10-€30/month, covers most of the remaining 30%.",
+        a: "It's not entirely free, but the cost is low. Registration with social security is free for students. It then reimburses about 70% of most standard medical costs (like a doctor's visit). A 'mutuelle' (top-up insurance) covers most of the remaining 30%.",
       },
       {
         q: "What if my Carte Vitale is delayed?",
