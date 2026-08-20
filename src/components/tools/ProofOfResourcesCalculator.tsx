@@ -394,6 +394,9 @@ Disclaimer: This calculator is for estimation purposes. The final decision rests
             <Button variant="outline" size="icon" onClick={saveCurrentScenario} title="Save Scenario">
               <CheckCircle2 className="size-4" />
             </Button>
+            <Button variant="outline" size="icon" onClick={handleExportPDF} title="Export PDF">
+              <FileDown className="size-4" />
+            </Button>
             <Button variant="outline" size="icon" onClick={handleDownload} title="Download Summary">
               <Download className="size-4" />
             </Button>
