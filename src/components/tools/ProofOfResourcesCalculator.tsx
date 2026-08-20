@@ -1,5 +1,5 @@
 import { useState, useMemo, useEffect } from "react";
-import { Calculator, CheckCircle2, Info, AlertTriangle, FileText, Download, Share2, FileDown } from "lucide-react";
+import { Calculator, CheckCircle2, Info, AlertTriangle, FileText, Download, Share2, FileDown, QrCode } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -11,6 +11,7 @@ import { figureNumber, useSiteFigures } from "@/lib/site-settings";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
 import { jsPDF } from "jspdf";
+import QRCode from "qrcode";
 
 const VISA_TYPES = [
   { id: "vls-ts", label: "VLS-TS (Long-stay Student)", months: 12, description: "Standard one-year student visa." },
