@@ -48,10 +48,7 @@ export function getCanonicalUrl(path: string): string {
   const p = path.startsWith("/") ? path : `/${path}`;
   const cleanPath = p === "/" ? "" : p;
   
-  // Simple environment check for testing
-  if (typeof window !== 'undefined' && (window.location.hostname.includes('localhost') || window.location.hostname.includes('lovable'))) {
-    return `${window.location.origin}${cleanPath}`;
-  }
+  return `${base}${cleanPath}`;
   
   return `${base}${cleanPath}`;
 }
