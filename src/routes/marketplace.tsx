@@ -482,7 +482,7 @@ function Page() {
               onChange={setFilters}
               language={language}
               listingType={listingType}
-              onSaveSearch={user ? saveSearch : undefined}
+              onSaveSearch={user ? saveSearch : undefined as any}
             />
 
             {/* Center: Search + Grid */}
@@ -503,7 +503,7 @@ function Page() {
                     onChange={setFilters}
                     language={language}
                     listingType={listingType}
-                    onSaveSearch={user ? saveSearch : undefined}
+                    onSaveSearch={user ? saveSearch : undefined as any}
                   />
                 </div>
               </div>
