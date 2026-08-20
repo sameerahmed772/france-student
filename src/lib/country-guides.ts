@@ -118,55 +118,64 @@ export const COUNTRY_PROFILES: Record<string, Profile> = {
   },
   india: {
     route: "eef",
-    spaces:
-      "Campus France India — New Delhi, Mumbai, Bengaluru, Chennai, Kolkata, Hyderabad, Pune, Ahmedabad, Puducherry",
+    spaces: "Campus France India — New Delhi, Mumbai, Bengaluru, Chennai, Kolkata, Hyderabad, Pune, Ahmedabad, Puducherry, Chandigarh, Jaipur",
     calendar:
-      "The EEF platform opens in October. While the general deadline for public universities is typically in spring (March-April), most top business and engineering schools use rolling admissions from November to April. Applying early significantly increases your chances.",
+      "The EEF campaign opens in October. The national deadline for 'Mon Master' (public universities) is typically in March. However, private Business and Engineering schools (Grandes Écoles) often operate on rolling admissions from October to June. It is critical to complete the Campus France 'Pre-Consular' process at least 4-6 weeks before your intended visa appointment.",
     diploma:
-      "Three-year Indian bachelor's is accepted for many master's programmes; some universities ask for a 4-year degree or a bridging year.",
+      "A 3-year Bachelor's degree is generally accepted for Master's programs, though some high-ranking public universities or specific 'Grandes Écoles' may prefer a 4-year degree (B.Tech/B.E.). Provisional certificates are accepted for final-year students.",
     languageNote:
-      "English-taught master's programmes are the most common route; an IELTS score of 6.5 or TOEFL 90 is the standard requirement. French proficiency is not mandatory but highly recommended for internships.",
+      "IELTS (6.5+) or TOEFL (90+) is required for English-taught programs. For French-taught tracks, DELF/DALF B2 is the standard. Several schools now offer internal English tests or waivers based on medium of instruction (MOI) certificates.",
     documents:
-      "Prepare consolidated marksheets, your degree certificate, a strong Statement of Purpose (SOP), Letters of Recommendation (LORs), and your passport. A WES-style evaluation may be requested by some institutions.",
+      "Consolidated marksheets, Degree/Provisional Certificate, Passport (valid for 15+ months), SOP, and LORs. The 'Campus France NOC' is generated after your interview and is mandatory for the visa application.",
     funding:
-      "Financial proof of approx. €{{visa.proof_of_resources_annual}}/year is required. An education loan sanction letter is the strongest proof, followed by a Fixed Deposit or parental bank statements with a clear sponsorship letter.",
+      "Proof of €{{visa.proof_of_resources_annual}} annual resources. Strongest evidence: Education Loan sanction letter. Other options: Fixed Deposits, liquid funds in parent's/sponsor's account (6 months history), or an Income Tax Return (ITR) of the sponsor.",
     visaNote:
-      "The VLS-TS visa is filed at a VFS Global centre after receiving the No-Objection Certificate (NOC) from Campus France. Ensure all documents are consistent with your Campus France file. The process for exchange students and those in 'classes préparatoires' may follow different rules.",
+      "Submit your VLS-TS application at VFS Global. The 'Pre-Consular' interview at Campus France must be completed first. Ensure your VFS checklist matches the latest guidelines on France-Visas.gouv.fr.",
     arrival:
-      "Direct flights to CDG from Delhi, Mumbai and Bengaluru; book CROUS or private housing before departure.",
+      "Direct flights to CDG/ORY. Students should apply for their 'Social Security' number and 'CAF' immediately. Indian student associations (like Yuvashakti) are active in major French cities.",
     mistakes: [
-      "Applying to M1 outside Mon Master deadlines",
-      "Education loan letter without disbursement schedule",
-      "Ignoring the mandatory Campus France interview slot",
+      "Missing the 'Mon Master' deadline while waiting for Campus France updates",
+      "Loan letters without clear 'disbursement to university' clauses",
+      "Not accounting for the 2-week processing time for the Campus France NOC",
+      "Name discrepancies between Aadhaar, Passport, and Degree certificates",
     ],
     scholarships: [
       EIFFEL,
       {
-        name: "Charpak Scholarship (Master's / Research Internship / Exchange)",
-        who: "Indian nationals studying in India",
+        name: "Charpak Scholarship (Master's / Research / Exchange)",
+        who: "Indian students for various levels of study in France",
         url: "https://www.inde.campusfrance.org/charpak-scholarship-programme",
+      },
+      {
+        name: "Franco-Indian Education Trust Scholarships",
+        who: "Indian students for Master's and specialized training",
+        url: "https://www.francoindianeducationsupport.org",
       },
       ERASMUS,
     ],
   },
   nigeria: {
     route: "eef",
-    spaces: "Campus France Nigeria — Abuja and Lagos",
+    spaces: "Campus France Nigeria — Abuja, Lagos, and Port Harcourt",
     calendar:
-      "Begin your EEF application in October for the following academic year. The legalisation of documents by the Ministry of Education and Foreign Affairs can take 6–10 weeks alone, making it a critical first step. The entire process, from application to visa, can take up to a year.",
-    diploma: "WAEC/NECO plus a university degree with NYSC certificate where applicable.",
-    languageNote: "English-taught masters are the main route; French programmes require a DELF B2.",
+      "The EEF campaign begins in October. Deadlines for public universities are strictly March/April. Due to significant delays in degree legalization at the Ministry of Education and Ministry of Foreign Affairs, start your application 12 months in advance.",
+    diploma:
+      "University degree (B.Sc/B.A) with a minimum 2:1 (Upper Second Class) for top programs. The NYSC discharge certificate is often requested as part of the professional background.",
+    languageNote:
+      "Most Nigerian students apply for English-taught programs. IELTS is recommended but some schools accept 'English Language' proficiency letters from Nigerian universities.",
     documents:
-      "Your degree certificate and transcripts must be legalised by both the Ministry of Education and the Ministry of Foreign Affairs. Afterwards, they must be translated by a sworn translator.",
+      "Legalization of academic transcripts and certificates by the Federal Ministry of Education and the Ministry of Foreign Affairs in Abuja is mandatory before the Campus France interview.",
     funding:
-      "Proof of approx. €{{visa.proof_of_resources_annual}}/year is a major checkpoint. Sponsor letters must be perfectly consistent with the sponsor's own bank statements and tax documents to be accepted.",
+      "Proof of €{{visa.proof_of_resources_annual}} annual resources. Consulates strictly scrutinize the 'traceability' of sponsor funds. Self-sponsorship requires substantial personal bank history. Blocked accounts (Studely/Fintiba) are highly effective.",
     visaNote:
-      "The VLS-TS application is submitted at the French consulate in Lagos or Abuja after a successful EEF interview and receiving the attestation. Be prepared for additional document checks and potential delays at the consulate.",
-    arrival: "Plan CDG arrival, then domiciliation and OFII/ANEF validation in the first weeks.",
+      "Consular interview in Abuja or Lagos follows the Campus France interview. High refusal rates are often linked to 'financial capacity' or 'unclear study plans'. The VLS-TS must be validated via ANEF within 3 months of arrival.",
+    arrival:
+      "Usually via Gulf carriers or Air France to CDG. Students should secure temporary housing (AirBnb/Crous) before landing.",
     mistakes: [
-      "Unlegalised transcripts",
-      "Sponsor with no traceable income",
-      "Booking a visa appointment before the EEF attestation",
+      "Waiting until admission to start document legalization in Abuja",
+      "Sponsors with high balances but no clear source of income (business docs needed)",
+      "Inconsistent spelling between WAEC results and International Passport",
+      "Applying for a visa without the Campus France attestation",
     ],
     scholarships: [EIFFEL, EMBASSY("Nigeria"), ERASMUS],
   },
