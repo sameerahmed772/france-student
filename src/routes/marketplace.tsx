@@ -482,7 +482,7 @@ function Page() {
               onChange={setFilters}
               language={language}
               listingType={listingType}
-              onSaveSearch={user ? saveSearch : undefined}
+              onSaveSearch={user ? saveSearch : undefined as any}
             />
 
             {/* Center: Search + Grid */}
@@ -503,7 +503,7 @@ function Page() {
                     onChange={setFilters}
                     language={language}
                     listingType={listingType}
-                    onSaveSearch={user ? saveSearch : undefined}
+                    onSaveSearch={user ? saveSearch : undefined as any}
                   />
                 </div>
               </div>
@@ -513,7 +513,7 @@ function Page() {
                 listings={filtered}
                 language={language}
                 query={query}
-                userId={user?.id}
+                userId={user?.id || ""}
                 favoriteIds={favoriteIds}
                 verifiedSellerIds={verifiedSellerIds}
                 onToggleFavorite={toggleFavorite}
@@ -542,11 +542,11 @@ function Page() {
         <ListingDetail
           listing={detailListing}
           language={language}
-          userId={user?.id}
+          userId={user?.id || ""}
           isFavorite={favoriteIds.includes(detailListing.id)}
           sellerVerified={verifiedSellerIds.has(detailListing.seller_id)}
           onClose={() => setDetailListing(null)}
-          onToggleFavorite={() => toggleFavorite(detailListing.id)}
+          onToggleFavorite={() => { void toggleFavorite(detailListing.id); }}
         />
       ) : null}
 
@@ -555,11 +555,11 @@ function Page() {
         <ListingDetail
           listing={galleryListing}
           language={language}
-          userId={user?.id}
+          userId={user?.id || ""}
           isFavorite={favoriteIds.includes(galleryListing.id)}
           sellerVerified={verifiedSellerIds.has(galleryListing.seller_id)}
           onClose={() => setGalleryListing(null)}
-          onToggleFavorite={() => toggleFavorite(galleryListing.id)}
+          onToggleFavorite={() => { void toggleFavorite(galleryListing.id); }}
         />
       ) : null}
     </>

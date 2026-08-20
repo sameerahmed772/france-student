@@ -86,7 +86,7 @@ export function MarketplaceAdmin() {
 
     if (notesRes.data) {
       const noteMap: Record<string, string> = {};
-      (notesRes.data as AdminNote[]).forEach((n) => {
+      (notesRes.data as any[]).forEach((n: AdminNote) => {
         noteMap[`${n.entity_type}:${n.entity_id}`] = n.note;
       });
       setAdminNotes(noteMap);

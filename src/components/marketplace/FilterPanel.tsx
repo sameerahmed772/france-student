@@ -55,7 +55,7 @@ export function FilterPanel({
   onChange: (filters: FilterState) => void;
   language: MarketplaceLanguage;
   listingType: "all" | "sell" | "housing";
-  onSaveSearch?: () => void;
+  onSaveSearch?: () => void | Promise<void>;
 }) {
   const [open, setOpen] = useState(false);
 
@@ -150,10 +150,12 @@ export function FilterPanel({
           max={MAX_PRICE}
           step={25}
           value={priceValue}
-          onValueChange={([min, max]) => {
+          onValueChange={(values) => {
+            const min = values[0];
+            const max = values[1];
             update({
-              minPrice: min > 0 ? String(min) : "",
-              maxPrice: max < MAX_PRICE ? String(max) : "",
+              minPrice: min !== undefined && min > 0 ? String(min) : "",
+              maxPrice: max !== undefined && max < MAX_PRICE ? String(max) : "",
             });
           }}
           className="py-2"
@@ -161,7 +163,7 @@ export function FilterPanel({
         <div className="flex items-center gap-2 text-xs text-muted-foreground">
           <span>{priceValue[0]} €</span>
           <span className="flex-1 border-t border-dashed border-border" />
-          <span>{priceValue[1] >= MAX_PRICE ? `${MAX_PRICE}+ €` : `${priceValue[1]} €`}</span>
+          <span>{(priceValue[1] ?? 0) >= MAX_PRICE ? `${MAX_PRICE}+ €` : `${priceValue[1]} €`}</span>
         </div>
       </div>
 

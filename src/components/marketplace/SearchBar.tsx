@@ -16,7 +16,7 @@ export function SearchBar({
   resultCount?: number;
 }) {
   const [local, setLocal] = useState(value);
-  const debounceRef = useRef<ReturnType<typeof setTimeout>>();
+  const debounceRef = useRef<ReturnType<typeof setTimeout>>(null as any);
 
   useEffect(() => {
     setLocal(value);

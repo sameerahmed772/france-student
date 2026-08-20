@@ -62,7 +62,7 @@ export const createBoostCheckout = createServerFn({ method: "POST" })
     }
 
     // Initialize Stripe
-    const stripe = new Stripe(stripeSecretKey, { apiVersion: "2025-05-28.basil" });
+    const stripe = new Stripe(stripeSecretKey, { apiVersion: "2026-03-25.dahlia" as any });
 
     // Look up or create Stripe Customer linked to the verified user
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
@@ -93,10 +93,10 @@ export const createBoostCheckout = createServerFn({ method: "POST" })
     } else {
       // Create new Stripe customer linked to the verified session user
       const customer = await stripe.customers.create({
-        email: profile?.email ?? undefined,
-        name: profile?.full_name ?? undefined,
+        email: profile?.email || "",
+        name: profile?.full_name || "",
         metadata: { supabase_user_id: userId },
-      });
+      } as Stripe.CustomerCreateParams);
       stripeCustomerId = customer.id;
     }
 
@@ -174,7 +174,7 @@ export const handleBoostWebhook = createServerFn({ method: "POST" })
       return { ok: false as const, error: "Stripe webhook not configured" };
     }
 
-    const stripe = new Stripe(stripeSecretKey, { apiVersion: "2025-05-28.basil" });
+    const stripe = new Stripe(stripeSecretKey, { apiVersion: "2026-03-25.dahlia" as any });
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
 
     let event: Stripe.Event;
@@ -187,9 +187,9 @@ export const handleBoostWebhook = createServerFn({ method: "POST" })
     if (event.type === "checkout.session.completed") {
       const session = event.data.object as Stripe.Checkout.Session;
       const metadata = session.metadata ?? {};
-      const listingId = metadata.listing_id;
-      const packageKey = metadata.package_key as BoostPackageKey;
-      const boostDays = Number(metadata.boost_days || 0);
+      const listingId = metadata['listing_id'];
+      const packageKey = metadata['package_key'] as BoostPackageKey;
+      const boostDays = Number(metadata['boost_days'] || 0);
 
       if (!listingId || !packageKey || !boostDays) {
         return { ok: false as const, error: "Missing boost metadata" };
