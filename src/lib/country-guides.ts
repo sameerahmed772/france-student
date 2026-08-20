@@ -196,6 +196,8 @@ export const COUNTRY_PROFILES: Record<string, Profile> = {
   },
   cameroon: {
     route: "eef",
+    classification: "Category A",
+    lastVerified: "2024-05-24",
     spaces: "Campus France Cameroun — Yaoundé and Douala",
     calendar:
       "The EEF campaign opens in October and often closes earlier than in other countries, typically by December for Licence 1. The interview stage is known to be highly competitive, so prepare your study project thoroughly and be ready to articulate your motivations.",
@@ -228,6 +230,8 @@ export const COUNTRY_PROFILES: Record<string, Profile> = {
   },
   morocco: {
     route: "eef",
+    classification: "Category A",
+    lastVerified: "2024-05-24",
     spaces: "Campus France Maroc — Casablanca, Rabat, Marrakech, Fès, Tanger, Agadir, Oujda",
     calendar:
       "There are two main application campaigns for the September intake. The primary one runs from November to March. Deadlines are strict, especially for DAP (Licence 1), and appointment slots fill up fast, so plan well in advance.",
@@ -252,6 +256,8 @@ export const COUNTRY_PROFILES: Record<string, Profile> = {
   },
   algeria: {
     route: "eef",
+    classification: "Category A",
+    lastVerified: "2024-05-24",
     spaces: "Campus France Algérie — Alger, Oran, Annaba, Constantine",
     calendar:
       "The application campaign opens very early (October) for the following academic year. Securing a consular appointment slot is often the main challenge; it is advisable to book it as soon as you are eligible, even before receiving your final admission letter.",
@@ -282,6 +288,8 @@ export const COUNTRY_PROFILES: Record<string, Profile> = {
   },
   tunisia: {
     route: "eef",
+    classification: "Category A",
+    lastVerified: "2024-05-24",
     spaces: "Campus France Tunisie — Tunis, Sfax, Sousse",
     calendar:
       "The main application campaign runs from November to March. Be aware that the DAP procedure for first-year university entry (Licence 1) closes much earlier, typically in December, requiring prompt action.",
@@ -304,6 +312,8 @@ export const COUNTRY_PROFILES: Record<string, Profile> = {
   },
   pakistan: {
     route: "eef",
+    classification: "Category A",
+    lastVerified: "2024-05-24",
     spaces: "Campus France Pakistan — Islamabad (with sessions in Lahore and Karachi)",
     calendar:
       "Start your EEF file in October for the following academic year. The mandatory HEC attestation for your degrees can take several weeks or months, so initiate this process immediately to avoid delays.",
@@ -326,6 +336,8 @@ export const COUNTRY_PROFILES: Record<string, Profile> = {
   },
   china: {
     route: "eef",
+    classification: "Category A",
+    lastVerified: "2024-05-24",
     spaces:
       "Campus France Chine — Beijing, Shanghai, Guangzhou, Chengdu, Wuhan, Shenyang, Jinan, Hangzhou, Nanjing, Kunming",
     calendar:
@@ -360,6 +372,8 @@ export const COUNTRY_PROFILES: Record<string, Profile> = {
   },
   vietnam: {
     route: "eef",
+    classification: "Category A",
+    lastVerified: "2024-05-24",
     spaces: "Campus France Vietnam — Hanoi, Ho Chi Minh City, Da Nang",
     calendar:
       "The standard EEF campaign includes an interview. Note that specific francophone programmes like PFIEV and USTH have their own, often earlier, application calendars, so check their specific deadlines.",
@@ -382,6 +396,8 @@ export const COUNTRY_PROFILES: Record<string, Profile> = {
   },
   indonesia: {
     route: "eef",
+    classification: "Category A",
+    lastVerified: "2024-05-24",
     spaces: "Campus France Indonésie — Jakarta, Bandung, Surabaya, Yogyakarta",
     calendar:
       "The process includes the EEF application and an interview. Scholarship applications, especially for LPDP and embassy awards, have much earlier deadlines than university admissions, so prioritize these.",
@@ -412,6 +428,8 @@ export const COUNTRY_PROFILES: Record<string, Profile> = {
   },
   brazil: {
     route: "eef",
+    classification: "Category A",
+    lastVerified: "2024-05-24",
     spaces: "Campus France Brésil — São Paulo, Rio de Janeiro, Brasília, Belo Horizonte, Curitiba",
     calendar:
       "Follow the EEF calendar and individual institution deadlines. Double-degree agreements like BRAFITEC have their own specific calendars set by the partner universities, often requiring earlier applications.",
@@ -443,6 +461,8 @@ export const COUNTRY_PROFILES: Record<string, Profile> = {
   },
   mexico: {
     route: "eef",
+    classification: "Category A",
+    lastVerified: "2024-05-24",
     spaces: "Campus France Mexique — Mexico City, Guadalajara, Monterrey, Puebla",
     calendar:
       "Follow the main EEF campaign for general applications. Note that specific exchange and double-degree programmes like MEXFITEC often require you to start the process a full year in advance due to their specific timelines.",
@@ -473,6 +493,8 @@ export const COUNTRY_PROFILES: Record<string, Profile> = {
   },
   usa: {
     route: "eef",
+    classification: "Category A",
+    lastVerified: "2024-05-24",
     spaces: "Campus France USA — Washington D.C. (online processing)",
     calendar:
       "The 'Études en France' (EEF) procedure is mandatory for all students (citizens or residents) applying for a VLS-TS for more than 90 days. For direct applications (outside the EEF portal), you must still complete the 'Pre-consular' EEF procedure after admission. The fee is typically $250.",
@@ -510,6 +532,8 @@ export const COUNTRY_PROFILES: Record<string, Profile> = {
   },
   canada: {
     route: "direct",
+    classification: "Category D",
+    lastVerified: "2024-05-24",
     spaces: "Campus France Canada — Ottawa, Montreal, Toronto, Vancouver (Guidance and Orientation)",
     calendar:
       "Direct application to universities. For Licence 1 in a public university, use the DAP (Demande d'Admission Préalable) procedure via the French Embassy. For Master's, use the 'Mon Master' platform or apply directly to the school.",
@@ -542,6 +566,8 @@ export const COUNTRY_PROFILES: Record<string, Profile> = {
   },
   uk: {
     route: "direct",
+    classification: "Category C",
+    lastVerified: "2024-05-24",
     spaces:
       "No Études en France procedure — apply directly; post-Brexit the UK is a third country.",
     calendar:
@@ -574,6 +600,8 @@ export const COUNTRY_PROFILES: Record<string, Profile> = {
   },
   ireland: {
     route: "eu",
+    classification: "Category D",
+    lastVerified: "2024-05-24",
     spaces: "EU route — no visa and no Études en France file; apply straight to the institution.",
     calendar:
       "Follow the national 'Parcoursup' (for Licence, Jan-March) and 'Mon Master' (for M1, Feb-April) calendars for public universities, or the individual school's deadlines for private institutions, which can vary widely.",
