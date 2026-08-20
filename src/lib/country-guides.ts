@@ -805,7 +805,7 @@ function generateProfile(country: Country): Profile {
       documents:
         "Valid national ID or passport, diplomas and transcripts, your European Health Insurance Card (EHIC), and a translation only when explicitly requested by the institution.",
       funding:
-        "No financial proof is required for entry. However, you must still budget for living costs (roughly €{{visa.proof_of_resources_monthly}}/month). You are eligible to apply for CAF housing aid once you have a lease and a French bank account.",
+        "No financial proof is required for entry. However, you must still budget for living costs (roughly €{{visa.proof_of_resources_monthly}} monthly). You are eligible to apply for CAF housing aid once you have a lease and a French bank account.",
       visaNote:
         "Free movement: no visa, no residence permit, no ANEF validation. Register with your school only.",
       arrival: `Direct travel from ${name} is common. Upon arrival, prioritize opening a French bank account and requesting your Carte Vitale (or registering for French social security) in the first few weeks.`,
@@ -839,7 +839,7 @@ function generateProfile(country: Country): Profile {
       " — DELF/TCF B2 is typically required for French-taught programmes. For English-taught masters, an IELTS score of 6.5 or TOEFL 90 is usually sufficient.",
     documents: `Passport, diplomas and transcripts with sworn French or English translations, birth certificate, and legalisation or apostille as required for documents issued in ${name}.`,
     funding:
-      "Proof of roughly €{{visa.proof_of_resources_annual}}/year (€{{visa.proof_of_resources_monthly}}/month) is required for your visa application. This can be demonstrated through personal or sponsor bank statements (covering the last 3-6 months), an official scholarship letter, or a blocked bank account.",
+      "Proof of roughly €{{visa.proof_of_resources_annual}} annual resources (€{{visa.proof_of_resources_monthly}} monthly) is required for your visa application. This can be demonstrated through personal or sponsor bank statements (covering the last 3-6 months), an official scholarship letter, or a blocked bank account.",
     visaNote: eef
       ? "VLS-TS étudiant filed after the EEF attestation; validate it on ANEF within 3 months of arrival."
       : "VLS-TS étudiant filed on France-Visas and at the consulate or its outsourcing partner; validate on ANEF within 3 months of arrival.",
@@ -938,7 +938,7 @@ export function getCountryGuide(country: Country): GuideSection[] {
       bullets: [
         isEu
           ? "No specific resource threshold is required for entry as an EU/EEA/Swiss national, but budget realistically for rent, which is typically the largest cost."
-          : "The reference figure is about €{{visa.proof_of_resources_monthly}}/month for the visa file.",
+          : "The reference figure is about €{{visa.proof_of_resources_monthly}} monthly for the visa file.",
         "A guarantor file is usually needed for private housing, even when the visa file is complete.",
         "Scholarship award letters strengthen both the admission and the visa file.",
       ],
