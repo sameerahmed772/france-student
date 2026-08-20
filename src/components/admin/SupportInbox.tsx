@@ -763,6 +763,28 @@ export function SupportInbox() {
                     </CardContent>
                   </Card>
 
+                  {selectedRequest.sla_deadline && (
+                    <div className={`rounded-2xl border p-4 ${new Date(selectedRequest.sla_deadline) < new Date() && selectedRequest.status !== "closed" ? "bg-red-50 border-red-200 text-red-900" : "bg-brand/5 border-brand/20 text-brand-dark"}`}>
+                      <div className="flex items-center justify-between mb-2">
+                        <span className="text-[10px] font-bold uppercase tracking-wider">SLA Status</span>
+                        {selectedRequest.is_escalated && (
+                          <Badge variant="destructive" className="h-5">Escalated</Badge>
+                        )}
+                      </div>
+                      <div className="flex items-center gap-2 text-sm font-medium">
+                        <Clock className="size-4" />
+                        <span>
+                          {new Date(selectedRequest.sla_deadline) < new Date() && selectedRequest.status !== "closed" 
+                            ? "SLA Breached" 
+                            : `Deadline: ${format(new Date(selectedRequest.sla_deadline), "MMM d, HH:mm")}`}
+                        </span>
+                      </div>
+                      {selectedRequest.escalation_reason && (
+                        <p className="mt-2 text-xs italic opacity-80">Reason: {selectedRequest.escalation_reason}</p>
+                      )}
+                    </div>
+                  )}
+
                   <div className="rounded-2xl border border-brand/20 bg-brand/5 p-4 text-center">
                     <p className="text-xs text-brand-dark/70">
                       Reply to this user directly via email or use the pre-filled templates in the contact handler.
