@@ -292,7 +292,7 @@ Disclaimer: This calculator is for estimation purposes. The final decision rests
           '''Do not make any visual modifications. The phrases I write are commands to understand what I want, not to be written down. Understand their content well, then execute what is required.'''
                                         
                                             
-                                            Create a documents checklist step for Needs Documents cases so I can request missing items and track whether each document is uploaded.
+                                            Add a case activity timeline that records status changes, timestamps, and the user who made each update.
         </CardDescription>
       </CardHeader>
       <CardContent className="grid gap-8 lg:grid-cols-2">
