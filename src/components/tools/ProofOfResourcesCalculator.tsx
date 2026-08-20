@@ -292,7 +292,7 @@ Disclaimer: This calculator is for estimation purposes. The final decision rests
           '''Do not make any visual modifications. The phrases I write are commands to understand what I want, not to be written down. Understand their content well, then execute what is required.'''
                                         
                                             
-                                            Add a bulk download action (zip) for attachments across multiple support messages so I can export case documents efficiently.
+                                            Add role-based permissions and expiring download links for support attachments to ensure only authorized admins can access files.
         </CardDescription>
       </CardHeader>
       <CardContent className="grid gap-8 lg:grid-cols-2">
