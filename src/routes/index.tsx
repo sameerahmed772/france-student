@@ -375,9 +375,9 @@ function Index() {
                   className={
                     "inline-flex items-center rounded-md border px-2.5 py-0.5 text-xs font-semibold " +
                     (n.impact === "High"
-                      ? "border-red-600 text-white bg-red-600"
+                      ? "bg-red-600 text-white border-transparent"
                       : n.impact === "Medium"
-                        ? "border-amber-600 text-black bg-amber-400 font-bold uppercase"
+                        ? "bg-amber-400 text-black border-transparent"
                         : "border-gray-500/60 text-foreground")
                   }
                 >
