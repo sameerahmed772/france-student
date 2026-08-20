@@ -712,7 +712,7 @@ export const CATEGORY_PAGES: Record<string, CategoryPageData> = {
       },
       {
         q: "Does a scholarship count as financial proof?",
-        a: "Yes, a formal award letter ('attestation de bourse') specifying the amount and duration is excellent financial proof for your visa application. If it covers the full required amount (around €615/month), you may not need additional bank statements. If it's partial, you must show the remaining balance.",
+        a: "Yes, a formal award letter ('attestation de bourse') specifying the amount and duration is excellent financial proof for your visa application. If it covers the full required amount (around €{{visa.proof_of_resources_monthly}} monthly), you may not need additional bank statements. If it's partial, you must show the remaining balance.",
       },
       {
         q: "Can I combine multiple scholarships?",

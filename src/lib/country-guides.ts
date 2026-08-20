@@ -208,7 +208,7 @@ export const COUNTRY_PROFILES: Record<string, Profile> = {
     documents:
       "Prepare your 'relevés de notes' (transcripts), diplomas, 'acte de naissance' (birth certificate), and have certified copies ready for the consular file.",
     funding:
-      "Proof of €{{visa.proof_of_resources_annual}}/year is required, typically through a guarantor in France or Cameroon who can provide recent payslips and bank statements.",
+      "Proof of €{{visa.proof_of_resources_annual}} annual resources is required, typically through a guarantor in France or Cameroon who can provide recent payslips and bank statements.",
     visaNote:
       "The VLS-TS application is submitted at the consulate after receiving the EEF acceptance. Refusals are common and often cite an inconsistent or poorly justified study project, so ensure your motivations are clear.",
     arrival:
@@ -242,7 +242,7 @@ export const COUNTRY_PROFILES: Record<string, Profile> = {
     documents:
       "Your file must include transcripts ('relevés de notes'), your diploma, CIN, birth certificate ('acte de naissance'), and the receipt for the Campus France Maroc fee.",
     funding:
-      "Financial proof of €{{visa.proof_of_resources_annual}}/year can be shown via a Moroccan guarantor, the 'dotation pour études à l'étranger' from the Office des Changes, or a French guarantor.",
+      "Financial proof of €{{visa.proof_of_resources_annual}} annual resources can be shown via a Moroccan guarantor, the 'dotation pour études à l'étranger' from the Office des Changes, or a French guarantor.",
     visaNote:
       "The VLS-TS application is processed through TLScontact after receiving the EEF attestation. Subsequent residence permit renewals are managed online via the ANEF platform.",
     arrival:
@@ -267,7 +267,7 @@ export const COUNTRY_PROFILES: Record<string, Profile> = {
     documents:
       "Key documents are your transcripts ('relevés de notes'), diploma, and the specific 'extrait de naissance 12S' birth certificate, plus certified copies of everything.",
     funding:
-      "Proof of €{{visa.proof_of_resources_annual}}/year is required. The standard 'allocation touristique' is insufficient; you must supplement it with a reliable guarantor.",
+      "Proof of €{{visa.proof_of_resources_annual}} annual resources is required. The standard 'allocation touristique' is insufficient; you must supplement it with a reliable guarantor.",
     visaNote:
       "The VLS-TS application is processed via VFS/TLS after receiving the EEF attestation. Plan several weeks in advance for the visa appointment, as slots can be limited, especially during peak season.",
     arrival: "Air Algérie and ASL routes to Paris, Lyon, Marseille and Toulouse.",
@@ -299,7 +299,7 @@ export const COUNTRY_PROFILES: Record<string, Profile> = {
     documents:
       "Your file will need transcripts ('relevés de notes'), your diploma, a birth certificate ('extrait de naissance'), and the Campus France registration receipt.",
     funding:
-      "Financial proof of €{{visa.proof_of_resources_annual}}/year is shown via a guarantor's file, supplemented by proof of transfer capacity ('attestation de virement') from the Tunisian Central Bank.",
+      "Financial proof of €{{visa.proof_of_resources_annual}} annual resources is shown via a guarantor's file, supplemented by proof of transfer capacity ('attestation de virement') from the Tunisian Central Bank.",
     visaNote:
       "The VLS-TS application is submitted at the consulate in Tunis after receiving the EEF attestation. Remember to validate your VLS-TS on the ANEF platform within 3 months of your arrival in France.",
     arrival: "Direct flights to Paris, Lyon, Marseille, Toulouse and Nice.",
@@ -323,7 +323,7 @@ export const COUNTRY_PROFILES: Record<string, Profile> = {
     documents:
       "Your application must include HEC-attested degrees and transcripts, a valid passport, and certified translations for any documents not in English or French.",
     funding:
-      "Proof of €{{visa.proof_of_resources_annual}}/year is required. This is typically demonstrated with parental bank statements for the last 6 months, accompanied by a formal sponsorship affidavit.",
+      "Proof of €{{visa.proof_of_resources_annual}} annual resources is required. This is typically demonstrated with parental bank statements for the last 6 months, accompanied by a formal sponsorship affidavit.",
     visaNote:
       "The VLS-TS application is submitted at the consulate in Islamabad after receiving the EEF attestation. Ensure all documents are consistent and complete to avoid processing delays.",
     arrival: "Usually via a Gulf hub to CDG; secure housing before travel.",
@@ -383,7 +383,7 @@ export const COUNTRY_PROFILES: Record<string, Profile> = {
     documents:
       "Prepare your degree, transcripts, notarised translations, passport, and a well-structured study project ('projet d'études').",
     funding:
-      "Financial proof of €{{visa.proof_of_resources_annual}}/year is typically shown through family bank statements and a formal sponsorship letter.",
+      "Financial proof of €{{visa.proof_of_resources_annual}} annual resources is typically shown through family bank statements and a formal sponsorship letter.",
     visaNote:
       "The VLS-TS application is submitted at the consulate in Hanoi or Ho Chi Minh City after receiving the EEF attestation. Ensure all documents are consistent with your Campus France file.",
     arrival: "Direct flights to CDG from Hanoi and HCMC.",
@@ -407,7 +407,7 @@ export const COUNTRY_PROFILES: Record<string, Profile> = {
     documents:
       "Your file needs your 'Ijazah' (degree) and 'transkrip' (transcripts) with certified translations, your passport, and a strong motivation letter.",
     funding:
-      "Proof of €{{visa.proof_of_resources_annual}}/year is required. An LPDP award letter is excellent proof, but if it's partial, you must show the remaining balance.",
+      "Proof of €{{visa.proof_of_resources_annual}} annual resources is required. An LPDP award letter is excellent proof, but if it's partial, you must show the remaining balance.",
     visaNote:
       "The VLS-TS application is submitted at the French embassy in Jakarta after completing the EEF step and receiving your attestation.",
     arrival: "Usually via a Gulf or Asian hub to CDG.",
@@ -440,7 +440,7 @@ export const COUNTRY_PROFILES: Record<string, Profile> = {
     documents:
       "Prepare your diploma, 'histórico escolar' (transcripts), Hague apostille on official documents, a sworn translation, and your passport.",
     funding:
-      "Financial proof of €{{visa.proof_of_resources_annual}}/year can be shown via family bank statements or a formal award letter from CAPES/CNPq.",
+      "Financial proof of €{{visa.proof_of_resources_annual}} annual resources can be shown via family bank statements or a formal award letter from CAPES/CNPq.",
     visaNote:
       "The VLS-TS application is submitted at the consulate (São Paulo, Rio, Brasília, Recife) after completing the EEF file and receiving your attestation.",
     arrival: "Direct flights to CDG from São Paulo and Rio.",
@@ -472,7 +472,7 @@ export const COUNTRY_PROFILES: Record<string, Profile> = {
     documents:
       "Your file needs your 'Título' (degree), 'certificado de estudios' (transcripts), Hague apostille, a sworn translation, your passport, and your CURP if requested.",
     funding:
-      "Proof of €{{visa.proof_of_resources_annual}}/year can be shown via family bank statements or a formal award letter from CONAHCYT.",
+      "Proof of €{{visa.proof_of_resources_annual}} annual resources can be shown via family bank statements or a formal award letter from CONAHCYT.",
     visaNote:
       "The VLS-TS application is submitted at the consulate in Mexico City after completing the EEF step and receiving your attestation.",
     arrival: "Direct flights to CDG from Mexico City and Cancún.",
@@ -579,7 +579,7 @@ export const COUNTRY_PROFILES: Record<string, Profile> = {
     documents:
       "Prepare your transcripts, degree certificate, and passport. Legalisation is generally not required for UK-issued documents.",
     funding:
-      "For any stay over 90 days, you must prove you have €{{visa.proof_of_resources_annual}}/year. Official letters from UK student finance bodies are accepted as proof.",
+      "For any stay over 90 days, you must prove you have €{{visa.proof_of_resources_annual}} annual resources. Official letters from UK student finance bodies are accepted as proof.",
     visaNote:
       "A long-stay VLS-TS is required for programmes over 90 days. Short exchanges (under 90 days) may stay visa-free under Schengen rules, but this does not grant student status.",
     arrival: "Eurostar or short flights; register with a French bank and CAF quickly.",
@@ -805,7 +805,7 @@ function generateProfile(country: Country): Profile {
       documents:
         "Valid national ID or passport, diplomas and transcripts, your European Health Insurance Card (EHIC), and a translation only when explicitly requested by the institution.",
       funding:
-        "No financial proof is required for entry. However, you must still budget for living costs (roughly €{{visa.proof_of_resources_monthly}}/month). You are eligible to apply for CAF housing aid once you have a lease and a French bank account.",
+        "No financial proof is required for entry. However, you must still budget for living costs (roughly €{{visa.proof_of_resources_monthly}} monthly). You are eligible to apply for CAF housing aid once you have a lease and a French bank account.",
       visaNote:
         "Free movement: no visa, no residence permit, no ANEF validation. Register with your school only.",
       arrival: `Direct travel from ${name} is common. Upon arrival, prioritize opening a French bank account and requesting your Carte Vitale (or registering for French social security) in the first few weeks.`,
@@ -839,7 +839,7 @@ function generateProfile(country: Country): Profile {
       " — DELF/TCF B2 is typically required for French-taught programmes. For English-taught masters, an IELTS score of 6.5 or TOEFL 90 is usually sufficient.",
     documents: `Passport, diplomas and transcripts with sworn French or English translations, birth certificate, and legalisation or apostille as required for documents issued in ${name}.`,
     funding:
-      "Proof of roughly €{{visa.proof_of_resources_annual}}/year (€{{visa.proof_of_resources_monthly}}/month) is required for your visa application. This can be demonstrated through personal or sponsor bank statements (covering the last 3-6 months), an official scholarship letter, or a blocked bank account.",
+      "Proof of roughly €{{visa.proof_of_resources_annual}} annual resources (€{{visa.proof_of_resources_monthly}} monthly) is required for your visa application. This can be demonstrated through personal or sponsor bank statements (covering the last 3-6 months), an official scholarship letter, or a blocked bank account.",
     visaNote: eef
       ? "VLS-TS étudiant filed after the EEF attestation; validate it on ANEF within 3 months of arrival."
       : "VLS-TS étudiant filed on France-Visas and at the consulate or its outsourcing partner; validate on ANEF within 3 months of arrival.",
@@ -938,7 +938,7 @@ export function getCountryGuide(country: Country): GuideSection[] {
       bullets: [
         isEu
           ? "No specific resource threshold is required for entry as an EU/EEA/Swiss national, but budget realistically for rent, which is typically the largest cost."
-          : "The reference figure is about €{{visa.proof_of_resources_monthly}}/month for the visa file.",
+          : "The reference figure is about €{{visa.proof_of_resources_monthly}} monthly for the visa file.",
         "A guarantor file is usually needed for private housing, even when the visa file is complete.",
         "Scholarship award letters strengthen both the admission and the visa file.",
       ],
