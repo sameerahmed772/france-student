@@ -323,7 +323,7 @@ export const COUNTRY_PROFILES: Record<string, Profile> = {
     documents:
       "Your application must include HEC-attested degrees and transcripts, a valid passport, and certified translations for any documents not in English or French.",
     funding:
-      "Proof of €{{visa.proof_of_resources_annual}}/year is required. This is typically demonstrated with parental bank statements for the last 6 months, accompanied by a formal sponsorship affidavit.",
+      "Proof of €{{visa.proof_of_resources_annual}} annual resources is required. This is typically demonstrated with parental bank statements for the last 6 months, accompanied by a formal sponsorship affidavit.",
     visaNote:
       "The VLS-TS application is submitted at the consulate in Islamabad after receiving the EEF attestation. Ensure all documents are consistent and complete to avoid processing delays.",
     arrival: "Usually via a Gulf hub to CDG; secure housing before travel.",
@@ -383,7 +383,7 @@ export const COUNTRY_PROFILES: Record<string, Profile> = {
     documents:
       "Prepare your degree, transcripts, notarised translations, passport, and a well-structured study project ('projet d'études').",
     funding:
-      "Financial proof of €{{visa.proof_of_resources_annual}}/year is typically shown through family bank statements and a formal sponsorship letter.",
+      "Financial proof of €{{visa.proof_of_resources_annual}} annual resources is typically shown through family bank statements and a formal sponsorship letter.",
     visaNote:
       "The VLS-TS application is submitted at the consulate in Hanoi or Ho Chi Minh City after receiving the EEF attestation. Ensure all documents are consistent with your Campus France file.",
     arrival: "Direct flights to CDG from Hanoi and HCMC.",
@@ -407,7 +407,7 @@ export const COUNTRY_PROFILES: Record<string, Profile> = {
     documents:
       "Your file needs your 'Ijazah' (degree) and 'transkrip' (transcripts) with certified translations, your passport, and a strong motivation letter.",
     funding:
-      "Proof of €{{visa.proof_of_resources_annual}}/year is required. An LPDP award letter is excellent proof, but if it's partial, you must show the remaining balance.",
+      "Proof of €{{visa.proof_of_resources_annual}} annual resources is required. An LPDP award letter is excellent proof, but if it's partial, you must show the remaining balance.",
     visaNote:
       "The VLS-TS application is submitted at the French embassy in Jakarta after completing the EEF step and receiving your attestation.",
     arrival: "Usually via a Gulf or Asian hub to CDG.",
@@ -440,7 +440,7 @@ export const COUNTRY_PROFILES: Record<string, Profile> = {
     documents:
       "Prepare your diploma, 'histórico escolar' (transcripts), Hague apostille on official documents, a sworn translation, and your passport.",
     funding:
-      "Financial proof of €{{visa.proof_of_resources_annual}}/year can be shown via family bank statements or a formal award letter from CAPES/CNPq.",
+      "Financial proof of €{{visa.proof_of_resources_annual}} annual resources can be shown via family bank statements or a formal award letter from CAPES/CNPq.",
     visaNote:
       "The VLS-TS application is submitted at the consulate (São Paulo, Rio, Brasília, Recife) after completing the EEF file and receiving your attestation.",
     arrival: "Direct flights to CDG from São Paulo and Rio.",
@@ -472,7 +472,7 @@ export const COUNTRY_PROFILES: Record<string, Profile> = {
     documents:
       "Your file needs your 'Título' (degree), 'certificado de estudios' (transcripts), Hague apostille, a sworn translation, your passport, and your CURP if requested.",
     funding:
-      "Proof of €{{visa.proof_of_resources_annual}}/year can be shown via family bank statements or a formal award letter from CONAHCYT.",
+      "Proof of €{{visa.proof_of_resources_annual}} annual resources can be shown via family bank statements or a formal award letter from CONAHCYT.",
     visaNote:
       "The VLS-TS application is submitted at the consulate in Mexico City after completing the EEF step and receiving your attestation.",
     arrival: "Direct flights to CDG from Mexico City and Cancún.",
