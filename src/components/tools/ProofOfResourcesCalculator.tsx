@@ -292,7 +292,7 @@ Disclaimer: This calculator is for estimation purposes. The final decision rests
           '''Do not make any visual modifications. The phrases I write are commands to understand what I want, not to be written down. Understand their content well, then execute what is required.'''
                                         
                                             
-                                            Add a checklist UI per case that auto-populates the required documents based on detected issue and attachment types.
+                                            Add reusable reply templates that let me request specific missing documents in one click with the correct wording and submission instructions.
         </CardDescription>
       </CardHeader>
       <CardContent className="grid gap-8 lg:grid-cols-2">
