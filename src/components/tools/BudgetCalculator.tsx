@@ -138,7 +138,7 @@ export function BudgetCalculator() {
   const total = rows.reduce((sum, r) => sum + r.value, 0);
 
   return (
-    <Card className="border-border bg-card shadow-card">
+    <Card className="rounded-[2rem] overflow-hidden border-border bg-card shadow-card animate-enter">
       <CardHeader>
         <CardTitle className="flex items-center gap-2 text-xl">
           <Wallet className="size-5 text-brand" aria-hidden="true" />
@@ -202,7 +202,7 @@ export function BudgetCalculator() {
             />
           </div>
 
-          <div className="space-y-3 rounded-xl border border-border bg-secondary/60 p-4">
+          <div className="space-y-3 rounded-[1.5rem] border border-border bg-secondary/60 p-4">
             <ToggleRow
               id="budget-transport"
               label="Monthly transport pass"
@@ -230,7 +230,7 @@ export function BudgetCalculator() {
           </div>
         </div>
 
-        <div className="rounded-2xl border border-border bg-panel-gradient p-6">
+        <div className="rounded-[1.5rem] border border-border bg-panel-gradient p-6">
           <p className="text-sm font-medium text-muted-foreground">Estimated monthly cost</p>
           <p className="mt-1 text-4xl font-semibold tracking-tight">{euro(total)}</p>
           <p className="mt-1 text-sm text-muted-foreground">≈ {euro(total * 12)} per year</p>

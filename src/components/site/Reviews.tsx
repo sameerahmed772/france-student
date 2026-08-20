@@ -28,7 +28,7 @@ function Stars({ value, className }: { value: number; className?: string }) {
 
 export function ReviewsSummary() {
   return (
-    <Card className="border-border bg-card shadow-card">
+    <Card className="rounded-[1.5rem] overflow-hidden border-border bg-card shadow-card">
       <CardContent className="grid gap-8 pt-6 md:grid-cols-[auto_1fr] md:items-center">
         <div className="space-y-2">
           <Stars value={REVIEW_STATS.score} />
@@ -61,7 +61,7 @@ export function ReviewGrid({ limit }: { limit?: number }) {
       {items.map((r) => (
         <Card
           key={r.id}
-          className="card-hover flex h-full flex-col border-border bg-card shadow-card"
+          className="card-hover flex h-full flex-col rounded-[1.5rem] overflow-hidden border-border bg-card shadow-card"
         >
           <CardContent className="flex h-full flex-col gap-3 pt-6">
             <Stars value={r.rating} />
