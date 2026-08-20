@@ -29,7 +29,8 @@ import {
   Home,
   CheckCircle2,
   Clock,
-  Maximize2
+  Maximize2,
+  Info
 } from "lucide-react";
 import { BoostBadge } from "./BoostBadge";
 import { toast } from "sonner";
@@ -56,7 +57,6 @@ const CATEGORY_LABELS: Record<string, string> = {
 function categoryLabel(cat: string, lang: MarketplaceLanguage) {
   return lang === "fr" ? (CATEGORY_LABELS[cat] ?? cat) : cat;
 }
-
 
 function sanitizeContactInfo(text: string) {
   return text
