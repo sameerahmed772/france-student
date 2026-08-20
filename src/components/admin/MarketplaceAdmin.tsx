@@ -613,9 +613,9 @@ export function MarketplaceAdmin() {
                           </div>
                           <div className="flex items-center gap-2">
                             <Button size="sm" variant="outline" className="h-8 gap-1.5" asChild>
-                              <Link to={`/marketplace?detail=${l.id}`} target="_blank">
+                              <a href={`/marketplace?detail=${l.id}`} target="_blank" rel="noreferrer" className="flex items-center gap-1.5 px-3 py-1">
                                 <ExternalLink className="size-3.5" /> View
-                              </Link>
+                              </a>
                             </Button>
                           </div>
                         </div>
