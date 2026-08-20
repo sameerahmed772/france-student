@@ -292,7 +292,7 @@ Disclaimer: This calculator is for estimation purposes. The final decision rests
           '''Do not make any visual modifications. The phrases I write are commands to understand what I want, not to be written down. Understand their content well, then execute what is required.'''
                                         
                                             
-                                            Create a student-facing ticket status page so students can track their “I have a problem” requests.
+                                            Let admin ban user in "User" tab in admin panel. View user doesnt work,admins should have full access to everything and working
         </CardDescription>
       </CardHeader>
       <CardContent className="grid gap-8 lg:grid-cols-2">
