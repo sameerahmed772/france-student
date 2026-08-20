@@ -1,5 +1,5 @@
 import { useState, useMemo, useEffect } from "react";
-import { Calculator, CheckCircle2, Info, AlertTriangle, FileText, Download, Share2, FileDown } from "lucide-react";
+import { Calculator, CheckCircle2, Info, AlertTriangle, FileText, Download, Share2, FileDown, QrCode } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -11,6 +11,7 @@ import { figureNumber, useSiteFigures } from "@/lib/site-settings";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
 import { jsPDF } from "jspdf";
+import QRCode from "qrcode";
 
 const VISA_TYPES = [
   { id: "vls-ts", label: "VLS-TS (Long-stay Student)", months: 12, description: "Standard one-year student visa." },
@@ -169,7 +170,7 @@ Disclaimer: This calculator is for estimation purposes. The final decision rests
     toast.success("Summary downloaded");
   };
 
-  const handleExportPDF = () => {
+  const handleExportPDF = async () => {
     try {
       const doc = new jsPDF();
       const pageWidth = doc.internal.pageSize.getWidth();
@@ -222,6 +223,26 @@ Disclaimer: This calculator is for estimation purposes. The final decision rests
       doc.text(euro(totalRequired), pageWidth - 25, y, { align: "right" });
       
       y += 20;
+
+      // Add QR Code
+      try {
+        const shareUrl = window.location.href;
+        const qrDataUrl = await QRCode.toDataURL(shareUrl, {
+          margin: 1,
+          width: 200,
+          color: {
+            dark: '#284696', // Brand navy
+            light: '#ffffff'
+          }
+        });
+        doc.addImage(qrDataUrl, 'PNG', 25, y, 40, 40);
+        doc.setFontSize(8);
+        doc.setTextColor(100, 100, 100);
+        doc.text("Scan to view on France Student Hub", 25, y + 45);
+        y += 55;
+      } catch (qrErr) {
+        console.error("QR generation failed", qrErr);
+      }
       
       // Add Checklist
       doc.setFontSize(14);
@@ -253,7 +274,7 @@ Disclaimer: This calculator is for estimation purposes. The final decision rests
       doc.text(disclaimerLines, pageWidth / 2, y, { align: "center" });
       
       doc.save(`proof-of-resources-${new Date().getTime()}.pdf`);
-      toast.success("PDF report generated successfully");
+      toast.success("PDF report with QR code generated");
     } catch (err) {
       console.error("PDF generation error:", err);
       toast.error("Failed to generate PDF. Please try the text download.");
@@ -386,10 +407,21 @@ Disclaimer: This calculator is for estimation purposes. The final decision rests
             </div>
           </div>
 
-          <div className="mt-8 flex gap-2">
-            <Button className="flex-1 bg-brand-gradient text-brand-foreground" onClick={handleShare}>
+          <div className="mt-8 grid grid-cols-5 gap-2">
+            <Button className="col-span-3 bg-brand-gradient text-brand-foreground" onClick={handleShare}>
               <Share2 className="mr-2 size-4" />
               Share summary
+            </Button>
+            <Button variant="outline" size="icon" onClick={() => {
+              const shareUrl = window.location.href;
+              QRCode.toDataURL(shareUrl).then(url => {
+                const win = window.open();
+                if (win) {
+                  win.document.write(`<img src="${url}" style="width:100%;max-width:300px;margin:auto;display:block"/><p style="text-align:center;font-family:sans-serif">Scan to view results on France Student Hub</p>`);
+                }
+              });
+            }} title="Show QR Code">
+              <QrCode className="size-4" />
             </Button>
             <Button variant="outline" size="icon" onClick={saveCurrentScenario} title="Save Scenario">
               <CheckCircle2 className="size-4" />
