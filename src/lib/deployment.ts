@@ -1,4 +1,3 @@
-import { absoluteUrl } from "./deployment";
 import { COUNTRIES } from "./content";
 
 const DEFAULT_SITE_URL = "https://francestudentguide.com";
