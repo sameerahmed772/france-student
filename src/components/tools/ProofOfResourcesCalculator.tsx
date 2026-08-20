@@ -292,7 +292,7 @@ Disclaimer: This calculator is for estimation purposes. The final decision rests
           '''Do not make any visual modifications. The phrases I write are commands to understand what I want, not to be written down. Understand their content well, then execute what is required.'''
                                         
                                             
-                                            Add reusable reply templates that let me request specific missing documents in one click with the correct wording and submission instructions.
+                                            Implement an audit log that records when each attachment is uploaded, previewed, downloaded, and by which user.
         </CardDescription>
       </CardHeader>
       <CardContent className="grid gap-8 lg:grid-cols-2">
