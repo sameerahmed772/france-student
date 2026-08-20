@@ -171,6 +171,7 @@ function ContactForm() {
     setEmail("");
     setMessage("");
     setConsentPrivacy(false);
+    setAttachments([]);
     setErrors({});
 
     if (mailto) {
