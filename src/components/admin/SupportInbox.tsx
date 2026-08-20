@@ -434,6 +434,11 @@ export function SupportInbox() {
                           <div className="flex items-center justify-between gap-2">
                             <span className="truncate text-xs text-muted-foreground">{req.topic}</span>
                             <div className="flex items-center gap-1">
+                              {req.assigned_to && (
+                                <div className="flex size-4 items-center justify-center rounded-full bg-brand/10 text-[8px] text-brand" title="Assigned">
+                                  <User className="size-2.5" />
+                                </div>
+                              )}
                               {req.is_escalated && (
                                 <Badge variant="destructive" className="h-4 px-1 text-[8px] uppercase">Escalated</Badge>
                               )}
