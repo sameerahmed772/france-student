@@ -1,52 +1,41 @@
-# Platform Overhaul: France Student Hub
+# Overhaul: Premium Digital Product Transformation
 
-Transform the platform into an industry-defining, production-grade flagship product with a focus on premium UX, security, and scalability.
+Transform "France Student Hub" into a flagship professional platform for international students.
 
-## 1. Unified Luxury Design System
-- Overhaul `src/styles.css` with a cohesive, premium visual language (typography, colors, motion).
-- Refactor `src/components/ui/` components to use the new design tokens and incorporate micro-animations.
-- Implement a consistent "Glassmorphism 2.0" aesthetic across all cards, modals, and navigation.
-- Add advanced motion design using Framer Motion or CSS transitions for page and state changes.
+## 1. Design System Refinement
+Strengthen the Navy/Indigo editorial identity with tighter component consistency and luxury interactions.
 
-## 2. Elite User Command Center
-- Transform `src/routes/_authenticated/account.tsx` and `src/components/account/StudentDashboard.tsx` into a high-utility dashboard.
-- Features:
-  - Personalized roadmap (Visa, Housing, Enrollment).
-  - Intelligent document storage & checklist.
-  - "Recently Viewed" and "Saved Guides".
-  - Activity feed of marketplace interactions and news.
-  - Smart onboarding for new students.
+- **Unified Tokens:** Audit and align OKLCH color tokens across all complex components.
+- **Glassmorphism:** Apply consistent glass effects to headers, floating elements (AIChat), and card overlays.
+- **Motion:** Add stagger animations to all grid layouts (Country Guides, Tools, Marketplace).
 
-## 3. Executive Admin Command Center
-- Consolidate all admin views (`AdminUsers`, `SupportTicketsAdmin`, `PlatformOperations`, `MarketplaceAdmin`) into a unified "Admin Hub".
-- Implement:
-  - KPI Dashboard (Active Users, Marketplace Volume, Support Volume).
-  - Advanced search and bulk actions for user and listing management.
-  - Audit logs visualization.
-  - Live moderation queue.
+## 2. Information Architecture & UX
+Elevate user journeys from "browsing links" to "phased action".
 
-## 4. High-Value Product Features
-- **Intelligent University/Scholarship Matching**: Based on user profile (nationality, field of study).
-- **Personalized "Arrival Roadmap"**: A dynamic timeline that adjusts based on the student's entry date.
-- **Marketplace Enhancements**: Trust signals (verified badges), advanced filtering (distance, campus proximity).
-- **AI-Powered "Ask an Advisor"**: Enhanced `AIChat` with deeper knowledge base and personalized context.
+- **Command Center:** Enhance `StudentCommandCenter.tsx` to serve as the authenticated home, integrating roadmap progress with marketplace activity.
+- **Unified Search:** Merge the search functionality into a single premium `Cmd+K` experience across the whole site.
+- **Onboarding:** Create a guided onboarding flow for new accounts that populates the roadmap immediately.
 
-## 5. Security & Engineering Hardening
-- Audit all RLS policies for `marketplace_listings`, `auth_activity`, and `user_roles`.
-- Implement robust error handling and observability using `src/lib/error-capture.ts`.
-- Ensure all forms have validation (Zod) and feedback (Toasts).
-- Verify accessibility (WCAG) across all new components.
+## 3. Marketplace & Tools Optimization
+Polish the core utilities to ensure production reliability and premium feel.
 
-## 6. Premium SEO & Performance
-- Automate sitemap updates.
-- Optimize image delivery with responsive variants.
-- Implement structured data (JSON-LD) for all guides, cities, and listings.
-- Ensure 100/100 Lighthouse scores on critical paths.
+- **Marketplace:** Implement real-time filtering (already hooked but needs UI polish) and improved skeleton states.
+- **Budget Calculator:** Add "Share/Export" functionality and more granular cost data (e.g., student residence breakdown).
+- **AIChat:** Refine the "uncertainty" UI and source citation layout for better readability.
 
-## Technical Tasks
-- [ ] Refactor `src/styles.css` and `src/components/ui/` for Luxury Design System.
-- [ ] Build `src/components/account/UserCommandCenter.tsx`.
-- [ ] Build `src/components/admin/AdminExecutiveHub.tsx`.
-- [ ] Enhance `src/lib/country-guides.ts` with scholarship matching logic.
-- [ ] Implement advanced motion transitions in `src/routes/__root.tsx`.
-- [ ] Global audit of RLS and server functions.
+## 4. Technical SEO & Performance
+- **Dynamic SEO:** Ensure `pageMeta` is correctly applied to all 20+ routes, specifically the dynamic `country.$country.tsx`.
+- **Image Optimization:** Enforce strict aspect ratios and lazy loading for marketplace assets.
+- **Accessibility:** Conduct a keyboard navigation audit on complex widgets like the `RoadmapDialog`.
+
+## 5. Security Hardening
+- **RLS Reinforcement:** Final check on `marketplace_listings` and `internal_admin_notes` policies.
+- **Input Validation:** Strengthen Zod schemas for all `createServerFn` handlers.
+
+## 6. Content & Copy
+- **Editorial Polish:** Replace any remaining generic descriptions with specific, high-value advice.
+- **Legal Compliance:** Ensure GDPR controls (ThemeToggle, Newsletter) are clearly surfaced.
+
+## Technical Details
+- **Stack:** React 19, TanStack Start, Tailwind CSS v4, Supabase.
+- **Architecture:** Move server-side logic to `.functions.ts` files. Use `useSuspenseQuery` for all data loading.
