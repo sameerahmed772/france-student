@@ -1,4 +1,4 @@
-import { useState, useCallback, useEffect } from "react";
+import { useState, useCallback, useEffect, useMemo } from "react";
 import {
   Search,
   Filter,
@@ -16,6 +16,9 @@ import {
   StickyNote,
   CheckCircle2,
   AlertCircle,
+  Save,
+  Trash2,
+  Plus,
 } from "lucide-react";
 import { format } from "date-fns";
 import { toast } from "sonner";
