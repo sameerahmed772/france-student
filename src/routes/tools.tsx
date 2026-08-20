@@ -29,6 +29,7 @@ import { DocumentChecker } from "@/components/tools/DocumentChecker";
 import { UniversityFinder } from "@/components/tools/UniversityFinder";
 import { ScholarshipFinder } from "@/components/tools/ScholarshipFinder";
 import { CafCalculator } from "@/components/tools/CafCalculator";
+import { ProofOfResourcesCalculator } from "@/components/tools/ProofOfResourcesCalculator";
 import { TOOLS } from "@/lib/content";
 import { routeSeo } from "@/lib/seo";
 
@@ -114,6 +115,17 @@ function ToolsPage() {
         />
         <div className="mt-10">
           <BudgetCalculator />
+        </div>
+      </Section>
+
+      <Section id="resources">
+        <SectionHeading
+          eyebrow="Live tool"
+          title="Visa financial proof calculator"
+          description="Convert monthly requirements into totals based on your visa duration and type."
+        />
+        <div className="mt-10">
+          <ProofOfResourcesCalculator />
         </div>
       </Section>
 

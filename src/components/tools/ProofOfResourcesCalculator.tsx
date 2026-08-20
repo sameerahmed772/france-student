@@ -1,0 +1,183 @@
+import { useState, useMemo } from "react";
+import { Calculator, CheckCircle2, Info, AlertTriangle, FileText, Download, Share2 } from "lucide-react";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
+import { Label } from "@/components/ui/label";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Slider } from "@/components/ui/slider";
+import { Switch } from "@/components/ui/switch";
+import { Separator } from "@/components/ui/separator";
+import { Button } from "@/components/ui/button";
+import { figureNumber, useSiteFigures } from "@/lib/site-settings";
+import { cn } from "@/lib/utils";
+import { toast } from "sonner";
+
+const VISA_TYPES = [
+  { id: "vls-ts", label: "VLS-TS (Long-stay Student)", months: 12, description: "Standard one-year student visa." },
+  { id: "vls-t", label: "VLS-T (Temporary Long-stay)", months: 6, description: "Short term (4-6 months) student visa." },
+  { id: "short", label: "Short-stay Student", months: 3, description: "For language courses or short exams." },
+  { id: "custom", label: "Custom Duration", months: 10, description: "Pick your own duration in months." },
+];
+
+const euro = (n: number) => `€${Math.round(n).toLocaleString("en-GB")}`;
+
+export function ProofOfResourcesCalculator() {
+  const { figures } = useSiteFigures();
+  const monthlyRequirement = figureNumber(figures, "visa.proof_of_resources_monthly", 877.5);
+  
+  const [visaType, setVisaType] = useState(VISA_TYPES[0]!.id);
+  const [customMonths, setCustomMonths] = useState(10);
+  const [hasAccommodation, setHasAccommodation] = useState(false);
+  const [scholarshipAmount, setScholarshipAmount] = useState(0);
+
+  const months = useMemo(() => {
+    if (visaType === "custom") return customMonths;
+    return VISA_TYPES.find((v) => v.id === visaType)?.months ?? 12;
+  }, [visaType, customMonths]);
+
+  const totalRequired = useMemo(() => {
+    // If user has free accommodation, requirement is usually halved (438.75) 
+    // but official rules vary. We'll stick to a standard logic:
+    const base = hasAccommodation ? monthlyRequirement / 2 : monthlyRequirement;
+    const gross = base * months;
+    return Math.max(0, gross - scholarshipAmount);
+  }, [monthlyRequirement, months, hasAccommodation, scholarshipAmount]);
+
+  const handleCopy = () => {
+    const text = `Financial Proof Estimate: ${euro(totalRequired)} required for ${months} months (${visaType}). Monthly base: ${euro(monthlyRequirement)}. Calculated via France Student Hub.`;
+    void navigator.clipboard.writeText(text);
+    toast.success("Summary copied to clipboard");
+  };
+
+  return (
+    <Card className="rounded-[2rem] overflow-hidden border-border bg-card shadow-card animate-enter" id="resources-calculator">
+      <CardHeader>
+        <CardTitle className="flex items-center gap-2 text-xl">
+          <Calculator className="size-5 text-brand" aria-hidden="true" />
+          Proof of resources calculator
+        </CardTitle>
+        <CardDescription>
+          Calculate the total amount you need to show in your bank account for your visa application.
+        </CardDescription>
+      </CardHeader>
+      <CardContent className="grid gap-8 lg:grid-cols-2">
+        <div className="space-y-6">
+          <div className="space-y-2">
+            <Label htmlFor="visa-type">Visa type</Label>
+            <Select value={visaType} onValueChange={setVisaType}>
+              <SelectTrigger id="visa-type">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                {VISA_TYPES.map((v) => (
+                  <SelectItem key={v.id} value={v.id}>
+                    {v.label}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+            <p className="text-xs text-muted-foreground">
+              {VISA_TYPES.find((v) => v.id === visaType)?.description}
+            </p>
+          </div>
+
+          {visaType === "custom" && (
+            <div className="space-y-3">
+              <Label htmlFor="custom-months">Duration: {customMonths} months</Label>
+              <Slider
+                id="custom-months"
+                min={1}
+                max={24}
+                step={1}
+                value={[customMonths]}
+                onValueChange={([v]) => setCustomMonths(v ?? 10)}
+              />
+            </div>
+          )}
+
+          <div className="space-y-4 rounded-[1.5rem] border border-border bg-secondary/60 p-4">
+            <div className="flex items-center justify-between gap-4">
+              <div className="space-y-0.5">
+                <Label htmlFor="free-housing" className="text-sm font-medium">Free accommodation</Label>
+                <p className="text-[11px] text-muted-foreground">Host provides housing + proof of address.</p>
+              </div>
+              <Switch 
+                id="free-housing" 
+                checked={hasAccommodation} 
+                onCheckedChange={setHasAccommodation} 
+              />
+            </div>
+            
+            <Separator className="bg-border/50" />
+            
+            <div className="space-y-3">
+              <div className="flex items-center justify-between">
+                <Label htmlFor="scholarship" className="text-sm font-medium">Scholarship / Grants</Label>
+                <span className="text-xs font-semibold text-brand">{euro(scholarshipAmount)} / total</span>
+              </div>
+              <Slider
+                id="scholarship"
+                min={0}
+                max={15000}
+                step={100}
+                value={[scholarshipAmount]}
+                onValueChange={([v]) => setScholarshipAmount(v ?? 0)}
+              />
+            </div>
+          </div>
+        </div>
+
+        <div className="rounded-[1.5rem] border border-border bg-panel-gradient p-6 flex flex-col justify-between">
+          <div>
+            <div className="flex items-center justify-between gap-2">
+              <p className="text-sm font-medium text-muted-foreground">Required proof (Total)</p>
+              <Badge variant="outline" className="text-[10px] font-bold uppercase tracking-wider">Estimate</Badge>
+            </div>
+            <p className="mt-1 text-5xl font-semibold tracking-tight text-brand">{euro(totalRequired)}</p>
+            <p className="mt-2 text-sm text-muted-foreground">
+              Based on {months} months at {euro(hasAccommodation ? monthlyRequirement / 2 : monthlyRequirement)}/mo
+            </p>
+            
+            <Separator className="my-6" />
+
+            <div className="space-y-4">
+              <div className="flex items-start gap-3 rounded-xl bg-brand-soft/30 p-3 text-xs text-brand-foreground/90">
+                <Info className="mt-0.5 size-4 shrink-0 text-brand" />
+                <div className="space-y-1">
+                  <p className="font-bold">Official minimum</p>
+                  <p>The standard requirement is {euro(monthlyRequirement)} per month for student visas.</p>
+                </div>
+              </div>
+              
+              {hasAccommodation && (
+                <div className="flex items-start gap-3 rounded-xl bg-warning/5 border border-warning/20 p-3 text-xs">
+                  <AlertTriangle className="mt-0.5 size-4 shrink-0 text-warning" />
+                  <div className="space-y-1 text-foreground/80">
+                    <p className="font-bold">Consular discretion</p>
+                    <p>Some consulates may still require the full {euro(monthlyRequirement)} even with free housing. Check your local Campus France office.</p>
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+
+          <div className="mt-8 flex gap-2">
+            <Button className="flex-1 bg-brand-gradient text-brand-foreground" onClick={handleCopy}>
+              <Share2 className="mr-2 size-4" />
+              Copy summary
+            </Button>
+            <Button variant="outline" size="icon" onClick={() => window.print()}>
+              <Download className="size-4" />
+            </Button>
+          </div>
+        </div>
+      </CardContent>
+      <CardFooter className="bg-muted/30 px-6 py-4 border-t border-border/20">
+        <p className="text-[11px] text-muted-foreground italic">
+          Disclaimer: This calculator is for estimation purposes. The final decision rests with the French consular services. Always verify the latest requirements at france-visas.gouv.fr.
+        </p>
+      </CardFooter>
+    </Card>
+  );
+}
+
+import { Badge } from "@/components/ui/badge";
