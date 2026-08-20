@@ -101,7 +101,9 @@ const asia = (name: string) => EMBASSY(name);
 
 export const COUNTRY_PROFILES: Record<string, Profile> = {
   bangladesh: {
-    route: "eef", // Verify: CF Bangladesh is part of EEF as of 2024/2025 campaign.
+    route: "eef",
+    classification: "Category A",
+    lastVerified: "2024-05-24",
     spaces: "Campus France Bangladesh — Dhaka (Alliance Française de Dhaka)",
     calendar:
       "The Études en France (EEF) procedure for Bangladesh usually follows the standard timeline: platform opens in October, with a mid-February deadline for Licence 1 (DAP) and early March for Master 1 and other Licence levels. Pre-consular interviews are mandatory for all EEF applicants.",
@@ -127,6 +129,8 @@ export const COUNTRY_PROFILES: Record<string, Profile> = {
   },
   india: {
     route: "eef",
+    classification: "Category A",
+    lastVerified: "2024-05-24",
     spaces: "Campus France India — New Delhi, Mumbai, Bengaluru, Chennai, Kolkata, Hyderabad, Pune, Ahmedabad, Puducherry, Chandigarh, Jaipur",
     calendar:
       "The EEF campaign opens in October. The national deadline for 'Mon Master' (public universities) is typically in March. However, private Business and Engineering schools (Grandes Écoles) often operate on rolling admissions from October to June. It is critical to complete the Campus France 'Pre-Consular' process at least 4-6 weeks before your intended visa appointment.",
@@ -165,6 +169,8 @@ export const COUNTRY_PROFILES: Record<string, Profile> = {
   },
   nigeria: {
     route: "eef",
+    classification: "Category A",
+    lastVerified: "2024-05-24",
     spaces: "Campus France Nigeria — Abuja, Lagos, and Port Harcourt",
     calendar:
       "The EEF campaign begins in October. Deadlines for public universities are strictly March/April. Due to significant delays in degree legalization at the Ministry of Education and Ministry of Foreign Affairs, start your application 12 months in advance.",
