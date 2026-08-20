@@ -201,6 +201,13 @@
     outline: 2px solid var(--color-ring);
     outline-offset: 2px;
     border-radius: var(--radius-sm);
+    box-shadow: 0 0 0 4px color-mix(in oklch, var(--color-ring) 25%, transparent);
+  }
+
+  .dark :focus-visible {
+    outline-color: var(--color-brand);
+    outline-width: 3px;
+    box-shadow: 0 0 0 6px color-mix(in oklch, var(--color-brand) 35%, transparent);
   }
 }
 
