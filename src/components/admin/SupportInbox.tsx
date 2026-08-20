@@ -1,4 +1,4 @@
-import { useState, useCallback, useEffect } from "react";
+import { useState, useCallback, useEffect, useMemo } from "react";
 import {
   Search,
   Filter,
@@ -16,6 +16,9 @@ import {
   StickyNote,
   CheckCircle2,
   AlertCircle,
+  Save,
+  Trash2,
+  Plus,
 } from "lucide-react";
 import { format } from "date-fns";
 import { toast } from "sonner";
@@ -79,6 +82,14 @@ const PRIORITY_OPTIONS = [
   { value: "urgent", label: "Urgent", icon: AlertCircle, color: "text-red-600" },
 ];
 
+type SavedView = {
+  id: string;
+  name: string;
+  search: string;
+  status: string;
+  priority: string;
+};
+
 export function SupportInbox() {
   const [requests, setRequests] = useState<ContactRequest[]>([]);
   const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -90,6 +101,51 @@ export function SupportInbox() {
   const [priorityFilter, setPriorityFilter] = useState("all");
   const [adminNotes, setAdminNotes] = useState("");
   const [isSavingNotes, setIsSavingNotes] = useState(false);
+  const [savedViews, setSavedViews] = useState<SavedView[]>([]);
+  const [showFilters, setShowFilters] = useState(false);
+
+  useEffect(() => {
+    const saved = localStorage.getItem("fsh_support_views");
+    if (saved) {
+      try {
+        setSavedViews(JSON.parse(saved));
+      } catch (e) {
+        console.error("Failed to parse saved views", e);
+      }
+    }
+  }, []);
+
+  const saveCurrentView = () => {
+    const name = prompt("Enter a name for this view:");
+    if (!name) return;
+
+    const newView: SavedView = {
+      id: crypto.randomUUID(),
+      name,
+      search,
+      status: statusFilter,
+      priority: priorityFilter,
+    };
+
+    const updated = [...savedViews, newView];
+    setSavedViews(updated);
+    localStorage.setItem("fsh_support_views", JSON.stringify(updated));
+    toast.success("View saved");
+  };
+
+  const deleteView = (id: string) => {
+    const updated = savedViews.filter((v) => v.id !== id);
+    setSavedViews(updated);
+    localStorage.setItem("fsh_support_views", JSON.stringify(updated));
+    toast.success("View deleted");
+  };
+
+  const applyView = (view: SavedView) => {
+    setSearch(view.search);
+    setStatusFilter(view.status);
+    setPriorityFilter(view.priority);
+    setPage(1);
+  };
 
   const fetchRequests = useServerFn(listAdminRequests);
   const updateRequest = useServerFn(updateAdminRequest);
@@ -176,43 +232,85 @@ export function SupportInbox() {
       {/* Sidebar List */}
       <div className="flex w-full flex-col gap-4 lg:w-96">
         <div className="flex flex-col gap-3">
-          <div className="relative">
-            <Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
-            <Input
-              placeholder="Search messages..."
-              className="pl-9"
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-            />
+          <div className="flex items-center gap-2">
+            <div className="relative flex-1">
+              <Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+              <Input
+                placeholder="Search name, email, or message..."
+                className="pl-9"
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+              />
+            </div>
+            <Button
+              variant="outline"
+              size="icon"
+              className={showFilters ? "bg-muted" : ""}
+              onClick={() => setShowFilters(!showFilters)}
+            >
+              <Filter className="size-4" />
+            </Button>
+            <Button variant="outline" size="icon" onClick={saveCurrentView} title="Save current view">
+              <Plus className="size-4" />
+            </Button>
           </div>
-          <div className="flex gap-2">
-            <Select value={statusFilter} onValueChange={setStatusFilter}>
-              <SelectTrigger className="h-8">
-                <SelectValue placeholder="Status" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="all">All Status</SelectItem>
-                {STATUS_OPTIONS.map((opt) => (
-                  <SelectItem key={opt.value} value={opt.value}>
-                    {opt.label}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-            <Select value={priorityFilter} onValueChange={setPriorityFilter}>
-              <SelectTrigger className="h-8">
-                <SelectValue placeholder="Priority" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="all">All Priority</SelectItem>
-                {PRIORITY_OPTIONS.map((opt) => (
-                  <SelectItem key={opt.value} value={opt.value}>
-                    {opt.label}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </div>
+
+          {showFilters && (
+            <div className="flex flex-col gap-2 rounded-xl border border-border bg-muted/30 p-3">
+              <div className="flex gap-2">
+                <Select value={statusFilter} onValueChange={setStatusFilter}>
+                  <SelectTrigger className="h-8 flex-1">
+                    <SelectValue placeholder="Status" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="all">All Status</SelectItem>
+                    {STATUS_OPTIONS.map((opt) => (
+                      <SelectItem key={opt.value} value={opt.value}>
+                        {opt.label}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+                <Select value={priorityFilter} onValueChange={setPriorityFilter}>
+                  <SelectTrigger className="h-8 flex-1">
+                    <SelectValue placeholder="Priority" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="all">All Priority</SelectItem>
+                    {PRIORITY_OPTIONS.map((opt) => (
+                      <SelectItem key={opt.value} value={opt.value}>
+                        {opt.label}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+
+              {savedViews.length > 0 && (
+                <div className="flex flex-wrap gap-1.5 pt-2">
+                  {savedViews.map((view) => (
+                    <div
+                      key={view.id}
+                      className="group flex items-center gap-1 rounded-full border border-border bg-background px-2 py-0.5 text-[10px]"
+                    >
+                      <button
+                        onClick={() => applyView(view)}
+                        className="font-medium hover:text-brand"
+                      >
+                        {view.name}
+                      </button>
+                      <button
+                        onClick={() => deleteView(view.id)}
+                        className="text-muted-foreground opacity-0 hover:text-destructive group-hover:opacity-100"
+                      >
+                        <Trash2 className="size-2.5" />
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
         </div>
 
         <Card className="flex-1 overflow-hidden">
