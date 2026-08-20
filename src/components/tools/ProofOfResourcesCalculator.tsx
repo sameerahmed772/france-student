@@ -20,6 +20,34 @@ const VISA_TYPES = [
 
 const euro = (n: number) => `€${Math.round(n).toLocaleString("en-GB")}`;
 
+const VISA_CHECKLISTS: Record<string, string[]> = {
+  "vls-ts": [
+    "Last 3 months of personal bank statements",
+    "Scholarship award letter (if applicable)",
+    "Formal 'Attestation d'accueil' or host's ID + proof of address",
+    "Proof of resources for a guarantor (last 3 pay slips + tax notice)",
+    "Irrevocable bank transfer certificate (if applicable)"
+  ],
+  "vls-t": [
+    "Personal bank statements for the planned duration",
+    "Proof of prepaid accommodation (if applicable)",
+    "Scholarship certificate",
+    "Host's commitment letter if staying with family/friends"
+  ],
+  "short": [
+    "Bank statements for the last 3 months",
+    "Proof of sufficient funds for daily expenses (min €65/day if hotel is booked)",
+    "Hotel reservation or certificate of stay",
+    "Valid return flight booking"
+  ],
+  "custom": [
+    "Recent bank statements showing steady funds",
+    "Proof of accommodation for the specific period",
+    "Financial guarantee letter from parents/sponsors",
+    "Scholarship or internship grant proof"
+  ]
+};
+
 export function ProofOfResourcesCalculator() {
   const { figures } = useSiteFigures();
   const monthlyRequirement = figureNumber(figures, "visa.proof_of_resources_monthly", 877.5);
@@ -161,7 +189,21 @@ Disclaimer: This calculator is for estimation purposes. The final decision rests
               <div className="flex items-center justify-between">
                 <Label htmlFor="scholarship" className="text-sm font-medium">Scholarship / Grants</Label>
                 <span className="text-xs font-semibold text-brand">{euro(scholarshipAmount)} / total</span>
-              </div>
+            <div className="mt-6 space-y-3">
+              <h4 className="text-sm font-semibold flex items-center gap-2">
+                <FileText className="size-4 text-brand" />
+                Required Documents Checklist
+              </h4>
+              <ul className="space-y-2">
+                {VISA_CHECKLISTS[visaType]?.map((item, i) => (
+                  <li key={i} className="flex items-start gap-2 text-[11px] text-muted-foreground">
+                    <CheckCircle2 className="mt-0.5 size-3 text-success shrink-0" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
               <Slider
                 id="scholarship"
                 min={0}
