@@ -304,7 +304,7 @@ export function StudentCommandCenter() {
 
   return (
     <div className="space-y-6">
-      <section className="overflow-hidden rounded-3xl border border-border bg-panel-gradient shadow-card">
+      <section className="overflow-hidden rounded-[2.5rem] border border-border bg-panel-gradient shadow-card animate-enter">
         <div className="grid gap-8 p-6 md:p-8 lg:grid-cols-[1.35fr_0.65fr] lg:items-center">
           <div>
             <Badge variant="secondary" className="bg-brand-soft text-brand">
@@ -394,7 +394,7 @@ export function StudentCommandCenter() {
         ].map((item) => {
           const Icon = item.icon;
           return (
-            <Card key={item.label} className="border-border bg-card shadow-card">
+            <Card key={item.label} className="card-hover border-border bg-card shadow-card">
               <CardContent className="flex items-start gap-3 pt-5">
                 <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-brand-soft text-brand">
                   <Icon className="size-5" aria-hidden="true" />
@@ -415,7 +415,7 @@ export function StudentCommandCenter() {
       </div>
 
       <div className="grid gap-6 xl:grid-cols-[1.25fr_0.75fr]">
-        <Card className="border-border bg-card shadow-card">
+        <Card className="rounded-[2rem] border-border bg-card shadow-card overflow-hidden">
           <CardHeader className="flex flex-row items-start justify-between gap-4">
             <div>
               <CardTitle className="text-xl">Priority queue</CardTitle>
@@ -432,7 +432,7 @@ export function StudentCommandCenter() {
               {state.tasks.map((task) => (
                 <li
                   key={task.id}
-                  className="flex items-start gap-3 rounded-2xl border border-border/70 p-4 transition-colors hover:bg-secondary/40"
+                  className={cn("flex items-start gap-3 rounded-2xl border border-border/40 p-4 transition-all duration-200 hover:bg-secondary/40 hover:border-brand/20", task.done && "opacity-60")}
                 >
                   <Checkbox
                     id={`center-${task.id}`}
@@ -462,7 +462,7 @@ export function StudentCommandCenter() {
           </CardContent>
         </Card>
 
-        <Card className="border-border bg-card shadow-card">
+        <Card className="rounded-[2rem] border-border bg-card shadow-card overflow-hidden">
           <CardHeader>
             <CardTitle className="text-xl">Attention radar</CardTitle>
             <CardDescription>
@@ -475,7 +475,7 @@ export function StudentCommandCenter() {
                 const Icon =
                   item.type === "visa" ? FileCheck : item.type === "housing" ? Home : ClipboardList;
                 return (
-                  <div key={item.title} className="rounded-2xl border border-border/70 p-4">
+                  <div key={item.title} className="group rounded-2xl border border-border/40 p-4 transition-all hover:bg-warning/5 hover:border-warning/20">
                     <div className="flex gap-3">
                       <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-warning/10 text-warning-foreground">
                         <Icon className="size-4" aria-hidden="true" />

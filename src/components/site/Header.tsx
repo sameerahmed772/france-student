@@ -103,13 +103,13 @@ export function Header() {
       >
         Skip to content
       </a>
-      <header className="sticky top-0 z-40 border-b border-border/60 bg-background/75 shadow-[0_1px_0_color-mix(in_oklab,var(--brand)_10%,transparent),0_12px_32px_-24px_color-mix(in_oklab,var(--primary)_65%,transparent)] backdrop-blur-2xl">
+      <header className="sticky top-0 z-40 border-b border-border/40 bg-background/60 shadow-[0_1px_0_color-mix(in_oklab,var(--brand)_10%,transparent),0_12px_32px_-24px_color-mix(in_oklab,var(--primary)_65%,transparent)] backdrop-blur-xl transition-all duration-300">
         <div className="container-page flex h-[4.5rem] items-center justify-between gap-4">
           <Logo />
 
           <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
             {NAV_GROUPS.map((group) => (
-              <div key={group.label} className="relative">
+              <div key={group.label} className="relative group/nav">
                 <button
                   type="button"
                   aria-expanded={openGroup === group.label}

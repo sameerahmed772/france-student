@@ -108,7 +108,7 @@ export function AIChat() {
   return (
     <div className="fixed bottom-5 right-5 z-50 flex flex-col items-end print:hidden">
       {open ? (
-        <Card className="animate-in fade-in zoom-in-95 mb-3 flex w-[min(400px,calc(100vw-2.5rem))] flex-col border-border bg-card shadow-lift duration-200">
+        <Card className="animate-in fade-in zoom-in-95 slide-in-from-bottom-4 mb-3 flex w-[min(420px,calc(100vw-2.5rem))] flex-col glass-strong shadow-lift duration-300">
           <CardHeader className="flex flex-row items-center justify-between gap-2 border-b border-border/70 px-4 py-3">
             <div className="flex items-center gap-2.5">
               <span className="flex size-9 items-center justify-center rounded-xl bg-brand-gradient text-brand-foreground">

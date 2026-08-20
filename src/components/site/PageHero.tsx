@@ -64,7 +64,7 @@ export function PageHero({
         </div>
         <div className="mt-8 max-w-3xl space-y-5 animate-enter">
           <Eyebrow>{eyebrow}</Eyebrow>
-          <h1 className="text-balance text-4xl font-semibold leading-[1.02] md:text-6xl">
+          <h1 className="text-balance text-4xl font-semibold leading-[1.05] tracking-tight md:text-6xl">
             {title}
           </h1>
           <p className="max-w-2xl text-pretty text-lg leading-relaxed text-muted-foreground md:text-xl">
