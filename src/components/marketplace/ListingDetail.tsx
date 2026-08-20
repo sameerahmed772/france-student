@@ -5,6 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
+import { Card, CardContent } from "@/components/ui/card";
 import {
   Dialog,
   DialogContent,
@@ -26,6 +27,9 @@ import {
   Zap,
   Calendar,
   Home,
+  CheckCircle2,
+  Clock,
+  Maximize2
 } from "lucide-react";
 import { BoostBadge } from "./BoostBadge";
 import { toast } from "sonner";
@@ -34,6 +38,25 @@ import type { Database } from "@/integrations/supabase/types";
 
 type Listing = Database["public"]["Tables"]["marketplace_listings"]["Row"];
 type MarketplaceLanguage = "en" | "fr";
+
+const CATEGORY_LABELS: Record<string, string> = {
+  Furniture: "Meubles", Electronics: "Électronique", Books: "Livres",
+  "Phones & Tablets": "Téléphones et tablettes", Computers: "Ordinateurs",
+  "Bikes & Scooters": "Vélos et trottinettes", Fashion: "Mode",
+  "Sports & Fitness": "Sport et fitness", "Home & Kitchen": "Maison et cuisine",
+  "Beauty & Accessories": "Beauté et accessoires", "Music & Audio": "Musique et audio",
+  Gaming: "Jeux vidéo", Tickets: "Billets", Services: "Services",
+  Studio: "Studio", "Shared Room": "Chambre partagée",
+  "Room in Flatshare": "Chambre en colocation", Apartment: "Appartement",
+  House: "Maison", "Student Residence": "Résidence étudiante",
+  "Short Stay": "Court séjour", Sublet: "Sous-location", Colocation: "Colocation",
+  Furnished: "Meublé", Unfurnished: "Non meublé", Other: "Autre",
+};
+
+function categoryLabel(cat: string, lang: MarketplaceLanguage) {
+  return lang === "fr" ? (CATEGORY_LABELS[cat] ?? cat) : cat;
+}
+
 
 function sanitizeContactInfo(text: string) {
   return text
