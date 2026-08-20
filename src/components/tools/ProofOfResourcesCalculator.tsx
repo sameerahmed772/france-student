@@ -1,4 +1,4 @@
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import { Calculator, CheckCircle2, Info, AlertTriangle, FileText, Download, Share2 } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
@@ -299,10 +299,35 @@ Disclaimer: This calculator is for estimation purposes. The final decision rests
               <Share2 className="mr-2 size-4" />
               Share summary
             </Button>
+            <Button variant="outline" size="icon" onClick={saveCurrentScenario} title="Save Scenario">
+              <CheckCircle2 className="size-4" />
+            </Button>
             <Button variant="outline" size="icon" onClick={handleDownload} title="Download Summary">
               <Download className="size-4" />
             </Button>
           </div>
+
+          {savedScenarios.length > 0 && (
+            <div className="mt-8 space-y-3">
+              <h4 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Saved Scenarios</h4>
+              <div className="space-y-2">
+                {savedScenarios.map((s) => (
+                  <div key={s.id} className="flex items-center justify-between p-2 rounded-lg bg-secondary/40 border border-border/50 text-[11px]">
+                    <div>
+                      <p className="font-medium">{s.name}</p>
+                      <p className="text-muted-foreground">{s.date}</p>
+                    </div>
+                    <div className="flex items-center gap-3">
+                      <span className="font-bold text-brand">{euro(s.total)}</span>
+                      <button onClick={() => deleteScenario(s.id)} className="text-muted-foreground hover:text-destructive transition-colors">
+                        <AlertTriangle className="size-3" />
+                      </button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
       </CardContent>
       <CardFooter className="bg-muted/30 px-6 py-5 border-t border-border/20 flex flex-col gap-4">
