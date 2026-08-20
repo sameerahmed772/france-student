@@ -22,6 +22,41 @@ const updateSchema = z.object({
   accessToken: z.string().min(1),
 });
 
+export const listAdmins = createServerFn({ method: "POST" })
+  .validator((input: unknown) => z.object({ accessToken: z.string() }).parse(input))
+  .handler(async ({ data }) => {
+    await requireAdmin(data.accessToken);
+    const { data: roles } = await supabaseAdmin
+      .from("user_roles")
+      .select("user_id")
+      .eq("role", "admin");
+
+    const userIds = roles?.map(r => r.user_id) || [];
+    if (userIds.length === 0) return [];
+
+    const { data: admins, error } = await supabaseAdmin
+      .from("profiles")
+      .select("id, email, full_name")
+      .in("id", userIds);
+
+    if (error) throw new Error("Failed to load admins");
+    return admins;
+  });
+
+export const getRequestTimeline = createServerFn({ method: "POST" })
+  .validator((input: unknown) => z.object({ id: z.string().uuid(), accessToken: z.string() }).parse(input))
+  .handler(async ({ data }) => {
+    await requireAdmin(data.accessToken);
+    const { data: timeline, error } = await supabaseAdmin
+      .from("request_timeline")
+      .select("*")
+      .eq("request_id", data.id)
+      .order("created_at", { ascending: false });
+
+    if (error) throw new Error("Failed to load timeline");
+    return timeline;
+  });
+
 export const listAdminRequests = createServerFn({ method: "POST" })
   .validator((input: unknown) => schema.parse(input))
   .handler(async ({ data }) => {

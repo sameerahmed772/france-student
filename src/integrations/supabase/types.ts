@@ -936,6 +936,41 @@ export type Database = {
         }
         Relationships: []
       }
+      request_timeline: {
+        Row: {
+          action_type: string
+          actor_id: string
+          created_at: string
+          description: string
+          id: string
+          request_id: string
+        }
+        Insert: {
+          action_type: string
+          actor_id: string
+          created_at?: string
+          description: string
+          id?: string
+          request_id: string
+        }
+        Update: {
+          action_type?: string
+          actor_id?: string
+          created_at?: string
+          description?: string
+          id?: string
+          request_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "request_timeline_request_id_fkey"
+            columns: ["request_id"]
+            isOneToOne: false
+            referencedRelation: "contact_requests"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       room_viewing_requests: {
         Row: {
           admin_notes: string | null

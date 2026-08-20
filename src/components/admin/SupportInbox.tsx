@@ -44,7 +44,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { listAdminRequests, updateAdminRequest } from "@/lib/admin-requests.functions";
+import { listAdminRequests, updateAdminRequest, listAdmins, getRequestTimeline } from "@/lib/admin-requests.functions";
 import { supabase } from "@/integrations/supabase/client";
 
 type ContactRequest = {
@@ -149,6 +149,55 @@ export function SupportInbox() {
 
   const fetchRequests = useServerFn(listAdminRequests);
   const updateRequest = useServerFn(updateAdminRequest);
+
+  const load = useCallback(async () => {
+    setLoading(true);
+    try {
+      const { data: session } = await supabase.auth.getSession();
+      if (!session.session) throw new Error("Unauthorized");
+
+  const [admins, setAdmins] = useState<{ id: string; email: string; full_name: string }[]>([]);
+  const [timeline, setTimeline] = useState<{ id: string; description: string; created_at: string; actor_id: string }[]>([]);
+  const [loadingTimeline, setLoadingTimeline] = useState(false);
+
+  const fetchRequests = useServerFn(listAdminRequests);
+  const updateRequest = useServerFn(updateAdminRequest);
+  const fetchAdmins = useServerFn(listAdmins);
+  const fetchTimeline = useServerFn(getRequestTimeline);
+
+  useEffect(() => {
+    const loadAdmins = async () => {
+      try {
+        const { data: session } = await supabase.auth.getSession();
+        if (session.session) {
+          const result = await fetchAdmins({ data: { accessToken: session.session.access_token } });
+          setAdmins(result);
+        }
+      } catch (e) {
+        console.error(e);
+      }
+    };
+    loadAdmins();
+  }, [fetchAdmins]);
+
+  useEffect(() => {
+    const loadTimeline = async () => {
+      if (!selectedId) return;
+      setLoadingTimeline(true);
+      try {
+        const { data: session } = await supabase.auth.getSession();
+        if (session.session) {
+          const result = await fetchTimeline({ data: { id: selectedId, accessToken: session.session.access_token } });
+          setTimeline(result);
+        }
+      } catch (e) {
+        console.error(e);
+      } finally {
+        setLoadingTimeline(false);
+      }
+    };
+    loadTimeline();
+  }, [selectedId, fetchTimeline]);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -409,6 +458,21 @@ export function SupportInbox() {
               </div>
 
               <div className="flex items-center gap-2">
+                <Select value={selectedRequest.assigned_to || "unassigned"} onValueChange={(v) => handleUpdate({ assigned_to: v === "unassigned" ? null : v })}>
+                  <SelectTrigger className="w-44">
+                    <User className="mr-2 size-3 text-muted-foreground" />
+                    <SelectValue placeholder="Assign to..." />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="unassigned">Unassigned</SelectItem>
+                    {admins.map((admin) => (
+                      <SelectItem key={admin.id} value={admin.id}>
+                        {admin.full_name}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+
                 <Select value={selectedRequest.status} onValueChange={(v) => handleUpdate({ status: v })}>
                   <SelectTrigger className="w-32">
                     <SelectValue />
