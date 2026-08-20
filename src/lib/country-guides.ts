@@ -457,68 +457,70 @@ export const COUNTRY_PROFILES: Record<string, Profile> = {
     ],
   },
   usa: {
-    route: "direct",
-    spaces:
-      "No Études en France procedure — apply directly to institutions; Campus France USA offers guidance only.",
+    route: "eef",
+    spaces: "Campus France USA — Washington D.C. (online processing)",
     calendar:
-      "The institution's own deadline is paramount for direct applications. However, for master's degrees at public universities, you must still adhere to the national 'Mon Master' platform calendar, which typically runs from February to April.",
+      "The 'Études en France' (EEF) procedure is mandatory for all students (citizens or residents) applying for a VLS-TS for more than 90 days. For direct applications (outside the EEF portal), you must still complete the 'Pre-consular' EEF procedure after admission. The fee is typically $250.",
     diploma:
-      "US bachelor's degree with official transcripts; GPA conversion is done by the institution.",
-    languageNote: "English-taught masters widely available; French programmes ask for DELF/TCF B2.",
+      "US Bachelor's degree from a regionally accredited institution. Transcripts must be official. GPA to French grade conversion is performed by the host institution.",
+    languageNote:
+      "English-taught programs are the most popular; IELTS/TOEFL may be waived for native speakers. For French programs, DELF/TCF B2 is required.",
     documents:
-      "Prepare official transcripts, your diploma, passport, CV, and a motivation letter. Legalisation is not typically required for US documents.",
+      "Official academic transcripts, copy of valid US passport, and the admission letter from the French institution. No legalization/apostille is generally required for US academic documents.",
     funding:
-      "For the visa application, you must prove you have €{{visa.proof_of_resources_annual}}/year. Accepted proofs include official loan letters, family bank statements with a sponsorship letter, or an assistantship contract.",
+      "Proof of €{{visa.proof_of_resources_annual}} annual resources. Strong evidence includes FAFSA/Financial Aid award letters, official loan letters (Sallie Mae/private), or parent sponsorship with notarized support letters.",
     visaNote:
-      "The VLS-TS étudiant visa appointment is booked directly with VFS Global. No Campus France interview is required for US citizens.",
+      "Schedule your appointment at a VFS Global center after the Campus France USA processing is complete. The 'Campus France payment confirmation' is a required visa document.",
     arrival:
-      "Direct flights to CDG/ORY from most US hubs; open a French bank account in the first week.",
+      "Direct flights from multiple hubs to CDG/ORY. Ensure your 'Visale' (housing guarantee) is set up before arrival. US citizens do not need a residence permit (carte de séjour) but must validate the VLS-TS on ANEF.",
     mistakes: [
-      "Assuming the Schengen 90-day rule covers a full semester",
-      "Missing the ANEF validation deadline",
-      "Booking the visa appointment too late in summer",
+      "Assuming US citizens are exempt from the Campus France process",
+      "Confusing the 90-day visa-free tourist rule with the student visa requirement",
+      "Missing the ANEF validation which is mandatory for staying beyond 3 months",
+      "Incomplete FAFSA documentation for financial proof",
     ],
     scholarships: [
       EIFFEL,
       {
         name: "Fulbright U.S. Student Program — France",
-        who: "US citizens for study or teaching in France",
-        url: "https://fr.usembassy.gov",
+        who: "US citizens for research or graduate study",
+        url: "https://us.fulbrightonline.org",
       },
       {
-        name: "Chateaubriand Fellowship",
-        who: "US doctoral students collaborating with French labs",
-        url: "https://www.chateaubriand-fellowship.org",
+        name: "Benjamin A. Gilman International Scholarship",
+        who: "Pell Grant recipients for study abroad",
+        url: "https://www.gilmanscholarship.org",
       },
     ],
   },
   canada: {
     route: "direct",
-    spaces:
-      "No Études en France procedure — direct application; Campus France Canada provides orientation.",
+    spaces: "Campus France Canada — Ottawa, Montreal, Toronto, Vancouver (Guidance and Orientation)",
     calendar:
-      "Apply by the institution's deadline. For public universities, you must use the 'Mon Master' platform for M1 entry (typically Feb-April) and 'Parcoursup' for a first-year licence (Jan-March).",
+      "Direct application to universities. For Licence 1 in a public university, use the DAP (Demande d'Admission Préalable) procedure via the French Embassy. For Master's, use the 'Mon Master' platform or apply directly to the school.",
     diploma:
-      "Canadian bachelor's or DEC/CEGEP; Québec applicants benefit from established agreements.",
-    languageNote: "Francophone applicants are usually exempt from a language test.",
+      "Bachelor's degree or DEC (Quebec). The France-Quebec agreement provides specific tuition benefits for Quebec residents.",
+    languageNote:
+      "Francophone students (especially from Quebec) are usually exempt from French tests. English-taught programs require standard IELTS/TOEFL scores.",
     documents:
-      "Prepare your transcripts, diploma, and passport. Applicants from Québec may need to provide specific civil status documents.",
+      "Official transcripts and diplomas. Quebec residents should provide their CAQ if requested for specific joint programs.",
     funding:
-      "Proof of €{{visa.proof_of_resources_annual}}/year is shown via bank statements or an official confirmation letter for a provincial student loan.",
+      "Proof of €{{visa.proof_of_resources_annual}} annual resources. Provincial student loans (e.g., AFE in Quebec, OSAP in Ontario) are recognized as valid proof.",
     visaNote:
-      "The VLS-TS application is submitted at VFS Global (Montréal, Toronto, Vancouver, Ottawa). No EEF step is required for Canadian citizens.",
-    arrival: "Direct flights to CDG from Montréal, Toronto and Vancouver.",
+      "Submit the VLS-TS application at a VFS Global center. No mandatory EEF 'Pre-consular' interview is required for Canadian citizens, but check the latest embassy notes.",
+    arrival:
+      "Direct flights from Montreal, Toronto, and Vancouver to CDG. Open a French bank account early to facilitate tuition payments and CAF.",
     mistakes: [
-      "Confusing exchange status with degree-seeking status",
-      "Late ANEF validation",
-      "Not requesting transcripts in French where useful",
+      "Quebec residents not applying for the 'reduced tuition' status correctly",
+      "Missing the DAP deadline for first-year university entry (usually early December)",
+      "Late application for the 'Visale' housing guarantee",
     ],
     scholarships: [
       EIFFEL,
       {
-        name: "Frontenac Scholarship (FRQ–France)",
-        who: "Québec doctoral students in co-supervision",
-        url: "https://frq.gouv.qc.ca",
+        name: "Bourses Frontenac",
+        who: "Quebec Master's students for mobility to France",
+        url: "https://www.campusfrance.org/en/bourses-frontenac",
       },
       EMBASSY("Canada"),
     ],
