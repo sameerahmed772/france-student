@@ -72,4 +72,20 @@ Additional Context:
 
 Thank you!`,
   },
+  ROOM_VIEWING: {
+    subject: "[France Student Hub] Room Viewing Request: {{reference}}",
+    body: `Hello,
+
+I have submitted a room viewing request on the site and would like to confirm the next steps.
+
+Request Details:
+- Room Reference/Link: {{reference}}
+- Preferred Date: {{date}}
+- Alternative Date: {{alternate}}
+
+Additional Notes:
+{{notes}}
+
+Looking forward to hearing from you.`,
+  },
 } as const;
