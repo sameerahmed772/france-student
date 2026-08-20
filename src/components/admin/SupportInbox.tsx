@@ -1,0 +1,488 @@
+import { useState, useCallback, useEffect } from "react";
+import {
+  Search,
+  Filter,
+  MoreVertical,
+  Tag,
+  User,
+  Clock,
+  Flag,
+  ChevronRight,
+  ChevronLeft,
+  Loader2,
+  Mail,
+  Calendar,
+  Globe,
+  StickyNote,
+  CheckCircle2,
+  AlertCircle,
+} from "lucide-react";
+import { format } from "date-fns";
+import { toast } from "sonner";
+import { useServerFn } from "@tanstack/react-start";
+
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Badge } from "@/components/ui/badge";
+import { Card, CardContent } from "@/components/ui/card";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { Textarea } from "@/components/ui/textarea";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { listAdminRequests, updateAdminRequest } from "@/lib/admin-requests.functions";
+import { supabase } from "@/integrations/supabase/client";
+
+type ContactRequest = {
+  id: string;
+  full_name: string;
+  email: string;
+  nationality: string | null;
+  topic: string | null;
+  plan: string | null;
+  message: string;
+  status: string;
+  priority: string;
+  tags: string[];
+  admin_notes: string | null;
+  assigned_to: string | null;
+  created_at: string;
+  last_activity_at: string;
+};
+
+const STATUS_OPTIONS = [
+  { value: "new", label: "New", color: "bg-blue-500/10 text-blue-600 border-blue-200" },
+  {
+    value: "in_progress",
+    label: "In Progress",
+    color: "bg-amber-500/10 text-amber-600 border-amber-200",
+  },
+  { value: "answered", label: "Answered", color: "bg-green-500/10 text-green-600 border-green-200" },
+  { value: "closed", label: "Closed", color: "bg-slate-500/10 text-slate-600 border-slate-200" },
+];
+
+const PRIORITY_OPTIONS = [
+  { value: "low", label: "Low", icon: Flag, color: "text-slate-400" },
+  { value: "medium", label: "Medium", icon: Flag, color: "text-blue-400" },
+  { value: "high", label: "High", icon: Flag, color: "text-orange-500" },
+  { value: "urgent", label: "Urgent", icon: AlertCircle, color: "text-red-600" },
+];
+
+export function SupportInbox() {
+  const [requests, setRequests] = useState<ContactRequest[]>([]);
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [total, setTotal] = useState(0);
+  const [page, setPage] = useState(1);
+  const [search, setSearch] = useState("");
+  const [statusFilter, setStatusFilter] = useState("all");
+  const [priorityFilter, setPriorityFilter] = useState("all");
+  const [adminNotes, setAdminNotes] = useState("");
+  const [isSavingNotes, setIsSavingNotes] = useState(false);
+
+  const fetchRequests = useServerFn(listAdminRequests);
+  const updateRequest = useServerFn(updateAdminRequest);
+
+  const load = useCallback(async () => {
+    setLoading(true);
+    try {
+      const { data: session } = await supabase.auth.getSession();
+      if (!session.session) throw new Error("Unauthorized");
+
+      const result = await fetchRequests({
+        data: {
+          page,
+          search,
+          status: statusFilter,
+          priority: priorityFilter,
+          accessToken: session.session.access_token,
+        },
+      });
+
+      setRequests(result.requests as ContactRequest[]);
+      setTotal(result.total);
+    } catch (error) {
+      toast.error("Failed to load support requests");
+      console.error(error);
+    } finally {
+      setLoading(false);
+    }
+  }, [page, search, statusFilter, priorityFilter, fetchRequests]);
+
+  useEffect(() => {
+    void load();
+  }, [load]);
+
+  const selectedRequest = requests.find((r) => r.id === selectedId);
+
+  useEffect(() => {
+    if (selectedRequest) {
+      setAdminNotes(selectedRequest.admin_notes || "");
+    }
+  }, [selectedId, selectedRequest]);
+
+  const handleUpdate = async (updates: Partial<ContactRequest>) => {
+    if (!selectedId) return;
+    try {
+      const { data: session } = await supabase.auth.getSession();
+      if (!session.session) throw new Error("Unauthorized");
+
+      await updateRequest({
+        data: {
+          id: selectedId,
+          ...updates,
+          accessToken: session.session.access_token,
+        },
+      });
+
+      setRequests((prev) =>
+        prev.map((r) => (r.id === selectedId ? { ...r, ...updates, last_activity_at: new Date().toISOString() } : r)),
+      );
+      toast.success("Request updated");
+    } catch (error) {
+      toast.error("Failed to update request");
+    }
+  };
+
+  const saveNotes = async () => {
+    setIsSavingNotes(true);
+    await handleUpdate({ admin_notes: adminNotes });
+    setIsSavingNotes(false);
+  };
+
+  const getStatusBadge = (status: string) => {
+    const opt = STATUS_OPTIONS.find((o) => o.value === status) || STATUS_OPTIONS[0];
+    if (!opt) return null;
+    return (
+      <Badge variant="outline" className={opt.color}>
+        {opt.label}
+      </Badge>
+    );
+  };
+
+  return (
+    <div className="flex h-[calc(100vh-280px)] min-h-[600px] gap-6">
+      {/* Sidebar List */}
+      <div className="flex w-full flex-col gap-4 lg:w-96">
+        <div className="flex flex-col gap-3">
+          <div className="relative">
+            <Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+            <Input
+              placeholder="Search messages..."
+              className="pl-9"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+            />
+          </div>
+          <div className="flex gap-2">
+            <Select value={statusFilter} onValueChange={setStatusFilter}>
+              <SelectTrigger className="h-8">
+                <SelectValue placeholder="Status" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="all">All Status</SelectItem>
+                {STATUS_OPTIONS.map((opt) => (
+                  <SelectItem key={opt.value} value={opt.value}>
+                    {opt.label}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+            <Select value={priorityFilter} onValueChange={setPriorityFilter}>
+              <SelectTrigger className="h-8">
+                <SelectValue placeholder="Priority" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="all">All Priority</SelectItem>
+                {PRIORITY_OPTIONS.map((opt) => (
+                  <SelectItem key={opt.value} value={opt.value}>
+                    {opt.label}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+        </div>
+
+        <Card className="flex-1 overflow-hidden">
+          <CardContent className="h-full p-0">
+            {loading ? (
+              <div className="flex h-full items-center justify-center">
+                <Loader2 className="size-6 animate-spin text-brand" />
+              </div>
+            ) : (
+              <div className="h-full overflow-y-auto">
+                {requests.length === 0 ? (
+                  <div className="flex h-full items-center justify-center p-8 text-center text-sm text-muted-foreground">
+                    No requests found matching your filters.
+                  </div>
+                ) : (
+                  <div className="divide-y divide-border">
+                    {requests.map((req) => (
+                      <button
+                        key={req.id}
+                        onClick={() => setSelectedId(req.id)}
+                        className={`group flex w-full flex-col gap-1 p-4 text-left transition hover:bg-muted/50 ${selectedId === req.id ? "bg-muted" : ""}`}
+                      >
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="truncate font-medium">{req.full_name}</span>
+                          <span className="whitespace-nowrap text-[10px] text-muted-foreground">
+                            {format(new Date(req.created_at), "MMM d")}
+                          </span>
+                        </div>
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="truncate text-xs text-muted-foreground">{req.topic}</span>
+                          {getStatusBadge(req.status)}
+                        </div>
+                        <p className="mt-1 line-clamp-2 text-xs text-muted-foreground">
+                          {req.message}
+                        </p>
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
+          </CardContent>
+        </Card>
+
+        {/* Pagination */}
+        <div className="flex items-center justify-between px-2 text-xs text-muted-foreground">
+          <span>{total} total results</span>
+          <div className="flex items-center gap-1">
+            <Button
+              variant="outline"
+              size="icon"
+              className="size-7"
+              disabled={page === 1}
+              onClick={() => setPage(page - 1)}
+            >
+              <ChevronLeft className="size-4" />
+            </Button>
+            <span>Page {page}</span>
+            <Button
+              variant="outline"
+              size="icon"
+              className="size-7"
+              disabled={requests.length < 15}
+              onClick={() => setPage(page + 1)}
+            >
+              <ChevronRight className="size-4" />
+            </Button>
+          </div>
+        </div>
+      </div>
+
+      {/* Main Detail View */}
+      <div className="hidden flex-1 flex-col overflow-hidden rounded-3xl border border-border bg-card shadow-sm lg:flex">
+        {selectedRequest ? (
+          <>
+            <div className="flex items-center justify-between border-b border-border p-6">
+              <div className="flex items-center gap-4">
+                <div className="flex size-12 items-center justify-center rounded-2xl bg-brand/10 text-brand">
+                  <User className="size-6" />
+                </div>
+                <div>
+                  <h2 className="text-xl font-semibold tracking-tight">
+                    {selectedRequest.full_name}
+                  </h2>
+                  <div className="flex items-center gap-3 text-sm text-muted-foreground">
+                    <span className="flex items-center gap-1">
+                      <Mail className="size-3" />
+                      {selectedRequest.email}
+                    </span>
+                    <span className="flex items-center gap-1">
+                      <Globe className="size-3" />
+                      {selectedRequest.nationality}
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-2">
+                <Select value={selectedRequest.status} onValueChange={(v) => handleUpdate({ status: v })}>
+                  <SelectTrigger className="w-32">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {STATUS_OPTIONS.map((opt) => (
+                      <SelectItem key={opt.value} value={opt.value}>
+                        {opt.label}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+
+                <DropdownMenu>
+                  <DropdownMenuTrigger asChild>
+                    <Button variant="outline" size="icon">
+                      <MoreVertical className="size-4" />
+                    </Button>
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent align="end" className="w-48">
+                    <DropdownMenuLabel>Triage Actions</DropdownMenuLabel>
+                    <DropdownMenuSeparator />
+                    <DropdownMenuLabel className="text-[10px] font-normal uppercase text-muted-foreground">
+                      Set Priority
+                    </DropdownMenuLabel>
+                    {PRIORITY_OPTIONS.map((opt) => (
+                      <DropdownMenuItem
+                        key={opt.value}
+                        onClick={() => handleUpdate({ priority: opt.value })}
+                        className="flex items-center gap-2"
+                      >
+                        {opt && (
+                          <>
+                            <opt.icon className={`size-4 ${opt.color}`} />
+                            {opt.label}
+                          </>
+                        )}
+                      </DropdownMenuItem>
+                    ))}
+                  </DropdownMenuContent>
+                </DropdownMenu>
+              </div>
+            </div>
+
+            <div className="flex-1 overflow-y-auto p-6">
+              <div className="grid grid-cols-3 gap-6">
+                {/* Left Column: Message Details */}
+                <div className="col-span-2 space-y-6">
+                  <div className="rounded-2xl border border-border bg-muted/30 p-6">
+                    <div className="mb-4 flex items-center justify-between">
+                      <h3 className="flex items-center gap-2 font-medium">
+                        <StickyNote className="size-4 text-brand" />
+                        Inquiry Details
+                      </h3>
+                      <Badge variant="outline" className="bg-background">
+                        {selectedRequest.topic}
+                      </Badge>
+                    </div>
+                    <p className="whitespace-pre-wrap text-sm leading-relaxed text-foreground/90">
+                      {selectedRequest.message}
+                    </p>
+                  </div>
+
+                  <div className="space-y-3">
+                    <h3 className="flex items-center gap-2 font-medium">
+                      <StickyNote className="size-4 text-brand" />
+                      Internal Admin Notes
+                    </h3>
+                    <div className="space-y-2">
+                      <Textarea
+                        value={adminNotes}
+                        onChange={(e) => setAdminNotes(e.target.value)}
+                        placeholder="Add internal notes about this case..."
+                        className="min-h-32 bg-muted/20"
+                      />
+                      <div className="flex justify-end">
+                        <Button
+                          size="sm"
+                          onClick={saveNotes}
+                          disabled={isSavingNotes || adminNotes === (selectedRequest.admin_notes || "")}
+                        >
+                          {isSavingNotes && <Loader2 className="mr-2 size-3 animate-spin" />}
+                          Save Notes
+                        </Button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Right Column: Meta & Tracking */}
+                <div className="space-y-6">
+                  <Card>
+                    <CardContent className="space-y-4 pt-6">
+                      <div className="space-y-1">
+                        <p className="text-[10px] font-medium uppercase text-muted-foreground">
+                          Priority
+                        </p>
+                        <div className="flex items-center gap-2">
+                          {(() => {
+                            const opt = PRIORITY_OPTIONS.find((o) => o.value === selectedRequest.priority);
+                            return opt ? (
+                              <>
+                                <opt.icon className={`size-4 ${opt.color}`} />
+                                <span className="text-sm font-medium">{opt.label}</span>
+                              </>
+                            ) : null;
+                          })()}
+                        </div>
+                      </div>
+
+                      <div className="space-y-1">
+                        <p className="text-[10px] font-medium uppercase text-muted-foreground">
+                          Dates
+                        </p>
+                        <div className="space-y-2 text-sm">
+                          <div className="flex items-center gap-2">
+                            <Calendar className="size-3.5 text-muted-foreground" />
+                            <span>Received: {format(new Date(selectedRequest.created_at), "PPP p")}</span>
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <Clock className="size-3.5 text-muted-foreground" />
+                            <span>Last active: {format(new Date(selectedRequest.last_activity_at), "PPP p")}</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="space-y-1">
+                        <p className="text-[10px] font-medium uppercase text-muted-foreground">
+                          Tags
+                        </p>
+                        <div className="flex flex-wrap gap-1.5">
+                          {selectedRequest.tags.length > 0 ? (
+                            selectedRequest.tags.map((tag) => (
+                              <Badge key={tag} variant="secondary" className="text-[10px]">
+                                {tag}
+                              </Badge>
+                            ))
+                          ) : (
+                            <span className="text-xs text-muted-foreground italic">No tags added</span>
+                          )}
+                          <Button variant="ghost" size="icon" className="size-5 rounded-full">
+                            <Tag className="size-3" />
+                          </Button>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+
+                  <div className="rounded-2xl border border-brand/20 bg-brand/5 p-4 text-center">
+                    <p className="text-xs text-brand-dark/70">
+                      Reply to this user directly via email or use the pre-filled templates in the contact handler.
+                    </p>
+                    <Button variant="link" asChild className="mt-1 h-auto p-0 text-brand">
+                      <a href={`mailto:${selectedRequest.email}`}>Send Email Response</a>
+                    </Button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </>
+        ) : (
+          <div className="flex h-full flex-col items-center justify-center gap-4 text-muted-foreground">
+            <div className="flex size-20 items-center justify-center rounded-full bg-muted">
+              <Mail className="size-8 opacity-20" />
+            </div>
+            <div className="text-center">
+              <h3 className="text-lg font-medium text-foreground">No message selected</h3>
+              <p className="text-sm">Select an inquiry from the sidebar to view details and triage.</p>
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
