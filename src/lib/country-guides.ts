@@ -579,7 +579,7 @@ export const COUNTRY_PROFILES: Record<string, Profile> = {
     documents:
       "Prepare your transcripts, degree certificate, and passport. Legalisation is generally not required for UK-issued documents.",
     funding:
-      "For any stay over 90 days, you must prove you have €{{visa.proof_of_resources_annual}}/year. Official letters from UK student finance bodies are accepted as proof.",
+      "For any stay over 90 days, you must prove you have €{{visa.proof_of_resources_annual}} annual resources. Official letters from UK student finance bodies are accepted as proof.",
     visaNote:
       "A long-stay VLS-TS is required for programmes over 90 days. Short exchanges (under 90 days) may stay visa-free under Schengen rules, but this does not grant student status.",
     arrival: "Eurostar or short flights; register with a French bank and CAF quickly.",
