@@ -1,5 +1,5 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { ArrowRight, ExternalLink, Globe2, MapPin, ShieldCheck } from "lucide-react";
+import { ArrowRight, Calendar, CheckCircle2, ExternalLink, Globe2, MapPin, ShieldCheck } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -81,6 +81,27 @@ function CountryPage() {
           title="What to do for this route"
           description="These sections are generated from the same editorial framework, so each country page stays consistent while still being specific to your route."
         />
+        <div className="mt-6 flex flex-wrap items-center gap-4 border-b border-border pb-6">
+          {profile?.lastVerified && (
+            <div className="flex items-center gap-2 text-xs text-muted-foreground bg-muted/30 px-2 py-1 rounded-md">
+              <CheckCircle2 className="size-3 text-green-500" />
+              Verified: {profile.lastVerified}
+            </div>
+          )}
+          {profile?.classification && (
+            <div className="flex items-center gap-2">
+              <Badge variant="outline" className="text-brand border-brand/20 bg-brand/5">
+                {profile.classification}
+              </Badge>
+              <span className="text-xs text-muted-foreground">
+                {profile.classification === "Category A" && "Standard EEF procedure."}
+                {profile.classification === "Category B" && "Specific CF workflow."}
+                {profile.classification === "Category C" && "Direct app + CF."}
+                {profile.classification === "Category D" && "Direct visa process."}
+              </span>
+            </div>
+          )}
+        </div>
         <div className="mt-10 grid gap-5 md:grid-cols-2">
           {guide.map((section) => (
             <Card key={section.key} className="h-full border-border bg-card shadow-card">
