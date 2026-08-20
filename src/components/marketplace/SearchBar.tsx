@@ -64,7 +64,7 @@ export function SearchBar({
         <button
           type="button"
           onClick={() => handleChange("")}
-          className="absolute right-14 top-1/2 flex size-6 -translate-y-1/2 items-center justify-center rounded-full bg-muted/50 text-muted-foreground transition-colors hover:bg-destructive/10 hover:text-destructive"
+          className="absolute right-[4.5rem] top-1/2 flex size-6 -translate-y-1/2 items-center justify-center rounded-full bg-muted/50 text-muted-foreground transition-colors hover:bg-destructive/10 hover:text-destructive"
           aria-label="Clear search"
         >
           <X className="size-3.5" />
