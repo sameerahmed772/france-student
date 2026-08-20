@@ -74,6 +74,54 @@ function ContactForm() {
       })
     : null;
 
+  async function handleFileUpload(e: React.ChangeEvent<HTMLInputElement>) {
+    const files = e.target.files;
+    if (!files || files.length === 0) return;
+
+    setUploading(true);
+    try {
+      const newAttachments = [...attachments];
+      for (const file of Array.from(files)) {
+        if (file.size > 10 * 1024 * 1024) {
+          toast.error(`${file.name} is too large (max 10MB)`);
+          continue;
+        }
+
+        const fileExt = file.name.split(".").pop();
+        const fileName = `${Math.random().toString(36).slice(2)}_${Date.now()}.${fileExt}`;
+        const filePath = `support/${fileName}`;
+
+        const { error: uploadError } = await supabase.storage
+          .from("support-attachments")
+          .upload(filePath, file);
+
+        if (uploadError) throw uploadError;
+
+        const { data: { publicUrl } } = supabase.storage
+          .from("support-attachments")
+          .getPublicUrl(filePath);
+
+        newAttachments.push({
+          name: file.name,
+          url: filePath, // Storing internal path for security, publicUrl for display if needed
+          size: file.size,
+          type: file.type,
+        });
+      }
+      setAttachments(newAttachments);
+      toast.success("Files uploaded successfully");
+    } catch (error) {
+      console.error("Upload error:", error);
+      toast.error("Failed to upload files");
+    } finally {
+      setUploading(false);
+    }
+  }
+
+  function removeAttachment(index: number) {
+    setAttachments((prev) => prev.filter((_, i) => i !== index));
+  }
+
   async function submit() {
     const newErrors: Record<string, string> = {};
     
