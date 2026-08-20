@@ -52,10 +52,54 @@ export function ProofOfResourcesCalculator() {
   const { figures } = useSiteFigures();
   const monthlyRequirement = figureNumber(figures, "visa.proof_of_resources_monthly", 877.5);
   
+  const STORAGE_KEY = "fsh.resources.v1";
+  const SCENARIOS_KEY = "fsh.resources.scenarios.v1";
+
   const [visaType, setVisaType] = useState(VISA_TYPES[0]!.id);
   const [customMonths, setCustomMonths] = useState(10);
   const [hasAccommodation, setHasAccommodation] = useState(false);
   const [scholarshipAmount, setScholarshipAmount] = useState(0);
+  const [savedScenarios, setSavedScenarios] = useState<{ id: string, name: string, total: number, date: string }[]>([]);
+
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        setVisaType(parsed.visaType);
+        setCustomMonths(parsed.customMonths);
+        setHasAccommodation(parsed.hasAccommodation);
+        setScholarshipAmount(parsed.scholarshipAmount);
+      }
+      const scenarios = localStorage.getItem(SCENARIOS_KEY);
+      if (scenarios) setSavedScenarios(JSON.parse(scenarios));
+    } catch (e) { console.error(e); }
+  }, []);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ visaType, customMonths, hasAccommodation, scholarshipAmount }));
+    } catch (e) { console.error(e); }
+  }, [visaType, customMonths, hasAccommodation, scholarshipAmount]);
+
+  const saveCurrentScenario = () => {
+    const newScenario = {
+      id: Math.random().toString(36).substr(2, 9),
+      name: `${VISA_TYPES.find(v => v.id === visaType)?.label} (${months}m)`,
+      total: totalRequired,
+      date: new Date().toLocaleDateString()
+    };
+    const updated = [newScenario, ...savedScenarios].slice(0, 5);
+    setSavedScenarios(updated);
+    localStorage.setItem(SCENARIOS_KEY, JSON.stringify(updated));
+    toast.success("Scenario saved for comparison");
+  };
+
+  const deleteScenario = (id: string) => {
+    const updated = savedScenarios.filter(s => s.id !== id);
+    setSavedScenarios(updated);
+    localStorage.setItem(SCENARIOS_KEY, JSON.stringify(updated));
+  };
 
   const months = useMemo(() => {
     if (visaType === "custom") return customMonths;
