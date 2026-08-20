@@ -377,7 +377,7 @@ function Index() {
                     n.impact === "High"
                       ? "border-destructive/60 text-destructive-foreground bg-destructive/90"
                       : n.impact === "Medium"
-                        ? "border-warning/50 text-warning-foreground"
+                        ? "border-warning/60 text-warning-foreground bg-warning/20"
                         : "border-border"
                   }
                 >
