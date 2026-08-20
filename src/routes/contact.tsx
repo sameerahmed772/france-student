@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { Check, Mail, MessageSquare, Star, ShieldCheck, AlertCircle } from "lucide-react";
+import { Check, Mail, MessageSquare, Star, ShieldCheck, AlertCircle, Paperclip, X, FileIcon, Loader2 } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -58,6 +58,8 @@ function ContactForm() {
   const [consentMarketing, setConsentMarketing] = useState(false);
   const [honeypot, setHoneypot] = useState("");
   const [saving, setSaving] = useState(false);
+  const [uploading, setUploading] = useState(false);
+  const [attachments, setAttachments] = useState<{ name: string; url: string; size: number; type: string }[]>([]);
   const [errors, setErrors] = useState<Record<string, string>>({});
 
   const mailto = SUPPORT_INBOX_READY
@@ -71,6 +73,54 @@ function ContactForm() {
         city: "Not specified",
       })
     : null;
+
+  async function handleFileUpload(e: React.ChangeEvent<HTMLInputElement>) {
+    const files = e.target.files;
+    if (!files || files.length === 0) return;
+
+    setUploading(true);
+    try {
+      const newAttachments = [...attachments];
+      for (const file of Array.from(files)) {
+        if (file.size > 10 * 1024 * 1024) {
+          toast.error(`${file.name} is too large (max 10MB)`);
+          continue;
+        }
+
+        const fileExt = file.name.split(".").pop();
+        const fileName = `${Math.random().toString(36).slice(2)}_${Date.now()}.${fileExt}`;
+        const filePath = `support/${fileName}`;
+
+        const { error: uploadError } = await supabase.storage
+          .from("support-attachments")
+          .upload(filePath, file);
+
+        if (uploadError) throw uploadError;
+
+        const { data: { publicUrl } } = supabase.storage
+          .from("support-attachments")
+          .getPublicUrl(filePath);
+
+        newAttachments.push({
+          name: file.name,
+          url: filePath, // Storing internal path for security, publicUrl for display if needed
+          size: file.size,
+          type: file.type,
+        });
+      }
+      setAttachments(newAttachments);
+      toast.success("Files uploaded successfully");
+    } catch (error) {
+      console.error("Upload error:", error);
+      toast.error("Failed to upload files");
+    } finally {
+      setUploading(false);
+    }
+  }
+
+  function removeAttachment(index: number) {
+    setAttachments((prev) => prev.filter((_, i) => i !== index));
+  }
 
   async function submit() {
     const newErrors: Record<string, string> = {};
@@ -106,6 +156,7 @@ function ContactForm() {
       consent_privacy: consentPrivacy,
       consent_marketing: consentMarketing,
       bot_score: 1.0, // Frontend validation passed
+      attachments: attachments,
     });
     
     setSaving(false);
@@ -120,6 +171,7 @@ function ContactForm() {
     setEmail("");
     setMessage("");
     setConsentPrivacy(false);
+    setAttachments([]);
     setErrors({});
 
     if (mailto) {
@@ -215,6 +267,51 @@ function ContactForm() {
               <AlertCircle className="size-3" /> {errors["message"]}
             </p>
           )}
+        </div>
+
+        <div className="space-y-2">
+          <Label>Attachments (Max 10MB each)</Label>
+          <div className="flex flex-col gap-3">
+            <div className="flex flex-wrap gap-2">
+              {attachments.map((file, i) => (
+                <div key={i} className="flex items-center gap-2 rounded-lg border border-border bg-muted/30 px-3 py-1.5 text-xs">
+                  <FileIcon className="size-3 text-muted-foreground" />
+                  <span className="max-w-[150px] truncate">{file.name}</span>
+                  <button
+                    type="button"
+                    onClick={() => removeAttachment(i)}
+                    className="ml-1 text-muted-foreground hover:text-destructive"
+                  >
+                    <X className="size-3" />
+                  </button>
+                </div>
+              ))}
+            </div>
+            
+            <div className="relative">
+              <input
+                type="file"
+                multiple
+                onChange={handleFileUpload}
+                disabled={uploading}
+                className="absolute inset-0 z-10 cursor-pointer opacity-0"
+                accept=".pdf,.jpg,.jpeg,.png,.doc,.docx"
+              />
+              <Button
+                type="button"
+                variant="outline"
+                className="w-full border-dashed"
+                disabled={uploading}
+              >
+                {uploading ? (
+                  <Loader2 className="mr-2 size-4 animate-spin" />
+                ) : (
+                  <Paperclip className="mr-2 size-4" />
+                )}
+                Attach documents (PDF, JPG, DOC)
+              </Button>
+            </div>
+          </div>
         </div>
 
         <div className="space-y-3 pt-2">
