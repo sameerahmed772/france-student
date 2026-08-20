@@ -22,6 +22,8 @@ export const DEFAULT_FIGURES: FigureMap = {
   "visa.ofii_tax_eur": "50",
   "visa.cvec_eur": "105",
   "visa.work_hours_per_year": "964",
+  "visa.tuition_design_min": "10,000",
+  "visa.idf_scholarship_amount": "10,500",
   "transport.idf_navigo_monthly": "90",
   "transport.idf_imagine_r_monthly": "33",
   "transport.region_student_monthly": "35",
@@ -42,6 +44,7 @@ function withDerived(figures: FigureMap): FigureMap {
 
 /** Replaces {{figure.key}} tokens in editorial copy with the current values. */
 export function applyFigures(text: string, figures: FigureMap): string {
+  if (!text) return "";
   const all = withDerived({ ...DEFAULT_FIGURES, ...figures });
   return text.replace(/\{\{([\w.]+)\}\}/g, (match, key: string) => all[key] ?? match);
 }

@@ -1,24 +1,4 @@
-import type { ReactNode } from "react";
-
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
-import { CATEGORY_PAGES, getLatestUpdates, getRelatedGuides } from "@/lib/content";
-import { PageHero } from "./PageHero";
-import { FaqStructuredData } from "./FaqStructuredData";
-import {
-  ChecklistCard,
-  LatestUpdates,
-  VerifyNotice,
-  RelatedGuides,
-  Section,
-  SectionHeading,
-  SourcePolicyBlock,
-  TopicCard,
-} from "./primitives";
+import { applyFigures, useSiteFigures } from "@/lib/site-settings";
 
 export function CategoryPage({
   slug,
@@ -28,19 +8,20 @@ export function CategoryPage({
   children?: ReactNode;
 }) {
   const data = CATEGORY_PAGES[slug]!;
+  const { figures } = useSiteFigures();
 
   return (
     <>
       <PageHero
         eyebrow={data.eyebrow}
         title={data.title}
-        summary={data.summary}
+        summary={applyFigures(data.summary, figures)}
         crumbs={[{ label: data.title }]}
       >
         <VerifyNotice />
       </PageHero>
 
-      <FaqStructuredData faqs={data.faqs} />
+      <FaqStructuredData faqs={data.faqs.map(f => ({ q: f.q, a: applyFigures(f.a, figures) }))} />
 
       {children}
 
@@ -53,7 +34,11 @@ export function CategoryPage({
           />
           <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {data.topics.map((topic) => (
-              <TopicCard key={topic.title} {...topic} />
+              <TopicCard 
+                key={topic.title} 
+                {...topic} 
+                description={applyFigures(topic.description, figures)}
+              />
             ))}
           </div>
         </Section>
@@ -70,7 +55,7 @@ export function CategoryPage({
             {
               number: "01",
               title: "Orient yourself",
-              body: data.topics[0]?.description ?? data.summary,
+              body: applyFigures(data.topics[0]?.description ?? data.summary, figures),
             },
             {
               number: "02",
@@ -97,7 +82,10 @@ export function CategoryPage({
 
       <Section muted>
         <div className="grid gap-8 lg:grid-cols-[1fr_1.1fr] lg:items-start">
-          <ChecklistCard title="Your checklist" items={data.checklist} />
+          <ChecklistCard 
+            title="Your checklist" 
+            items={data.checklist.map(item => applyFigures(item, figures))} 
+          />
           <div className="space-y-5">
             <SectionHeading title="Frequently asked" />
             <Accordion
@@ -111,7 +99,7 @@ export function CategoryPage({
                     {f.q}
                   </AccordionTrigger>
                   <AccordionContent className="text-sm leading-relaxed text-muted-foreground">
-                    {f.a}
+                    {applyFigures(f.a, figures)}
                   </AccordionContent>
                 </AccordionItem>
               ))}
@@ -127,7 +115,7 @@ export function CategoryPage({
           description="These short updates highlight recent rule, deadline or process changes that are worth checking before you apply or renew."
         />
         <div className="mt-8">
-          <LatestUpdates items={getLatestUpdates(slug)} />
+          <LatestUpdates items={getLatestUpdates(slug).map(u => ({ ...u, summary: applyFigures(u.summary, figures) }))} />
         </div>
       </Section>
 
@@ -143,3 +131,24 @@ export function CategoryPage({
     </>
   );
 }
+import type { ReactNode } from "react";
+
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
+import { CATEGORY_PAGES, getLatestUpdates, getRelatedGuides } from "@/lib/content";
+import { PageHero } from "./PageHero";
+import { FaqStructuredData } from "./FaqStructuredData";
+import {
+  ChecklistCard,
+  LatestUpdates,
+  VerifyNotice,
+  RelatedGuides,
+  Section,
+  SectionHeading,
+  SourcePolicyBlock,
+  TopicCard,
+} from "./primitives";
