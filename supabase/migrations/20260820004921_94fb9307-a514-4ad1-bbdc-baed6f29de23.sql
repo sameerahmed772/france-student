@@ -1,0 +1,1 @@
+UPDATE public.site_settings SET value = '877.50' WHERE key = 'visa.proof_of_resources_monthly';
