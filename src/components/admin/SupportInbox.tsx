@@ -44,7 +44,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { listAdminRequests, updateAdminRequest } from "@/lib/admin-requests.functions";
+import { listAdminRequests, updateAdminRequest, listAdmins, getRequestTimeline } from "@/lib/admin-requests.functions";
 import { supabase } from "@/integrations/supabase/client";
 
 type ContactRequest = {
@@ -147,8 +147,48 @@ export function SupportInbox() {
     setPage(1);
   };
 
+  const [admins, setAdmins] = useState<{ id: string; email: string | null; full_name: string | null }[]>([]);
+  const [timeline, setTimeline] = useState<{ id: string; description: string; created_at: string; actor_id: string }[]>([]);
+  const [loadingTimeline, setLoadingTimeline] = useState(false);
+
   const fetchRequests = useServerFn(listAdminRequests);
   const updateRequest = useServerFn(updateAdminRequest);
+  const fetchAdmins = useServerFn(listAdmins);
+  const fetchTimeline = useServerFn(getRequestTimeline);
+
+  useEffect(() => {
+    const loadAdmins = async () => {
+      try {
+        const { data: session } = await supabase.auth.getSession();
+        if (session.session) {
+          const result = await fetchAdmins({ data: { accessToken: session.session.access_token } });
+          setAdmins(result);
+        }
+      } catch (e) {
+        console.error(e);
+      }
+    };
+    loadAdmins();
+  }, [fetchAdmins]);
+
+  useEffect(() => {
+    const loadTimeline = async () => {
+      if (!selectedId) return;
+      setLoadingTimeline(true);
+      try {
+        const { data: session } = await supabase.auth.getSession();
+        if (session.session) {
+          const result = await fetchTimeline({ data: { id: selectedId, accessToken: session.session.access_token } });
+          setTimeline(result);
+        }
+      } catch (e) {
+        console.error(e);
+      } finally {
+        setLoadingTimeline(false);
+      }
+    };
+    loadTimeline();
+  }, [selectedId, fetchTimeline]);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -409,6 +449,21 @@ export function SupportInbox() {
               </div>
 
               <div className="flex items-center gap-2">
+                <Select value={selectedRequest.assigned_to || "unassigned"} onValueChange={(v) => handleUpdate({ assigned_to: v === "unassigned" ? null : v })}>
+                  <SelectTrigger className="w-44">
+                    <User className="mr-2 size-3 text-muted-foreground" />
+                    <SelectValue placeholder="Assign to..." />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="unassigned">Unassigned</SelectItem>
+                    {admins.map((admin) => (
+                      <SelectItem key={admin.id} value={admin.id}>
+                        {admin.full_name}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+
                 <Select value={selectedRequest.status} onValueChange={(v) => handleUpdate({ status: v })}>
                   <SelectTrigger className="w-32">
                     <SelectValue />
@@ -564,6 +619,33 @@ export function SupportInbox() {
                     <Button variant="link" asChild className="mt-1 h-auto p-0 text-brand">
                       <a href={`mailto:${selectedRequest.email}`}>Send Email Response</a>
                     </Button>
+                  </div>
+                  <div className="space-y-4">
+                    <h3 className="flex items-center gap-2 font-medium">
+                      <Clock className="size-4 text-brand" />
+                      Activity Timeline
+                    </h3>
+                    <div className="relative space-y-4 before:absolute before:left-2 before:top-2 before:h-[calc(100%-16px)] before:w-px before:bg-border">
+                      {loadingTimeline ? (
+                        <div className="flex py-4 justify-center">
+                          <Loader2 className="size-4 animate-spin text-muted-foreground" />
+                        </div>
+                      ) : timeline.length === 0 ? (
+                        <p className="pl-6 text-xs text-muted-foreground italic">No activity yet</p>
+                      ) : (
+                        timeline.map((item) => (
+                          <div key={item.id} className="relative pl-6">
+                            <div className="absolute left-0 top-1.5 size-4 rounded-full border-2 border-brand bg-card" />
+                            <div className="rounded-xl border border-border bg-muted/20 p-3 text-[11px]">
+                              <p className="font-medium text-foreground">{item.description}</p>
+                              <p className="mt-1 text-muted-foreground">
+                                {format(new Date(item.created_at), "MMM d, h:mm a")}
+                              </p>
+                            </div>
+                          </div>
+                        ))
+                      )}
+                    </div>
                   </div>
                 </div>
               </div>
