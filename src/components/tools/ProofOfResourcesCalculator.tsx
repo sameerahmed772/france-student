@@ -170,7 +170,7 @@ Disclaimer: This calculator is for estimation purposes. The final decision rests
     toast.success("Summary downloaded");
   };
 
-  const handleExportPDF = () => {
+  const handleExportPDF = async () => {
     try {
       const doc = new jsPDF();
       const pageWidth = doc.internal.pageSize.getWidth();
@@ -223,6 +223,26 @@ Disclaimer: This calculator is for estimation purposes. The final decision rests
       doc.text(euro(totalRequired), pageWidth - 25, y, { align: "right" });
       
       y += 20;
+
+      // Add QR Code
+      try {
+        const shareUrl = window.location.href;
+        const qrDataUrl = await QRCode.toDataURL(shareUrl, {
+          margin: 1,
+          width: 200,
+          color: {
+            dark: '#284696', // Brand navy
+            light: '#ffffff'
+          }
+        });
+        doc.addImage(qrDataUrl, 'PNG', 25, y, 40, 40);
+        doc.setFontSize(8);
+        doc.setTextColor(100, 100, 100);
+        doc.text("Scan to view on France Student Hub", 25, y + 45);
+        y += 55;
+      } catch (qrErr) {
+        console.error("QR generation failed", qrErr);
+      }
       
       // Add Checklist
       doc.setFontSize(14);
@@ -254,7 +274,7 @@ Disclaimer: This calculator is for estimation purposes. The final decision rests
       doc.text(disclaimerLines, pageWidth / 2, y, { align: "center" });
       
       doc.save(`proof-of-resources-${new Date().getTime()}.pdf`);
-      toast.success("PDF report generated successfully");
+      toast.success("PDF report with QR code generated");
     } catch (err) {
       console.error("PDF generation error:", err);
       toast.error("Failed to generate PDF. Please try the text download.");
