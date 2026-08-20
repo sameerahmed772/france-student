@@ -135,7 +135,7 @@ export function ListingDetail({
       sender_id: userId,
       recipient_id: listing.seller_id,
       body: sanitizeContactInfo(message.trim()),
-    });
+    } as any);
     setSending(false);
     if (error) { toast.error(error.message); return; }
     toast.success(language === "fr" ? "Message envoyé" : "Message sent");
@@ -158,7 +158,7 @@ export function ListingDetail({
       listing_id: listing.id,
       reporter_id: userId,
       reason: reportReason.trim(),
-    });
+    } as any);
     if (error) { toast.error(error.message); return; }
     toast.success(language === "fr" ? "Signalement envoyé" : "Report sent");
     setReportReason("");
@@ -175,7 +175,7 @@ export function ListingDetail({
     const { error } = await supabase.from("marketplace_offers").insert({
       listing_id: listing.id, buyer_id: userId, seller_id: listing.seller_id,
       amount_eur: amount, message: "Custom offer",
-    });
+    } as any);
     if (error) { toast.error(error.message); return; }
     toast.success(language === "fr" ? "Offre envoyée" : "Offer sent");
     setOfferAmount("");
@@ -185,7 +185,7 @@ export function ListingDetail({
   return (
     <>
       <Dialog open onOpenChange={(open) => !open && onClose()}>
-        <DialogContent className="max-w-4xl overflow-y-auto max-h-[90vh] p-0 border-none shadow-2xl">
+        <DialogContent className="max-w-4xl overflow-y-auto max-h-[90vh] p-0 border-none shadow-2xl rounded-[2.5rem]">
           {/* Enhanced Gallery */}
           <div className="group relative aspect-[16/10] overflow-hidden bg-background">
             {images.length > 0 ? (

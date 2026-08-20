@@ -1,5 +1,7 @@
 import { absoluteUrl } from "./deployment";
 
+import { absoluteUrl } from "./deployment";
+
 /**
  * Every UN member state, with the application route that applies to its nationals.
  * Generated once from ISO 3166-1 data; edit entries here if a route changes.
