@@ -156,6 +156,7 @@ function ContactForm() {
       consent_privacy: consentPrivacy,
       consent_marketing: consentMarketing,
       bot_score: 1.0, // Frontend validation passed
+      attachments: attachments,
     });
     
     setSaving(false);
