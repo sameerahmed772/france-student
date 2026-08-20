@@ -292,7 +292,7 @@ Disclaimer: This calculator is for estimation purposes. The final decision rests
           '''Do not make any visual modifications. The phrases I write are commands to understand what I want, not to be written down. Understand their content well, then execute what is required.'''
                                         
                                             
-                                            Implement an audit log that records when each attachment is uploaded, previewed, downloaded, and by which user.
+                                            Add a “Share results” button to my Proof of Resources Calculator so users can save and send their calculation outcome.
         </CardDescription>
       </CardHeader>
       <CardContent className="grid gap-8 lg:grid-cols-2">
