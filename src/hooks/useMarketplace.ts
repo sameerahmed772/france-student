@@ -17,6 +17,7 @@ export function useMarketplace(
   const [listingType, setListingType] = useState<"all" | "sell" | "housing">("all");
   const [activeCategory, setActiveCategory] = useState("All");
   const [favoriteIds, setFavoriteIds] = useState<string[]>([]);
+  const [loading, setLoading] = useState(true);
   
   const [filters, setFilters] = useState<FilterState>({
     regionFilter: "all",
@@ -36,6 +37,7 @@ export function useMarketplace(
     if (!userId) return;
     
     async function loadUserData() {
+      setLoading(true);
       const [profileRes, favRes] = await Promise.all([
         supabase.from("marketplace_profiles").select("*").eq("user_id", userId as string).maybeSingle(),
         supabase.from("marketplace_favorites").select("listing_id").eq("user_id", userId as string)
@@ -43,6 +45,7 @@ export function useMarketplace(
       
       if (profileRes.data) setProfile(profileRes.data as Profile);
       if (favRes.data) setFavoriteIds((favRes.data as { listing_id: string }[]).map(f => f.listing_id));
+      setLoading(false);
     }
     
     void loadUserData();
@@ -61,6 +64,12 @@ export function useMarketplace(
       .then(({ data }) => {
         if (data) setVerifiedSellerIds(new Set(data.map((p) => p.user_id)));
       });
+  }, [initialListings]);
+
+  useEffect(() => {
+    if (initialListings.length > 0) {
+      setLoading(false);
+    }
   }, [initialListings]);
 
   // Record views once per session
@@ -213,6 +222,7 @@ export function useMarketplace(
     setFilters,
     filteredListings,
     toggleFavorite,
-    saveSearch
+    saveSearch,
+    loading
   };
 }
