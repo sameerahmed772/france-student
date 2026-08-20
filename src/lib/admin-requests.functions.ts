@@ -31,18 +31,23 @@ export const listAdminRequests = createServerFn({ method: "POST" })
     const to = from + PAGE_SIZE - 1;
     let query = supabaseAdmin
       .from("contact_requests")
-      .select("id, full_name, email, nationality, topic, plan, message, status, created_at", {
-        count: "exact",
-      })
-      .order("status", { ascending: true })
-      .order("created_at", { ascending: false })
+      .select(
+        "id, full_name, email, nationality, topic, plan, message, status, priority, tags, admin_notes, assigned_to, created_at, last_activity_at",
+        {
+          count: "exact",
+        },
+      )
+      .order("last_activity_at", { ascending: false })
       .order("id", { ascending: false })
       .range(from, to);
+
     if (data.status !== "all") query = query.eq("status", data.status);
+    if (data.priority !== "all") query = query.eq("priority", data.priority);
+
     const term = data.search.replace(/[(),]/g, " ").trim();
     if (term) {
       query = query.or(
-        `full_name.ilike.%${term}%,email.ilike.%${term}%,topic.ilike.%${term}%,plan.ilike.%${term}%,nationality.ilike.%${term}%,message.ilike.%${term}%`,
+        `full_name.ilike.%${term}%,email.ilike.%${term}%,topic.ilike.%${term}%,plan.ilike.%${term}%,nationality.ilike.%${term}%,message.ilike.%${term}%,admin_notes.ilike.%${term}%`,
       );
     }
     const { data: rows, count, error } = await query;
@@ -64,13 +69,22 @@ export const updateAdminRequest = createServerFn({ method: "POST" })
   .validator((input: unknown) => updateSchema.parse(input))
   .handler(async ({ data }) => {
     await requireAdmin(data.accessToken);
+
+    const updateData: any = {};
+    if (data.status !== undefined) updateData.status = data.status;
+    if (data.priority !== undefined) updateData.priority = data.priority;
+    if (data.admin_notes !== undefined) updateData.admin_notes = data.admin_notes;
+    if (data.tags !== undefined) updateData.tags = data.tags;
+    if (data.assigned_to !== undefined) updateData.assigned_to = data.assigned_to;
+
     const { error } = await supabaseAdmin
       .from("contact_requests")
-      .update({ status: data.status })
+      .update(updateData)
       .eq("id", data.id);
+
     if (error) {
       console.error("[admin-requests] update failed", error.message);
-      throw new Error("Unable to update request status");
+      throw new Error("Unable to update request");
     }
     return { success: true };
   });
