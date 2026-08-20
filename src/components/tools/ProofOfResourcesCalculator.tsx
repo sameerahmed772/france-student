@@ -292,7 +292,7 @@ Disclaimer: This calculator is for estimation purposes. The final decision rests
           '''Do not make any visual modifications. The phrases I write are commands to understand what I want, not to be written down. Understand their content well, then execute what is required.'''
                                         
                                             
-                                            Add a document upload step to my support flow with clear requirements, accepted file types, and upload progress.
+                                            Implement “Last verified” and “Official source” blocks across my calculator and guides so each page clearly shows demo status.
         </CardDescription>
       </CardHeader>
       <CardContent className="grid gap-8 lg:grid-cols-2">
