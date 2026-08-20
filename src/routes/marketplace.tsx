@@ -162,7 +162,7 @@ export const Route = createFileRoute("/marketplace")({
     const { data } = await supabase
       .from("marketplace_listings")
       .select(
-        "id, created_at, updated_at, seller_id, listing_type, title, title_fr, description, description_fr, category, condition, city, region, price_eur, agency_fee_eur, is_housing, caf_eligible, visale_accepted, domicile_provided, minimum_stay_months, images, is_active, approved, availability_status, boost_level, boost_expires_at, boost_requested_at, view_count",
+        "id, created_at, updated_at, seller_id, listing_type, title, title_fr, description, description_fr, category, condition, city, region, price_eur, agency_fee_eur, is_housing, caf_eligible, visale_accepted, domicile_provided, minimum_stay_months, images, is_active, approved, availability_status, boost_level, boost_expires_at, boost_requested_at, view_count, marketplace_profiles(display_name, verified, photo_url)",
       )
       .eq("approved", true)
       .order("created_at", { ascending: false })

@@ -172,6 +172,14 @@ export const PAGE_SEO = {
     description:
       "Create an account to keep your roadmap, checklist, budget and student-planning progress in one place.",
   },
+  "/account": {
+    title: "My Account | France Student Hub",
+    description: "Manage your profile, preferences and student-planning data.",
+  },
+  "/admin": {
+    title: "Admin Dashboard | France Student Hub",
+    description: "Internal management tools for authorized operators.",
+  },
 } as const satisfies Record<string, PageSeo>;
 
 export type SeoPath = keyof typeof PAGE_SEO;
