@@ -130,7 +130,7 @@ export function Header() {
                   />
                 </button>
                 {openGroup === group.label ? (
-                  <div className="absolute left-0 top-full z-50 mt-2 w-[26rem] animate-enter rounded-2xl border border-border bg-popover/95 p-2 shadow-lift backdrop-blur-xl">
+                  <div className="absolute left-0 top-full z-50 mt-2 w-[26rem] animate-scale-in rounded-[1.5rem] border border-border bg-popover/90 p-2 shadow-lift backdrop-blur-xl">
                     {group.items.map((item) => (
                       <Link
                         key={item.to}
@@ -192,7 +192,7 @@ export function Header() {
                   <Menu className="size-5" aria-hidden="true" />
                 </Button>
               </SheetTrigger>
-              <SheetContent side="right" className="w-[min(22rem,90vw)] overflow-y-auto">
+              <SheetContent side="right" className="w-[min(22rem,90vw)] overflow-y-auto border-l-0 glass-strong">
                 <SheetHeader>
                   <SheetTitle>Browse</SheetTitle>
                 </SheetHeader>
