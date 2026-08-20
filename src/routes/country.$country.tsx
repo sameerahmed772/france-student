@@ -52,7 +52,7 @@ function CountryPage() {
       <Section>
         <div className="grid gap-5 md:grid-cols-3">
           {[country.region, country.campusFrance, country.language].map((item) => (
-            <Card key={item} className="border-border bg-card shadow-card">
+            <Card key={item} className="rounded-2xl border-border bg-card shadow-card card-hover transition-all duration-300">
               <CardContent className="flex items-center gap-3 p-5">
                 <span className="flex size-10 items-center justify-center rounded-xl bg-brand-soft text-brand">
                   {item === country.region ? (
@@ -104,7 +104,7 @@ function CountryPage() {
         </div>
         <div className="mt-10 grid gap-5 md:grid-cols-2">
           {guide.map((section) => (
-            <Card key={section.key} className="h-full border-border bg-card shadow-card">
+            <Card key={section.key} className="h-full rounded-[1.5rem] overflow-hidden border-border bg-card shadow-card card-hover transition-all duration-300">
               <CardHeader>
                 <CardTitle className="text-lg">{section.title}</CardTitle>
               </CardHeader>
@@ -172,7 +172,7 @@ function CountryPage() {
         <SectionHeading eyebrow="Official links" title="Start from the source" />
         <div className="mt-8 grid gap-4 md:grid-cols-2">
           {Object.values(OFFICIAL_PLATFORMS).map((platform) => (
-            <Card key={platform.label} className="border-border bg-card shadow-card">
+            <Card key={platform.label} className="rounded-2xl border-border bg-card shadow-card card-hover transition-all duration-300">
               <CardHeader>
                 <CardTitle className="text-base">{platform.label}</CardTitle>
               </CardHeader>

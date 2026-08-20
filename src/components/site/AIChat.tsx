@@ -108,8 +108,8 @@ export function AIChat() {
   return (
     <div className="fixed bottom-5 right-5 z-50 flex flex-col items-end print:hidden">
       {open ? (
-        <Card className="animate-in fade-in zoom-in-95 mb-3 flex w-[min(400px,calc(100vw-2.5rem))] flex-col border-border bg-card shadow-lift duration-200">
-          <CardHeader className="flex flex-row items-center justify-between gap-2 border-b border-border/70 px-4 py-3">
+        <Card className="animate-in fade-in zoom-in-95 slide-in-from-bottom-4 mb-3 flex w-[min(420px,calc(100vw-2.5rem))] flex-col glass-strong shadow-lift duration-300">
+          <CardHeader className="flex flex-row items-center justify-between gap-2 border-b border-border/20 px-4 py-3 bg-brand/5">
             <div className="flex items-center gap-2.5">
               <span className="flex size-9 items-center justify-center rounded-xl bg-brand-gradient text-brand-foreground">
                 <Bot className="size-4" aria-hidden="true" />
@@ -197,18 +197,21 @@ export function AIChat() {
                           ) : null}
 
                           {m.uncertain ? (
-                            <p className="flex items-start gap-1.5 rounded-lg border border-warning/40 bg-warning/10 px-2.5 py-2 text-[11px] leading-relaxed text-foreground/80">
+                            <div className="flex items-start gap-2 rounded-xl border border-warning/30 bg-warning/5 p-3 text-[11px] leading-relaxed text-foreground/90">
                               <AlertTriangle
-                                className="mt-0.5 size-3 shrink-0 text-warning"
+                                className="mt-0.5 size-3.5 shrink-0 text-warning"
                                 aria-hidden="true"
                               />
-                              <span>
-                                This is general information, not legal, immigration or medical
-                                advice. Requirements can change, so check the official source or{" "}
-                                <a href={`mailto:${CONTACT_EMAIL}`}>email us</a> for personal
-                                guidance.
-                              </span>
-                            </p>
+                              <div className="space-y-1">
+                                <p className="font-bold uppercase tracking-tight text-warning-foreground">Disclaimer</p>
+                                <p>
+                                  This is general information, not legal, immigration or medical
+                                  advice. Requirements can change, so check the official source or{" "}
+                                  <a href={`mailto:${CONTACT_EMAIL}`} className="font-semibold text-brand underline hover:text-brand/80">email us</a> for personal
+                                  guidance.
+                                </p>
+                              </div>
+                            </div>
                           ) : null}
                         </div>
                       ) : (
@@ -254,7 +257,7 @@ export function AIChat() {
             </ScrollArea>
           </CardContent>
 
-          <CardFooter className="flex-col items-stretch gap-2 border-t border-border/70 p-3">
+          <CardFooter className="flex-col items-stretch gap-2 border-t border-border/20 p-3 bg-muted/30">
             <form
               className="flex gap-2"
               onSubmit={(e) => {

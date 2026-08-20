@@ -16,7 +16,7 @@ import type { NewsItem, Verification } from "@/lib/content";
 
 export function Eyebrow({ children }: { children: ReactNode }) {
   return (
-    <span className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-brand shadow-card">
+    <span className="inline-flex items-center gap-2 rounded-full border border-border bg-card/50 backdrop-blur-sm px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-brand shadow-card">
       {children}
     </span>
   );
@@ -142,7 +142,7 @@ export function WarningCard({ title, children }: { title: string; children: Reac
 
 export function ChecklistCard({ title, items }: { title: string; items: string[] }) {
   return (
-    <Card className="overflow-hidden border-border bg-panel-gradient shadow-card">
+    <Card className="overflow-hidden rounded-[1.5rem] border-border bg-panel-gradient shadow-card">
       <CardHeader>
         <CardTitle className="text-lg">{title}</CardTitle>
       </CardHeader>
@@ -172,7 +172,7 @@ export function TopicCard({
   verification?: Verification;
 }) {
   return (
-    <Card className="card-hover h-full overflow-hidden border-border bg-card shadow-card">
+    <Card className="card-hover h-full overflow-hidden rounded-[1.5rem] border-border bg-card shadow-card">
       <CardHeader className="space-y-2">
         {badge ? (
           <Badge variant="secondary" className="w-fit bg-brand-soft text-brand">
@@ -231,7 +231,7 @@ export function LatestUpdates({ items }: { items: NewsItem[] }) {
   return (
     <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
       {items.map((item) => (
-        <Card key={item.id} className="card-hover h-full border-border bg-card shadow-card">
+        <Card key={item.id} className="card-hover h-full rounded-[1.5rem] border-border bg-card shadow-card overflow-hidden">
           <CardHeader className="space-y-2">
             <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
               <time dateTime={item.isoDate} className="font-medium text-foreground">
@@ -278,7 +278,7 @@ export function LatestUpdates({ items }: { items: NewsItem[] }) {
 
 export function SourcePolicyBlock() {
   return (
-    <div className="rounded-2xl border border-border bg-secondary/70 p-6 text-sm leading-relaxed text-muted-foreground">
+    <div className="rounded-[1.5rem] border border-border bg-secondary/70 p-6 text-sm leading-relaxed text-muted-foreground">
       <h3 className="text-base font-semibold text-foreground">Sources & disclaimer</h3>
       <p className="mt-2">
         France Student Hub publishes general information only. It is not legal advice and does not

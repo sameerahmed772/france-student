@@ -14,6 +14,7 @@ import { NAV_GROUPS, SITE } from "@/lib/content";
 import { cn } from "@/lib/utils";
 import logoMark from "@/assets/logo-mark.png";
 import { SearchDialog } from "./SearchDialog";
+import { GlobalSearchTrigger } from "./GlobalSearchTrigger";
 import { ThemeToggle } from "./ThemeToggle";
 import { useAuth, useIsAdmin } from "@/hooks/useAuth";
 import {
@@ -103,13 +104,13 @@ export function Header() {
       >
         Skip to content
       </a>
-      <header className="sticky top-0 z-40 border-b border-border/60 bg-background/75 shadow-[0_1px_0_color-mix(in_oklab,var(--brand)_10%,transparent),0_12px_32px_-24px_color-mix(in_oklab,var(--primary)_65%,transparent)] backdrop-blur-2xl">
+      <header className="sticky top-0 z-40 border-b border-border/40 bg-background/60 shadow-[0_1px_0_color-mix(in_oklab,var(--brand)_10%,transparent),0_12px_32px_-24px_color-mix(in_oklab,var(--primary)_65%,transparent)] backdrop-blur-xl transition-all duration-300">
         <div className="container-page flex h-[4.5rem] items-center justify-between gap-4">
           <Logo />
 
           <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
             {NAV_GROUPS.map((group) => (
-              <div key={group.label} className="relative">
+              <div key={group.label} className="relative group/nav">
                 <button
                   type="button"
                   aria-expanded={openGroup === group.label}
@@ -129,7 +130,7 @@ export function Header() {
                   />
                 </button>
                 {openGroup === group.label ? (
-                  <div className="absolute left-0 top-full z-50 mt-2 w-[26rem] animate-enter rounded-2xl border border-border bg-popover/95 p-2 shadow-lift backdrop-blur-xl">
+                  <div className="absolute left-0 top-full z-50 mt-2 w-[26rem] animate-scale-in rounded-[1.5rem] border border-border bg-popover/90 p-2 shadow-lift backdrop-blur-xl">
                     {group.items.map((item) => (
                       <Link
                         key={item.to}
@@ -149,12 +150,15 @@ export function Header() {
           </nav>
 
           <div className="flex items-center gap-2">
+            <div className="hidden sm:block">
+              <GlobalSearchTrigger />
+            </div>
             <Button
               variant="ghost"
               size="icon"
               aria-label="Search the hub"
               onClick={() => setSearchOpen(true)}
-              className="min-h-11 min-w-11"
+              className="sm:hidden min-h-11 min-w-11"
             >
               <Search className="size-5" aria-hidden="true" />
             </Button>
@@ -188,7 +192,7 @@ export function Header() {
                   <Menu className="size-5" aria-hidden="true" />
                 </Button>
               </SheetTrigger>
-              <SheetContent side="right" className="w-[min(22rem,90vw)] overflow-y-auto">
+              <SheetContent side="right" className="w-[min(22rem,90vw)] overflow-y-auto border-l-0 glass-strong">
                 <SheetHeader>
                   <SheetTitle>Browse</SheetTitle>
                 </SheetHeader>
