@@ -140,6 +140,9 @@ export type Database = {
       contact_requests: {
         Row: {
           admin_notes: string | null
+          bot_score: number | null
+          consent_marketing: boolean
+          consent_privacy: boolean
           created_at: string
           email: string
           full_name: string
@@ -154,6 +157,9 @@ export type Database = {
         }
         Insert: {
           admin_notes?: string | null
+          bot_score?: number | null
+          consent_marketing?: boolean
+          consent_privacy?: boolean
           created_at?: string
           email: string
           full_name: string
@@ -168,6 +174,9 @@ export type Database = {
         }
         Update: {
           admin_notes?: string | null
+          bot_score?: number | null
+          consent_marketing?: boolean
+          consent_privacy?: boolean
           created_at?: string
           email?: string
           full_name?: string

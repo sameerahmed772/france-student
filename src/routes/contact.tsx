@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { Check, Mail, MessageSquare, Star } from "lucide-react";
+import { Check, Mail, MessageSquare, Star, ShieldCheck, AlertCircle } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -8,6 +8,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { Checkbox } from "@/components/ui/checkbox";
 import {
   Select,
   SelectContent,
@@ -52,7 +53,11 @@ function ContactForm() {
   const [email, setEmail] = useState("");
   const [topic, setTopic] = useState(TOPICS[0]!);
   const [message, setMessage] = useState("");
+  const [consentPrivacy, setConsentPrivacy] = useState(false);
+  const [consentMarketing, setConsentMarketing] = useState(false);
+  const [honeypot, setHoneypot] = useState("");
   const [saving, setSaving] = useState(false);
+  const [errors, setErrors] = useState<Record<string, string>>({});
 
   const mailto = SUPPORT_INBOX_READY
     ? `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
@@ -61,32 +66,55 @@ function ContactForm() {
     : null;
 
   async function submit() {
+    const newErrors: Record<string, string> = {};
+    
+    if (honeypot) return; // Silent discard for bots
+
     if (name.trim().length < 2) {
-      toast.error("Enter your name");
-      return;
+      newErrors["name"] = "Please enter your full name (min. 2 characters)";
     }
     if (!/^\S+@\S+\.\S+$/.test(email.trim())) {
-      toast.error("Enter a valid email");
-      return;
+      newErrors["email"] = "Please enter a valid email address";
     }
     if (message.trim().length < 15) {
-      toast.error("Please describe your situation (at least 15 characters)");
+      newErrors["message"] = "Please provide more details (at least 15 characters)";
+    }
+    if (!consentPrivacy) {
+      newErrors["consent"] = "You must accept the privacy policy to continue";
+    }
+
+    setErrors(newErrors);
+    if (Object.keys(newErrors).length > 0) {
+      toast.error("Please correct the errors in the form");
       return;
     }
+
     setSaving(true);
-    const { error } = await supabase.from("contact_requests").insert({
+    const { error } = await (supabase.from("contact_requests") as any).insert({
       user_id: user?.id ?? null,
       full_name: name.trim().slice(0, 100),
       email: email.trim().slice(0, 255),
       topic,
       message: message.trim().slice(0, 4000),
+      consent_privacy: consentPrivacy,
+      consent_marketing: consentMarketing,
+      bot_score: 1.0, // Frontend validation passed
     });
+    
     setSaving(false);
     if (error) {
-      toast.error(error.message);
+      toast.error("We couldn't send your message. Please try again later.");
+      console.error("Submission error:", error);
       return;
     }
+
     toast.success("Request received — we'll reply by email.");
+    setName("");
+    setEmail("");
+    setMessage("");
+    setConsentPrivacy(false);
+    setErrors({});
+
     if (mailto) {
       window.location.href = mailto;
     } else {
@@ -102,25 +130,50 @@ function ContactForm() {
         <CardTitle className="text-lg">Send us a message</CardTitle>
       </CardHeader>
       <CardContent className="space-y-5">
+        <div className="hidden" aria-hidden="true">
+          <Input 
+            value={honeypot} 
+            onChange={(e) => setHoneypot(e.target.value)} 
+            tabIndex={-1} 
+            autoComplete="off"
+          />
+        </div>
+
         <div className="grid gap-5 sm:grid-cols-2">
           <div className="space-y-2">
-            <Label htmlFor="c-name">Your name</Label>
+            <Label htmlFor="c-name" className={cn(errors["name"] && "text-destructive")}>
+              Your name
+            </Label>
             <Input
               id="c-name"
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="Amina D."
+              className={cn(errors["name"] && "border-destructive focus-visible:ring-destructive")}
             />
+            {errors["name"] && (
+              <p className="flex items-center gap-1 text-[11px] font-medium text-destructive">
+                <AlertCircle className="size-3" /> {errors["name"]}
+              </p>
+            )}
           </div>
           <div className="space-y-2">
-            <Label htmlFor="c-email">Your email</Label>
+            <Label htmlFor="c-email" className={cn(errors["email"] && "text-destructive")}>
+              Your email
+            </Label>
             <Input
               id="c-email"
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="you@example.com"
+              className={cn(errors["email"] && "border-destructive focus-visible:ring-destructive")}
             />
+            {errors["email"] && (
+              <p className="flex items-center gap-1 text-[11px] font-medium text-destructive">
+                <AlertCircle className="size-3" /> {errors["email"]}
+              </p>
+            )}
           </div>
         </div>
         <div className="space-y-2">
@@ -139,23 +192,69 @@ function ContactForm() {
           </Select>
         </div>
         <div className="space-y-2">
-          <Label htmlFor="c-msg">How can we help?</Label>
+          <Label htmlFor="c-msg" className={cn(errors["message"] && "text-destructive")}>
+            How can we help?
+          </Label>
           <Textarea
             id="c-msg"
             rows={6}
             value={message}
             onChange={(e) => setMessage(e.target.value)}
             placeholder="Describe your situation: nationality, level of study, city, and what you're stuck on."
+            className={cn(errors["message"] && "border-destructive focus-visible:ring-destructive")}
           />
+          {errors["message"] && (
+            <p className="flex items-center gap-1 text-[11px] font-medium text-destructive">
+              <AlertCircle className="size-3" /> {errors["message"]}
+            </p>
+          )}
         </div>
+
+        <div className="space-y-3 pt-2">
+          <div className="flex items-start gap-3">
+            <Checkbox 
+              id="c-privacy" 
+              checked={consentPrivacy} 
+              onCheckedChange={(checked) => setConsentPrivacy(!!checked)}
+              className={cn(errors["consent"] && "border-destructive")}
+            />
+            <div className="grid gap-1.5 leading-none">
+              <Label 
+                htmlFor="c-privacy" 
+                className={cn("text-sm font-normal text-muted-foreground", errors["consent"] && "text-destructive")}
+              >
+                I agree to the processing of my data to receive a response to my request.
+              </Label>
+            </div>
+          </div>
+          <div className="flex items-start gap-3">
+            <Checkbox 
+              id="c-marketing" 
+              checked={consentMarketing} 
+              onCheckedChange={(checked) => setConsentMarketing(!!checked)}
+            />
+            <div className="grid gap-1.5 leading-none">
+              <Label htmlFor="c-marketing" className="text-sm font-normal text-muted-foreground">
+                (Optional) I would like to receive updates and student tips from France Student Hub.
+              </Label>
+            </div>
+          </div>
+        </div>
+
         <Button
           size="lg"
           className="w-full bg-brand-gradient text-brand-foreground"
           onClick={submit}
           disabled={saving}
         >
-          <Mail className="size-4" aria-hidden="true" />
-          {saving ? "Sending…" : "Send request"}
+          {saving ? (
+            "Sending…"
+          ) : (
+            <>
+              <Mail className="size-4" aria-hidden="true" />
+              Send request
+            </>
+          )}
         </Button>
         <p className="text-xs leading-relaxed text-muted-foreground">
           Your request is saved to our inbox and the public support address is{" "}
