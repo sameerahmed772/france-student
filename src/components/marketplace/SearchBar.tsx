@@ -17,7 +17,10 @@ export function SearchBar({
   resultCount?: number;
 }) {
   const [local, setLocal] = useState(value);
+  const inputRef = useRef<HTMLInputElement>(null);
   const debounceRef = useRef<ReturnType<typeof setTimeout>>(null as any);
+
+  useListingShortcuts(() => inputRef.current?.focus());
 
   useEffect(() => {
     setLocal(value);
