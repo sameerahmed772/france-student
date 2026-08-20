@@ -256,23 +256,26 @@ export function RoadmapDialog({
               </p>
             </div>
 
-            <fieldset className="space-y-4">
-              <legend className="text-lg font-semibold">{current.label}</legend>
+            <fieldset className="space-y-4" aria-labelledby="roadmap-step-label">
+              <legend id="roadmap-step-label" className="text-lg font-semibold">{current.label}</legend>
 
               {current.key === "nationality" ? (
-                <Select value={answers.nationality} onValueChange={(v) => set("nationality", v)}>
-                  <SelectTrigger aria-label="Nationality">
-                    <SelectValue placeholder="Select your country" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {COUNTRIES.map((c) => (
-                      <SelectItem key={c.slug} value={c.name}>
-                        {c.flag} {c.name}
-                      </SelectItem>
-                    ))}
-                    <SelectItem value="Other">Other country</SelectItem>
-                  </SelectContent>
-                </Select>
+                <div className="space-y-2">
+                  <Label htmlFor="roadmap-nationality">Select your country</Label>
+                  <Select value={answers.nationality} onValueChange={(v) => set("nationality", v)}>
+                    <SelectTrigger id="roadmap-nationality" aria-label="Nationality">
+                      <SelectValue placeholder="Select your country" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {COUNTRIES.map((c) => (
+                        <SelectItem key={c.slug} value={c.name}>
+                          {c.flag} {c.name}
+                        </SelectItem>
+                      ))}
+                      <SelectItem value="Other">Other country</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
               ) : null}
 
               {current.key === "degree" ? (
@@ -280,36 +283,45 @@ export function RoadmapDialog({
                   value={answers.degree}
                   onValueChange={(v) => set("degree", v)}
                   className="gap-2"
+                  aria-label="Academic degree"
                 >
-                  {DEGREES.map((d) => (
-                    <Label
-                      key={d}
-                      className={cn(
-                        "flex cursor-pointer items-center gap-3 rounded-xl border border-border p-3 text-sm transition-colors hover:bg-secondary",
-                        answers.degree === d && "border-brand bg-brand-soft",
-                      )}
-                    >
-                      <RadioGroupItem value={d} />
-                      {d}
-                    </Label>
+                  {DEGREES.map((d, i) => (
+                    <div key={d} className="flex items-center">
+                      <RadioGroupItem value={d} id={`degree-${i}`} className="peer sr-only" />
+                      <Label
+                        htmlFor={`degree-${i}`}
+                        className={cn(
+                          "flex w-full cursor-pointer items-center gap-3 rounded-xl border border-border p-3 text-sm transition-all hover:bg-secondary peer-focus-visible:ring-2 peer-focus-visible:ring-brand peer-data-[state=checked]:border-brand peer-data-[state=checked]:bg-brand-soft",
+                          answers.degree === d && "border-brand bg-brand-soft",
+                        )}
+                      >
+                        <div className="flex size-4 items-center justify-center rounded-full border border-primary peer-data-[state=checked]:border-brand peer-data-[state=checked]:bg-brand">
+                          {answers.degree === d && <div className="size-2 rounded-full bg-white" />}
+                        </div>
+                        {d}
+                      </Label>
+                    </div>
                   ))}
                 </RadioGroup>
               ) : null}
 
               {current.key === "city" ? (
-                <Select value={answers.city} onValueChange={(v) => set("city", v)}>
-                  <SelectTrigger aria-label="City">
-                    <SelectValue placeholder="Select a city" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {CITIES.map((c) => (
-                      <SelectItem key={c.name} value={c.name}>
-                        {c.name}
-                      </SelectItem>
-                    ))}
-                    <SelectItem value="Not decided yet">Not decided yet</SelectItem>
-                  </SelectContent>
-                </Select>
+                <div className="space-y-2">
+                  <Label htmlFor="roadmap-city">Select a city</Label>
+                  <Select value={answers.city} onValueChange={(v) => set("city", v)}>
+                    <SelectTrigger id="roadmap-city" aria-label="City">
+                      <SelectValue placeholder="Select a city" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {CITIES.map((c) => (
+                        <SelectItem key={c.name} value={c.name}>
+                          {c.name}
+                        </SelectItem>
+                      ))}
+                      <SelectItem value="Not decided yet">Not decided yet</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
               ) : null}
 
               {current.key === "arrival" ? (
@@ -320,6 +332,7 @@ export function RoadmapDialog({
                     type="date"
                     value={answers.arrival}
                     onChange={(e) => set("arrival", e.target.value)}
+                    required
                   />
                 </div>
               ) : null}
@@ -329,18 +342,24 @@ export function RoadmapDialog({
                   value={answers.accommodation}
                   onValueChange={(v) => set("accommodation", v)}
                   className="gap-2"
+                  aria-label="Accommodation status"
                 >
-                  {ACCOMMODATION.map((d) => (
-                    <Label
-                      key={d}
-                      className={cn(
-                        "flex cursor-pointer items-center gap-3 rounded-xl border border-border p-3 text-sm transition-colors hover:bg-secondary",
-                        answers.accommodation === d && "border-brand bg-brand-soft",
-                      )}
-                    >
-                      <RadioGroupItem value={d} />
-                      {d}
-                    </Label>
+                  {ACCOMMODATION.map((d, i) => (
+                    <div key={d} className="flex items-center">
+                      <RadioGroupItem value={d} id={`housing-${i}`} className="peer sr-only" />
+                      <Label
+                        htmlFor={`housing-${i}`}
+                        className={cn(
+                          "flex w-full cursor-pointer items-center gap-3 rounded-xl border border-border p-3 text-sm transition-all hover:bg-secondary peer-focus-visible:ring-2 peer-focus-visible:ring-brand peer-data-[state=checked]:border-brand peer-data-[state=checked]:bg-brand-soft",
+                          answers.accommodation === d && "border-brand bg-brand-soft",
+                        )}
+                      >
+                        <div className="flex size-4 items-center justify-center rounded-full border border-primary peer-data-[state=checked]:border-brand peer-data-[state=checked]:bg-brand">
+                          {answers.accommodation === d && <div className="size-2 rounded-full bg-white" />}
+                        </div>
+                        {d}
+                      </Label>
+                    </div>
                   ))}
                 </RadioGroup>
               ) : null}
@@ -350,18 +369,24 @@ export function RoadmapDialog({
                   value={answers.visa}
                   onValueChange={(v) => set("visa", v)}
                   className="gap-2"
+                  aria-label="Visa status"
                 >
-                  {VISA_STATUS.map((d) => (
-                    <Label
-                      key={d}
-                      className={cn(
-                        "flex cursor-pointer items-center gap-3 rounded-xl border border-border p-3 text-sm transition-colors hover:bg-secondary",
-                        answers.visa === d && "border-brand bg-brand-soft",
-                      )}
-                    >
-                      <RadioGroupItem value={d} />
-                      {d}
-                    </Label>
+                  {VISA_STATUS.map((d, i) => (
+                    <div key={d} className="flex items-center">
+                      <RadioGroupItem value={d} id={`visa-${i}`} className="peer sr-only" />
+                      <Label
+                        htmlFor={`visa-${i}`}
+                        className={cn(
+                          "flex w-full cursor-pointer items-center gap-3 rounded-xl border border-border p-3 text-sm transition-all hover:bg-secondary peer-focus-visible:ring-2 peer-focus-visible:ring-brand peer-data-[state=checked]:border-brand peer-data-[state=checked]:bg-brand-soft",
+                          answers.visa === d && "border-brand bg-brand-soft",
+                        )}
+                      >
+                        <div className="flex size-4 items-center justify-center rounded-full border border-primary peer-data-[state=checked]:border-brand peer-data-[state=checked]:bg-brand">
+                          {answers.visa === d && <div className="size-2 rounded-full bg-white" />}
+                        </div>
+                        {d}
+                      </Label>
+                    </div>
                   ))}
                 </RadioGroup>
               ) : null}
