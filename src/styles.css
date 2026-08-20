@@ -103,7 +103,7 @@
   --warning-foreground: oklch(0.25 0.06 72);
   --info: oklch(0.55 0.12 240);
   --info-foreground: oklch(0.99 0.005 240);
-  --destructive: oklch(0.52 0.22 25);
+  --destructive: oklch(0.5 0.22 25);
   --destructive-foreground: oklch(0.99 0.005 25);
 
   --border: oklch(0.18 0.04 265 / 0.08);
