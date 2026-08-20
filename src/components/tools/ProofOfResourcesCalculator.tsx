@@ -292,7 +292,7 @@ Disclaimer: This calculator is for estimation purposes. The final decision rests
           '''Do not make any visual modifications. The phrases I write are commands to understand what I want, not to be written down. Understand their content well, then execute what is required.'''
                                         
                                             
-                                            Add a “Save this result” button that stores my calculator inputs and outputs locally and lets me revisit them later.
+                                            Add tooltips and a short explainer for the calculator’s confidence/disclaimer section to help me understand how the number should be interpreted.
         </CardDescription>
       </CardHeader>
       <CardContent className="grid gap-8 lg:grid-cols-2">
