@@ -292,7 +292,7 @@ Disclaimer: This calculator is for estimation purposes. The final decision rests
           '''Do not make any visual modifications. The phrases I write are commands to understand what I want, not to be written down. Understand their content well, then execute what is required.'''
                                         
                                             
-                                            Create per-agent notification preferences for support assignments and mentions so I can control email and in-app alerts.
+                                            Implement bulk triage actions in the support inbox (assign, change status, tag) to speed up handling of new student issues.
         </CardDescription>
       </CardHeader>
       <CardContent className="grid gap-8 lg:grid-cols-2">
