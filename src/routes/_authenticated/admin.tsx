@@ -24,6 +24,7 @@ import { AuthActivityLog } from "@/components/admin/AuthActivityLog";
 import { PlatformOperations } from "@/components/admin/PlatformOperations";
 import { SupportTicketsAdmin } from "@/components/admin/SupportTicketsAdmin";
 import { RoomViewingAdmin } from "@/components/admin/RoomViewingAdmin";
+import { SupportInbox } from "@/components/admin/SupportInbox";
 import { Input } from "@/components/ui/input";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth, useIsAdmin } from "@/hooks/useAuth";
@@ -280,7 +281,8 @@ function AdminPage() {
             <TabsTrigger value="housing">Accommodation</TabsTrigger>
             <TabsTrigger value="marketplace">Marketplace</TabsTrigger>
             <TabsTrigger value="operations">Operations</TabsTrigger>
-            <TabsTrigger value="support">Support inbox</TabsTrigger>
+            <TabsTrigger value="inbox">Support inbox</TabsTrigger>
+            <TabsTrigger value="support">Tickets</TabsTrigger>
             <TabsTrigger value="viewings">Room viewing</TabsTrigger>
             <TabsTrigger value="settings">Key figures</TabsTrigger>
             <TabsTrigger value="users">Users</TabsTrigger>
@@ -426,6 +428,10 @@ function AdminPage() {
                 />
               </CardContent>
             </Card>
+          </TabsContent>
+
+          <TabsContent value="inbox">
+            <SupportInbox />
           </TabsContent>
 
           <TabsContent value="questions">

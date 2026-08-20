@@ -341,8 +341,12 @@ export function SupportInbox() {
                         onClick={() => handleUpdate({ priority: opt.value })}
                         className="flex items-center gap-2"
                       >
-                        <opt.icon className={`size-4 ${opt.color}`} />
-                        {opt.label}
+                        {opt && (
+                          <>
+                            <opt.icon className={`size-4 ${opt.color}`} />
+                            {opt.label}
+                          </>
+                        )}
                       </DropdownMenuItem>
                     ))}
                   </DropdownMenuContent>
