@@ -27,6 +27,7 @@ import { cn } from "@/lib/utils";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
+import { CONTACT_TEMPLATES, getMailtoLink } from "@/lib/email-templates";
 
 export const Route = createFileRoute("/contact")({
   head: () => routeSeo("/contact"),
@@ -60,9 +61,15 @@ function ContactForm() {
   const [errors, setErrors] = useState<Record<string, string>>({});
 
   const mailto = SUPPORT_INBOX_READY
-    ? `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
-        `[France Student Hub] ${topic}`,
-      )}&body=${encodeURIComponent(`Name: ${name}\nEmail: ${email}\nTopic: ${topic}\n\n${message}`)}`
+    ? getMailtoLink(CONTACT_EMAIL, CONTACT_TEMPLATES.GENERAL_GUIDANCE, {
+        topic,
+        name,
+        email,
+        message,
+        nationality: "Not specified",
+        level: "Not specified",
+        city: "Not specified",
+      })
     : null;
 
   async function submit() {

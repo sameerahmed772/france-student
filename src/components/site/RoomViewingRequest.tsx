@@ -11,6 +11,8 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
+import { CONTACT_EMAIL } from "@/lib/tools-data";
+import { CONTACT_TEMPLATES, getMailtoLink } from "@/lib/email-templates";
 import type { Database } from "@/integrations/supabase/types";
 
 type RoomRequest = Database["public"]["Tables"]["room_viewing_requests"]["Row"];
@@ -88,6 +90,15 @@ export function RoomViewingRequest() {
     setNotes("");
     await loadRequests();
     toast.success("Room viewing request sent");
+    
+    // Open email app with pre-filled details
+    const mailto = getMailtoLink(CONTACT_EMAIL, CONTACT_TEMPLATES.ROOM_VIEWING, {
+      reference: room.trim(),
+      date: date || "Not specified",
+      alternate: alternate || "Not specified",
+      notes: notes.trim() || "No additional notes",
+    });
+    window.location.href = mailto;
   }
 
   return (
