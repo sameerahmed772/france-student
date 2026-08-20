@@ -48,14 +48,14 @@ export function NewsletterForm({ compact = false }: { compact?: boolean }) {
         Get the monthly rule-change digest
       </Label>
       <div className="flex flex-col gap-2 sm:flex-row">
-        <Input
+        <input
           id={compact ? "newsletter-footer" : "newsletter-cta"}
           type="email"
           required
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           placeholder="you@university.edu"
-          className="bg-card"
+          className="flex h-11 w-full rounded-xl border border-input bg-background px-3.5 py-1 text-base text-foreground shadow-sm placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring md:text-sm"
         />
         <Button type="submit" className="bg-brand-gradient text-brand-foreground">
           <Mail className="size-4" aria-hidden="true" />
