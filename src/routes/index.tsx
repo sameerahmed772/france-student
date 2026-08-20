@@ -375,7 +375,7 @@ function Index() {
                   variant="outline"
                   className={
                     n.impact === "High"
-                      ? "border-destructive/40 text-destructive"
+                      ? "border-destructive/60 text-destructive-foreground bg-destructive/90"
                       : n.impact === "Medium"
                         ? "border-warning/50 text-warning-foreground"
                         : "border-border"
