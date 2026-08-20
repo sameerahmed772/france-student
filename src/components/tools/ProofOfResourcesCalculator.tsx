@@ -292,7 +292,7 @@ Disclaimer: This calculator is for estimation purposes. The final decision rests
           '''Do not make any visual modifications. The phrases I write are commands to understand what I want, not to be written down. Understand their content well, then execute what is required.'''
                                         
                                             
-                                            Add a “Share results” button to my Proof of Resources Calculator so users can save and send their calculation outcome.
+                                            Implement an inbox view for “Help / I Have a Problem” that suggests likely topics and routes messages to the right flow.
         </CardDescription>
       </CardHeader>
       <CardContent className="grid gap-8 lg:grid-cols-2">
