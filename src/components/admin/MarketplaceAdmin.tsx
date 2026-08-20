@@ -74,7 +74,7 @@ export function MarketplaceAdmin() {
         .from("marketplace_boost_requests")
         .select("*")
         .order("created_at", { ascending: false }),
-      supabase.from("internal_admin_notes" as any).select("*").order("created_at", { ascending: false }),
+      supabase.from("internal_admin_notes").select("*").order("created_at", { ascending: false }),
     ]);
 
     setListings((a.data as Listing[]) ?? []);
@@ -86,7 +86,7 @@ export function MarketplaceAdmin() {
 
     if (notesRes.data) {
       const noteMap: Record<string, string> = {};
-      (notesRes.data as AdminNote[]).forEach((n) => {
+      (notesRes.data as any[]).forEach((n: AdminNote) => {
         noteMap[`${n.entity_type}:${n.entity_id}`] = n.note;
       });
       setAdminNotes(noteMap);

@@ -37,8 +37,8 @@ export function useMarketplace(
     
     async function loadUserData() {
       const [profileRes, favRes] = await Promise.all([
-        supabase.from("marketplace_profiles").select("*").eq("user_id", userId).maybeSingle(),
-        supabase.from("marketplace_favorites").select("listing_id").eq("user_id", userId)
+        supabase.from("marketplace_profiles").select("*").eq("user_id", userId as string).maybeSingle(),
+        supabase.from("marketplace_favorites").select("listing_id").eq("user_id", userId as string)
       ]);
       
       if (profileRes.data) setProfile(profileRes.data as Profile);
@@ -187,7 +187,6 @@ export function useMarketplace(
       filters: { 
         region: filters.regionFilter, 
         condition: filters.conditionFilter, 
-        availability: filters.availability, 
         ...filters 
       },
     });

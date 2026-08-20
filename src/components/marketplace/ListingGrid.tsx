@@ -27,7 +27,7 @@ export function ListingGrid({
   onOpenDetail: (listing: Listing) => void;
 }) {
   if (!listings.length) {
-    return <EmptyState language={language} query={query || undefined} />;
+    return <EmptyState language={language} query={query} />;
   }
 
   return (
