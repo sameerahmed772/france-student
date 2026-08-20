@@ -70,6 +70,9 @@ type ContactRequest = {
   created_at: string;
   last_activity_at: string;
   attachments?: { name: string; url: string; size: number; type: string }[];
+  sla_deadline?: string;
+  is_escalated?: boolean;
+  escalation_reason?: string;
 };
 
 const STATUS_OPTIONS = [
@@ -375,27 +378,41 @@ export function SupportInbox() {
                   </div>
                 ) : (
                   <div className="divide-y divide-border">
-                    {requests.map((req) => (
-                      <button
-                        key={req.id}
-                        onClick={() => setSelectedId(req.id)}
-                        className={`group flex w-full flex-col gap-1 p-4 text-left transition hover:bg-muted/50 ${selectedId === req.id ? "bg-muted" : ""}`}
-                      >
-                        <div className="flex items-center justify-between gap-2">
-                          <span className="truncate font-medium">{req.full_name}</span>
-                          <span className="whitespace-nowrap text-[10px] text-muted-foreground">
-                            {format(new Date(req.created_at), "MMM d")}
-                          </span>
-                        </div>
-                        <div className="flex items-center justify-between gap-2">
-                          <span className="truncate text-xs text-muted-foreground">{req.topic}</span>
-                          {getStatusBadge(req.status)}
-                        </div>
-                        <p className="mt-1 line-clamp-2 text-xs text-muted-foreground">
-                          {req.message}
-                        </p>
-                      </button>
-                    ))}
+                    {requests.map((req) => {
+                      const isOverdue = req.sla_deadline && new Date(req.sla_deadline) < new Date() && req.status !== "closed" && req.status !== "answered";
+                      return (
+                        <button
+                          key={req.id}
+                          onClick={() => setSelectedId(req.id)}
+                          className={`group relative flex w-full flex-col gap-1 p-4 text-left transition hover:bg-muted/50 ${selectedId === req.id ? "bg-muted" : ""} ${isOverdue ? "border-l-4 border-l-red-500" : ""}`}
+                        >
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="truncate font-medium">{req.full_name}</span>
+                            <span className="whitespace-nowrap text-[10px] text-muted-foreground">
+                              {format(new Date(req.created_at), "MMM d")}
+                            </span>
+                          </div>
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="truncate text-xs text-muted-foreground">{req.topic}</span>
+                            <div className="flex items-center gap-1">
+                              {req.is_escalated && (
+                                <Badge variant="destructive" className="h-4 px-1 text-[8px] uppercase">Escalated</Badge>
+                              )}
+                              {getStatusBadge(req.status)}
+                            </div>
+                          </div>
+                          {req.sla_deadline && req.status !== "closed" && req.status !== "answered" && (
+                            <div className={`mt-1 flex items-center gap-1 text-[10px] ${isOverdue ? "text-red-600 font-bold" : "text-muted-foreground"}`}>
+                              <Clock className="size-2.5" />
+                              SLA: {format(new Date(req.sla_deadline), "MMM d, HH:mm")}
+                            </div>
+                          )}
+                          <p className="mt-1 line-clamp-2 text-xs text-muted-foreground">
+                            {req.message}
+                          </p>
+                        </button>
+                      );
+                    })}
                   </div>
                 )}
               </div>
