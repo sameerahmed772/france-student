@@ -2387,6 +2387,13 @@ export const TOOLS: ToolCard[] = [
     icon: "calculator",
   },
   {
+    slug: "resources",
+    title: "Visa financial proof",
+    description: "Convert monthly requirements into totals based on your visa duration and type.",
+    status: "Available",
+    icon: "calculator",
+  },
+  {
     slug: "roadmap",
     title: "Student roadmap builder",
     description: "Answer six questions and get a personalised, saved action plan.",
