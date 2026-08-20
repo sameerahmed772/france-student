@@ -82,6 +82,14 @@ const PRIORITY_OPTIONS = [
   { value: "urgent", label: "Urgent", icon: AlertCircle, color: "text-red-600" },
 ];
 
+type SavedView = {
+  id: string;
+  name: string;
+  search: string;
+  status: string;
+  priority: string;
+};
+
 export function SupportInbox() {
   const [requests, setRequests] = useState<ContactRequest[]>([]);
   const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -93,6 +101,51 @@ export function SupportInbox() {
   const [priorityFilter, setPriorityFilter] = useState("all");
   const [adminNotes, setAdminNotes] = useState("");
   const [isSavingNotes, setIsSavingNotes] = useState(false);
+  const [savedViews, setSavedViews] = useState<SavedView[]>([]);
+  const [showFilters, setShowFilters] = useState(false);
+
+  useEffect(() => {
+    const saved = localStorage.getItem("fsh_support_views");
+    if (saved) {
+      try {
+        setSavedViews(JSON.parse(saved));
+      } catch (e) {
+        console.error("Failed to parse saved views", e);
+      }
+    }
+  }, []);
+
+  const saveCurrentView = () => {
+    const name = prompt("Enter a name for this view:");
+    if (!name) return;
+
+    const newView: SavedView = {
+      id: crypto.randomUUID(),
+      name,
+      search,
+      status: statusFilter,
+      priority: priorityFilter,
+    };
+
+    const updated = [...savedViews, newView];
+    setSavedViews(updated);
+    localStorage.setItem("fsh_support_views", JSON.stringify(updated));
+    toast.success("View saved");
+  };
+
+  const deleteView = (id: string) => {
+    const updated = savedViews.filter((v) => v.id !== id);
+    setSavedViews(updated);
+    localStorage.setItem("fsh_support_views", JSON.stringify(updated));
+    toast.success("View deleted");
+  };
+
+  const applyView = (view: SavedView) => {
+    setSearch(view.search);
+    setStatusFilter(view.status);
+    setPriorityFilter(view.priority);
+    setPage(1);
+  };
 
   const fetchRequests = useServerFn(listAdminRequests);
   const updateRequest = useServerFn(updateAdminRequest);
