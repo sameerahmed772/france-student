@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Search, X } from "lucide-react";
+import { Search, X, Command } from "lucide-react";
 import { Input } from "@/components/ui/input";
+import { useListingShortcuts } from "@/hooks/useListingShortcuts";
 
 type MarketplaceLanguage = "en" | "fr";
 
