@@ -9,12 +9,17 @@ const schema = z.object({
   page: z.number().int().min(1).default(1),
   search: z.string().trim().max(100).default(""),
   status: z.string().max(30).default("all"),
+  priority: z.string().max(20).default("all"),
   accessToken: z.string().min(1),
 });
 const PAGE_SIZE = 15;
 const updateSchema = z.object({
   id: z.string().uuid(),
-  status: z.string().max(30),
+  status: z.string().max(30).optional(),
+  priority: z.string().max(20).optional(),
+  admin_notes: z.string().optional(),
+  tags: z.array(z.string()).optional(),
+  assigned_to: z.string().uuid().nullable().optional(),
   accessToken: z.string().min(1),
 });
 
