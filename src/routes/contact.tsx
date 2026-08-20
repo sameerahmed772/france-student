@@ -58,6 +58,8 @@ function ContactForm() {
   const [consentMarketing, setConsentMarketing] = useState(false);
   const [honeypot, setHoneypot] = useState("");
   const [saving, setSaving] = useState(false);
+  const [uploading, setUploading] = useState(false);
+  const [attachments, setAttachments] = useState<{ name: string; url: string; size: number; type: string }[]>([]);
   const [errors, setErrors] = useState<Record<string, string>>({});
 
   const mailto = SUPPORT_INBOX_READY
