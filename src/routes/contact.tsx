@@ -269,6 +269,51 @@ function ContactForm() {
           )}
         </div>
 
+        <div className="space-y-2">
+          <Label>Attachments (Max 10MB each)</Label>
+          <div className="flex flex-col gap-3">
+            <div className="flex flex-wrap gap-2">
+              {attachments.map((file, i) => (
+                <div key={i} className="flex items-center gap-2 rounded-lg border border-border bg-muted/30 px-3 py-1.5 text-xs">
+                  <FileIcon className="size-3 text-muted-foreground" />
+                  <span className="max-w-[150px] truncate">{file.name}</span>
+                  <button
+                    type="button"
+                    onClick={() => removeAttachment(i)}
+                    className="ml-1 text-muted-foreground hover:text-destructive"
+                  >
+                    <X className="size-3" />
+                  </button>
+                </div>
+              ))}
+            </div>
+            
+            <div className="relative">
+              <input
+                type="file"
+                multiple
+                onChange={handleFileUpload}
+                disabled={uploading}
+                className="absolute inset-0 z-10 cursor-pointer opacity-0"
+                accept=".pdf,.jpg,.jpeg,.png,.doc,.docx"
+              />
+              <Button
+                type="button"
+                variant="outline"
+                className="w-full border-dashed"
+                disabled={uploading}
+              >
+                {uploading ? (
+                  <Loader2 className="mr-2 size-4 animate-spin" />
+                ) : (
+                  <Paperclip className="mr-2 size-4" />
+                )}
+                Attach documents (PDF, JPG, DOC)
+              </Button>
+            </div>
+          </div>
+        </div>
+
         <div className="space-y-3 pt-2">
           <div className="flex items-start gap-3">
             <Checkbox 
