@@ -163,6 +163,7 @@ export function SupportInbox() {
 
   const getStatusBadge = (status: string) => {
     const opt = STATUS_OPTIONS.find((o) => o.value === status) || STATUS_OPTIONS[0];
+    if (!opt) return null;
     return (
       <Badge variant="outline" className={opt.color}>
         {opt.label}
