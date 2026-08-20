@@ -185,7 +185,7 @@ export function ListingDetail({
   return (
     <>
       <Dialog open onOpenChange={(open) => !open && onClose()}>
-        <DialogContent className="max-w-4xl overflow-y-auto max-h-[90vh] p-0">
+        <DialogContent className="max-w-4xl overflow-y-auto max-h-[90vh] p-0 border-none shadow-2xl">
           {/* Enhanced Gallery */}
           <div className="group relative aspect-[16/10] overflow-hidden bg-background">
             {images.length > 0 ? (
@@ -268,7 +268,8 @@ export function ListingDetail({
             </div>
           ) : null}
 
-            {/* Details Section */}
+          {/* Details Section */}
+          <div className="space-y-8 px-6 pb-8 pt-4">
             <div className="grid gap-8 lg:grid-cols-3">
               <div className="lg:col-span-2 space-y-8">
                 {/* Main Info */}
@@ -319,39 +320,10 @@ export function ListingDetail({
 
                 {/* Description - Luxury Glassmorphism */}
                 <div className="relative overflow-hidden rounded-2xl border border-border/50 bg-secondary/10 p-6">
-                  <div className="absolute top-0 right-0 p-4 opacity-5">
-                    <Info className="size-12" />
-                  </div>
                   <h3 className="mb-4 text-sm font-bold uppercase tracking-widest text-muted-foreground">
                     {language === "fr" ? "Description" : "Description"}
                   </h3>
                   <p className="whitespace-pre-wrap text-base leading-relaxed text-foreground/90">{description}</p>
-                </div>
-
-                {/* Attributes Grid */}
-                <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
-                  {listing.is_housing && (
-                    <>
-                      {listing.caf_eligible && (
-                        <div className="flex items-center gap-3 rounded-xl border border-border/50 p-3 bg-card">
-                          <CheckCircle2 className="size-5 text-success" />
-                          <div className="text-xs">
-                            <p className="font-bold text-foreground">CAF</p>
-                            <p className="text-muted-foreground">{language === "fr" ? "Éligible" : "Eligible"}</p>
-                          </div>
-                        </div>
-                      )}
-                      {listing.visale_accepted && (
-                        <div className="flex items-center gap-3 rounded-xl border border-border/50 p-3 bg-card">
-                          <CheckCircle2 className="size-5 text-success" />
-                          <div className="text-xs">
-                            <p className="font-bold text-foreground">Visale</p>
-                            <p className="text-muted-foreground">{language === "fr" ? "Acceptée" : "Accepted"}</p>
-                          </div>
-                        </div>
-                      )}
-                    </>
-                  )}
                 </div>
               </div>
 
