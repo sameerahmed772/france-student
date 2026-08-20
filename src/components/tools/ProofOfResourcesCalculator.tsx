@@ -292,7 +292,7 @@ Disclaimer: This calculator is for estimation purposes. The final decision rests
           '''Do not make any visual modifications. The phrases I write are commands to understand what I want, not to be written down. Understand their content well, then execute what is required.'''
                                         
                                             
-                                            Add a way to share my Proof of Resources Calculator results to an email address with clear consent text and message instructions.
+                                            Add a calculation history so I can revisit, rename, and re-share my previous Proof of Resources Calculator outcomes.
         </CardDescription>
       </CardHeader>
       <CardContent className="grid gap-8 lg:grid-cols-2">
