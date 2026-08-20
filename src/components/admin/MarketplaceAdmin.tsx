@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Link } from "@tanstack/react-router";
 import {
   CheckCircle2,
   RefreshCw,
@@ -18,7 +19,9 @@ import {
   MoreVertical,
   Layers,
   Info,
-  ExternalLink
+  ExternalLink,
+  MapPin,
+  Home
 } from "lucide-react";
 import { toast } from "sonner";
 
@@ -638,13 +641,13 @@ export function MarketplaceAdmin() {
                 <CardHeader className="pb-2">
                   <div className="flex items-start justify-between">
                     <div className="size-12 rounded-2xl bg-brand/10 text-brand flex items-center justify-center font-black text-xl">
-                      {p.full_name?.[0] || '?'}
+                      {p.display_name?.[0] || '?'}
                     </div>
                     <Badge className={p.verified ? "bg-emerald-500/10 text-emerald-500" : "bg-amber-500/10 text-amber-500"}>
                       {p.verified ? "Verified" : "Unverified"}
                     </Badge>
                   </div>
-                  <CardTitle className="mt-4 text-base">{p.full_name || 'Anonymous User'}</CardTitle>
+                  <CardTitle className="mt-4 text-base">{p.display_name || 'Anonymous User'}</CardTitle>
                   <CardDescription className="text-xs truncate">{p.user_id}</CardDescription>
                 </CardHeader>
                 <CardContent>
