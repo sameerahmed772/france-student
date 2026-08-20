@@ -292,7 +292,7 @@ Disclaimer: This calculator is for estimation purposes. The final decision rests
           '''Do not make any visual modifications. The phrases I write are commands to understand what I want, not to be written down. Understand their content well, then execute what is required.'''
                                         
                                             
-                                            Implement bulk triage actions in the support inbox (assign, change status, tag) to speed up handling of new student issues.
+                                            Add an export feature for support inbox activity timelines and ticket histories (CSV/PDF) for reporting and audits.
         </CardDescription>
       </CardHeader>
       <CardContent className="grid gap-8 lg:grid-cols-2">
