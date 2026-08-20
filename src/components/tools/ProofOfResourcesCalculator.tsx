@@ -292,7 +292,7 @@ Disclaimer: This calculator is for estimation purposes. The final decision rests
           '''Do not make any visual modifications. The phrases I write are commands to understand what I want, not to be written down. Understand their content well, then execute what is required.'''
                                         
                                             
-                                            Implement the support inbox case workflow with New, Needs Documents, In Review, and Resolved states plus clear admin-to-admin transitions.
+                                            Add notifications to each case transition so I get alerts when a case moves between New, Needs Documents, In Review, and Resolved.
         </CardDescription>
       </CardHeader>
       <CardContent className="grid gap-8 lg:grid-cols-2">
