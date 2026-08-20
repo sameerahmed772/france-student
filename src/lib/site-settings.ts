@@ -17,7 +17,7 @@ export type FigureMap = Record<string, string>;
 
 /** Fallbacks used during SSR and before the live values load. */
 export const DEFAULT_FIGURES: FigureMap = {
-  "visa.proof_of_resources_monthly": "615",
+  "visa.proof_of_resources_monthly": "877.50",
   "visa.visa_fee_eur": "50",
   "visa.ofii_tax_eur": "50",
   "visa.cvec_eur": "105",
