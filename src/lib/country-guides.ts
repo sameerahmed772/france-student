@@ -633,6 +633,8 @@ export const COUNTRY_PROFILES: Record<string, Profile> = {
   },
   switzerland: {
     route: "eu",
+    classification: "Category D",
+    lastVerified: "2024-05-24",
     spaces: "Swiss route — no visa for study; apply directly to the institution.",
     calendar:
       "Use the 'Parcoursup' (Jan-March) or 'Mon Master' (Feb-April) national platforms for public universities, or follow the 'grande école's own admissions calendar, which can be earlier.",
@@ -663,6 +665,8 @@ export const COUNTRY_PROFILES: Record<string, Profile> = {
   },
   germany: {
     route: "eu",
+    classification: "Category D",
+    lastVerified: "2024-05-24",
     spaces: "EU route — no visa and no EEF file; apply directly or through the national platforms.",
     calendar:
       "Use 'Parcoursup' for Licence 1 (Jan-March) and 'Mon Master' for M1 (Feb-April). Note that integrated Franco-German (UFA/DFH) programmes have much earlier application deadlines, often in the autumn of the previous year.",
@@ -693,6 +697,8 @@ export const COUNTRY_PROFILES: Record<string, Profile> = {
   },
   spain: {
     route: "eu",
+    classification: "Category D",
+    lastVerified: "2024-05-24",
     spaces: "EU route — no visa and no EEF file; direct or platform application.",
     calendar:
       "Use 'Parcoursup' for Licence 1 (Jan-March) and 'Mon Master' for M1 (Feb-April). For Erasmus+ exchanges, the application calendar is set by your home university in Spain, often requiring applications a year in advance.",
@@ -722,6 +728,8 @@ export const COUNTRY_PROFILES: Record<string, Profile> = {
   },
   italy: {
     route: "eu",
+    classification: "Category D",
+    lastVerified: "2024-05-24",
     spaces: "EU route — no visa and no EEF file; direct or platform application.",
     calendar:
       "Use 'Parcoursup' for Licence 1 (Jan-March) and 'Mon Master' for M1 (Feb-April). Be aware that specific Franco-Italian double degree programmes (Vinci) have earlier deadlines, often in the autumn of the previous year.",
@@ -785,6 +793,8 @@ function generateProfile(country: Country): Profile {
 
   if (route === "eu") {
     return {
+      classification: "Category D",
+      lastVerified: "2024-05-24",
       route,
       spaces: `No Campus France procedure applies to ${name} — apply straight to French institutions.`,
       calendar:
@@ -814,6 +824,8 @@ function generateProfile(country: Country): Profile {
     ? "French is widely used in your country"
     : "French is not an official language in your country";
   return {
+    classification: eef ? "Category A" : "Category C",
+    lastVerified: "2024-05-24",
     route,
     spaces: eef
       ? `Campus France ${name} — the Études en France (EEF) platform and interview apply to your file.`
