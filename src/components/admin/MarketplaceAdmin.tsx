@@ -321,35 +321,96 @@ export function MarketplaceAdmin() {
           </Button>
         </div>
       </div>
+      {/* KPI Command Bar */}
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+        <Card className="group relative overflow-hidden border-none bg-secondary/10 shadow-none transition-all hover:bg-secondary/20">
+          <CardContent className="pt-6">
+            <div className="flex items-center justify-between mb-4">
+              <div className="rounded-lg bg-brand/10 p-2 text-brand">
+                <FileText className="size-5" />
+              </div>
+              <Badge variant="outline" className="border-brand/20 bg-brand/5 text-brand">
+                Live
+              </Badge>
+            </div>
+            <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Listings</p>
+            <p className="mt-1 text-3xl font-black tabular-nums">{listings.length}</p>
+            <div className="mt-4 flex items-center gap-1.5 text-xs text-muted-foreground">
+              <span className="font-bold text-amber-500">{listings.filter((l) => !l.approved).length}</span>
+              <span>Pending Review</span>
+            </div>
+          </CardContent>
+        </Card>
 
-  return (
-    <div className="space-y-8 pb-12">
-      {/* Executive Header */}
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h1 className="text-3xl font-black tracking-tight text-foreground sm:text-4xl">
-            Command <span className="text-brand">Center</span>
-          </h1>
-          <p className="mt-1 text-muted-foreground">
-            Marketplace Intelligence & Moderation Engine
-          </p>
-        </div>
-        <div className="flex items-center gap-3">
-          <Button 
-            variant="outline" 
-            size="sm" 
-            onClick={() => void load()} 
-            disabled={loading} 
-            className="h-10 rounded-xl border-border/50 bg-card/50 backdrop-blur-sm gap-2"
-          >
-            <RefreshCw className={loading ? "size-4 animate-spin" : "size-4"} />
-            Sync Data
-          </Button>
-          <Button className="h-10 rounded-xl bg-brand text-brand-foreground shadow-lift gap-2">
-            <ArrowUpRight className="size-4" />
-            Export Audit
-          </Button>
-        </div>
+        <Card className="group relative overflow-hidden border-none bg-secondary/10 shadow-none transition-all hover:bg-secondary/20">
+          <CardContent className="pt-6">
+            <div className="flex items-center justify-between mb-4">
+              <div className="rounded-lg bg-destructive/10 p-2 text-destructive">
+                <AlertTriangle className="size-5" />
+              </div>
+              {reports.filter((r) => r.status === "open").length > 0 && (
+                <Badge variant="destructive" className="animate-pulse">
+                  Urgent
+                </Badge>
+              )}
+            </div>
+            <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Active Reports</p>
+            <p className="mt-1 text-3xl font-black tabular-nums">{reports.filter((r) => r.status === "open").length}</p>
+            <div className="mt-4 flex items-center gap-1.5 text-xs text-muted-foreground">
+              <span className="font-bold">{reports.length}</span>
+              <span>Lifetime reports</span>
+            </div>
+          </CardContent>
+        </Card>
+
+        <Card className="group relative overflow-hidden border-none bg-secondary/10 shadow-none transition-all hover:bg-secondary/20">
+          <CardContent className="pt-6">
+            <div className="flex items-center justify-between mb-4">
+              <div className="rounded-lg bg-info/10 p-2 text-info">
+                <UserCheck className="size-5" />
+              </div>
+            </div>
+            <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Pending Sellers</p>
+            <p className="mt-1 text-3xl font-black tabular-nums">
+              {profiles.filter((p) => !p.verified && !p.banned).length}
+            </p>
+            <div className="mt-4 flex items-center gap-1.5 text-xs text-muted-foreground">
+              <span className="font-bold text-destructive">{profiles.filter((p) => p.banned).length}</span>
+              <span>Banned accounts</span>
+            </div>
+          </CardContent>
+        </Card>
+
+        <Card className="group relative overflow-hidden border-none bg-emerald-500/5 shadow-none transition-all hover:bg-emerald-500/10">
+          <CardContent className="pt-6">
+            <div className="flex items-center justify-between mb-4">
+              <div className="rounded-lg bg-emerald-500/10 p-2 text-emerald-500">
+                <TrendingUp className="size-5" />
+              </div>
+            </div>
+            <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Closed Deals</p>
+            <p className="mt-1 text-3xl font-black tabular-nums text-emerald-600 dark:text-emerald-400">{closedDeals.length}</p>
+            <div className="mt-4 flex items-center gap-1.5 text-xs text-muted-foreground">
+              <span>Vol:</span>
+              <span className="font-bold text-foreground">{closedSales.toLocaleString()} €</span>
+            </div>
+          </CardContent>
+        </Card>
+
+        <Card className="group relative overflow-hidden border-none bg-brand/5 shadow-none transition-all hover:bg-brand/10">
+          <CardContent className="pt-6">
+            <div className="flex items-center justify-between mb-4">
+              <div className="rounded-lg bg-brand/10 p-2 text-brand">
+                <Zap className="size-5" />
+              </div>
+            </div>
+            <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Total Revenue</p>
+            <p className="mt-1 text-3xl font-black tabular-nums text-brand">{earnings.toLocaleString()} €</p>
+            <div className="mt-4 flex items-center gap-1.5 text-xs text-muted-foreground">
+              <span>Platform Service Fees</span>
+            </div>
+          </CardContent>
+        </Card>
       </div>
 
       {/* KPI Command Bar */}
