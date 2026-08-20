@@ -57,7 +57,7 @@ function ContactForm() {
   const [consentMarketing, setConsentMarketing] = useState(false);
   const [honeypot, setHoneypot] = useState("");
   const [saving, setSaving] = useState(false);
-  const [errors, setErrors] = useState<{ [key: string]: string }>({});
+  const [errors, setErrors] = useState<Record<string, string>>({});
 
   const mailto = SUPPORT_INBOX_READY
     ? `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
