@@ -292,7 +292,7 @@ Disclaimer: This calculator is for estimation purposes. The final decision rests
           '''Do not make any visual modifications. The phrases I write are commands to understand what I want, not to be written down. Understand their content well, then execute what is required.'''
                                         
                                             
-                                            Add an import feature so I can restore previously saved calculator scenarios from a file and continue where I left off.
+                                            Add a full ticket workflow with statuses, priority, and staff assignment in my support inbox.
         </CardDescription>
       </CardHeader>
       <CardContent className="grid gap-8 lg:grid-cols-2">
