@@ -135,24 +135,24 @@
   --popover: oklch(0.16 0.025 266);
   --popover-foreground: oklch(0.98 0.005 85);
 
-  --primary: oklch(0.92 0.02 266);
+  --primary: oklch(0.95 0.01 266);
   --primary-foreground: oklch(0.12 0.02 266);
-  --primary-soft: oklch(0.22 0.04 266);
+  --primary-soft: oklch(0.24 0.04 266);
 
-  --brand: oklch(0.72 0.16 269);
+  --brand: oklch(0.82 0.12 269);
   --brand-foreground: oklch(0.12 0.02 266);
-  --brand-soft: oklch(0.22 0.05 269);
+  --brand-soft: oklch(0.24 0.05 269);
 
-  --secondary: oklch(0.2 0.03 266);
+  --secondary: oklch(0.24 0.03 266);
   --secondary-foreground: oklch(0.98 0.005 85);
-  --muted: oklch(0.2 0.03 266);
-  --muted-foreground: oklch(0.7 0.02 266);
-  --accent: oklch(0.25 0.05 80);
+  --muted: oklch(0.22 0.03 266);
+  --muted-foreground: oklch(0.78 0.02 266);
+  --accent: oklch(0.3 0.06 80);
   --accent-foreground: oklch(0.98 0.01 80);
 
-  --border: oklch(0.25 0.02 266);
-  --input: oklch(0.25 0.02 266);
-  --ring: oklch(0.72 0.16 269);
+  --border: oklch(0.35 0.02 266);
+  --input: oklch(0.35 0.02 266);
+  --ring: oklch(0.82 0.12 269);
 
   --gradient-hero:
     radial-gradient(120% 120% at 12% 0%, oklch(0.72 0.16 269 / 0.15) 0%, transparent 60%),
