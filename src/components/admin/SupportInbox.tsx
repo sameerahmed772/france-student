@@ -629,6 +629,33 @@ export function SupportInbox() {
                       <a href={`mailto:${selectedRequest.email}`}>Send Email Response</a>
                     </Button>
                   </div>
+                  <div className="space-y-4">
+                    <h3 className="flex items-center gap-2 font-medium">
+                      <Clock className="size-4 text-brand" />
+                      Activity Timeline
+                    </h3>
+                    <div className="relative space-y-4 before:absolute before:left-2 before:top-2 before:h-[calc(100%-16px)] before:w-px before:bg-border">
+                      {loadingTimeline ? (
+                        <div className="flex py-4 justify-center">
+                          <Loader2 className="size-4 animate-spin text-muted-foreground" />
+                        </div>
+                      ) : timeline.length === 0 ? (
+                        <p className="pl-6 text-xs text-muted-foreground italic">No activity yet</p>
+                      ) : (
+                        timeline.map((item) => (
+                          <div key={item.id} className="relative pl-6">
+                            <div className="absolute left-0 top-1.5 size-4 rounded-full border-2 border-brand bg-card" />
+                            <div className="rounded-xl border border-border bg-muted/20 p-3 text-[11px]">
+                              <p className="font-medium text-foreground">{item.description}</p>
+                              <p className="mt-1 text-muted-foreground">
+                                {format(new Date(item.created_at), "MMM d, h:mm a")}
+                              </p>
+                            </div>
+                          </div>
+                        ))
+                      )}
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
