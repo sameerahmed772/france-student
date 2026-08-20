@@ -153,6 +153,9 @@
   --destructive: oklch(0.85 0.18 25);
   --destructive-foreground: oklch(0.1 0.02 266);
 
+  --warning: oklch(0.85 0.16 72);
+  --warning-foreground: oklch(0.1 0.02 266);
+
   --border: oklch(0.35 0.02 266);
   --input: oklch(0.35 0.02 266);
   --ring: oklch(0.82 0.12 269);
