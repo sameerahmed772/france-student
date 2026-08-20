@@ -147,13 +147,17 @@ export type Database = {
           consent_privacy: boolean
           created_at: string
           email: string
+          escalation_reason: string | null
           full_name: string
           id: string
+          is_escalated: boolean | null
           last_activity_at: string | null
+          last_reminded_at: string | null
           message: string
           nationality: string | null
           plan: string | null
           priority: string | null
+          sla_deadline: string | null
           status: string
           tags: string[] | null
           topic: string | null
@@ -169,13 +173,17 @@ export type Database = {
           consent_privacy?: boolean
           created_at?: string
           email: string
+          escalation_reason?: string | null
           full_name: string
           id?: string
+          is_escalated?: boolean | null
           last_activity_at?: string | null
+          last_reminded_at?: string | null
           message: string
           nationality?: string | null
           plan?: string | null
           priority?: string | null
+          sla_deadline?: string | null
           status?: string
           tags?: string[] | null
           topic?: string | null
@@ -191,13 +199,17 @@ export type Database = {
           consent_privacy?: boolean
           created_at?: string
           email?: string
+          escalation_reason?: string | null
           full_name?: string
           id?: string
+          is_escalated?: boolean | null
           last_activity_at?: string | null
+          last_reminded_at?: string | null
           message?: string
           nationality?: string | null
           plan?: string | null
           priority?: string | null
+          sla_deadline?: string | null
           status?: string
           tags?: string[] | null
           topic?: string | null
@@ -1063,6 +1075,30 @@ export type Database = {
           source_url?: string | null
           updated_at?: string
           value?: string
+        }
+        Relationships: []
+      }
+      sla_configs: {
+        Row: {
+          created_at: string | null
+          id: string
+          priority: string
+          response_time_hours: number
+          updated_at: string | null
+        }
+        Insert: {
+          created_at?: string | null
+          id?: string
+          priority: string
+          response_time_hours: number
+          updated_at?: string | null
+        }
+        Update: {
+          created_at?: string | null
+          id?: string
+          priority?: string
+          response_time_hours?: number
+          updated_at?: string | null
         }
         Relationships: []
       }
