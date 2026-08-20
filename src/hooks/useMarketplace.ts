@@ -105,6 +105,9 @@ export function useMarketplace(
     
     return initialListings
       .filter((l) => {
+        // Basic active check
+        if (!l.is_active && !l.approved) return false;
+
         // Text search
         if (term && ![l.title, l.category, l.city, l.description].some((v) => v?.toLowerCase().includes(term))) {
           return false;
@@ -120,6 +123,8 @@ export function useMarketplace(
         if (filters.conditionFilter !== "all" && l.condition !== filters.conditionFilter) return false;
         if (filters.minPrice && l.price_eur < Number(filters.minPrice)) return false;
         if (filters.maxPrice && l.price_eur > Number(filters.maxPrice)) return false;
+        
+        // Availability: If "all" is NOT selected, we filter by status. Default is "available".
         if (filters.availability !== "all" && l.availability_status !== filters.availability) return false;
         
         // Housing specifics
@@ -130,15 +135,22 @@ export function useMarketplace(
         return true;
       })
       .sort((a, b) => {
+        // Boosted listings always come first
+        if (a.boost_level !== b.boost_level) {
+          const levels: Record<string, number> = { high: 3, medium: 2, low: 1, none: 0 };
+          return (levels[b.boost_level] || 0) - (levels[a.boost_level] || 0);
+        }
+
         switch (filters.sortBy) {
           case "price_asc": return a.price_eur - b.price_eur;
           case "price_desc": return b.price_eur - a.price_eur;
           case "trending": return (b.view_count ?? 0) - (a.view_count ?? 0);
           case "relevant": {
             const score = (l: Listing) => 
-              (l.title.toLowerCase().includes(term) ? 4 : 0) + 
-              (l.city.toLowerCase().includes(term) ? 2 : 0) + 
-              ((l.view_count ?? 0) / 1000);
+              (l.title.toLowerCase().includes(term) ? 40 : 0) + 
+              (l.city.toLowerCase().includes(term) ? 20 : 0) + 
+              (l.category.toLowerCase().includes(term) ? 10 : 0) +
+              ((l.view_count ?? 0) / 100);
             return score(b) - score(a) || new Date(b.created_at).getTime() - new Date(a.created_at).getTime();
           }
           case "recent":
