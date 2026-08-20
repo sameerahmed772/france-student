@@ -3,7 +3,7 @@
  * Titles stay under ~60 characters, descriptions under ~160.
  */
 
-import { absoluteUrl } from "./deployment";
+import { absoluteUrl, getCanonicalUrl } from "./deployment";
 
 export type PageSeo = { title: string; description: string };
 
@@ -194,7 +194,7 @@ export function pageMeta(path: SeoPath) {
 
 export function routeSeo(path: SeoPath, opts?: { noIndex?: boolean }) {
   const meta = pageMeta(path);
-  const links = [{ rel: "canonical", href: absoluteUrl(path) }];
+  const links = [{ rel: "canonical", href: getCanonicalUrl(path) }];
   if (!opts?.noIndex) return { meta, links };
   return {
     meta: [...meta, { name: "robots", content: "noindex,follow" }],
@@ -212,6 +212,7 @@ export function countrySeo(country: {
   const title = `France student guide for ${country.name} | France Student Hub`;
   const description = `Thinking about studying in France from ${country.name}? Start with the application route, visa paperwork, funding proof and documents that are likely to matter.`;
   const url = absoluteUrl(`/country/${country.slug}`);
+  const canonical = getCanonicalUrl(`/country/${country.slug}`);
 
   return {
     meta: [
@@ -225,6 +226,6 @@ export function countrySeo(country: {
       { name: "robots", content: "index,follow" },
       { name: "language", content: "en" },
     ],
-    links: [{ rel: "canonical", href: url }],
+    links: [{ rel: "canonical", href: canonical }],
   };
 }

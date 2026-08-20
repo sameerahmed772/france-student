@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { SITEMAP_PATHS, absoluteUrl } from "@/lib/deployment";
+import { SITEMAP_PATHS, getCanonicalUrl } from "@/lib/deployment";
 
 interface SitemapEntry {
   path: string;
@@ -26,7 +26,6 @@ const entries: SitemapEntry[] = SITEMAP_PATHS.map((path) => ({
                   : "0.8",
 }));
 
-
 export const Route = createFileRoute("/sitemap.xml")({
   server: {
     handlers: {
@@ -35,13 +34,12 @@ export const Route = createFileRoute("/sitemap.xml")({
         const urls = entries
           .map(
             ({ path, priority }) => `  <url>
-    <loc>${absoluteUrl(path)}</loc>
+    <loc>${getCanonicalUrl(path)}</loc>
     <lastmod>${lastmod}</lastmod>
     <priority>${priority}</priority>
   </url>`,
           )
           .join("\n");
-
 
         const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -52,7 +50,6 @@ ${urls}
           status: 200,
           headers: {
             "Content-Type": "application/xml; charset=utf-8",
-            "X-Robots-Tag": "noindex",
             "Cache-Control": "public, max-age=3600",
           },
         });

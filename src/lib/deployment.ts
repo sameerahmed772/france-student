@@ -43,6 +43,16 @@ export const SITEMAP_PATHS = [
   "/terms",
 ] as const;
 
+export function getCanonicalUrl(path: string): string {
+  const base = "https://francestudentguide.com";
+  const p = path.startsWith("/") ? path : `/${path}`;
+  const cleanPath = p === "/" ? "" : p;
+  
+  return `${base}${cleanPath}`;
+  
+  return `${base}${cleanPath}`;
+}
+
 export function absoluteUrl(path = "/"): string {
   return new URL(path.startsWith("/") ? path : `/${path}`, PUBLIC_SITE_URL).toString();
 }
