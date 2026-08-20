@@ -186,23 +186,30 @@ export function ListingDetail({
     <>
       <Dialog open onOpenChange={(open) => !open && onClose()}>
         <DialogContent className="max-w-4xl overflow-y-auto max-h-[90vh] p-0">
-          {/* Gallery */}
-          <div className="relative aspect-[16/9] overflow-hidden bg-muted">
+          {/* Enhanced Gallery */}
+          <div className="group relative aspect-[16/10] overflow-hidden bg-background">
             {images.length > 0 ? (
-              <button
-                type="button"
-                onClick={() => setLightboxOpen(true)}
-                className="block size-full"
-              >
+              <div className="relative size-full">
                 <img
                   src={images[galleryIndex] ?? images[0]}
                   alt={title}
-                  className="size-full object-contain"
+                  className="size-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
                 />
-              </button>
+                <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+                
+                <button
+                  type="button"
+                  onClick={() => setLightboxOpen(true)}
+                  className="absolute bottom-4 right-4 flex size-10 items-center justify-center rounded-full glass opacity-0 transition-all duration-300 hover:scale-110 group-hover:opacity-100"
+                  aria-label="View fullscreen"
+                >
+                  <Maximize2 className="size-4" />
+                </button>
+              </div>
             ) : (
-              <div className="flex size-full items-center justify-center text-muted-foreground">
-                {language === "fr" ? "Aucune photo" : "No photo"}
+              <div className="flex size-full flex-col items-center justify-center space-y-2 text-muted-foreground">
+                <Home className="size-10 opacity-20" />
+                <span className="text-sm">{language === "fr" ? "Aucune photo disponible" : "No photos available"}</span>
               </div>
             )}
 
@@ -211,7 +218,7 @@ export function ListingDetail({
                 <button
                   type="button"
                   onClick={() => navigateGallery(-1)}
-                  className="absolute left-3 top-1/2 flex size-10 -translate-y-1/2 items-center justify-center rounded-full glass text-foreground transition-transform hover:scale-110"
+                  className="absolute left-4 top-1/2 flex size-10 -translate-y-1/2 items-center justify-center rounded-full glass opacity-0 transition-all hover:scale-110 hover:bg-white/20 group-hover:opacity-100"
                   aria-label="Previous"
                 >
                   <ChevronLeft className="size-5" />
@@ -219,29 +226,26 @@ export function ListingDetail({
                 <button
                   type="button"
                   onClick={() => navigateGallery(1)}
-                  className="absolute right-3 top-1/2 flex size-10 -translate-y-1/2 items-center justify-center rounded-full glass text-foreground transition-transform hover:scale-110"
+                  className="absolute right-4 top-1/2 flex size-10 -translate-y-1/2 items-center justify-center rounded-full glass opacity-0 transition-all hover:scale-110 hover:bg-white/20 group-hover:opacity-100"
                   aria-label="Next"
                 >
                   <ChevronRight className="size-5" />
                 </button>
-                <div className="absolute bottom-3 left-1/2 flex -translate-x-1/2 gap-1.5">
-                  {images.map((_, i) => (
-                    <button
-                      key={i}
-                      type="button"
-                      onClick={() => setGalleryIndex(i)}
-                      className={`size-2 rounded-full transition-all ${i === galleryIndex ? "scale-125 bg-white" : "bg-white/50"}`}
-                    />
-                  ))}
+                
+                {/* Modern Indicator */}
+                <div className="absolute bottom-4 left-1/2 flex -translate-x-1/2 items-center gap-1 rounded-full glass px-2 py-1">
+                  <span className="text-[10px] font-medium tabular-nums">
+                    {galleryIndex + 1} / {images.length}
+                  </span>
                 </div>
               </>
             ) : null}
 
-            {/* Close button */}
+            {/* Close button - refined */}
             <button
               type="button"
               onClick={onClose}
-              className="absolute right-3 top-3 flex size-9 items-center justify-center rounded-full glass"
+              className="absolute right-4 top-4 z-10 flex size-9 items-center justify-center rounded-full glass transition-transform hover:scale-110 hover:bg-destructive/20 hover:text-destructive"
               aria-label="Close"
             >
               <X className="size-4" />
