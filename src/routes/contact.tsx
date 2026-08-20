@@ -192,7 +192,7 @@ function ContactForm() {
           </Select>
         </div>
         <div className="space-y-2">
-          <Label htmlFor="c-msg" className={cn(errors.message && "text-destructive")}>
+          <Label htmlFor="c-msg" className={cn(errors["message"] && "text-destructive")}>
             How can we help?
           </Label>
           <Textarea
@@ -201,11 +201,11 @@ function ContactForm() {
             value={message}
             onChange={(e) => setMessage(e.target.value)}
             placeholder="Describe your situation: nationality, level of study, city, and what you're stuck on."
-            className={cn(errors.message && "border-destructive focus-visible:ring-destructive")}
+            className={cn(errors["message"] && "border-destructive focus-visible:ring-destructive")}
           />
-          {errors.message && (
+          {errors["message"] && (
             <p className="flex items-center gap-1 text-[11px] font-medium text-destructive">
-              <AlertCircle className="size-3" /> {errors.message}
+              <AlertCircle className="size-3" /> {errors["message"]}
             </p>
           )}
         </div>
@@ -216,12 +216,12 @@ function ContactForm() {
               id="c-privacy" 
               checked={consentPrivacy} 
               onCheckedChange={(checked) => setConsentPrivacy(!!checked)}
-              className={cn(errors.consent && "border-destructive")}
+              className={cn(errors["consent"] && "border-destructive")}
             />
             <div className="grid gap-1.5 leading-none">
               <Label 
                 htmlFor="c-privacy" 
-                className={cn("text-sm font-normal text-muted-foreground", errors.consent && "text-destructive")}
+                className={cn("text-sm font-normal text-muted-foreground", errors["consent"] && "text-destructive")}
               >
                 I agree to the processing of my data to receive a response to my request.
               </Label>
