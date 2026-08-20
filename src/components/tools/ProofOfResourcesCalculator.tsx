@@ -1,5 +1,5 @@
 import { useState, useMemo, useEffect } from "react";
-import { Calculator, CheckCircle2, Info, AlertTriangle, FileText, Download, Share2 } from "lucide-react";
+import { Calculator, CheckCircle2, Info, AlertTriangle, FileText, Download, Share2, FileDown } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { figureNumber, useSiteFigures } from "@/lib/site-settings";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
+import { jsPDF } from "jspdf";
 
 const VISA_TYPES = [
   { id: "vls-ts", label: "VLS-TS (Long-stay Student)", months: 12, description: "Standard one-year student visa." },
@@ -168,6 +169,97 @@ Disclaimer: This calculator is for estimation purposes. The final decision rests
     toast.success("Summary downloaded");
   };
 
+  const handleExportPDF = () => {
+    try {
+      const doc = new jsPDF();
+      const pageWidth = doc.internal.pageSize.getWidth();
+      
+      // Add Header
+      doc.setFontSize(22);
+      doc.setTextColor(40, 70, 150); // Navy blue
+      doc.text("FRANCE STUDENT HUB", pageWidth / 2, 20, { align: "center" });
+      
+      doc.setFontSize(14);
+      doc.setTextColor(100, 100, 100);
+      doc.text("Proof of Resources Calculation Summary", pageWidth / 2, 30, { align: "center" });
+      
+      doc.setDrawColor(200, 200, 200);
+      doc.line(20, 35, pageWidth - 20, 35);
+      
+      // Add Details
+      doc.setFontSize(12);
+      doc.setTextColor(0, 0, 0);
+      let y = 50;
+      
+      const details = [
+        ["Date", new Date().toLocaleDateString()],
+        ["Visa Type", VISA_TYPES.find(v => v.id === visaType)?.label || "N/A"],
+        ["Duration", `${months} months`],
+        ["Monthly Requirement", euro(hasAccommodation ? monthlyRequirement / 2 : monthlyRequirement)],
+        ["Free Accommodation", hasAccommodation ? "Yes" : "No"],
+        ["Scholarship/Grants", euro(scholarshipAmount)],
+      ];
+      
+      details.forEach(([label, value]) => {
+        doc.setFont("helvetica", "bold");
+        doc.text(`${label}:`, 25, y);
+        doc.setFont("helvetica", "normal");
+        doc.text(String(value), 80, y);
+        y += 10;
+      });
+      
+      y += 5;
+      doc.setDrawColor(40, 70, 150);
+      doc.setLineWidth(0.5);
+      doc.line(20, y, pageWidth - 20, y);
+      y += 15;
+      
+      // Add Total
+      doc.setFontSize(16);
+      doc.setFont("helvetica", "bold");
+      doc.setTextColor(40, 70, 150);
+      doc.text("TOTAL ESTIMATED PROOF REQUIRED:", 25, y);
+      doc.text(euro(totalRequired), pageWidth - 25, y, { align: "right" });
+      
+      y += 20;
+      
+      // Add Checklist
+      doc.setFontSize(14);
+      doc.setTextColor(0, 0, 0);
+      doc.text("Required Documents Checklist:", 25, y);
+      y += 10;
+      
+      doc.setFontSize(10);
+      doc.setFont("helvetica", "normal");
+      doc.setTextColor(80, 80, 80);
+      
+      const checklist = VISA_CHECKLISTS[visaType] || [];
+      checklist.forEach(item => {
+        const lines = doc.splitTextToSize(`• ${item}`, pageWidth - 50);
+        doc.text(lines, 30, y);
+        y += (lines.length * 6);
+      });
+      
+      // Add Footer
+      y = doc.internal.pageSize.getHeight() - 30;
+      doc.setDrawColor(200, 200, 200);
+      doc.line(20, y, pageWidth - 20, y);
+      y += 10;
+      
+      doc.setFontSize(8);
+      doc.setTextColor(150, 150, 150);
+      const disclaimer = "Disclaimer: This calculator is for estimation purposes. The final decision rests with the French consular services. Always verify the latest requirements at france-visas.gouv.fr.";
+      const disclaimerLines = doc.splitTextToSize(disclaimer, pageWidth - 40);
+      doc.text(disclaimerLines, pageWidth / 2, y, { align: "center" });
+      
+      doc.save(`proof-of-resources-${new Date().getTime()}.pdf`);
+      toast.success("PDF report generated successfully");
+    } catch (err) {
+      console.error("PDF generation error:", err);
+      toast.error("Failed to generate PDF. Please try the text download.");
+    }
+  };
+
   return (
     <Card className="rounded-[2rem] overflow-hidden border-border bg-card shadow-card animate-enter" id="resources-calculator">
       <CardHeader>
@@ -301,6 +393,9 @@ Disclaimer: This calculator is for estimation purposes. The final decision rests
             </Button>
             <Button variant="outline" size="icon" onClick={saveCurrentScenario} title="Save Scenario">
               <CheckCircle2 className="size-4" />
+            </Button>
+            <Button variant="outline" size="icon" onClick={handleExportPDF} title="Export PDF">
+              <FileDown className="size-4" />
             </Button>
             <Button variant="outline" size="icon" onClick={handleDownload} title="Download Summary">
               <Download className="size-4" />
