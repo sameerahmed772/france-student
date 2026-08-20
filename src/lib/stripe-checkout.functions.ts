@@ -93,10 +93,10 @@ export const createBoostCheckout = createServerFn({ method: "POST" })
     } else {
       // Create new Stripe customer linked to the verified session user
       const customer = await stripe.customers.create({
-        email: profile?.email || undefined,
-        name: profile?.full_name || undefined,
+        email: profile?.email || "",
+        name: profile?.full_name || "",
         metadata: { supabase_user_id: userId },
-      });
+      } as Stripe.CustomerCreateParams);
       stripeCustomerId = customer.id;
     }
 

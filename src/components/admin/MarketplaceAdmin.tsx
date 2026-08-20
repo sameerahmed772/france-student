@@ -74,7 +74,7 @@ export function MarketplaceAdmin() {
         .from("marketplace_boost_requests")
         .select("*")
         .order("created_at", { ascending: false }),
-      supabase.from("internal_admin_notes").select("*").order("created_at", { ascending: false }),
+      supabase.from("internal_admin_notes" as any).select("*").order("created_at", { ascending: false }),
     ]);
 
     setListings((a.data as Listing[]) ?? []);
