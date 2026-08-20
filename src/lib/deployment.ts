@@ -48,10 +48,6 @@ export function getCanonicalUrl(path: string): string {
   const base = "https://francestudentguide.com";
   const p = path.startsWith("/") ? path : `/${path}`;
   const cleanPath = p === "/" ? "" : p;
-  // If the environment provides a base URL (like in the sandbox), use it for testing,
-  // but the production base should remain the primary domain.
-  const isDev = typeof window !== "undefined" && window.location.hostname === "localhost";
-  if (isDev) return `http://localhost:8080${cleanPath}`;
   return `${base}${cleanPath}`;
 }
 
