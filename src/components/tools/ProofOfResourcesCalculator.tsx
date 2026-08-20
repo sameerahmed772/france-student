@@ -407,10 +407,21 @@ Disclaimer: This calculator is for estimation purposes. The final decision rests
             </div>
           </div>
 
-          <div className="mt-8 flex gap-2">
-            <Button className="flex-1 bg-brand-gradient text-brand-foreground" onClick={handleShare}>
+          <div className="mt-8 grid grid-cols-5 gap-2">
+            <Button className="col-span-3 bg-brand-gradient text-brand-foreground" onClick={handleShare}>
               <Share2 className="mr-2 size-4" />
               Share summary
+            </Button>
+            <Button variant="outline" size="icon" onClick={() => {
+              const shareUrl = window.location.href;
+              QRCode.toDataURL(shareUrl).then(url => {
+                const win = window.open();
+                if (win) {
+                  win.document.write(`<img src="${url}" style="width:100%;max-width:300px;margin:auto;display:block"/><p style="text-align:center;font-family:sans-serif">Scan to view results on France Student Hub</p>`);
+                }
+              });
+            }} title="Show QR Code">
+              <QrCode className="size-4" />
             </Button>
             <Button variant="outline" size="icon" onClick={saveCurrentScenario} title="Save Scenario">
               <CheckCircle2 className="size-4" />
