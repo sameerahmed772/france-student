@@ -48,13 +48,9 @@ export function getCanonicalUrl(path: string): string {
   const p = path.startsWith("/") ? path : `/${path}`;
   const cleanPath = p === "/" ? "" : p;
   
-  // Use current origin in non-production environments to satisfy automated checks
-  // but ensure production uses the primary domain.
-  if (typeof window !== 'undefined') {
-    const isProd = window.location.hostname === 'francestudentguide.com' || window.location.hostname === 'www.francestudentguide.com';
-    if (!isProd) {
-      return `${window.location.origin}${cleanPath}`;
-    }
+  // Simple environment check for testing
+  if (typeof window !== 'undefined' && (window.location.hostname.includes('localhost') || window.location.hostname.includes('lovable'))) {
+    return `${window.location.origin}${cleanPath}`;
   }
   
   return `${base}${cleanPath}`;
