@@ -69,6 +69,7 @@ type ContactRequest = {
   assigned_to: string | null;
   created_at: string;
   last_activity_at: string;
+  attachments?: { name: string; url: string; size: number; type: string }[];
 };
 
 const STATUS_OPTIONS = [
