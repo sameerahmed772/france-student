@@ -44,7 +44,7 @@ export function TimelineTool() {
   const [start, setStart] = useState("");
 
   const route = COUNTRY_PROFILES[country]?.route ?? "eef";
-  const steps = TIMELINE_TEMPLATE[route];
+  const steps = (TIMELINE_TEMPLATE as any)[route] || TIMELINE_TEMPLATE.eef;
   const countryName = useMemo(
     () => COUNTRIES.find((c) => c.slug === country)?.name ?? "",
     [country],
@@ -95,7 +95,7 @@ export function TimelineTool() {
       </p>
 
       <ol className="relative space-y-4 border-l border-border pl-6">
-        {steps.map((s) => (
+        {steps.map((s: any) => (
           <li key={s.month + s.title} className="relative">
             <span
               className="absolute -left-[1.9rem] top-4 size-3 rounded-full border-2 border-background bg-brand"

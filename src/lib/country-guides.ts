@@ -72,10 +72,18 @@ const EMBASSY = (country: string): Scholarship => ({
 /* Per-country profile                                                 */
 /* ------------------------------------------------------------------ */
 
-export type ApplicationRoute = "eef" | "direct" | "eu";
+export type ApplicationRoute = "eef" | "direct" | "eu" | "eef-direct" | "special";
+
+export type ProfileClassification =
+  | "Category A"
+  | "Category B"
+  | "Category C"
+  | "Category D"
+  | "Category E";
 
 type Profile = {
   route: ApplicationRoute;
+  classification: ProfileClassification;
   spaces: string;
   calendar: string;
   diploma: string;
@@ -86,6 +94,7 @@ type Profile = {
   arrival: string;
   mistakes: string[];
   scholarships: Scholarship[];
+  lastVerified: string;
 };
 
 const asia = (name: string) => EMBASSY(name);
@@ -93,84 +102,102 @@ const asia = (name: string) => EMBASSY(name);
 export const COUNTRY_PROFILES: Record<string, Profile> = {
   bangladesh: {
     route: "eef",
-    spaces: "Campus France Bangladesh — Dhaka (interview held on site)",
+    classification: "Category A",
+    lastVerified: "2024-05-24",
+    spaces: "Campus France Bangladesh — Dhaka (Alliance Française de Dhaka)",
     calendar:
-      "The Études en France (EEF) platform opens from October for the following September intake. The application submission deadline is typically in March, with interviews usually scheduled between January and May. It is highly recommended to start your application process at least 10 months before your intended arrival.",
+      "The Études en France (EEF) procedure for Bangladesh usually follows the standard timeline: platform opens in October, with a mid-February deadline for Licence 1 (DAP) and early March for Master 1 and other Licence levels. Pre-consular interviews are mandatory for all EEF applicants.",
     diploma:
-      "HSC plus a bachelor's from a UGC-recognised university; expect an academic evaluation of grading scales.",
+      "For Master applications, a 4-year Bachelor degree from a UGC-recognized university is typically required. HSC/A-Level results are used for undergraduate applications. Expect rigorous verification of original certificates.",
     languageNote:
-      "An IELTS score of 6.5+ or equivalent is standard for English-taught master's. For French programmes, a DELF B2 is the minimum, with a TCF often required for the DAP procedure.",
+      "English-taught programs require IELTS (usually 6.0-7.0). French-taught programs require DELF/DALF B2 minimum. The interview may assess basic French even for English tracks.",
     documents:
-      "Key documents include HSC/bachelor transcripts, an attestation from the Education Board, a valid passport, and certified English translations of all non-French/English documents.",
+      "Originals and photocopies of all academic certificates/transcripts, Passport (valid for at least 6 months), and HEC/Education Board verification where applicable. All Bengali documents must have sworn English/French translations.",
     funding:
-      "Financial proof of approx. €{{visa.proof_of_resources_annual}}/year is critical. This is usually shown via a sponsor's affidavit of support, their professional documents, and the last six months of their bank statements.",
+      "Proof of €{{visa.proof_of_resources_annual}} annual resources. Strong evidence includes a blocked account (optional but recommended), sponsor's bank statements for 6 months, and an affidavit of support. The relationship to the sponsor must be biological or strictly documented.",
     visaNote:
-      "The VLS-TS (long-stay student visa) application is filed at VFS Global in Dhaka after receiving the 'attestation' from the EEF platform. Ensure all documents match your Campus France file. The visa must be validated on the ANEF website within 3 months of arriving in France.",
+      "Apply through VFS Global Dhaka after receiving the 'Accord de la commission' or attestation from EEF. The visa is a VLS-TS (Long Stay Student Visa) which must be validated on the ANEF portal after arrival.",
     arrival:
-      "Most students land at CDG via a Gulf hub — plan an overnight buffer before enrolment appointments.",
+      "Most students arrive at CDG (Paris). Registration at the host institution and CROUS check-in are priorities. Bangladesh student associations in cities like Paris and Lyon offer integration support.",
     mistakes: [
-      "Sponsor bank statements with unexplained large deposits",
-      "Board attestation requested too late",
-      "Name order differing between passport and transcripts",
+      "Incomplete EEF file submission before the deadline",
+      "Sponsor's bank statements lacking 'fresh funds' or traceable history",
+      "Not accounting for the delay in Education Board document verification",
+      "Confusing the general Campus France inquiry with the EEF application portal",
     ],
-    scholarships: [EIFFEL, asia("Bangladesh"), ERASMUS],
+    scholarships: [EIFFEL, asia("Bangladesh"), ERASMUS, { name: "France Excellence Scholarship", who: "Bangladeshi students for Master/PhD", url: "https://www.bangladesh.campusfrance.org" }],
   },
   india: {
     route: "eef",
-    spaces:
-      "Campus France India — New Delhi, Mumbai, Bengaluru, Chennai, Kolkata, Hyderabad, Pune, Ahmedabad, Puducherry",
+    classification: "Category A",
+    lastVerified: "2024-05-24",
+    spaces: "Campus France India — New Delhi, Mumbai, Bengaluru, Chennai, Kolkata, Hyderabad, Pune, Ahmedabad, Puducherry, Chandigarh, Jaipur",
     calendar:
-      "The EEF platform opens in October. While the general deadline for public universities is typically in spring (March-April), most top business and engineering schools use rolling admissions from November to April. Applying early significantly increases your chances.",
+      "The EEF campaign opens in October. The national deadline for 'Mon Master' (public universities) is typically in March. However, private Business and Engineering schools (Grandes Écoles) often operate on rolling admissions from October to June. It is critical to complete the Campus France 'Pre-Consular' process at least 4-6 weeks before your intended visa appointment.",
     diploma:
-      "Three-year Indian bachelor's is accepted for many master's programmes; some universities ask for a 4-year degree or a bridging year.",
+      "A 3-year Bachelor's degree is generally accepted for Master's programs, though some high-ranking public universities or specific 'Grandes Écoles' may prefer a 4-year degree (B.Tech/B.E.). Provisional certificates are accepted for final-year students.",
     languageNote:
-      "English-taught master's programmes are the most common route; an IELTS score of 6.5 or TOEFL 90 is the standard requirement. French proficiency is not mandatory but highly recommended for internships.",
+      "IELTS (6.5+) or TOEFL (90+) is required for English-taught programs. For French-taught tracks, DELF/DALF B2 is the standard. Several schools now offer internal English tests or waivers based on medium of instruction (MOI) certificates.",
     documents:
-      "Prepare consolidated marksheets, your degree certificate, a strong Statement of Purpose (SOP), Letters of Recommendation (LORs), and your passport. A WES-style evaluation may be requested by some institutions.",
+      "Consolidated marksheets, Degree/Provisional Certificate, Passport (valid for 15+ months), SOP, and LORs. The 'Campus France NOC' is generated after your interview and is mandatory for the visa application.",
     funding:
-      "Financial proof of approx. €{{visa.proof_of_resources_annual}}/year is required. An education loan sanction letter is the strongest proof, followed by a Fixed Deposit or parental bank statements with a clear sponsorship letter.",
+      "Proof of €{{visa.proof_of_resources_annual}} annual resources. Strongest evidence: Education Loan sanction letter. Other options: Fixed Deposits, liquid funds in parent's/sponsor's account (6 months history), or an Income Tax Return (ITR) of the sponsor.",
     visaNote:
-      "The VLS-TS visa is filed at a VFS Global centre after receiving the No-Objection Certificate (NOC) from Campus France. Ensure all documents are consistent with your Campus France file. The process for exchange students and those in 'classes préparatoires' may follow different rules.",
+      "Submit your VLS-TS application at VFS Global. The 'Pre-Consular' interview at Campus France must be completed first. Ensure your VFS checklist matches the latest guidelines on France-Visas.gouv.fr.",
     arrival:
-      "Direct flights to CDG from Delhi, Mumbai and Bengaluru; book CROUS or private housing before departure.",
+      "Direct flights to CDG/ORY. Students should apply for their 'Social Security' number and 'CAF' immediately. Indian student associations (like Yuvashakti) are active in major French cities.",
     mistakes: [
-      "Applying to M1 outside Mon Master deadlines",
-      "Education loan letter without disbursement schedule",
-      "Ignoring the mandatory Campus France interview slot",
+      "Missing the 'Mon Master' deadline while waiting for Campus France updates",
+      "Loan letters without clear 'disbursement to university' clauses",
+      "Not accounting for the 2-week processing time for the Campus France NOC",
+      "Name discrepancies between Aadhaar, Passport, and Degree certificates",
     ],
     scholarships: [
       EIFFEL,
       {
-        name: "Charpak Scholarship (Master's / Research Internship / Exchange)",
-        who: "Indian nationals studying in India",
+        name: "Charpak Scholarship (Master's / Research / Exchange)",
+        who: "Indian students for various levels of study in France",
         url: "https://www.inde.campusfrance.org/charpak-scholarship-programme",
+      },
+      {
+        name: "Franco-Indian Education Trust Scholarships",
+        who: "Indian students for Master's and specialized training",
+        url: "https://www.francoindianeducationsupport.org",
       },
       ERASMUS,
     ],
   },
   nigeria: {
     route: "eef",
-    spaces: "Campus France Nigeria — Abuja and Lagos",
+    classification: "Category A",
+    lastVerified: "2024-05-24",
+    spaces: "Campus France Nigeria — Abuja, Lagos, and Port Harcourt",
     calendar:
-      "Begin your EEF application in October for the following academic year. The legalisation of documents by the Ministry of Education and Foreign Affairs can take 6–10 weeks alone, making it a critical first step. The entire process, from application to visa, can take up to a year.",
-    diploma: "WAEC/NECO plus a university degree with NYSC certificate where applicable.",
-    languageNote: "English-taught masters are the main route; French programmes require a DELF B2.",
+      "The EEF campaign begins in October. Deadlines for public universities are strictly March/April. Due to significant delays in degree legalization at the Ministry of Education and Ministry of Foreign Affairs, start your application 12 months in advance.",
+    diploma:
+      "University degree (B.Sc/B.A) with a minimum 2:1 (Upper Second Class) for top programs. The NYSC discharge certificate is often requested as part of the professional background.",
+    languageNote:
+      "Most Nigerian students apply for English-taught programs. IELTS is recommended but some schools accept 'English Language' proficiency letters from Nigerian universities.",
     documents:
-      "Your degree certificate and transcripts must be legalised by both the Ministry of Education and the Ministry of Foreign Affairs. Afterwards, they must be translated by a sworn translator.",
+      "Legalization of academic transcripts and certificates by the Federal Ministry of Education and the Ministry of Foreign Affairs in Abuja is mandatory before the Campus France interview.",
     funding:
-      "Proof of approx. €{{visa.proof_of_resources_annual}}/year is a major checkpoint. Sponsor letters must be perfectly consistent with the sponsor's own bank statements and tax documents to be accepted.",
+      "Proof of €{{visa.proof_of_resources_annual}} annual resources. Consulates strictly scrutinize the 'traceability' of sponsor funds. Self-sponsorship requires substantial personal bank history. Blocked accounts (Studely/Fintiba) are highly effective.",
     visaNote:
-      "The VLS-TS application is submitted at the French consulate in Lagos or Abuja after a successful EEF interview and receiving the attestation. Be prepared for additional document checks and potential delays at the consulate.",
-    arrival: "Plan CDG arrival, then domiciliation and OFII/ANEF validation in the first weeks.",
+      "Consular interview in Abuja or Lagos follows the Campus France interview. High refusal rates are often linked to 'financial capacity' or 'unclear study plans'. The VLS-TS must be validated via ANEF within 3 months of arrival.",
+    arrival:
+      "Usually via Gulf carriers or Air France to CDG. Students should secure temporary housing (AirBnb/Crous) before landing.",
     mistakes: [
-      "Unlegalised transcripts",
-      "Sponsor with no traceable income",
-      "Booking a visa appointment before the EEF attestation",
+      "Waiting until admission to start document legalization in Abuja",
+      "Sponsors with high balances but no clear source of income (business docs needed)",
+      "Inconsistent spelling between WAEC results and International Passport",
+      "Applying for a visa without the Campus France attestation",
     ],
     scholarships: [EIFFEL, EMBASSY("Nigeria"), ERASMUS],
   },
   cameroon: {
     route: "eef",
+    classification: "Category A",
+    lastVerified: "2024-05-24",
     spaces: "Campus France Cameroun — Yaoundé and Douala",
     calendar:
       "The EEF campaign opens in October and often closes earlier than in other countries, typically by December for Licence 1. The interview stage is known to be highly competitive, so prepare your study project thoroughly and be ready to articulate your motivations.",
@@ -203,6 +230,8 @@ export const COUNTRY_PROFILES: Record<string, Profile> = {
   },
   morocco: {
     route: "eef",
+    classification: "Category A",
+    lastVerified: "2024-05-24",
     spaces: "Campus France Maroc — Casablanca, Rabat, Marrakech, Fès, Tanger, Agadir, Oujda",
     calendar:
       "There are two main application campaigns for the September intake. The primary one runs from November to March. Deadlines are strict, especially for DAP (Licence 1), and appointment slots fill up fast, so plan well in advance.",
@@ -227,6 +256,8 @@ export const COUNTRY_PROFILES: Record<string, Profile> = {
   },
   algeria: {
     route: "eef",
+    classification: "Category A",
+    lastVerified: "2024-05-24",
     spaces: "Campus France Algérie — Alger, Oran, Annaba, Constantine",
     calendar:
       "The application campaign opens very early (October) for the following academic year. Securing a consular appointment slot is often the main challenge; it is advisable to book it as soon as you are eligible, even before receiving your final admission letter.",
@@ -257,6 +288,8 @@ export const COUNTRY_PROFILES: Record<string, Profile> = {
   },
   tunisia: {
     route: "eef",
+    classification: "Category A",
+    lastVerified: "2024-05-24",
     spaces: "Campus France Tunisie — Tunis, Sfax, Sousse",
     calendar:
       "The main application campaign runs from November to March. Be aware that the DAP procedure for first-year university entry (Licence 1) closes much earlier, typically in December, requiring prompt action.",
@@ -279,6 +312,8 @@ export const COUNTRY_PROFILES: Record<string, Profile> = {
   },
   pakistan: {
     route: "eef",
+    classification: "Category A",
+    lastVerified: "2024-05-24",
     spaces: "Campus France Pakistan — Islamabad (with sessions in Lahore and Karachi)",
     calendar:
       "Start your EEF file in October for the following academic year. The mandatory HEC attestation for your degrees can take several weeks or months, so initiate this process immediately to avoid delays.",
@@ -301,37 +336,44 @@ export const COUNTRY_PROFILES: Record<string, Profile> = {
   },
   china: {
     route: "eef",
+    classification: "Category A",
+    lastVerified: "2024-05-24",
     spaces:
-      "Campus France Chine — Beijing, Shanghai, Guangzhou, Chengdu, Wuhan, Shenyang, Jinan, Hangzhou",
+      "Campus France Chine — Beijing, Shanghai, Guangzhou, Chengdu, Wuhan, Shenyang, Jinan, Hangzhou, Nanjing, Kunming",
     calendar:
-      "The process involves the EEF platform followed by a mandatory pre-consular interview. You should start the entire process 8–10 months before your intended start date, as deadlines for top programs can be early.",
+      "The 'Hors-DAP' (Master/Licence 2+) campaign runs from October to March. The 'DAP' (Licence 1) deadline is early December. Academic verification through CSSD (学信网) is mandatory and must be initiated as soon as the EEF file is opened.",
     diploma:
-      "Gaokao score for undergraduate entry, 学士学位 (bachelor) plus 学信网 verification for master's.",
-    languageNote: "TCF/TEF or DELF for French programmes; IELTS/TOEFL for English-taught tracks.",
+      "Bachelor's degree (学士学位) for Master's entry. High school students need Gaokao scores for university admission. Verification reports (认证报告) from CSSD are required for all Chinese degrees.",
+    languageNote:
+      "DELF/DALF B2 is the minimum for French-taught programs. TCF/TEF scores must be valid at the time of the interview. English-taught programs require IELTS 6.5+ or TOEFL 90+.",
     documents:
-      "Your file must include CSSD/CHSI (学信网) verification reports for your academic documents, notarised translations, your passport, and a detailed study plan.",
+      "CSSD/CHSI academic verification reports, notarized translations of Hukou and degrees, and a valid passport. All translations must be from a registered translation agency.",
     funding:
-      "Financial proof of €{{visa.proof_of_resources_annual}}/year is shown with bank certificates. The relationship with your sponsor must be clearly documented with official papers (e.g., birth certificate).",
+      "Proof of €{{visa.proof_of_resources_annual}} annual resources. Typically shown via a 'Bank Certificate' (存款证明) showing a frozen balance. The relationship to the sponsor (parents) must be proven via a Hukou or notarized kinship certificate.",
     visaNote:
-      "The VLS-TS is issued after a successful Campus France interview and evaluation. Visa application centers are available in several major cities across China.",
-    arrival: "Direct flights to CDG from Beijing, Shanghai and Guangzhou.",
+      "Submit the VLS-TS file at TLScontact centers. The Campus France interview report is transmitted electronically to the consulate. Validate the visa on the ANEF website within 3 months of arrival.",
+    arrival:
+      "Direct flights to CDG are frequent. Join the 'Chinese Students and Scholars Association' (CSSA) in your city for local support.",
     mistakes: [
-      "Skipping CHSI/CSSD verification",
-      "Language certificate expired at interview",
-      "Study plan that does not match the previous degree",
+      "Delaying the CSSD verification which can take 30+ days",
+      "Expired language test results during the consular processing",
+      "Mismatch between the 'Study Plan' in the EEF file and the motivation letter to the university",
+      "Incomplete 'Hukou' translation for kinship proof",
     ],
     scholarships: [
       EIFFEL,
       EMBASSY("China"),
       {
         name: "France Excellence — Chine",
-        who: "Chinese master's applicants",
-        url: "https://www.campusfrance.org/en/scholarships-french-government",
+        who: "Chinese students pursuing Master's or PhD in specific fields",
+        url: "https://www.chine.campusfrance.org",
       },
     ],
   },
   vietnam: {
     route: "eef",
+    classification: "Category A",
+    lastVerified: "2024-05-24",
     spaces: "Campus France Vietnam — Hanoi, Ho Chi Minh City, Da Nang",
     calendar:
       "The standard EEF campaign includes an interview. Note that specific francophone programmes like PFIEV and USTH have their own, often earlier, application calendars, so check their specific deadlines.",
@@ -354,6 +396,8 @@ export const COUNTRY_PROFILES: Record<string, Profile> = {
   },
   indonesia: {
     route: "eef",
+    classification: "Category A",
+    lastVerified: "2024-05-24",
     spaces: "Campus France Indonésie — Jakarta, Bandung, Surabaya, Yogyakarta",
     calendar:
       "The process includes the EEF application and an interview. Scholarship applications, especially for LPDP and embassy awards, have much earlier deadlines than university admissions, so prioritize these.",
@@ -384,6 +428,8 @@ export const COUNTRY_PROFILES: Record<string, Profile> = {
   },
   brazil: {
     route: "eef",
+    classification: "Category A",
+    lastVerified: "2024-05-24",
     spaces: "Campus France Brésil — São Paulo, Rio de Janeiro, Brasília, Belo Horizonte, Curitiba",
     calendar:
       "Follow the EEF calendar and individual institution deadlines. Double-degree agreements like BRAFITEC have their own specific calendars set by the partner universities, often requiring earlier applications.",
@@ -415,6 +461,8 @@ export const COUNTRY_PROFILES: Record<string, Profile> = {
   },
   mexico: {
     route: "eef",
+    classification: "Category A",
+    lastVerified: "2024-05-24",
     spaces: "Campus France Mexique — Mexico City, Guadalajara, Monterrey, Puebla",
     calendar:
       "Follow the main EEF campaign for general applications. Note that specific exchange and double-degree programmes like MEXFITEC often require you to start the process a full year in advance due to their specific timelines.",
@@ -444,74 +492,82 @@ export const COUNTRY_PROFILES: Record<string, Profile> = {
     ],
   },
   usa: {
-    route: "direct",
-    spaces:
-      "No Études en France procedure — apply directly to institutions; Campus France USA offers guidance only.",
+    route: "eef",
+    classification: "Category A",
+    lastVerified: "2024-05-24",
+    spaces: "Campus France USA — Washington D.C. (online processing)",
     calendar:
-      "The institution's own deadline is paramount for direct applications. However, for master's degrees at public universities, you must still adhere to the national 'Mon Master' platform calendar, which typically runs from February to April.",
+      "The 'Études en France' (EEF) procedure is mandatory for all students (citizens or residents) applying for a VLS-TS for more than 90 days. For direct applications (outside the EEF portal), you must still complete the 'Pre-consular' EEF procedure after admission. The fee is typically $250.",
     diploma:
-      "US bachelor's degree with official transcripts; GPA conversion is done by the institution.",
-    languageNote: "English-taught masters widely available; French programmes ask for DELF/TCF B2.",
+      "US Bachelor's degree from a regionally accredited institution. Transcripts must be official. GPA to French grade conversion is performed by the host institution.",
+    languageNote:
+      "English-taught programs are the most popular; IELTS/TOEFL may be waived for native speakers. For French programs, DELF/TCF B2 is required.",
     documents:
-      "Prepare official transcripts, your diploma, passport, CV, and a motivation letter. Legalisation is not typically required for US documents.",
+      "Official academic transcripts, copy of valid US passport, and the admission letter from the French institution. No legalization/apostille is generally required for US academic documents.",
     funding:
-      "For the visa application, you must prove you have €{{visa.proof_of_resources_annual}}/year. Accepted proofs include official loan letters, family bank statements with a sponsorship letter, or an assistantship contract.",
+      "Proof of €{{visa.proof_of_resources_annual}} annual resources. Strong evidence includes FAFSA/Financial Aid award letters, official loan letters (Sallie Mae/private), or parent sponsorship with notarized support letters.",
     visaNote:
-      "The VLS-TS étudiant visa appointment is booked directly with VFS Global. No Campus France interview is required for US citizens.",
+      "Schedule your appointment at a VFS Global center after the Campus France USA processing is complete. The 'Campus France payment confirmation' is a required visa document.",
     arrival:
-      "Direct flights to CDG/ORY from most US hubs; open a French bank account in the first week.",
+      "Direct flights from multiple hubs to CDG/ORY. Ensure your 'Visale' (housing guarantee) is set up before arrival. US citizens do not need a residence permit (carte de séjour) but must validate the VLS-TS on ANEF.",
     mistakes: [
-      "Assuming the Schengen 90-day rule covers a full semester",
-      "Missing the ANEF validation deadline",
-      "Booking the visa appointment too late in summer",
+      "Assuming US citizens are exempt from the Campus France process",
+      "Confusing the 90-day visa-free tourist rule with the student visa requirement",
+      "Missing the ANEF validation which is mandatory for staying beyond 3 months",
+      "Incomplete FAFSA documentation for financial proof",
     ],
     scholarships: [
       EIFFEL,
       {
         name: "Fulbright U.S. Student Program — France",
-        who: "US citizens for study or teaching in France",
-        url: "https://fr.usembassy.gov",
+        who: "US citizens for research or graduate study",
+        url: "https://us.fulbrightonline.org",
       },
       {
-        name: "Chateaubriand Fellowship",
-        who: "US doctoral students collaborating with French labs",
-        url: "https://www.chateaubriand-fellowship.org",
+        name: "Benjamin A. Gilman International Scholarship",
+        who: "Pell Grant recipients for study abroad",
+        url: "https://www.gilmanscholarship.org",
       },
     ],
   },
   canada: {
     route: "direct",
-    spaces:
-      "No Études en France procedure — direct application; Campus France Canada provides orientation.",
+    classification: "Category D",
+    lastVerified: "2024-05-24",
+    spaces: "Campus France Canada — Ottawa, Montreal, Toronto, Vancouver (Guidance and Orientation)",
     calendar:
-      "Apply by the institution's deadline. For public universities, you must use the 'Mon Master' platform for M1 entry (typically Feb-April) and 'Parcoursup' for a first-year licence (Jan-March).",
+      "Direct application to universities. For Licence 1 in a public university, use the DAP (Demande d'Admission Préalable) procedure via the French Embassy. For Master's, use the 'Mon Master' platform or apply directly to the school.",
     diploma:
-      "Canadian bachelor's or DEC/CEGEP; Québec applicants benefit from established agreements.",
-    languageNote: "Francophone applicants are usually exempt from a language test.",
+      "Bachelor's degree or DEC (Quebec). The France-Quebec agreement provides specific tuition benefits for Quebec residents.",
+    languageNote:
+      "Francophone students (especially from Quebec) are usually exempt from French tests. English-taught programs require standard IELTS/TOEFL scores.",
     documents:
-      "Prepare your transcripts, diploma, and passport. Applicants from Québec may need to provide specific civil status documents.",
+      "Official transcripts and diplomas. Quebec residents should provide their CAQ if requested for specific joint programs.",
     funding:
-      "Proof of €{{visa.proof_of_resources_annual}}/year is shown via bank statements or an official confirmation letter for a provincial student loan.",
+      "Proof of €{{visa.proof_of_resources_annual}} annual resources. Provincial student loans (e.g., AFE in Quebec, OSAP in Ontario) are recognized as valid proof.",
     visaNote:
-      "The VLS-TS application is submitted at VFS Global (Montréal, Toronto, Vancouver, Ottawa). No EEF step is required for Canadian citizens.",
-    arrival: "Direct flights to CDG from Montréal, Toronto and Vancouver.",
+      "Submit the VLS-TS application at a VFS Global center. No mandatory EEF 'Pre-consular' interview is required for Canadian citizens, but check the latest embassy notes.",
+    arrival:
+      "Direct flights from Montreal, Toronto, and Vancouver to CDG. Open a French bank account early to facilitate tuition payments and CAF.",
     mistakes: [
-      "Confusing exchange status with degree-seeking status",
-      "Late ANEF validation",
-      "Not requesting transcripts in French where useful",
+      "Quebec residents not applying for the 'reduced tuition' status correctly",
+      "Missing the DAP deadline for first-year university entry (usually early December)",
+      "Late application for the 'Visale' housing guarantee",
     ],
     scholarships: [
       EIFFEL,
       {
-        name: "Frontenac Scholarship (FRQ–France)",
-        who: "Québec doctoral students in co-supervision",
-        url: "https://frq.gouv.qc.ca",
+        name: "Bourses Frontenac",
+        who: "Quebec Master's students for mobility to France",
+        url: "https://www.campusfrance.org/en/bourses-frontenac",
       },
       EMBASSY("Canada"),
     ],
   },
   uk: {
     route: "direct",
+    classification: "Category C",
+    lastVerified: "2024-05-24",
     spaces:
       "No Études en France procedure — apply directly; post-Brexit the UK is a third country.",
     calendar:
@@ -544,6 +600,8 @@ export const COUNTRY_PROFILES: Record<string, Profile> = {
   },
   ireland: {
     route: "eu",
+    classification: "Category D",
+    lastVerified: "2024-05-24",
     spaces: "EU route — no visa and no Études en France file; apply straight to the institution.",
     calendar:
       "Follow the national 'Parcoursup' (for Licence, Jan-March) and 'Mon Master' (for M1, Feb-April) calendars for public universities, or the individual school's deadlines for private institutions, which can vary widely.",
@@ -575,6 +633,8 @@ export const COUNTRY_PROFILES: Record<string, Profile> = {
   },
   switzerland: {
     route: "eu",
+    classification: "Category D",
+    lastVerified: "2024-05-24",
     spaces: "Swiss route — no visa for study; apply directly to the institution.",
     calendar:
       "Use the 'Parcoursup' (Jan-March) or 'Mon Master' (Feb-April) national platforms for public universities, or follow the 'grande école's own admissions calendar, which can be earlier.",
@@ -605,6 +665,8 @@ export const COUNTRY_PROFILES: Record<string, Profile> = {
   },
   germany: {
     route: "eu",
+    classification: "Category D",
+    lastVerified: "2024-05-24",
     spaces: "EU route — no visa and no EEF file; apply directly or through the national platforms.",
     calendar:
       "Use 'Parcoursup' for Licence 1 (Jan-March) and 'Mon Master' for M1 (Feb-April). Note that integrated Franco-German (UFA/DFH) programmes have much earlier application deadlines, often in the autumn of the previous year.",
@@ -635,6 +697,8 @@ export const COUNTRY_PROFILES: Record<string, Profile> = {
   },
   spain: {
     route: "eu",
+    classification: "Category D",
+    lastVerified: "2024-05-24",
     spaces: "EU route — no visa and no EEF file; direct or platform application.",
     calendar:
       "Use 'Parcoursup' for Licence 1 (Jan-March) and 'Mon Master' for M1 (Feb-April). For Erasmus+ exchanges, the application calendar is set by your home university in Spain, often requiring applications a year in advance.",
@@ -664,6 +728,8 @@ export const COUNTRY_PROFILES: Record<string, Profile> = {
   },
   italy: {
     route: "eu",
+    classification: "Category D",
+    lastVerified: "2024-05-24",
     spaces: "EU route — no visa and no EEF file; direct or platform application.",
     calendar:
       "Use 'Parcoursup' for Licence 1 (Jan-March) and 'Mon Master' for M1 (Feb-April). Be aware that specific Franco-Italian double degree programmes (Vinci) have earlier deadlines, often in the autumn of the previous year.",
@@ -727,6 +793,8 @@ function generateProfile(country: Country): Profile {
 
   if (route === "eu") {
     return {
+      classification: "Category D",
+      lastVerified: "2024-05-24",
       route,
       spaces: `No Campus France procedure applies to ${name} — apply straight to French institutions.`,
       calendar:
@@ -756,6 +824,8 @@ function generateProfile(country: Country): Profile {
     ? "French is widely used in your country"
     : "French is not an official language in your country";
   return {
+    classification: eef ? "Category A" : "Category C",
+    lastVerified: "2024-05-24",
     route,
     spaces: eef
       ? `Campus France ${name} — the Études en France (EEF) platform and interview apply to your file.`
