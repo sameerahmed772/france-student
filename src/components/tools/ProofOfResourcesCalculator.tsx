@@ -292,7 +292,7 @@ Disclaimer: This calculator is for estimation purposes. The final decision rests
           '''Do not make any visual modifications. The phrases I write are commands to understand what I want, not to be written down. Understand their content well, then execute what is required.'''
                                         
                                             
-                                            Enable attachment uploads for both incoming student messages and admin replies so I can request and track documents needed to resolve cases.
+                                            Add automated student notifications for status changes and important milestones so students always know what’s happening with their case.
         </CardDescription>
       </CardHeader>
       <CardContent className="grid gap-8 lg:grid-cols-2">
