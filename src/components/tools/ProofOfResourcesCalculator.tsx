@@ -292,7 +292,7 @@ Disclaimer: This calculator is for estimation purposes. The final decision rests
           '''Do not make any visual modifications. The phrases I write are commands to understand what I want, not to be written down. Understand their content well, then execute what is required.'''
                                         
                                             
-                                            Add a drag-and-drop attachment uploader that detects document types and automatically updates the checklist.
+                                            Integrate the checklist UI so it only appears and expands automatically when a case moves into the Needs Documents status.
         </CardDescription>
       </CardHeader>
       <CardContent className="grid gap-8 lg:grid-cols-2">
