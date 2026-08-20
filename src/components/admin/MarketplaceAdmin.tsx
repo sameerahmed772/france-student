@@ -10,15 +10,31 @@ import {
   FileText,
   MessageSquare,
   Search,
+  ChevronRight,
+  UserCheck,
+  Ban,
+  Filter,
+  ArrowUpRight,
+  MoreVertical,
+  Layers,
+  Info
 } from "lucide-react";
 import { toast } from "sonner";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { supabase } from "@/integrations/supabase/client";
 import type { Database } from "@/integrations/supabase/types";
 
@@ -36,6 +52,7 @@ interface AdminNote {
   note: string;
   created_at: string;
 }
+
 
 const BOOST_PACKAGES = {
   standard: { label: "Standard", fee: 15, days: 3 },
