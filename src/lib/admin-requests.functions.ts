@@ -19,6 +19,8 @@ const updateSchema = z.object({
   admin_notes: z.string().optional(),
   tags: z.array(z.string()).optional(),
   assigned_to: z.string().uuid().nullable().optional(),
+  is_escalated: z.boolean().optional(),
+  escalation_reason: z.string().optional(),
   accessToken: z.string().min(1),
 });
 
@@ -66,13 +68,14 @@ export const listAdminRequests = createServerFn({ method: "POST" })
     let query = supabaseAdmin
       .from("contact_requests")
       .select(
-        "id, full_name, email, nationality, topic, plan, message, status, priority, tags, admin_notes, assigned_to, created_at, last_activity_at",
+        "id, full_name, email, nationality, topic, plan, message, status, priority, tags, admin_notes, assigned_to, created_at, last_activity_at, sla_deadline, is_escalated, escalation_reason",
         {
           count: "exact",
         },
       )
+      .order("is_escalated", { ascending: false })
+      .order("sla_deadline", { ascending: true, nullsFirst: false })
       .order("last_activity_at", { ascending: false })
-      .order("id", { ascending: false })
       .range(from, to);
 
     if (data.status !== "all") query = query.eq("status", data.status);
@@ -110,6 +113,8 @@ export const updateAdminRequest = createServerFn({ method: "POST" })
     if (data.admin_notes !== undefined) updateData.admin_notes = data.admin_notes;
     if (data.tags !== undefined) updateData.tags = data.tags;
     if (data.assigned_to !== undefined) updateData.assigned_to = data.assigned_to;
+    if (data.is_escalated !== undefined) updateData.is_escalated = data.is_escalated;
+    if (data.escalation_reason !== undefined) updateData.escalation_reason = data.escalation_reason;
 
     const { error } = await supabaseAdmin
       .from("contact_requests")
