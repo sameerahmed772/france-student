@@ -140,6 +140,7 @@ export type Database = {
       contact_requests: {
         Row: {
           admin_notes: string | null
+          assigned_to: string | null
           bot_score: number | null
           consent_marketing: boolean
           consent_privacy: boolean
@@ -147,16 +148,20 @@ export type Database = {
           email: string
           full_name: string
           id: string
+          last_activity_at: string | null
           message: string
           nationality: string | null
           plan: string | null
+          priority: string | null
           status: string
+          tags: string[] | null
           topic: string | null
           updated_at: string
           user_id: string | null
         }
         Insert: {
           admin_notes?: string | null
+          assigned_to?: string | null
           bot_score?: number | null
           consent_marketing?: boolean
           consent_privacy?: boolean
@@ -164,16 +169,20 @@ export type Database = {
           email: string
           full_name: string
           id?: string
+          last_activity_at?: string | null
           message: string
           nationality?: string | null
           plan?: string | null
+          priority?: string | null
           status?: string
+          tags?: string[] | null
           topic?: string | null
           updated_at?: string
           user_id?: string | null
         }
         Update: {
           admin_notes?: string | null
+          assigned_to?: string | null
           bot_score?: number | null
           consent_marketing?: boolean
           consent_privacy?: boolean
@@ -181,10 +190,13 @@ export type Database = {
           email?: string
           full_name?: string
           id?: string
+          last_activity_at?: string | null
           message?: string
           nationality?: string | null
           plan?: string | null
+          priority?: string | null
           status?: string
+          tags?: string[] | null
           topic?: string | null
           updated_at?: string
           user_id?: string | null
