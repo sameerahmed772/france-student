@@ -208,7 +208,7 @@ export const COUNTRY_PROFILES: Record<string, Profile> = {
     documents:
       "Prepare your 'relevés de notes' (transcripts), diplomas, 'acte de naissance' (birth certificate), and have certified copies ready for the consular file.",
     funding:
-      "Proof of €{{visa.proof_of_resources_annual}}/year is required, typically through a guarantor in France or Cameroon who can provide recent payslips and bank statements.",
+      "Proof of €{{visa.proof_of_resources_annual}} annual resources is required, typically through a guarantor in France or Cameroon who can provide recent payslips and bank statements.",
     visaNote:
       "The VLS-TS application is submitted at the consulate after receiving the EEF acceptance. Refusals are common and often cite an inconsistent or poorly justified study project, so ensure your motivations are clear.",
     arrival:
@@ -242,7 +242,7 @@ export const COUNTRY_PROFILES: Record<string, Profile> = {
     documents:
       "Your file must include transcripts ('relevés de notes'), your diploma, CIN, birth certificate ('acte de naissance'), and the receipt for the Campus France Maroc fee.",
     funding:
-      "Financial proof of €{{visa.proof_of_resources_annual}}/year can be shown via a Moroccan guarantor, the 'dotation pour études à l'étranger' from the Office des Changes, or a French guarantor.",
+      "Financial proof of €{{visa.proof_of_resources_annual}} annual resources can be shown via a Moroccan guarantor, the 'dotation pour études à l'étranger' from the Office des Changes, or a French guarantor.",
     visaNote:
       "The VLS-TS application is processed through TLScontact after receiving the EEF attestation. Subsequent residence permit renewals are managed online via the ANEF platform.",
     arrival:
@@ -267,7 +267,7 @@ export const COUNTRY_PROFILES: Record<string, Profile> = {
     documents:
       "Key documents are your transcripts ('relevés de notes'), diploma, and the specific 'extrait de naissance 12S' birth certificate, plus certified copies of everything.",
     funding:
-      "Proof of €{{visa.proof_of_resources_annual}}/year is required. The standard 'allocation touristique' is insufficient; you must supplement it with a reliable guarantor.",
+      "Proof of €{{visa.proof_of_resources_annual}} annual resources is required. The standard 'allocation touristique' is insufficient; you must supplement it with a reliable guarantor.",
     visaNote:
       "The VLS-TS application is processed via VFS/TLS after receiving the EEF attestation. Plan several weeks in advance for the visa appointment, as slots can be limited, especially during peak season.",
     arrival: "Air Algérie and ASL routes to Paris, Lyon, Marseille and Toulouse.",
@@ -299,7 +299,7 @@ export const COUNTRY_PROFILES: Record<string, Profile> = {
     documents:
       "Your file will need transcripts ('relevés de notes'), your diploma, a birth certificate ('extrait de naissance'), and the Campus France registration receipt.",
     funding:
-      "Financial proof of €{{visa.proof_of_resources_annual}}/year is shown via a guarantor's file, supplemented by proof of transfer capacity ('attestation de virement') from the Tunisian Central Bank.",
+      "Financial proof of €{{visa.proof_of_resources_annual}} annual resources is shown via a guarantor's file, supplemented by proof of transfer capacity ('attestation de virement') from the Tunisian Central Bank.",
     visaNote:
       "The VLS-TS application is submitted at the consulate in Tunis after receiving the EEF attestation. Remember to validate your VLS-TS on the ANEF platform within 3 months of your arrival in France.",
     arrival: "Direct flights to Paris, Lyon, Marseille, Toulouse and Nice.",
