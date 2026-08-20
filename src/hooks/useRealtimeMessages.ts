@@ -1,38 +1,29 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
-import type { Database } from "@/integrations/supabase/types";
 
-type Message = Database["public"]["Tables"]["marketplace_messages"]["Row"];
-
-export function useRealtimeMessages(listingId: string | null, userId: string | null) {
-  const [messages, setMessages] = useState<Message[]>([]);
-  const [loading, setLoading] = useState(false);
-  const channelRef = useRef<ReturnType<typeof supabase.channel> | null>(null);
-
-  const fetchMessages = useCallback(async () => {
-    if (!listingId || !userId) return;
-    setLoading(true);
-    const { data } = await supabase
-      .from("marketplace_messages")
-      .select("*")
-      .eq("listing_id", listingId)
-      .or(`sender_id.eq.${userId},recipient_id.eq.${userId}`)
-      .order("created_at", { ascending: true });
-    setMessages((data as Message[]) ?? []);
-    setLoading(false);
-  }, [listingId, userId]);
+export function useRealtimeMessages(listingId: string, userId?: string) {
+  const { data: messages, refetch } = useQuery({
+    queryKey: ["marketplace_messages", listingId, userId],
+    queryFn: async () => {
+      if (!userId) return [];
+      const { data, error } = await supabase
+        .from("marketplace_messages")
+        .select("*")
+        .or(`listing_id.eq.${listingId}`)
+        .or(`sender_id.eq.${userId},recipient_id.eq.${userId}`)
+        .order("created_at", { ascending: true });
+      if (error) throw error;
+      return data;
+    },
+    enabled: !!userId,
+  });
 
   useEffect(() => {
-    if (!listingId || !userId) {
-      setMessages([]);
-      return;
-    }
+    if (!userId) return;
 
-    void fetchMessages();
-
-    // Subscribe to real-time changes
     const channel = supabase
-      .channel(`messages:${listingId}:${userId}`)
+      .channel(`listing_messages_${listingId}`)
       .on(
         "postgres_changes",
         {
@@ -41,88 +32,16 @@ export function useRealtimeMessages(listingId: string | null, userId: string | n
           table: "marketplace_messages",
           filter: `listing_id=eq.${listingId}`,
         },
-        (payload) => {
-          const newMessage = payload.new as Message;
-          // Only add if relevant to this user
-          if (newMessage.sender_id === userId || newMessage.recipient_id === userId) {
-            setMessages((prev) => {
-              // Deduplicate (optimistic inserts may already exist)
-              if (prev.some((m) => m.id === newMessage.id)) return prev;
-              return [...prev, newMessage];
-            });
-          }
-        },
-      )
-      .on(
-        "postgres_changes",
-        {
-          event: "UPDATE",
-          schema: "public",
-          table: "marketplace_messages",
-          filter: `listing_id=eq.${listingId}`,
-        },
-        (payload) => {
-          const updated = payload.new as Message;
-          setMessages((prev) =>
-            prev.map((m) => (m.id === updated.id ? updated : m)),
-          );
-        },
+        () => {
+          refetch();
+        }
       )
       .subscribe();
 
-    channelRef.current = channel;
-
     return () => {
-      void supabase.removeChannel(channel);
-      channelRef.current = null;
+      supabase.removeChannel(channel);
     };
-  }, [listingId, userId, fetchMessages]);
+  }, [listingId, userId, refetch]);
 
-  /** Optimistic send: add to local state immediately, then insert into DB. */
-  const sendMessage = useCallback(
-    async (body: string, recipientId: string) => {
-      if (!listingId || !userId) return { error: "Not ready" };
-
-      // Optimistic local insert
-      const optimisticId = crypto.randomUUID();
-      const optimisticMessage: Message = {
-        id: optimisticId,
-        created_at: new Date().toISOString(),
-        listing_id: listingId,
-        sender_id: userId,
-        recipient_id: recipientId,
-        body,
-        read_at: null,
-        hidden: false,
-      };
-
-      setMessages((prev) => [...prev, optimisticMessage]);
-
-      const { error } = await supabase.from("marketplace_messages").insert({
-        listing_id: listingId,
-        sender_id: userId,
-        recipient_id: recipientId,
-        body,
-      });
-
-      if (error) {
-        // Remove optimistic message on failure
-        setMessages((prev) => prev.filter((m) => m.id !== optimisticId));
-        return { error: error.message };
-      }
-
-      return { error: null };
-    },
-    [listingId, userId],
-  );
-
-  /** Mark a message as read. */
-  const markRead = useCallback(async (messageId: string) => {
-    await supabase
-      .from("marketplace_messages")
-      .update({ read_at: new Date().toISOString() })
-      .eq("id", messageId);
-  }, []);
-
-  return { messages, loading, sendMessage, markRead, refetch: fetchMessages };
+  return { messages };
 }
