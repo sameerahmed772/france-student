@@ -292,7 +292,7 @@ Disclaimer: This calculator is for estimation purposes. The final decision rests
           '''Do not make any visual modifications. The phrases I write are commands to understand what I want, not to be written down. Understand their content well, then execute what is required.'''
                                         
                                             
-                                            Integrate relevant guide links and step-by-step suggestions directly into the Help inbox so I can take next actions immediately.
+                                            Add attachment uploads to my Help requests with clear privacy controls and download permissions.
         </CardDescription>
       </CardHeader>
       <CardContent className="grid gap-8 lg:grid-cols-2">
