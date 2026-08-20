@@ -312,31 +312,34 @@ export const COUNTRY_PROFILES: Record<string, Profile> = {
   china: {
     route: "eef",
     spaces:
-      "Campus France Chine — Beijing, Shanghai, Guangzhou, Chengdu, Wuhan, Shenyang, Jinan, Hangzhou",
+      "Campus France Chine — Beijing, Shanghai, Guangzhou, Chengdu, Wuhan, Shenyang, Jinan, Hangzhou, Nanjing, Kunming",
     calendar:
-      "The process involves the EEF platform followed by a mandatory pre-consular interview. You should start the entire process 8–10 months before your intended start date, as deadlines for top programs can be early.",
+      "The 'Hors-DAP' (Master/Licence 2+) campaign runs from October to March. The 'DAP' (Licence 1) deadline is early December. Academic verification through CSSD (学信网) is mandatory and must be initiated as soon as the EEF file is opened.",
     diploma:
-      "Gaokao score for undergraduate entry, 学士学位 (bachelor) plus 学信网 verification for master's.",
-    languageNote: "TCF/TEF or DELF for French programmes; IELTS/TOEFL for English-taught tracks.",
+      "Bachelor's degree (学士学位) for Master's entry. High school students need Gaokao scores for university admission. Verification reports (认证报告) from CSSD are required for all Chinese degrees.",
+    languageNote:
+      "DELF/DALF B2 is the minimum for French-taught programs. TCF/TEF scores must be valid at the time of the interview. English-taught programs require IELTS 6.5+ or TOEFL 90+.",
     documents:
-      "Your file must include CSSD/CHSI (学信网) verification reports for your academic documents, notarised translations, your passport, and a detailed study plan.",
+      "CSSD/CHSI academic verification reports, notarized translations of Hukou and degrees, and a valid passport. All translations must be from a registered translation agency.",
     funding:
-      "Financial proof of €{{visa.proof_of_resources_annual}}/year is shown with bank certificates. The relationship with your sponsor must be clearly documented with official papers (e.g., birth certificate).",
+      "Proof of €{{visa.proof_of_resources_annual}} annual resources. Typically shown via a 'Bank Certificate' (存款证明) showing a frozen balance. The relationship to the sponsor (parents) must be proven via a Hukou or notarized kinship certificate.",
     visaNote:
-      "The VLS-TS is issued after a successful Campus France interview and evaluation. Visa application centers are available in several major cities across China.",
-    arrival: "Direct flights to CDG from Beijing, Shanghai and Guangzhou.",
+      "Submit the VLS-TS file at TLScontact centers. The Campus France interview report is transmitted electronically to the consulate. Validate the visa on the ANEF website within 3 months of arrival.",
+    arrival:
+      "Direct flights to CDG are frequent. Join the 'Chinese Students and Scholars Association' (CSSA) in your city for local support.",
     mistakes: [
-      "Skipping CHSI/CSSD verification",
-      "Language certificate expired at interview",
-      "Study plan that does not match the previous degree",
+      "Delaying the CSSD verification which can take 30+ days",
+      "Expired language test results during the consular processing",
+      "Mismatch between the 'Study Plan' in the EEF file and the motivation letter to the university",
+      "Incomplete 'Hukou' translation for kinship proof",
     ],
     scholarships: [
       EIFFEL,
       EMBASSY("China"),
       {
         name: "France Excellence — Chine",
-        who: "Chinese master's applicants",
-        url: "https://www.campusfrance.org/en/scholarships-french-government",
+        who: "Chinese students pursuing Master's or PhD in specific fields",
+        url: "https://www.chine.campusfrance.org",
       },
     ],
   },
