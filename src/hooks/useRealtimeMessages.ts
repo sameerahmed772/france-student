@@ -1,16 +1,19 @@
 import { useEffect } from "react";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 
 export function useRealtimeMessages(listingId: string, userId?: string) {
-  const { data: messages, refetch } = useQuery({
-    queryKey: ["marketplace_messages", listingId, userId],
+  const queryClient = useQueryClient();
+  const queryKey = ["marketplace_messages", listingId, userId];
+
+  const { data: messages, isLoading: loading } = useQuery({
+    queryKey,
     queryFn: async () => {
       if (!userId) return [];
       const { data, error } = await supabase
         .from("marketplace_messages")
         .select("*")
-        .or(`listing_id.eq.${listingId}`)
+        .eq("listing_id", listingId)
         .or(`sender_id.eq.${userId},recipient_id.eq.${userId}`)
         .order("created_at", { ascending: true });
       if (error) throw error;
@@ -33,7 +36,19 @@ export function useRealtimeMessages(listingId: string, userId?: string) {
           filter: `listing_id=eq.${listingId}`,
         },
         () => {
-          refetch();
+          queryClient.invalidateQueries({ queryKey });
+        }
+      )
+      .on(
+        "postgres_changes",
+        {
+          event: "UPDATE",
+          schema: "public",
+          table: "marketplace_messages",
+          filter: `listing_id=eq.${listingId}`,
+        },
+        () => {
+          queryClient.invalidateQueries({ queryKey });
         }
       )
       .subscribe();
@@ -41,7 +56,33 @@ export function useRealtimeMessages(listingId: string, userId?: string) {
     return () => {
       supabase.removeChannel(channel);
     };
-  }, [listingId, userId, refetch]);
+  }, [listingId, userId, queryClient]);
 
-  return { messages };
+  const sendMessage = async (body: string, recipientId: string) => {
+    if (!userId) return { error: "Not authenticated" };
+    const { error } = await supabase.from("marketplace_messages").insert({
+      listing_id: listingId,
+      sender_id: userId,
+      recipient_id: recipientId,
+      body,
+    });
+    if (error) return { error: error.message };
+    return { error: null };
+  };
+
+  const markRead = async (messageId: string) => {
+    const { error } = await supabase
+      .from("marketplace_messages")
+      .update({ read_at: new Date().toISOString() })
+      .eq("id", messageId);
+    if (error) return { error: error.message };
+    return { error: null };
+  };
+
+  return { 
+    messages: messages || [], 
+    loading, 
+    sendMessage, 
+    markRead 
+  };
 }
