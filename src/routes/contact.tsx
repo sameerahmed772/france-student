@@ -66,21 +66,21 @@ function ContactForm() {
     : null;
 
   async function submit() {
-    const newErrors: { [key: string]: string } = {};
+    const newErrors: Record<string, string> = {};
     
     if (honeypot) return; // Silent discard for bots
 
     if (name.trim().length < 2) {
-      newErrors.name = "Please enter your full name (min. 2 characters)";
+      newErrors["name"] = "Please enter your full name (min. 2 characters)";
     }
     if (!/^\S+@\S+\.\S+$/.test(email.trim())) {
-      newErrors.email = "Please enter a valid email address";
+      newErrors["email"] = "Please enter a valid email address";
     }
     if (message.trim().length < 15) {
-      newErrors.message = "Please provide more details (at least 15 characters)";
+      newErrors["message"] = "Please provide more details (at least 15 characters)";
     }
     if (!consentPrivacy) {
-      newErrors.consent = "You must accept the privacy policy to continue";
+      newErrors["consent"] = "You must accept the privacy policy to continue";
     }
 
     setErrors(newErrors);
@@ -141,7 +141,7 @@ function ContactForm() {
 
         <div className="grid gap-5 sm:grid-cols-2">
           <div className="space-y-2">
-            <Label htmlFor="c-name" className={cn(errors.name && "text-destructive")}>
+            <Label htmlFor="c-name" className={cn(errors["name"] && "text-destructive")}>
               Your name
             </Label>
             <Input
@@ -149,16 +149,16 @@ function ContactForm() {
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="Amina D."
-              className={cn(errors.name && "border-destructive focus-visible:ring-destructive")}
+              className={cn(errors["name"] && "border-destructive focus-visible:ring-destructive")}
             />
-            {errors.name && (
+            {errors["name"] && (
               <p className="flex items-center gap-1 text-[11px] font-medium text-destructive">
-                <AlertCircle className="size-3" /> {errors.name}
+                <AlertCircle className="size-3" /> {errors["name"]}
               </p>
             )}
           </div>
           <div className="space-y-2">
-            <Label htmlFor="c-email" className={cn(errors.email && "text-destructive")}>
+            <Label htmlFor="c-email" className={cn(errors["email"] && "text-destructive")}>
               Your email
             </Label>
             <Input
@@ -167,11 +167,11 @@ function ContactForm() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="you@example.com"
-              className={cn(errors.email && "border-destructive focus-visible:ring-destructive")}
+              className={cn(errors["email"] && "border-destructive focus-visible:ring-destructive")}
             />
-            {errors.email && (
+            {errors["email"] && (
               <p className="flex items-center gap-1 text-[11px] font-medium text-destructive">
-                <AlertCircle className="size-3" /> {errors.email}
+                <AlertCircle className="size-3" /> {errors["email"]}
               </p>
             )}
           </div>
