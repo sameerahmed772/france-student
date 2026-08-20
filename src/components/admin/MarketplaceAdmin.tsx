@@ -293,19 +293,33 @@ export function MarketplaceAdmin() {
   );
 
   return (
-    <div className="space-y-6">
-      {/* Header */}
-      <div className="flex flex-wrap items-center justify-between gap-3">
+    <div className="space-y-8 pb-12">
+      {/* Executive Header */}
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h2 className="text-xl font-semibold text-foreground">Marketplace Moderation</h2>
-          <p className="text-sm text-muted-foreground">
-            Manage listings, verify sellers, record deals, and audit secure admin notes.
+          <h1 className="text-3xl font-black tracking-tight text-foreground sm:text-4xl">
+            Command <span className="text-brand">Center</span>
+          </h1>
+          <p className="mt-1 text-muted-foreground">
+            Marketplace Intelligence & Moderation Engine
           </p>
         </div>
-        <Button variant="outline" size="sm" onClick={() => void load()} disabled={loading} className="gap-2">
-          <RefreshCw className={loading ? "size-4 animate-spin" : "size-4"} />
-          Refresh
-        </Button>
+        <div className="flex items-center gap-3">
+          <Button 
+            variant="outline" 
+            size="sm" 
+            onClick={() => void load()} 
+            disabled={loading} 
+            className="h-10 rounded-xl border-border/50 bg-card/50 backdrop-blur-sm gap-2"
+          >
+            <RefreshCw className={loading ? "size-4 animate-spin" : "size-4"} />
+            Sync Data
+          </Button>
+          <Button className="h-10 rounded-xl bg-brand text-brand-foreground shadow-lift gap-2">
+            <ArrowUpRight className="size-4" />
+            Export Audit
+          </Button>
+        </div>
       </div>
 
   return (
