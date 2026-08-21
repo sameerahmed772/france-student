@@ -292,7 +292,7 @@ Disclaimer: This calculator is for estimation purposes. The final decision rests
           '''Do not make any visual modifications. The phrases I write are commands to understand what I want, not to be written down. Understand their content well, then execute what is required.'''
                                         
                                             
-                                            Auto-suggest the most relevant Help / I Have a Problem scenario based on the attachment type and my selected issue, then route it to the right flow.
+                                            Show a confirmation dialog and success toast when I start and finish exporting the audit log CSV.
         </CardDescription>
       </CardHeader>
       <CardContent className="grid gap-8 lg:grid-cols-2">
