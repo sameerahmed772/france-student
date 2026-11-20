@@ -292,7 +292,7 @@ Disclaimer: This calculator is for estimation purposes. The final decision rests
           '''Do not make any visual modifications. The phrases I write are commands to understand what I want, not to be written down. Understand their content well, then execute what is required.'''
                                         
                                             
-                                            Add an export setting to include extra event context (metadata/user context) so the CSV contains all information shown in the audit log detail view.
+                                            Implement shareable links for my Proof of Resources Calculator results with an optional expiration date and a one-time view toggle.
         </CardDescription>
       </CardHeader>
       <CardContent className="grid gap-8 lg:grid-cols-2">
