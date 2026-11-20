@@ -292,7 +292,7 @@ Disclaimer: This calculator is for estimation purposes. The final decision rests
           '''Do not make any visual modifications. The phrases I write are commands to understand what I want, not to be written down. Understand their content well, then execute what is required.'''
                                         
                                             
-                                            Implement a checklist of recommended actions inside each Help request and let me mark items as completed as I work through the steps.
+                                            Connect my Help inbox scenarios to the relevant tools and calculators with one-click shortcuts so I can complete prerequisites right away.
         </CardDescription>
       </CardHeader>
       <CardContent className="grid gap-8 lg:grid-cols-2">
